@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cafoui"
+version = "0.1.0"
+description = "Cafoui — le SIG intelligent, made in Bénin"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Noël Précieux C. AMOUSSOU" }]
+requires-python = ">=3.9"
+# PyQGIS n'est pas sur PyPI : il est fourni par l'installation de QGIS
+# (OSGeo4W sous Windows, paquets python3-qgis sous Linux).
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cafoui = "cafoui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["cafoui*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
