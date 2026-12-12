@@ -115,3 +115,44 @@ def make_csv(folder, name: str, text: str, encoding: str = "utf-8") -> str:
     with open(path, "w", encoding=encoding, newline="") as handle:
         handle.write(text)
     return path
+
+
+# Parcelles carrées (côté en mètres) près de Cotonou, en UTM 31N.
+PARCELS = [
+    # (nom, code, x0, y0, côté)
+    ("L'Akpakpa", 1, 435_000, 704_000, 1000),
+    ("Fidjrossè", 2, 430_000, 704_000, 500),
+    ("100%_bio", 3, 440_000, 704_000, 200),
+    ("Ganhi", 4, 436_000, 706_000, 100),
+]
+
+
+def memory_parcels(name: str = "parcelles") -> QgsVectorLayer:
+    """Couche mémoire de polygones (EPSG:32631) avec les champs nom, code, valeur."""
+    layer = QgsVectorLayer("Polygon?crs=EPSG:32631", name, "memory")
+    provider = layer.dataProvider()
+    provider.addAttributes([QgsField("nom", QVariant.String), QgsField("code", QVariant.Int),
+                            QgsField("valeur", QVariant.Double)])
+    layer.updateFields()
+    features = []
+    for nom, code, x0, y0, side in PARCELS:
+        feature = QgsFeature(layer.fields())
+        feature.setAttributes([nom, code, code * 1.5])
+        feature.setGeometry(QgsGeometry.fromWkt(
+            f"POLYGON(({x0} {y0}, {x0 + side} {y0}, {x0 + side} {y0 + side}, "
+            f"{x0} {y0 + side}, {x0} {y0}))"
+        ))
+        features.append(feature)
+    provider.addFeatures(features)
+    layer.updateExtents()
+    return layer
+
+
+def make_parcels(folder, driver: str = "GPKG") -> QgsVectorLayer:
+    """Écrit les parcelles dans un fichier (GeoPackage ou shapefile) et l'ouvre."""
+    extension = {"GPKG": "gpkg", "ESRI Shapefile": "shp"}[driver]
+    path = os.path.join(folder, f"parcelles.{extension}")
+    write_vector(memory_parcels(), path, driver, "parcelles" if driver == "GPKG" else None)
+    layer = QgsVectorLayer(path, "parcelles", "ogr")
+    assert layer.isValid()
+    return layer
