@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flèche du nord de Cafoui — dessin original, GPL v3 (projet Cafoui). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="160" viewBox="0 0 100 160">
+  <!-- Lettre N, dessinée en traits pour ne dépendre d'aucune police. -->
+  <path d="M37 34 V6 L63 34 V6" fill="none" stroke="#1f2a24" stroke-width="6"
+        stroke-linejoin="miter" stroke-linecap="square"/>
+  <!-- Pointe : moitié gauche pleine, moitié droite claire. -->
+  <path d="M50 46 L24 152 L50 128 Z" fill="#1f5c3a" stroke="#1f2a24" stroke-width="3"
+        stroke-linejoin="round"/>
+  <path d="M50 46 L76 152 L50 128 Z" fill="#ffffff" stroke="#1f2a24" stroke-width="3"
+        stroke-linejoin="round"/>
+</svg>

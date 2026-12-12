@@ -25,3 +25,6 @@ include = ["cafoui*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"cafoui.resources" = ["icons/*.svg", "styles/*", "data/*"]
