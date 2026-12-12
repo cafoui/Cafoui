@@ -15,6 +15,7 @@ from qgis.core import QgsBlockingNetworkRequest, QgsDataSourceUri, QgsRasterLaye
 from qgis.PyQt.QtCore import QUrl, QUrlQuery
 from qgis.PyQt.QtNetwork import QNetworkRequest
 
+from cafoui.core.i18n import tr
 from cafoui.core.layers import LayerLoadError, LoadedLayer
 
 
@@ -49,12 +50,12 @@ def validate_xyz_url(url: str) -> None:
     """Vérifie qu'une URL XYZ contient bien {x}, {y} et {z}."""
     url = url.strip()
     if not url.lower().startswith(("http://", "https://")):
-        raise LayerLoadError("L'adresse doit commencer par http:// ou https://.")
+        raise LayerLoadError(tr("L'adresse doit commencer par http:// ou https://."))
     missing = [part for part in ("{x}", "{y}", "{z}") if part not in url]
     if missing:
         raise LayerLoadError(
-            "L'adresse des tuiles doit contenir {x}, {y} et {z} "
-            f"(manquant : {', '.join(missing)})."
+            tr("L'adresse des tuiles doit contenir {{x}}, {{y}} et {{z}} (manquant : {0}).")
+            .format(", ".join(missing))
         )
 
 
@@ -73,7 +74,9 @@ def xyz_layer(source: XyzSource) -> LoadedLayer:
     validate_xyz_url(source.url)
     layer = QgsRasterLayer(xyz_uri(source), source.name, "wms")
     if not layer.isValid():
-        raise LayerLoadError(f"Impossible de créer la couche de tuiles « {source.name} ».")
+        raise LayerLoadError(
+            tr("Impossible de créer la couche de tuiles « {0} ».").format(source.name)
+        )
     if source.attribution:
         layer.setCustomProperty(ATTRIBUTION_PROPERTY, source.attribution)
     return LoadedLayer(layer)
@@ -99,9 +102,9 @@ def fetch_url(url: str, timeout_ms: int = NETWORK_TIMEOUT_MS) -> bytes:
     error = request.get(network_request, forceRefresh=True)
     if error != QgsBlockingNetworkRequest.ErrorCode.NoError:
         raise LayerLoadError(
-            "Impossible de joindre le service en ligne. "
-            "Vérifiez votre connexion Internet et l'adresse saisie.\n"
-            f"Détail : {request.errorMessage()}"
+            tr("Impossible de joindre le service en ligne. "
+               "Vérifiez votre connexion Internet et l'adresse saisie.\n"
+               "Détail : {0}").format(request.errorMessage())
         )
     return bytes(request.reply().content())
 
@@ -163,10 +166,10 @@ def parse_wms_capabilities(data: bytes) -> WmsCapabilities:
         root = ElementTree.fromstring(data)
     except ElementTree.ParseError as error:
         raise LayerLoadError(
-            "La réponse du service n'est pas un document WMS valide."
+            tr("La réponse du service n'est pas un document WMS valide.")
         ) from error
     if _local(root.tag) not in ("WMS_Capabilities", "WMT_MS_Capabilities"):
-        raise LayerLoadError("L'adresse ne correspond pas à un service WMS.")
+        raise LayerLoadError(tr("L'adresse ne correspond pas à un service WMS."))
 
     title = ""
     formats = []
@@ -200,14 +203,14 @@ def parse_wms_capabilities(data: bytes) -> WmsCapabilities:
                 walk(child, [])
 
     if not layers:
-        raise LayerLoadError("Le service WMS n'annonce aucune couche affichable.")
+        raise LayerLoadError(tr("Le service WMS n'annonce aucune couche affichable."))
     return WmsCapabilities(title or "WMS", layers, formats)
 
 
 def fetch_wms_capabilities(url: str, timeout_ms: int = NETWORK_TIMEOUT_MS) -> WmsCapabilities:
     """Interroge un service WMS et retourne ses capacités."""
     if not url.strip().lower().startswith(("http://", "https://")):
-        raise LayerLoadError("L'adresse doit commencer par http:// ou https://.")
+        raise LayerLoadError(tr("L'adresse doit commencer par http:// ou https://."))
     return parse_wms_capabilities(fetch_url(capabilities_url(url), timeout_ms))
 
 
@@ -231,8 +234,8 @@ def wms_layer(url: str, layer: WmsLayerInfo, crs_authid: str,
                             layer.title, "wms")
     if not raster.isValid():
         raise LayerLoadError(
-            f"Impossible d'ajouter la couche WMS « {layer.title} ». "
-            "Vérifiez votre connexion Internet."
+            tr("Impossible d'ajouter la couche WMS « {0} ». "
+               "Vérifiez votre connexion Internet.").format(layer.title)
         )
     return LoadedLayer(raster)
 

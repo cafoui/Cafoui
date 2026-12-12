@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from qgis.core import QgsVectorLayer
 from qgis.PyQt.QtCore import QUrl, QUrlQuery
 
+from cafoui.core.i18n import tr
 from cafoui.core.layers import LayerLoadError, LoadedLayer
 from cafoui.core.project import DEFAULT_CRS_AUTHID, GEOGRAPHIC_CRS_AUTHID
 
@@ -77,7 +78,7 @@ def guess_delimiter(sample: str) -> str:
 def read_preview(path: str, delimiter: str = None, max_rows: int = 10):
     """Lit l'en-tête et quelques lignes : retourne ``(champs, lignes, séparateur, encodage)``."""
     if not os.path.isfile(path):
-        raise LayerLoadError(f"Fichier introuvable : {path}")
+        raise LayerLoadError(tr("Fichier introuvable : {0}").format(path))
     encoding = detect_encoding(path)
     with open(path, encoding=_python_encoding(encoding), newline="") as handle:
         sample = handle.read(65536)
@@ -86,7 +87,7 @@ def read_preview(path: str, delimiter: str = None, max_rows: int = 10):
     reader = csv.reader(sample.splitlines(), delimiter=delimiter)
     rows = [row for row in reader if any(cell.strip() for cell in row)]
     if not rows:
-        raise LayerLoadError(f"Le fichier est vide : {os.path.basename(path)}")
+        raise LayerLoadError(tr("Le fichier est vide : {0}").format(os.path.basename(path)))
     fields = [name.strip() for name in rows[0]]
     return fields, rows[1:max_rows + 1], delimiter, encoding
 
@@ -175,14 +176,14 @@ def csv_xy_uri(params: CsvXyParams) -> str:
 def load_csv_xy(params: CsvXyParams, name: str = None) -> LoadedLayer:
     """Charge un CSV de points et retourne la couche."""
     if not os.path.isfile(params.path):
-        raise LayerLoadError(f"Fichier introuvable : {params.path}")
+        raise LayerLoadError(tr("Fichier introuvable : {0}").format(params.path))
     if not params.x_field or not params.y_field:
-        raise LayerLoadError("Choisissez les colonnes X et Y.")
+        raise LayerLoadError(tr("Choisissez les colonnes X et Y."))
     name = name or os.path.splitext(os.path.basename(params.path))[0]
     layer = QgsVectorLayer(csv_xy_uri(params), name, "delimitedtext")
     if not layer.isValid():
         raise LayerLoadError(
-            f"Impossible de lire « {os.path.basename(params.path)} » comme un CSV de points. "
-            "Vérifiez le séparateur et les colonnes X/Y."
+            tr("Impossible de lire « {0} » comme un CSV de points. "
+               "Vérifiez le séparateur et les colonnes X/Y.").format(os.path.basename(params.path))
         )
     return LoadedLayer(layer)

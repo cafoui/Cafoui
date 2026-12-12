@@ -22,6 +22,7 @@ from qgis.core import (
     QgsRectangle,
 )
 
+from cafoui.core.i18n import tr
 from cafoui.core.project import default_crs
 
 VECTOR_EXTENSIONS = {".shp", ".gpkg", ".geojson", ".json"}
@@ -64,10 +65,11 @@ def is_supported_file(path: str) -> bool:
 
 def _check_file(path: str) -> None:
     if not os.path.isfile(path):
-        raise LayerLoadError(f"Fichier introuvable : {path}")
+        raise LayerLoadError(tr("Fichier introuvable : {0}").format(path))
     if file_kind(path) in (None, "csv"):
         raise LayerLoadError(
-            f"Format non pris en charge pour un chargement direct : {os.path.basename(path)}"
+            tr("Format non pris en charge pour un chargement direct : {0}")
+            .format(os.path.basename(path))
         )
 
 
@@ -83,7 +85,7 @@ def list_sublayers(path: str) -> list:
     details = [d for d in details if d.name() != "layer_styles"]
     if not details:
         raise LayerLoadError(
-            f"Aucune couche lisible dans le fichier : {os.path.basename(path)}"
+            tr("Aucune couche lisible dans le fichier : {0}").format(os.path.basename(path))
         )
     return details
 
@@ -117,7 +119,7 @@ def load_file(path: str, sublayer_names=None) -> list:
         wanted = set(sublayer_names)
         details = [d for d in details if d.name() in wanted]
         if not details:
-            raise LayerLoadError("Aucune des couches demandées n'existe dans ce fichier.")
+            raise LayerLoadError(tr("Aucune des couches demandées n'existe dans ce fichier."))
 
     options = QgsProviderSublayerDetails.LayerOptions(
         QgsProject.instance().transformContext()
@@ -127,8 +129,8 @@ def load_file(path: str, sublayer_names=None) -> list:
         layer = detail.toLayer(options)
         if layer is None or not layer.isValid():
             raise LayerLoadError(
-                f"Impossible de lire la couche « {detail.name() or path} » "
-                f"(fichier endommagé ou format inattendu)."
+                tr("Impossible de lire la couche « {0} » "
+                   "(fichier endommagé ou format inattendu).").format(detail.name() or path)
             )
         layer.setName(_layer_name(detail, path, single))
         loaded.append(LoadedLayer(layer, ensure_crs(layer)))

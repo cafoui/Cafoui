@@ -22,3 +22,15 @@ def test_format_projected_coordinates():
 def test_format_geographic_coordinates():
     text = format_coordinates(2.4012, 6.3654, geographic=True)
     assert text == "Lon : 2,40120°   Lat : 6,36540°"
+
+
+def test_format_value():
+    from cafoui.core.formatting import format_value
+
+    assert format_value(None) == ""
+    assert format_value(True) == "Oui"
+    assert format_value(12) == "12"
+    assert format_value(2.5) == "2,5"
+    assert format_value(1 / 3) == "0,333333"
+    assert format_value(3.0) == "3"
+    assert format_value("Cotonou") == "Cotonou"

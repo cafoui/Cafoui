@@ -1,9 +1,11 @@
 """Mise en forme des nombres et des coordonnées à la française.
 
-Python pur : aucune dépendance à Qt ni à QGIS, donc facile à tester.
+Seule dépendance : la fonction de traduction ``tr`` (aucun affichage requis).
 Conventions : virgule décimale et espace fine insécable comme séparateur
 des milliers (ex. « 432 512,3 »).
 """
+
+from cafoui.core.i18n import tr
 
 # Espace fine insécable (U+202F) : séparateur des milliers en français.
 THOUSANDS_SEPARATOR = " "
@@ -23,5 +25,23 @@ def format_coordinates(x: float, y: float, geographic: bool) -> str:
       (5 décimales ≈ 1 m au sol).
     """
     if geographic:
-        return f"Lon : {format_number(x, 5)}°   Lat : {format_number(y, 5)}°"
-    return f"X : {format_number(x, 1)} m   Y : {format_number(y, 1)} m"
+        return tr("Lon : {0}°   Lat : {1}°").format(format_number(x, 5), format_number(y, 5))
+    return tr("X : {0} m   Y : {1} m").format(format_number(x, 1), format_number(y, 1))
+
+
+def format_value(value) -> str:
+    """Formate une valeur attributaire pour l'affichage (identification, table).
+
+    - valeur vide (``None`` ou NULL de QGIS) → chaîne vide ;
+    - booléen → « Oui » / « Non » ;
+    - nombre décimal → virgule décimale, au plus 6 décimales, sans zéros inutiles ;
+    - entier → tel quel (pas de séparateur : ce sont souvent des identifiants).
+    """
+    if value is None or (hasattr(value, "isNull") and value.isNull()):
+        return ""
+    if isinstance(value, bool):
+        return tr("Oui") if value else tr("Non")
+    if isinstance(value, float):
+        text = f"{value:.6f}".rstrip("0").rstrip(".")
+        return text.replace(".", ",")
+    return str(value)
