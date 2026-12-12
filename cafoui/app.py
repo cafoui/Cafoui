@@ -1,0 +1,71 @@
+"""Initialisation de l'application : QGIS est utilisé comme moteur, sans son interface.
+
+``QgsApplication`` est une ``QApplication`` enrichie : elle charge les
+fournisseurs de données (GDAL/OGR, PROJ…) et la base des projections.
+Il doit en exister une seule, créée avant toute fenêtre.
+"""
+
+import os
+import sys
+
+from qgis.core import QgsApplication
+from qgis.PyQt.QtCore import QLocale, QTranslator
+
+from cafoui import APP_NAME, __version__
+
+
+def _configure_prefix_path() -> None:
+    """Indique à QGIS où se trouve son installation.
+
+    Sous Windows (OSGeo4W), la variable ``QGIS_PREFIX_PATH`` est définie par
+    le shell OSGeo4W. Sous Linux, la valeur par défaut (``/usr``) suffit.
+    """
+    prefix = os.environ.get("QGIS_PREFIX_PATH")
+    if prefix:
+        QgsApplication.setPrefixPath(prefix, True)
+
+
+def _install_translations(app: QgsApplication) -> None:
+    """Passe l'application en français (Bénin).
+
+    La locale sert au formatage des nombres dans les widgets Qt. On charge
+    aussi, s'il est installé, le fichier de traduction française de QGIS,
+    utilisé par les boîtes de dialogue de QGIS (ex. choix du SCR).
+    L'absence de ce fichier n'est pas une erreur.
+    """
+    QLocale.setDefault(QLocale(QLocale.Language.French, QLocale.Country.Benin))
+    translator = QTranslator(app)
+    if translator.load("qgis_fr", QgsApplication.i18nPath()):
+        app.installTranslator(translator)
+
+
+def create_application(argv=None) -> QgsApplication:
+    """Crée et initialise l'application QGIS autonome (une seule fois)."""
+    existing = QgsApplication.instance()
+    if existing is not None:
+        return existing
+
+    _configure_prefix_path()
+    app = QgsApplication(list(argv) if argv is not None else sys.argv, True)
+    app.setApplicationName(APP_NAME)
+    app.setApplicationVersion(__version__)
+    app.setOrganizationName(APP_NAME)
+    app.initQgis()
+    _install_translations(app)
+    return app
+
+
+def main() -> int:
+    """Lance Cafoui et retourne le code de sortie."""
+    app = create_application(sys.argv)
+
+    # Import tardif : les modules d'interface ont besoin de l'application.
+    from cafoui.ui.main_window import MainWindow
+
+    window = MainWindow()
+    window.show()
+    code = app.exec()
+    # Le Python de QGIS exige de détruire les fenêtres avant exitQgis().
+    del window
+    app.exitQgis()
+    return code
