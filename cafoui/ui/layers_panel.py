@@ -5,16 +5,36 @@ On s'appuie sur trois briques de QGIS :
 - le modèle (``QgsLayerTreeModel``), qui l'expose à Qt ;
 - la vue (``QgsLayerTreeView``), qui l'affiche (cases à cocher, glisser-déposer).
 La synchronisation avec le canevas est faite par la fenêtre principale.
+
+Un clic droit sur une couche ouvre un menu : Zoomer sur la couche,
+Renommer, Supprimer.
 """
 
-from qgis.core import QgsLayerTreeModel, QgsProject
-from qgis.gui import QgsLayerTreeView
-from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtWidgets import QDockWidget, QWidget
+from qgis.core import QgsLayerTreeModel, QgsMapLayer, QgsProject
+from qgis.gui import QgsLayerTreeView, QgsLayerTreeViewMenuProvider
+from qgis.PyQt.QtCore import Qt, pyqtSignal
+from qgis.PyQt.QtWidgets import QDockWidget, QMenu, QWidget
+
+from cafoui.core.layers import is_basemap
+from cafoui.ui.icons import icon
+
+
+class _MenuProvider(QgsLayerTreeViewMenuProvider):
+    """Fournit le menu contextuel de la vue (QGIS appelle createContextMenu)."""
+
+    def __init__(self, panel):
+        super().__init__()
+        self._panel = panel
+
+    def createContextMenu(self):
+        return self._panel.create_context_menu()
 
 
 class LayersPanel(QDockWidget):
     """Panneau ancrable affichant l'arbre des couches d'un projet."""
+
+    # Émis quand l'utilisateur demande « Zoomer sur la couche ».
+    zoom_to_layer_requested = pyqtSignal(QgsMapLayer)
 
     def __init__(self, project: QgsProject, parent: QWidget = None):
         super().__init__(parent)
@@ -24,6 +44,7 @@ class LayersPanel(QDockWidget):
         self.setAllowedAreas(
             Qt.DockWidgetArea.LeftDockWidgetArea | Qt.DockWidgetArea.RightDockWidgetArea
         )
+        self.project = project
 
         self.model = QgsLayerTreeModel(project.layerTreeRoot(), self)
         flags = (
@@ -39,3 +60,34 @@ class LayersPanel(QDockWidget):
         self.view.setModel(self.model)
         self.view.setObjectName("LayersTreeView")
         self.setWidget(self.view)
+
+        # On garde une référence Python au fournisseur de menu.
+        self._menu_provider = _MenuProvider(self)
+        self.view.setMenuProvider(self._menu_provider)
+
+    def selected_layers(self) -> list:
+        return self.view.selectedLayers()
+
+    def create_context_menu(self):
+        """Construit le menu contextuel de la couche courante (ou ``None``)."""
+        layer = self.view.currentLayer()
+        if layer is None:
+            return None
+        menu = QMenu(self)
+        zoom = menu.addAction(icon("mActionZoomToLayer.svg"), self.tr("Zoomer sur la couche"))
+        zoom.triggered.connect(lambda: self.zoom_to_layer_requested.emit(layer))
+        # Un fond de carte couvre le monde entier : zoomer dessus n'a pas de sens.
+        zoom.setEnabled(not is_basemap(layer))
+        rename = menu.addAction(self.tr("Renommer"))
+        rename.triggered.connect(self.view.defaultActions().renameGroupOrLayer)
+        menu.addSeparator()
+        remove = menu.addAction(icon("mActionRemoveLayer.svg"), self.tr("Supprimer"))
+        remove.triggered.connect(self.remove_selected_layers)
+        return menu
+
+    def remove_selected_layers(self) -> None:
+        """Retire les couches sélectionnées du projet (les fichiers ne sont pas touchés)."""
+        layers = self.selected_layers() or [self.view.currentLayer()]
+        ids = [layer.id() for layer in layers if layer is not None]
+        if ids:
+            self.project.removeMapLayers(ids)

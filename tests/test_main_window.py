@@ -46,7 +46,7 @@ def test_future_actions_are_disabled_with_tooltip(window):
 
 
 def test_window_layout(window):
-    assert window.centralWidget() is window.canvas
+    assert window.canvas.parent() is window.centralWidget()
     assert window.menuWidget() is window.ribbon
     assert window.layers_panel.windowTitle() == "Contenu"
     assert window.layers_panel.isVisible()

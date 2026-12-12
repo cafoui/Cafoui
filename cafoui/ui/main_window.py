@@ -2,23 +2,40 @@
 
 Disposition :
 - en haut, le ruban (onglets Carte, Insérer, Analyse, Édition, Mise en page, Kpanlingan) ;
-- au centre, le canevas de carte (``QgsMapCanvas``) ;
-- à gauche, le panneau « Contenu » ;
-- en bas, la barre d'état : coordonnées du curseur, échelle et SCR.
+- au centre, une barre de messages puis le canevas de carte (``QgsMapCanvas``) ;
+- à gauche, le panneau « Contenu » ; à droite, le panneau « Identification » ;
+- en bas, la barre d'état : attribution du fond de carte, coordonnées, échelle, SCR.
 """
 
-from qgis.core import QgsCoordinateReferenceSystem, QgsPointXY, QgsProject
+import os
+
+from qgis.core import (
+    Qgis,
+    QgsCoordinateReferenceSystem,
+    QgsMapLayer,
+    QgsPointXY,
+    QgsProject,
+    QgsSettings,
+)
 from qgis.gui import (
     QgsLayerTreeMapCanvasBridge,
     QgsMapCanvas,
     QgsMapToolPan,
     QgsMapToolZoom,
+    QgsMessageBar,
     QgsProjectionSelectionDialog,
     QgsScaleComboBox,
 )
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor, QKeySequence
-from qgis.PyQt.QtWidgets import QLabel, QMainWindow, QToolButton
+from qgis.PyQt.QtWidgets import (
+    QFileDialog,
+    QLabel,
+    QMainWindow,
+    QToolButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 try:  # Qt 6 (QGIS 4) : les actions sont dans QtGui.
     from qgis.PyQt.QtGui import QAction, QActionGroup
@@ -26,15 +43,33 @@ except ImportError:  # Qt 5 (QGIS 3) : elles sont dans QtWidgets.
     from qgis.PyQt.QtWidgets import QAction, QActionGroup
 
 from cafoui import APP_NAME
+from cafoui.core.csv_xy import load_csv_xy
 from cafoui.core.formatting import format_coordinates
+from cafoui.core.layers import (
+    LayerLoadError,
+    add_layer,
+    file_kind,
+    is_basemap,
+    is_supported_file,
+    layer_extent_in_crs,
+    list_sublayers,
+    load_file,
+)
 from cafoui.core.project import benin_extent, configure_project, new_project
+from cafoui.core.web_services import ATTRIBUTION_PROPERTY
+from cafoui.ui.basemap_dialog import BasemapDialog
+from cafoui.ui.csv_dialog import CsvXyDialog
 from cafoui.ui.icons import icon
+from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
 from cafoui.ui.ribbon import Ribbon
+from cafoui.ui.sublayers_dialog import SublayersDialog
+
+LAST_DIRECTORY_KEY = "cafoui/lastDataDirectory"
 
 
 class MainWindow(QMainWindow):
-    """Fenêtre principale : ruban, canevas, panneau Contenu, barre d'état."""
+    """Fenêtre principale : ruban, canevas, panneaux, barre d'état."""
 
     def __init__(self, project: QgsProject = None, parent=None):
         super().__init__(parent)
@@ -43,9 +78,12 @@ class MainWindow(QMainWindow):
 
         self.setObjectName("MainWindow")
         self.resize(1280, 800)
+        # Glisser-déposer de fichiers depuis l'explorateur.
+        self.setAcceptDrops(True)
 
         self._create_canvas()
         self._create_layers_panel()
+        self._create_identify_panel()
         self._create_actions()
         self._create_ribbon()
         self._create_status_bar()
@@ -67,12 +105,22 @@ class MainWindow(QMainWindow):
         self.canvas.enableAntiAliasing(True)
         # Le rendu en parallèle garde l'interface fluide pendant le dessin.
         self.canvas.setParallelRenderingEnabled(True)
-        self.setCentralWidget(self.canvas)
+
+        # Barre de messages non bloquante, au-dessus de la carte.
+        self.message_bar = QgsMessageBar(self)
+        central = QWidget(self)
+        layout = QVBoxLayout(central)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+        layout.addWidget(self.message_bar)
+        layout.addWidget(self.canvas, 1)
+        self.setCentralWidget(central)
 
         # Les outils de carte définissent le comportement de la souris.
         self.tool_pan = QgsMapToolPan(self.canvas)
         self.tool_zoom_in = QgsMapToolZoom(self.canvas, False)
         self.tool_zoom_out = QgsMapToolZoom(self.canvas, True)
+        self.tool_identify = IdentifyTool(self.canvas)
 
     def _create_layers_panel(self) -> None:
         self.layers_panel = LayersPanel(self.project, self)
@@ -82,6 +130,14 @@ class MainWindow(QMainWindow):
         self.layer_tree_bridge = QgsLayerTreeMapCanvasBridge(
             self.project.layerTreeRoot(), self.canvas, self
         )
+        # Par défaut, le pont donne au projet le SCR de la première couche
+        # ajoutée. Cafoui garde son SCR (EPSG:32631) et reprojette à la volée.
+        self.layer_tree_bridge.setAutoSetupOnFirstLayer(False)
+
+    def _create_identify_panel(self) -> None:
+        self.identify_panel = IdentifyPanel(self)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.identify_panel)
+        self.identify_panel.hide()
 
     def _make_action(self, text, icon_name, tooltip=None, slot=None,
                      checkable=False, shortcut=None) -> QAction:
@@ -111,7 +167,7 @@ class MainWindow(QMainWindow):
             self.tr("Nouveau projet (vide la carte)"), self.new_project, shortcut="Ctrl+N",
         )
 
-        # Outils de navigation : un seul peut être actif à la fois.
+        # Outils de carte : un seul peut être actif à la fois.
         self.action_pan = self._make_action(
             self.tr("Déplacer"), "mActionPan.svg",
             self.tr("Déplacer la carte (cliquer-glisser)"),
@@ -127,12 +183,18 @@ class MainWindow(QMainWindow):
             self.tr("Zoom arrière (cliquer ou tracer un rectangle)"),
             lambda: self.canvas.setMapTool(self.tool_zoom_out), checkable=True,
         )
+        self.action_identify = self._make_action(
+            self.tr("Identifier"), "mActionIdentify.svg",
+            self.tr("Cliquer sur la carte pour afficher les attributs d'une entité"),
+            self.activate_identify, checkable=True, shortcut="Ctrl+Shift+I",
+        )
         self.map_tools_group = QActionGroup(self)
-        for action in (self.action_pan, self.action_zoom_in, self.action_zoom_out):
+        for action, tool in ((self.action_pan, self.tool_pan),
+                             (self.action_zoom_in, self.tool_zoom_in),
+                             (self.action_zoom_out, self.tool_zoom_out),
+                             (self.action_identify, self.tool_identify)):
             self.map_tools_group.addAction(action)
-        self.tool_pan.setAction(self.action_pan)
-        self.tool_zoom_in.setAction(self.action_zoom_in)
-        self.tool_zoom_out.setAction(self.action_zoom_out)
+            tool.setAction(action)
 
         self.action_full_extent = self._make_action(
             self.tr("Étendue totale"), "mActionZoomFullExtent.svg",
@@ -156,6 +218,25 @@ class MainWindow(QMainWindow):
         self.action_show_contents.setText(self.tr("Contenu"))
         self.action_show_contents.setToolTip(self.tr("Afficher ou masquer le panneau Contenu"))
 
+        # Insérer
+        self.action_add_data = self._make_action(
+            self.tr("Ajouter des données"), "mActionAddLayer.svg",
+            self.tr("Ajouter un shapefile, GeoPackage, GeoJSON, GeoTIFF ou CSV "
+                    "(on peut aussi glisser-déposer les fichiers sur la carte)"),
+            self.choose_data_files, shortcut="Ctrl+Shift+A",
+        )
+        self.action_add_csv = self._make_action(
+            self.tr("Points XY (CSV)"), "mActionAddDelimitedTextLayer.svg",
+            self.tr("Créer une couche de points à partir d'un fichier CSV"),
+            self.choose_csv_file,
+        )
+        self.action_add_basemap = self._make_action(
+            self.tr("Fond de carte"), "mActionAddXyzLayer.svg",
+            self.tr("Ajouter OpenStreetMap, un service de tuiles XYZ ou un service WMS "
+                    "(connexion Internet nécessaire)"),
+            self.add_basemap,
+        )
+
     def _create_ribbon(self) -> None:
         self.ribbon = Ribbon(self)
         future = self._future_action
@@ -170,15 +251,17 @@ class MainWindow(QMainWindow):
                        self.action_zoom_next):
             group.add_action(action)
         group = tab.add_group(self.tr("Interroger"))
-        group.add_action(future(self.tr("Identifier"), "mActionIdentify.svg", 2))
+        group.add_action(self.action_identify)
         group = tab.add_group(self.tr("Affichage"))
         group.add_action(self.action_show_contents)
 
         # Onglet Insérer
         tab = self.ribbon.add_tab("insert", self.tr("Insérer"))
         group = tab.add_group(self.tr("Données"))
-        group.add_action(future(self.tr("Ajouter des données"), "mActionAddLayer.svg", 2))
-        group.add_action(future(self.tr("Fond de carte"), "mActionAddXyzLayer.svg", 2))
+        group.add_action(self.action_add_data)
+        group.add_action(self.action_add_csv)
+        group = tab.add_group(self.tr("En ligne"))
+        group.add_action(self.action_add_basemap)
 
         # Onglet Analyse
         tab = self.ribbon.add_tab("analysis", self.tr("Analyse"))
@@ -215,6 +298,12 @@ class MainWindow(QMainWindow):
     def _create_status_bar(self) -> None:
         status = self.statusBar()
 
+        # Crédit obligatoire des fonds de carte (ex. « © contributeurs OpenStreetMap »).
+        self.attribution_label = QLabel(self)
+        self.attribution_label.setObjectName("AttributionLabel")
+        self.attribution_label.setStyleSheet("color: #505050;")
+        status.addWidget(self.attribution_label)
+
         self.coordinates_label = QLabel(self)
         self.coordinates_label.setObjectName("CoordinatesLabel")
         self.coordinates_label.setMinimumWidth(300)
@@ -244,12 +333,164 @@ class MainWindow(QMainWindow):
         self.project.crsChanged.connect(self._on_project_crs_changed)
         self.project.fileNameChanged.connect(self._update_title)
         self.project.isDirtyChanged.connect(self._update_title)
+        # Le crédit des fonds de carte suit l'arbre des couches (ajout, retrait,
+        # case cochée). Le signal layersAdded du projet arrive trop tôt : la
+        # couche n'est pas encore dans l'arbre à ce moment-là.
+        root = self.project.layerTreeRoot()
+        root.addedChildren.connect(self._update_attribution)
+        root.removedChildren.connect(self._update_attribution)
+        root.visibilityChanged.connect(self._update_attribution)
+        self.layers_panel.zoom_to_layer_requested.connect(self.zoom_to_layer)
+        self.tool_identify.results_ready.connect(self.identify_panel.show_results)
 
     # ------------------------------------------------------------------
-    # Commandes
+    # Messages
+    # ------------------------------------------------------------------
+    def show_message(self, text: str, level=Qgis.MessageLevel.Info, duration: int = 6) -> None:
+        """Affiche un message non bloquant au-dessus de la carte."""
+        titles = {
+            Qgis.MessageLevel.Info: self.tr("Information"),
+            Qgis.MessageLevel.Success: self.tr("Terminé"),
+            Qgis.MessageLevel.Warning: self.tr("Attention"),
+            Qgis.MessageLevel.Critical: self.tr("Erreur"),
+        }
+        # Les erreurs restent affichées jusqu'à ce que l'utilisateur les ferme.
+        if level == Qgis.MessageLevel.Critical:
+            duration = 0
+        self.message_bar.pushMessage(titles.get(level, ""), text, level, duration)
+
+    # ------------------------------------------------------------------
+    # Ajout de données
+    # ------------------------------------------------------------------
+    def _last_directory(self) -> str:
+        return QgsSettings().value(LAST_DIRECTORY_KEY, os.path.expanduser("~"))
+
+    def _remember_directory(self, path: str) -> None:
+        QgsSettings().setValue(LAST_DIRECTORY_KEY, os.path.dirname(path))
+
+    def file_filters(self) -> str:
+        """Filtres de la boîte d'ouverture de fichiers."""
+        return ";;".join([
+            self.tr("Toutes les données prises en charge")
+            + " (*.shp *.gpkg *.geojson *.json *.tif *.tiff *.csv *.txt)",
+            self.tr("Shapefile") + " (*.shp)",
+            self.tr("GeoPackage") + " (*.gpkg)",
+            self.tr("GeoJSON") + " (*.geojson *.json)",
+            self.tr("GeoTIFF") + " (*.tif *.tiff)",
+            self.tr("CSV de points") + " (*.csv *.txt)",
+        ])
+
+    def choose_data_files(self) -> None:
+        paths, _filter = QFileDialog.getOpenFileNames(
+            self, self.tr("Ajouter des données"), self._last_directory(), self.file_filters()
+        )
+        if paths:
+            self._remember_directory(paths[0])
+            self.add_files(paths)
+
+    def choose_csv_file(self) -> None:
+        path, _filter = QFileDialog.getOpenFileName(
+            self, self.tr("Ajouter des points XY (CSV)"), self._last_directory(),
+            self.tr("CSV de points") + " (*.csv *.txt)",
+        )
+        if path:
+            self._remember_directory(path)
+            self.add_files([path])
+
+    def ask_sublayers(self, path: str, details: list):
+        """Demande quelles couches ouvrir ; retourne leurs noms, ou ``None`` si annulé."""
+        dialog = SublayersDialog(path, details, self)
+        return dialog.selected_names() if dialog.exec() else None
+
+    def ask_csv_params(self, path: str):
+        """Ouvre le dialogue CSV XY ; retourne les paramètres, ou ``None`` si annulé."""
+        dialog = CsvXyDialog(path, self)
+        return dialog.params() if dialog.exec() else None
+
+    def add_files(self, paths: list) -> list:
+        """Ajoute des fichiers à la carte et retourne les couches ajoutées.
+
+        Les erreurs n'interrompent pas l'ajout des autres fichiers : elles
+        sont toutes signalées dans la barre de messages.
+        """
+        added, errors = [], []
+        for path in paths:
+            try:
+                loaded = self._load_path(path)
+            except LayerLoadError as error:
+                errors.append(str(error))
+                continue
+            added.extend(self.add_loaded_layers(loaded))
+        for error in errors:
+            self.show_message(error, Qgis.MessageLevel.Critical)
+        return added
+
+    def _load_path(self, path: str) -> list:
+        """Charge un fichier, en posant les questions nécessaires ; ``[]`` si annulé."""
+        kind = file_kind(path)
+        if kind == "csv":
+            params = self.ask_csv_params(path)
+            return [load_csv_xy(params)] if params is not None else []
+        details = list_sublayers(path)
+        names = None
+        if len(details) > 1:
+            names = self.ask_sublayers(path, details)
+            if not names:
+                return []
+        return load_file(path, names)
+
+    def add_loaded_layers(self, loaded: list, basemap: bool = False) -> list:
+        """Ajoute au projet des couches chargées ; zoome dessus si la carte était vide."""
+        was_empty = not any(not is_basemap(layer) for layer in self.project.mapLayers().values())
+        layers = []
+        for item in loaded:
+            add_layer(self.project, item.layer, basemap=basemap)
+            layers.append(item.layer)
+            if item.crs_was_missing:
+                self.show_message(
+                    self.tr("« {0} » n'a pas de SCR : EPSG:32631 lui a été attribué.")
+                    .format(item.layer.name()),
+                    Qgis.MessageLevel.Warning, duration=12,
+                )
+        if layers and was_empty and not basemap:
+            self.zoom_to_layers(layers)
+        return layers
+
+    def add_basemap(self) -> None:
+        dialog = BasemapDialog(self.project.crs().authid(), self)
+        if dialog.exec() and dialog.loaded is not None:
+            self.add_loaded_layers([dialog.loaded], basemap=True)
+
+    # ------------------------------------------------------------------
+    # Glisser-déposer
+    # ------------------------------------------------------------------
+    @staticmethod
+    def dropped_paths(mime_data) -> list:
+        """Chemins des fichiers pris en charge contenus dans un glisser-déposer."""
+        if not mime_data.hasUrls():
+            return []
+        paths = [url.toLocalFile() for url in mime_data.urls() if url.isLocalFile()]
+        return [path for path in paths if is_supported_file(path)]
+
+    def dragEnterEvent(self, event) -> None:
+        if self.dropped_paths(event.mimeData()):
+            event.acceptProposedAction()
+        else:
+            event.ignore()
+
+    def dropEvent(self, event) -> None:
+        paths = self.dropped_paths(event.mimeData())
+        if paths:
+            event.acceptProposedAction()
+            self.add_files(paths)
+
+    # ------------------------------------------------------------------
+    # Commandes de navigation
     # ------------------------------------------------------------------
     def new_project(self) -> None:
         """Vide le projet et revient à la vue d'ensemble du Bénin."""
+        self.tool_identify.clear_highlights()
+        self.identify_panel.show_results([])
         new_project(self.project)
         self.zoom_to_benin()
         self._reset_extent_history()
@@ -267,11 +508,41 @@ class MainWindow(QMainWindow):
         """
         self.canvas.clearExtentHistory()
 
+    def zoom_to_layers(self, layers: list) -> None:
+        """Zoome sur l'emprise réunie de plusieurs couches (fonds de carte exclus)."""
+        crs = self.canvas.mapSettings().destinationCrs()
+        extent = None
+        for layer in layers:
+            if is_basemap(layer):
+                continue
+            layer_extent = layer_extent_in_crs(layer, crs, self.project)
+            if layer_extent is None:
+                continue
+            if extent is None:
+                extent = layer_extent
+            else:
+                extent.combineExtentWith(layer_extent)
+        if extent is None:
+            return
+        extent.scale(1.05)  # petite marge autour des données
+        self.canvas.setExtent(extent)
+        self.canvas.refresh()
+
+    def zoom_to_layer(self, layer: QgsMapLayer) -> None:
+        self.zoom_to_layers([layer])
+
     def zoom_full(self) -> None:
-        if self.project.count() > 0:
-            self.canvas.zoomToFullExtent()
+        data_layers = [layer for layer in self.project.mapLayers().values()
+                       if not is_basemap(layer)]
+        if data_layers:
+            self.zoom_to_layers(data_layers)
         else:
             self.zoom_to_benin()
+
+    def activate_identify(self) -> None:
+        self.canvas.setMapTool(self.tool_identify)
+        self.identify_panel.show()
+        self.identify_panel.raise_()
 
     def choose_crs(self) -> None:
         """Ouvre le sélecteur de SCR de QGIS (fonctionne hors ligne)."""
@@ -311,6 +582,17 @@ class MainWindow(QMainWindow):
     def _on_scale_entered(self, scale: float) -> None:
         if scale > 0:
             self.canvas.zoomScale(scale)
+
+    def _update_attribution(self, *args) -> None:
+        """Affiche le crédit des fonds de carte visibles."""
+        root = self.project.layerTreeRoot()
+        credits = []
+        for layer in self.project.mapLayers().values():
+            credit = layer.customProperty(ATTRIBUTION_PROPERTY, "")
+            node = root.findLayer(layer.id())
+            if credit and node is not None and node.isVisible() and credit not in credits:
+                credits.append(credit)
+        self.attribution_label.setText(" | ".join(credits))
 
     def _update_title(self, *args) -> None:
         name = self.project.baseName() or self.tr("Sans titre")
