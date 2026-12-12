@@ -31,7 +31,7 @@ QT_QPA_PLATFORM=offscreen pytest
 - [x] Module 2 : affichage des données (fichiers, CSV XY, OpenStreetMap/XYZ/WMS, identification)
 - [x] Module 3 : table attributaire (tri, filtre, sélection, session de modification, calculatrice)
 - [x] Module 4 : géotraitements (tampon, intersection, découpe, union, fusion, reprojection, statistiques, export)
-- [ ] Module 5 : mise en page
+- [x] Module 5 : mise en page guidée (titre, légende, échelle, flèche du nord, cartouche ; export PDF et PNG)
 - [ ] Module 6 : Kpanlingan
 - [ ] Module 7 : modules métiers
 

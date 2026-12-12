@@ -33,6 +33,7 @@ from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor, QKeySequence
 from qgis.PyQt.QtWidgets import (
     QFileDialog,
+    QInputDialog,
     QLabel,
     QMainWindow,
     QMessageBox,
@@ -63,6 +64,7 @@ from cafoui.core.layers import (
 from cafoui.core.project import benin_extent, configure_project, new_project
 from cafoui.core.geoprocessing import TEMPORARY_RESULT_PROPERTY, is_temporary_result, tools
 from cafoui.core.web_services import ATTRIBUTION_PROPERTY
+from cafoui.layout.composer import load_layout_settings, saved_layout_names
 from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
@@ -71,6 +73,7 @@ from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
 from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
+from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
@@ -84,6 +87,7 @@ class MainWindow(QMainWindow):
     def __init__(self, project: QgsProject = None, parent=None):
         super().__init__(parent)
         self.project = project if project is not None else QgsProject.instance()
+        self.layout_dialog = None
         configure_project(self.project)
 
         self.setObjectName("MainWindow")
@@ -326,6 +330,27 @@ class MainWindow(QMainWindow):
             self.tr("Afficher la liste des outils de géotraitement"), self.show_toolbox,
         )
 
+        # Mise en page
+        self.action_new_layout = self._make_action(
+            self.tr("Nouvelle mise en page"), "mActionNewLayout.svg",
+            self.tr("Préparer une carte à imprimer : titre, légende, échelle, flèche du nord"),
+            self.new_layout,
+        )
+        self.action_open_layout = self._make_action(
+            self.tr("Mises en page du projet"), "mActionLayoutManager.svg",
+            self.tr("Rouvrir une mise en page enregistrée dans le projet"), self.open_layout,
+        )
+        self.action_export_pdf = self._make_action(
+            self.tr("PDF"), "mActionSaveAsPDF.svg",
+            self.tr("Exporter la mise en page en PDF"),
+            lambda: self.export_layout("pdf"),
+        )
+        self.action_export_png = self._make_action(
+            self.tr("PNG"), "mActionSaveMapAsImage.svg",
+            self.tr("Exporter la mise en page en image PNG"),
+            lambda: self.export_layout("png"),
+        )
+
         # Insérer
         self.action_add_data = self._make_action(
             self.tr("Ajouter des données"), "mActionAddLayer.svg",
@@ -401,10 +426,11 @@ class MainWindow(QMainWindow):
         # Onglet Mise en page
         tab = self.ribbon.add_tab("layout", self.tr("Mise en page"))
         group = tab.add_group(self.tr("Carte"))
-        group.add_action(future(self.tr("Nouvelle mise en page"), "mActionNewLayout.svg", 5))
+        group.add_action(self.action_new_layout)
+        group.add_action(self.action_open_layout)
         group = tab.add_group(self.tr("Exporter"))
-        group.add_action(future(self.tr("PDF"), "mActionSaveAsPDF.svg", 5))
-        group.add_action(future(self.tr("PNG"), "mActionSaveMapAsImage.svg", 5))
+        group.add_action(self.action_export_pdf)
+        group.add_action(self.action_export_png)
 
         # Onglet Kpanlingan
         tab = self.ribbon.add_tab("assistant", self.tr("Kpanlingan"))
@@ -541,6 +567,54 @@ class MainWindow(QMainWindow):
             event.accept()
         else:
             event.ignore()
+
+    # ------------------------------------------------------------------
+    # Mise en page
+    # ------------------------------------------------------------------
+    def close_layout_dialog(self) -> None:
+        if self.layout_dialog is not None:
+            self.layout_dialog.close()
+            self.layout_dialog.deleteLater()
+            self.layout_dialog = None
+
+    def _show_layout_dialog(self, settings=None) -> LayoutDialog:
+        """Ouvre la fenêtre de mise en page (une seule à la fois)."""
+        self.close_layout_dialog()
+        dialog = LayoutDialog(self.project, self.canvas, settings, self)
+        dialog.message.connect(self._on_controller_message)
+        self.layout_dialog = dialog
+        dialog.show()
+        dialog.raise_()
+        return dialog
+
+    def new_layout(self) -> LayoutDialog:
+        return self._show_layout_dialog()
+
+    def ask_layout_name(self, names: list) -> str:
+        """Demande quelle mise en page rouvrir (chaîne vide : annulé)."""
+        name, accepted = QInputDialog.getItem(
+            self, self.tr("Mises en page du projet"), self.tr("Mise en page à ouvrir :"),
+            names, 0, False)
+        return name if accepted else ""
+
+    def open_layout(self) -> LayoutDialog:
+        names = saved_layout_names(self.project)
+        if not names:
+            self.show_message(self.tr(
+                "Aucune mise en page enregistrée dans ce projet. Créez-en une avec "
+                "« Nouvelle mise en page », puis « Enregistrer dans le projet »."))
+            return None
+        name = self.ask_layout_name(names)
+        if not name:
+            return None
+        return self._show_layout_dialog(load_layout_settings(self.project, name))
+
+    def export_layout(self, kind: str) -> str:
+        """Exporte la mise en page ouverte (ou une nouvelle, avec les réglages par défaut)."""
+        dialog = self.layout_dialog if self.layout_dialog is not None else self.new_layout()
+        if kind == "pdf":
+            return dialog.export_pdf_interactive()
+        return dialog.export_png_interactive()
 
     # ------------------------------------------------------------------
     # Géotraitement et export
@@ -769,6 +843,7 @@ class MainWindow(QMainWindow):
             return False
         self.tool_identify.clear_highlights()
         self.identify_panel.show_results([])
+        self.close_layout_dialog()
         new_project(self.project)
         self.zoom_to_benin()
         self._reset_extent_history()

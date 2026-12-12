@@ -38,11 +38,11 @@ def test_every_ribbon_tab_has_groups_and_actions(window):
 
 
 def test_future_actions_are_disabled_with_tooltip(window):
-    group = window.ribbon.tab("layout").groups()[0]
-    layout_action = group.actions_list()[0]
-    assert layout_action.text() == "Nouvelle mise en page"
-    assert not layout_action.isEnabled()
-    assert "module 5" in layout_action.toolTip()
+    group = window.ribbon.tab("assistant").groups()[0]
+    assistant_action = group.actions_list()[0]
+    assert assistant_action.text() == "Demander à Kpanlingan"
+    assert not assistant_action.isEnabled()
+    assert "module 6" in assistant_action.toolTip()
 
 
 def test_window_layout(window):
