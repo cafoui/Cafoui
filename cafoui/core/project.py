@@ -49,8 +49,14 @@ def benin_extent(crs: QgsCoordinateReferenceSystem = None) -> QgsRectangle:
 
 
 def configure_project(project: QgsProject, crs: QgsCoordinateReferenceSystem = None) -> None:
-    """Applique les réglages Cafoui à un projet (SCR par défaut, notamment)."""
+    """Applique les réglages Cafoui à un projet (SCR par défaut, notamment).
+
+    Ces réglages initiaux ne comptent pas comme une modification par
+    l'utilisateur : l'état « modifié » du projet est conservé.
+    """
+    was_dirty = project.isDirty()
     project.setCrs(crs if crs is not None else default_crs())
+    project.setDirty(was_dirty)
 
 
 def new_project(project: QgsProject) -> None:

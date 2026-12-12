@@ -46,7 +46,12 @@ def create_application(argv=None) -> QgsApplication:
         return existing
 
     _configure_prefix_path()
-    app = QgsApplication(list(argv) if argv is not None else sys.argv, True)
+    args = list(argv) if argv is not None else list(sys.argv)
+    try:
+        app = QgsApplication(args, True)  # Qt 6 : arguments en texte (str)
+    except TypeError:
+        # Qt 5 : les arguments doivent être des octets (bytes).
+        app = QgsApplication([arg.encode() for arg in args], True)
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(__version__)
     app.setOrganizationName(APP_NAME)
