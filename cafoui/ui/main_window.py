@@ -29,7 +29,7 @@ from qgis.gui import (
     QgsProjectionSelectionDialog,
     QgsScaleComboBox,
 )
-from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtCore import Qt, QTimer
 from qgis.PyQt.QtGui import QColor, QKeySequence
 from qgis.PyQt.QtWidgets import (
     QFileDialog,
@@ -61,7 +61,16 @@ from cafoui.core.layers import (
     list_sublayers,
     load_file,
 )
-from cafoui.core.project import benin_extent, configure_project, new_project
+from cafoui.core.project import (
+    ProjectError,
+    benin_extent,
+    configure_project,
+    is_project_file,
+    new_project,
+    open_project,
+    save_project,
+    saved_view_extent,
+)
 from cafoui.core.geoprocessing import TEMPORARY_RESULT_PROPERTY, is_temporary_result, tools
 from cafoui.core.web_services import ATTRIBUTION_PROPERTY
 from cafoui.layout.composer import load_layout_settings, saved_layout_names
@@ -201,6 +210,21 @@ class MainWindow(QMainWindow):
         self.action_new_project = self._make_action(
             self.tr("Nouveau"), "mActionFileNew.svg",
             self.tr("Nouveau projet (vide la carte)"), self.new_project, shortcut="Ctrl+N",
+        )
+        self.action_open_project = self._make_action(
+            self.tr("Ouvrir"), "mActionFileOpen.svg",
+            self.tr("Ouvrir un projet (.qgz ou .qgs)"),
+            lambda: self.open_project(), shortcut="Ctrl+O",
+        )
+        self.action_save_project = self._make_action(
+            self.tr("Enregistrer"), "mActionFileSave.svg",
+            self.tr("Enregistrer le projet (couches, styles, vue, mises en page)"),
+            self.save_project, shortcut="Ctrl+S",
+        )
+        self.action_save_project_as = self._make_action(
+            self.tr("Enregistrer sous"), "mActionFileSaveAs.svg",
+            self.tr("Enregistrer le projet sous un autre nom"),
+            self.save_project_as, shortcut="Ctrl+Shift+S",
         )
 
         # Outils de carte : un seul peut être actif à la fois.
@@ -377,7 +401,9 @@ class MainWindow(QMainWindow):
         # Onglet Carte
         tab = self.ribbon.add_tab("map", self.tr("Carte"))
         group = tab.add_group(self.tr("Projet"))
-        group.add_action(self.action_new_project)
+        for action in (self.action_new_project, self.action_open_project,
+                       self.action_save_project, self.action_save_project_as):
+            group.add_action(action)
         group = tab.add_group(self.tr("Navigation"))
         for action in (self.action_pan, self.action_zoom_in, self.action_zoom_out,
                        self.action_full_extent, self.action_zoom_previous,
@@ -485,6 +511,11 @@ class MainWindow(QMainWindow):
         root.addedChildren.connect(self._update_attribution)
         root.removedChildren.connect(self._update_attribution)
         root.visibilityChanged.connect(self._update_attribution)
+        # Le moteur de QGIS ne marque pas seul le projet comme « modifié » quand on
+        # ajoute, retire, renomme ou masque une couche : c'est le rôle de l'application.
+        for signal in (root.addedChildren, root.removedChildren, root.visibilityChanged,
+                       root.nameChanged, self.project.crsChanged):
+            signal.connect(self._mark_project_dirty)
         self.layers_panel.zoom_to_layer_requested.connect(self.zoom_to_layer)
         self.tool_identify.results_ready.connect(self.identify_panel.show_results)
         self.tool_select.message.connect(self.show_message)
@@ -562,11 +593,164 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self, event) -> None:
         """Avant de quitter : modifications non enregistrées et résultats temporaires."""
-        if self.controller.resolve_pending_changes(self.editing_layers()) \
-                and self._confirm_temporary_loss():
+        if self.confirm_project_close():
             event.accept()
         else:
             event.ignore()
+
+    # ------------------------------------------------------------------
+    # Projet : ouvrir, enregistrer
+    # ------------------------------------------------------------------
+    def ask_save_project_changes(self) -> str:
+        """« Enregistrer les modifications du projet ? » → ``"save"``, ``"discard"`` ou ``"cancel"``."""
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setWindowTitle(self.tr("Projet modifié"))
+        box.setText(self.tr("Le projet « {0} » a été modifié. Enregistrer les modifications ?")
+                    .format(self.project.baseName() or self.tr("Sans titre")))
+        save = box.addButton(self.tr("Enregistrer"), QMessageBox.ButtonRole.AcceptRole)
+        discard = box.addButton(self.tr("Ne pas enregistrer"),
+                                QMessageBox.ButtonRole.DestructiveRole)
+        cancel = box.addButton(self.tr("Annuler"), QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(save)
+        box.setEscapeButton(cancel)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked is save:
+            return "save"
+        if clicked is discard:
+            return "discard"
+        return "cancel"
+
+    def confirm_project_close(self) -> bool:
+        """Avant de quitter le projet courant (Nouveau, Ouvrir, Quitter).
+
+        Dans l'ordre : données en cours de modification, résultats temporaires
+        (perdus dans tous les cas), puis modifications du projet lui-même.
+        Retourne ``False`` si l'utilisateur annule.
+        """
+        if not self.controller.resolve_pending_changes(self.editing_layers()):
+            return False
+        temporary = self.temporary_results()
+        if temporary and not self.ask_lose_temporary(temporary):
+            return False
+        nothing_to_save = not self.project.mapLayers() and not self.project.fileName()
+        if not self.project.isDirty() or nothing_to_save:
+            return True
+        answer = self.ask_save_project_changes()
+        if answer == "cancel":
+            return False
+        if answer == "save":
+            return self.save_project(temporary_confirmed=bool(temporary))
+        return True
+
+    def ask_project_save_path(self) -> str:
+        """Demande où enregistrer le projet ; chaîne vide si annulé."""
+        current = self.project.fileName()
+        if current:
+            suggested = os.path.splitext(current)[0] + ".qgz"
+        else:
+            suggested = os.path.join(self._last_directory(), self.tr("projet") + ".qgz")
+        path, _ = QFileDialog.getSaveFileName(
+            self, self.tr("Enregistrer le projet"), suggested,
+            self.tr("Projet Cafoui / QGIS") + " (*.qgz)")
+        return path
+
+    def ask_project_open_path(self) -> str:
+        """Demande quel projet ouvrir ; chaîne vide si annulé."""
+        path, _ = QFileDialog.getOpenFileName(
+            self, self.tr("Ouvrir un projet"), self._last_directory(),
+            self.tr("Projets Cafoui / QGIS") + " (*.qgz *.qgs)")
+        return path
+
+    def ask_save_with_temporary(self, layers: list) -> bool:
+        """Prévient que les résultats temporaires ne seront pas enregistrés."""
+        names = "\n".join(f"• {layer.name()}" for layer in layers)
+        answer = QMessageBox.question(
+            self, self.tr("Résultats temporaires"),
+            self.tr("Ces résultats temporaires ne sont pas enregistrés dans le projet : "
+                    "ils seront vides à la réouverture.\n{0}\n\nPour les garder, annulez "
+                    "et exportez-les d'abord (clic droit → Exporter…).\n\n"
+                    "Enregistrer le projet quand même ?").format(names),
+        )
+        return answer == QMessageBox.StandardButton.Yes
+
+    def save_project(self, *args, temporary_confirmed: bool = False) -> bool:
+        """Enregistre le projet (en demandant le fichier la première fois)."""
+        path = self.project.fileName()
+        if not path or not is_project_file(path):
+            return self.save_project_as(temporary_confirmed=temporary_confirmed)
+        return self._write_project(path, temporary_confirmed)
+
+    def save_project_as(self, *args, temporary_confirmed: bool = False) -> bool:
+        path = self.ask_project_save_path()
+        if not path:
+            return False
+        if not path.lower().endswith(".qgz"):
+            path += ".qgz"  # Cafoui enregistre toujours au format compressé
+        return self._write_project(path, temporary_confirmed)
+
+    def _write_project(self, path: str, temporary_confirmed: bool) -> bool:
+        temporary = self.temporary_results()
+        if temporary and not temporary_confirmed and not self.ask_save_with_temporary(temporary):
+            return False
+        try:
+            written = save_project(self.project, path, self.canvas.extent(),
+                                   self.canvas.mapSettings().destinationCrs())
+        except ProjectError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return False
+        self._remember_directory(written)
+        self._update_title()
+        self.show_message(self.tr("Projet enregistré : {0}").format(written),
+                          Qgis.MessageLevel.Success)
+        return True
+
+    def open_project(self, path: str = None) -> bool:
+        """Ouvre un projet (après avoir réglé le sort du projet courant)."""
+        if not self.confirm_project_close():
+            return False
+        if not path:
+            path = self.ask_project_open_path()
+            if not path:
+                return False
+        self._clear_views()
+        try:
+            report = open_project(self.project, path)
+        except ProjectError as error:
+            self.zoom_to_benin()
+            self._reset_extent_history()
+            self._update_title()
+            self.update_layer_actions()
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return False
+        self._remember_directory(path)
+        crs = self.canvas.mapSettings().destinationCrs()
+        extent = saved_view_extent(self.project, crs)
+        if extent is not None:
+            self.canvas.setExtent(extent)
+            self.canvas.refresh()
+        elif self.project.mapLayers():
+            self.zoom_to_layers(list(self.project.mapLayers().values()))
+        else:
+            self.zoom_to_benin()
+        self._reset_extent_history()
+        self._update_title()
+        self._update_attribution()
+        self.update_layer_actions()
+        if report.missing_layers:
+            self.show_message(
+                self.tr("Données introuvables (fichier déplacé, renommé ou supprimé) : {0}.")
+                .format(", ".join(report.missing_layers)), Qgis.MessageLevel.Warning, duration=0)
+        if report.emptied_layers:
+            self.show_message(
+                self.tr("Ces résultats temporaires n'avaient pas été exportés : ils sont vides. "
+                        "{0}").format(", ".join(report.emptied_layers)),
+                Qgis.MessageLevel.Warning, duration=0)
+        if not report.missing_layers and not report.emptied_layers:
+            self.show_message(self.tr("Projet ouvert : {0}").format(os.path.basename(path)),
+                              Qgis.MessageLevel.Success)
+        return True
 
     # ------------------------------------------------------------------
     # Mise en page
@@ -817,13 +1001,30 @@ class MainWindow(QMainWindow):
         paths = [url.toLocalFile() for url in mime_data.urls() if url.isLocalFile()]
         return [path for path in paths if is_supported_file(path)]
 
+    @staticmethod
+    def dropped_project(mime_data) -> str:
+        """Premier projet (.qgz, .qgs) d'un glisser-déposer, ou chaîne vide."""
+        if not mime_data.hasUrls():
+            return ""
+        for url in mime_data.urls():
+            if url.isLocalFile() and is_project_file(url.toLocalFile()):
+                return url.toLocalFile()
+        return ""
+
     def dragEnterEvent(self, event) -> None:
-        if self.dropped_paths(event.mimeData()):
+        mime_data = event.mimeData()
+        if self.dropped_project(mime_data) or self.dropped_paths(mime_data):
             event.acceptProposedAction()
         else:
             event.ignore()
 
     def dropEvent(self, event) -> None:
+        project_file = self.dropped_project(event.mimeData())
+        if project_file:
+            event.acceptProposedAction()
+            # Après le dépôt : une question peut s'afficher, le glisser doit être terminé.
+            QTimer.singleShot(0, lambda: self.open_project(project_file))
+            return
         paths = self.dropped_paths(event.mimeData())
         if paths:
             event.acceptProposedAction()
@@ -837,19 +1038,21 @@ class MainWindow(QMainWindow):
 
         Retourne ``False`` si l'utilisateur annule (modifications en cours).
         """
-        if not self.controller.resolve_pending_changes(self.editing_layers()):
+        if not self.confirm_project_close():
             return False
-        if not self._confirm_temporary_loss():
-            return False
-        self.tool_identify.clear_highlights()
-        self.identify_panel.show_results([])
-        self.close_layout_dialog()
+        self._clear_views()
         new_project(self.project)
         self.zoom_to_benin()
         self._reset_extent_history()
         self._update_title()
         self.update_layer_actions()
         return True
+
+    def _clear_views(self) -> None:
+        """Ferme ce qui dépend des couches du projet courant."""
+        self.tool_identify.clear_highlights()
+        self.identify_panel.show_results([])
+        self.close_layout_dialog()
 
     def zoom_to_benin(self) -> None:
         self.canvas.setExtent(benin_extent(self.canvas.mapSettings().destinationCrs()))
@@ -948,6 +1151,10 @@ class MainWindow(QMainWindow):
             if credit and node is not None and node.isVisible() and credit not in credits:
                 credits.append(credit)
         self.attribution_label.setText(" | ".join(credits))
+
+    def _mark_project_dirty(self, *args) -> None:
+        # Pendant une ouverture ou un vidage, QGIS remet lui-même l'état à « non modifié ».
+        self.project.setDirty(True)
 
     def _update_title(self, *args) -> None:
         name = self.project.baseName() or self.tr("Sans titre")

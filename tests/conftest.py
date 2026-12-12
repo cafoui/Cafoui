@@ -27,3 +27,14 @@ def qgis_app():
     yield app
     # Pas d'exitQgis() ici : l'appeler pendant le nettoyage de pytest peut
     # provoquer un plantage à la sortie de Python avec certaines versions.
+
+
+@pytest.fixture(autouse=True)
+def _no_blocking_project_question(monkeypatch):
+    """Par défaut, « Enregistrer les modifications du projet ? » répond « Ne pas enregistrer ».
+
+    Une vraie boîte de dialogue bloquerait les tests (pas d'utilisateur pour cliquer).
+    Les tests qui vérifient cette question remplacent la réponse eux-mêmes.
+    """
+    monkeypatch.setattr("cafoui.ui.main_window.MainWindow.ask_save_project_changes",
+                        lambda self: "discard")
