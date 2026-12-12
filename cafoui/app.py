@@ -39,6 +39,20 @@ def _install_translations(app: QgsApplication) -> None:
         app.installTranslator(translator)
 
 
+def _init_editor_widgets() -> None:
+    """Enregistre les widgets d'édition de QGIS (texte, date, case à cocher…).
+
+    La table attributaire en a besoin pour modifier une cellule. L'interface
+    de QGIS le fait elle-même au démarrage ; une application autonome doit
+    le faire explicitement.
+    """
+    from qgis.gui import QgsGui
+
+    registry = QgsGui.editorWidgetRegistry()
+    if not registry.factories():
+        registry.initEditors()
+
+
 def create_application(argv=None) -> QgsApplication:
     """Crée et initialise l'application QGIS autonome (une seule fois)."""
     existing = QgsApplication.instance()
@@ -57,6 +71,7 @@ def create_application(argv=None) -> QgsApplication:
     app.setOrganizationName(APP_NAME)
     app.initQgis()
     _install_translations(app)
+    _init_editor_widgets()
     return app
 
 

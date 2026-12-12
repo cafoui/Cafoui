@@ -29,7 +29,7 @@ QT_QPA_PLATFORM=offscreen pytest
 
 - [x] Module 1 : fenêtre principale (ruban, canevas, panneau Contenu, barre d'état)
 - [x] Module 2 : affichage des données (fichiers, CSV XY, OpenStreetMap/XYZ/WMS, identification)
-- [ ] Module 3 : table attributaire
+- [x] Module 3 : table attributaire (tri, filtre, sélection, session de modification, calculatrice)
 - [ ] Module 4 : géotraitements
 - [ ] Module 5 : mise en page
 - [ ] Module 6 : Kpanlingan

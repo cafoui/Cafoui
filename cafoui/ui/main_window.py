@@ -4,6 +4,7 @@ Disposition :
 - en haut, le ruban (onglets Carte, Insérer, Analyse, Édition, Mise en page, Kpanlingan) ;
 - au centre, une barre de messages puis le canevas de carte (``QgsMapCanvas``) ;
 - à gauche, le panneau « Contenu » ; à droite, le panneau « Identification » ;
+- en bas de la carte, le panneau « Table attributaire » (un onglet par couche) ;
 - en bas, la barre d'état : attribution du fond de carte, coordonnées, échelle, SCR.
 """
 
@@ -16,6 +17,7 @@ from qgis.core import (
     QgsPointXY,
     QgsProject,
     QgsSettings,
+    QgsVectorLayer,
 )
 from qgis.gui import (
     QgsLayerTreeMapCanvasBridge,
@@ -57,11 +59,14 @@ from cafoui.core.layers import (
 )
 from cafoui.core.project import benin_extent, configure_project, new_project
 from cafoui.core.web_services import ATTRIBUTION_PROPERTY
+from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
+from cafoui.ui.editing import EditingController
 from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
+from cafoui.ui.map_tools import SelectTool
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
 
@@ -84,6 +89,7 @@ class MainWindow(QMainWindow):
         self._create_canvas()
         self._create_layers_panel()
         self._create_identify_panel()
+        self._create_attribute_table_panel()
         self._create_actions()
         self._create_ribbon()
         self._create_status_bar()
@@ -94,6 +100,7 @@ class MainWindow(QMainWindow):
         self._reset_extent_history()
         self.action_pan.trigger()
         self._update_title()
+        self.update_layer_actions()
 
     # ------------------------------------------------------------------
     # Construction de l'interface
@@ -121,6 +128,9 @@ class MainWindow(QMainWindow):
         self.tool_zoom_in = QgsMapToolZoom(self.canvas, False)
         self.tool_zoom_out = QgsMapToolZoom(self.canvas, True)
         self.tool_identify = IdentifyTool(self.canvas)
+        self.tool_select = SelectTool(self.canvas, self.current_layer)
+        # Couleur des entités sélectionnées (sur la carte comme dans la table).
+        self.canvas.setSelectionColor(QColor(0, 160, 230, 200))
 
     def _create_layers_panel(self) -> None:
         self.layers_panel = LayersPanel(self.project, self)
@@ -138,6 +148,15 @@ class MainWindow(QMainWindow):
         self.identify_panel = IdentifyPanel(self)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.identify_panel)
         self.identify_panel.hide()
+
+    def _create_attribute_table_panel(self) -> None:
+        # Le contrôleur regroupe les actions attributaires (ruban et tables).
+        self.controller = EditingController(self, self.canvas)
+        self.table_panel = AttributeTablePanel(self.project, self.canvas, self.controller, self)
+        self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.table_panel)
+        self.table_panel.hide()
+        # Le panneau Contenu demande confirmation avant de retirer une couche modifiée.
+        self.layers_panel.confirm_removal = self._confirm_layer_removal
 
     def _make_action(self, text, icon_name, tooltip=None, slot=None,
                      checkable=False, shortcut=None) -> QAction:
@@ -188,11 +207,18 @@ class MainWindow(QMainWindow):
             self.tr("Cliquer sur la carte pour afficher les attributs d'une entité"),
             self.activate_identify, checkable=True, shortcut="Ctrl+Shift+I",
         )
+        self.action_select = self._make_action(
+            self.tr("Sélectionner"), "mActionSelectRectangle.svg",
+            self.tr("Sélectionner des entités de la couche courante : clic ou rectangle "
+                    "(Maj : ajouter, Ctrl : retirer)"),
+            lambda: self.canvas.setMapTool(self.tool_select), checkable=True,
+        )
         self.map_tools_group = QActionGroup(self)
         for action, tool in ((self.action_pan, self.tool_pan),
                              (self.action_zoom_in, self.tool_zoom_in),
                              (self.action_zoom_out, self.tool_zoom_out),
-                             (self.action_identify, self.tool_identify)):
+                             (self.action_identify, self.tool_identify),
+                             (self.action_select, self.tool_select)):
             self.map_tools_group.addAction(action)
             tool.setAction(action)
 
@@ -217,6 +243,64 @@ class MainWindow(QMainWindow):
         self.action_show_contents.setIcon(icon("mIconLayerTree.svg"))
         self.action_show_contents.setText(self.tr("Contenu"))
         self.action_show_contents.setToolTip(self.tr("Afficher ou masquer le panneau Contenu"))
+
+        # Sélection et données attributaires (agissent sur la couche courante).
+        on_layer = self._on_current_layer
+        ctrl = self.controller
+        self.action_select_expression = self._make_action(
+            self.tr("Par expression"), "mIconExpressionSelect.svg",
+            self.tr("Sélectionner les entités qui vérifient une expression"),
+            on_layer(ctrl.select_by_expression),
+        )
+        self.action_clear_selection = self._make_action(
+            self.tr("Effacer"), "mActionDeselectAll.svg",
+            self.tr("Effacer la sélection de la couche courante"),
+            on_layer(ctrl.clear_selection),
+        )
+        self.action_zoom_selection = self._make_action(
+            self.tr("Zoomer"), "mActionZoomToSelected.svg",
+            self.tr("Zoomer sur les entités sélectionnées"),
+            on_layer(ctrl.zoom_to_selection),
+        )
+        self.action_open_table = self._make_action(
+            self.tr("Table attributaire"), "mActionOpenTable.svg",
+            self.tr("Ouvrir la table attributaire de la couche courante (F6)"),
+            on_layer(self.open_attribute_table), shortcut="F6",
+        )
+        self.action_calculator = self._make_action(
+            self.tr("Calculatrice de champs"), "mActionCalculateField.svg",
+            self.tr("Calculer les valeurs d'un champ à partir d'une expression"),
+            on_layer(ctrl.calculate),
+        )
+        self.action_add_field = self._make_action(
+            self.tr("Ajouter un champ"), "mActionNewAttribute.svg", None,
+            on_layer(ctrl.add_field),
+        )
+        self.action_delete_fields = self._make_action(
+            self.tr("Supprimer des champs"), "mActionDeleteAttribute.svg", None,
+            on_layer(ctrl.delete_fields),
+        )
+        self.action_toggle_editing = self._make_action(
+            self.tr("Modifier"), "mActionToggleEditing.svg",
+            self.tr("Ouvrir ou fermer la session de modification de la couche courante"),
+            on_layer(ctrl.toggle_editing), checkable=True,
+        )
+        self.action_save_edits = self._make_action(
+            self.tr("Enregistrer"), "mActionSaveEdits.svg",
+            self.tr("Écrire les modifications dans le fichier (Ctrl+S)"),
+            on_layer(ctrl.save), shortcut="Ctrl+S",
+        )
+        self.action_discard_edits = self._make_action(
+            self.tr("Abandonner"), "mActionCancelEdits.svg",
+            self.tr("Abandonner les modifications non enregistrées"),
+            on_layer(ctrl.discard),
+        )
+        self.layer_actions = [
+            self.action_select_expression, self.action_clear_selection,
+            self.action_zoom_selection, self.action_open_table, self.action_calculator,
+            self.action_add_field, self.action_delete_fields, self.action_toggle_editing,
+            self.action_save_edits, self.action_discard_edits,
+        ]
 
         # Insérer
         self.action_add_data = self._make_action(
@@ -252,6 +336,10 @@ class MainWindow(QMainWindow):
             group.add_action(action)
         group = tab.add_group(self.tr("Interroger"))
         group.add_action(self.action_identify)
+        group = tab.add_group(self.tr("Sélection"))
+        for action in (self.action_select, self.action_select_expression,
+                       self.action_clear_selection, self.action_zoom_selection):
+            group.add_action(action)
         group = tab.add_group(self.tr("Affichage"))
         group.add_action(self.action_show_contents)
 
@@ -275,9 +363,15 @@ class MainWindow(QMainWindow):
         # Onglet Édition
         tab = self.ribbon.add_tab("edit", self.tr("Édition"))
         group = tab.add_group(self.tr("Données attributaires"))
-        group.add_action(future(self.tr("Table attributaire"), "mActionOpenTable.svg", 3))
-        group.add_action(future(self.tr("Calculatrice de champs"), "mActionCalculateField.svg", 3))
-        group.add_action(future(self.tr("Modifier"), "mActionToggleEditing.svg", 3))
+        group.add_action(self.action_open_table)
+        group.add_action(self.action_calculator)
+        group = tab.add_group(self.tr("Champs"))
+        group.add_action(self.action_add_field)
+        group.add_action(self.action_delete_fields)
+        group = tab.add_group(self.tr("Session de modification"))
+        for action in (self.action_toggle_editing, self.action_save_edits,
+                       self.action_discard_edits):
+            group.add_action(action)
 
         # Onglet Mise en page
         tab = self.ribbon.add_tab("layout", self.tr("Mise en page"))
@@ -342,6 +436,11 @@ class MainWindow(QMainWindow):
         root.visibilityChanged.connect(self._update_attribution)
         self.layers_panel.zoom_to_layer_requested.connect(self.zoom_to_layer)
         self.tool_identify.results_ready.connect(self.identify_panel.show_results)
+        self.tool_select.message.connect(self.show_message)
+        self.controller.message.connect(self._on_controller_message)
+        self.controller.state_changed.connect(self.update_layer_actions)
+        self.layers_panel.view.currentLayerChanged.connect(self.update_layer_actions)
+        self.layers_panel.open_table_requested.connect(self.open_attribute_table)
 
     # ------------------------------------------------------------------
     # Messages
@@ -358,6 +457,61 @@ class MainWindow(QMainWindow):
         if level == Qgis.MessageLevel.Critical:
             duration = 0
         self.message_bar.pushMessage(titles.get(level, ""), text, level, duration)
+
+    def _on_controller_message(self, text: str, level) -> None:
+        self.show_message(text, level if level is not None else Qgis.MessageLevel.Info)
+
+    # ------------------------------------------------------------------
+    # Couche courante et données attributaires
+    # ------------------------------------------------------------------
+    def current_layer(self):
+        """Couche choisie dans le panneau Contenu (ou ``None``)."""
+        return self.layers_panel.view.currentLayer()
+
+    def current_vector_layer(self):
+        layer = self.current_layer()
+        return layer if isinstance(layer, QgsVectorLayer) else None
+
+    def _on_current_layer(self, function):
+        """Adapte une fonction ``f(couche)`` pour l'appliquer à la couche courante."""
+        def run(*_args):
+            layer = self.current_vector_layer()
+            if layer is None:
+                self.show_message(self.tr("Choisissez d'abord une couche vecteur dans le panneau Contenu."))
+                self.update_layer_actions()
+                return
+            function(layer)
+            self.update_layer_actions()
+        return run
+
+    def update_layer_actions(self, *args) -> None:
+        """Active les commandes selon la couche courante et son état de modification."""
+        layer = self.current_vector_layer()
+        for action in self.layer_actions:
+            action.setEnabled(layer is not None)
+        editable = layer is not None and layer.isEditable()
+        self.action_toggle_editing.setChecked(editable)
+        self.action_save_edits.setEnabled(editable)
+        self.action_discard_edits.setEnabled(editable)
+
+    def open_attribute_table(self, layer: QgsVectorLayer):
+        return self.table_panel.open_layer(layer)
+
+    def editing_layers(self) -> list:
+        return [layer for layer in self.project.mapLayers().values()
+                if isinstance(layer, QgsVectorLayer) and layer.isEditable()]
+
+    def _confirm_layer_removal(self, layers: list) -> bool:
+        editing = [layer for layer in layers if isinstance(layer, QgsVectorLayer)
+                   and layer.isEditable()]
+        return self.controller.resolve_pending_changes(editing)
+
+    def closeEvent(self, event) -> None:
+        """Avant de quitter, régler les modifications non enregistrées."""
+        if self.controller.resolve_pending_changes(self.editing_layers()):
+            event.accept()
+        else:
+            event.ignore()
 
     # ------------------------------------------------------------------
     # Ajout de données
@@ -487,14 +641,21 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------------
     # Commandes de navigation
     # ------------------------------------------------------------------
-    def new_project(self) -> None:
-        """Vide le projet et revient à la vue d'ensemble du Bénin."""
+    def new_project(self) -> bool:
+        """Vide le projet et revient à la vue d'ensemble du Bénin.
+
+        Retourne ``False`` si l'utilisateur annule (modifications en cours).
+        """
+        if not self.controller.resolve_pending_changes(self.editing_layers()):
+            return False
         self.tool_identify.clear_highlights()
         self.identify_panel.show_results([])
         new_project(self.project)
         self.zoom_to_benin()
         self._reset_extent_history()
         self._update_title()
+        self.update_layer_actions()
+        return True
 
     def zoom_to_benin(self) -> None:
         self.canvas.setExtent(benin_extent(self.canvas.mapSettings().destinationCrs()))

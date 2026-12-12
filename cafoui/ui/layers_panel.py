@@ -6,11 +6,11 @@ On s'appuie sur trois briques de QGIS :
 - la vue (``QgsLayerTreeView``), qui l'affiche (cases à cocher, glisser-déposer).
 La synchronisation avec le canevas est faite par la fenêtre principale.
 
-Un clic droit sur une couche ouvre un menu : Zoomer sur la couche,
-Renommer, Supprimer.
+Un clic droit sur une couche ouvre un menu : Ouvrir la table attributaire,
+Zoomer sur la couche, Renommer, Supprimer.
 """
 
-from qgis.core import QgsLayerTreeModel, QgsMapLayer, QgsProject
+from qgis.core import QgsLayerTreeModel, QgsMapLayer, QgsProject, QgsVectorLayer
 from qgis.gui import QgsLayerTreeView, QgsLayerTreeViewMenuProvider
 from qgis.PyQt.QtCore import Qt, pyqtSignal
 from qgis.PyQt.QtWidgets import QDockWidget, QMenu, QWidget
@@ -35,6 +35,8 @@ class LayersPanel(QDockWidget):
 
     # Émis quand l'utilisateur demande « Zoomer sur la couche ».
     zoom_to_layer_requested = pyqtSignal(QgsMapLayer)
+    # Émis quand l'utilisateur demande « Ouvrir la table attributaire ».
+    open_table_requested = pyqtSignal(QgsMapLayer)
 
     def __init__(self, project: QgsProject, parent: QWidget = None):
         super().__init__(parent)
@@ -45,6 +47,8 @@ class LayersPanel(QDockWidget):
             Qt.DockWidgetArea.LeftDockWidgetArea | Qt.DockWidgetArea.RightDockWidgetArea
         )
         self.project = project
+        # Fonction appelée avant de retirer des couches ; retourne False pour annuler.
+        self.confirm_removal = lambda layers: True
 
         self.model = QgsLayerTreeModel(project.layerTreeRoot(), self)
         flags = (
@@ -74,6 +78,10 @@ class LayersPanel(QDockWidget):
         if layer is None:
             return None
         menu = QMenu(self)
+        if isinstance(layer, QgsVectorLayer):
+            table = menu.addAction(icon("mActionOpenTable.svg"),
+                                   self.tr("Ouvrir la table attributaire"))
+            table.triggered.connect(lambda: self.open_table_requested.emit(layer))
         zoom = menu.addAction(icon("mActionZoomToLayer.svg"), self.tr("Zoomer sur la couche"))
         zoom.triggered.connect(lambda: self.zoom_to_layer_requested.emit(layer))
         # Un fond de carte couvre le monde entier : zoomer dessus n'a pas de sens.
@@ -87,7 +95,7 @@ class LayersPanel(QDockWidget):
 
     def remove_selected_layers(self) -> None:
         """Retire les couches sélectionnées du projet (les fichiers ne sont pas touchés)."""
-        layers = self.selected_layers() or [self.view.currentLayer()]
-        ids = [layer.id() for layer in layers if layer is not None]
-        if ids:
-            self.project.removeMapLayers(ids)
+        layers = [layer for layer in (self.selected_layers() or [self.view.currentLayer()])
+                  if layer is not None]
+        if layers and self.confirm_removal(layers):
+            self.project.removeMapLayers([layer.id() for layer in layers])

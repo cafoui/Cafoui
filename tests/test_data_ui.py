@@ -267,10 +267,10 @@ def test_layers_panel_menu(window, tmp_path):
     panel.view.setCurrentLayer(layer)
     menu = panel.create_context_menu()
     texts = [action.text() for action in menu.actions() if not action.isSeparator()]
-    assert texts == ["Zoomer sur la couche", "Renommer", "Supprimer"]
+    assert texts == ["Ouvrir la table attributaire", "Zoomer sur la couche", "Renommer", "Supprimer"]
 
     window.zoom_to_benin()
-    menu.actions()[0].trigger()  # Zoomer sur la couche
+    next(a for a in menu.actions() if a.text() == "Zoomer sur la couche").trigger()
     assert window.canvas.extent().height() < 600_000
 
     panel.remove_selected_layers()
