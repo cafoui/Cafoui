@@ -3,7 +3,8 @@
 Disposition :
 - en haut, le ruban (onglets Carte, Insérer, Analyse, Édition, Mise en page, Kpanlingan) ;
 - au centre, une barre de messages puis le canevas de carte (``QgsMapCanvas``) ;
-- à gauche, le panneau « Contenu » ; à droite, le panneau « Identification » ;
+- à gauche, le panneau « Contenu » ; à droite, les panneaux « Identification » et
+  « Géotraitement » ;
 - en bas de la carte, le panneau « Table attributaire » (un onglet par couche) ;
 - en bas, la barre d'état : attribution du fond de carte, coordonnées, échelle, SCR.
 """
@@ -34,6 +35,7 @@ from qgis.PyQt.QtWidgets import (
     QFileDialog,
     QLabel,
     QMainWindow,
+    QMessageBox,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -50,6 +52,7 @@ from cafoui.core.formatting import format_coordinates
 from cafoui.core.layers import (
     LayerLoadError,
     add_layer,
+    export_layer,
     file_kind,
     is_basemap,
     is_supported_file,
@@ -58,11 +61,13 @@ from cafoui.core.layers import (
     load_file,
 )
 from cafoui.core.project import benin_extent, configure_project, new_project
+from cafoui.core.geoprocessing import TEMPORARY_RESULT_PROPERTY, is_temporary_result, tools
 from cafoui.core.web_services import ATTRIBUTION_PROPERTY
 from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
 from cafoui.ui.editing import EditingController
+from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
 from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
@@ -90,6 +95,7 @@ class MainWindow(QMainWindow):
         self._create_layers_panel()
         self._create_identify_panel()
         self._create_attribute_table_panel()
+        self._create_geoprocessing_panel()
         self._create_actions()
         self._create_ribbon()
         self._create_status_bar()
@@ -148,6 +154,13 @@ class MainWindow(QMainWindow):
         self.identify_panel = IdentifyPanel(self)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.identify_panel)
         self.identify_panel.hide()
+
+    def _create_geoprocessing_panel(self) -> None:
+        self.geoprocessing_panel = GeoprocessingPanel(self.project, self.current_vector_layer, self)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.geoprocessing_panel)
+        # Identification et Géotraitement partagent la colonne de droite (onglets).
+        self.tabifyDockWidget(self.identify_panel, self.geoprocessing_panel)
+        self.geoprocessing_panel.hide()
 
     def _create_attribute_table_panel(self) -> None:
         # Le contrôleur regroupe les actions attributaires (ruban et tables).
@@ -302,6 +315,17 @@ class MainWindow(QMainWindow):
             self.action_save_edits, self.action_discard_edits,
         ]
 
+        # Analyse : un bouton par outil du catalogue.
+        self.tool_actions = {}
+        for key, definition in tools().items():
+            action = self._make_action(definition.label, definition.icon, definition.description,
+                                       lambda _checked=False, k=key: self.open_tool(k))
+            self.tool_actions[key] = action
+        self.action_toolbox = self._make_action(
+            self.tr("Boîte à outils"), "processingAlgorithm.svg",
+            self.tr("Afficher la liste des outils de géotraitement"), self.show_toolbox,
+        )
+
         # Insérer
         self.action_add_data = self._make_action(
             self.tr("Ajouter des données"), "mActionAddLayer.svg",
@@ -354,11 +378,12 @@ class MainWindow(QMainWindow):
         # Onglet Analyse
         tab = self.ribbon.add_tab("analysis", self.tr("Analyse"))
         group = tab.add_group(self.tr("Géotraitement"))
-        for text in (self.tr("Tampon"), self.tr("Intersection"), self.tr("Découpe"),
-                     self.tr("Union"), self.tr("Fusion"), self.tr("Reprojection")):
-            group.add_action(future(text, "processingAlgorithm.svg", 4))
+        for key in ("buffer", "intersection", "clip", "union", "dissolve", "reproject"):
+            group.add_action(self.tool_actions[key])
         group = tab.add_group(self.tr("Statistiques"))
-        group.add_action(future(self.tr("Statistiques"), "processingAlgorithm.svg", 4))
+        group.add_action(self.tool_actions["statistics"])
+        group = tab.add_group(self.tr("Outils"))
+        group.add_action(self.action_toolbox)
 
         # Onglet Édition
         tab = self.ribbon.add_tab("edit", self.tr("Édition"))
@@ -441,6 +466,9 @@ class MainWindow(QMainWindow):
         self.controller.state_changed.connect(self.update_layer_actions)
         self.layers_panel.view.currentLayerChanged.connect(self.update_layer_actions)
         self.layers_panel.open_table_requested.connect(self.open_attribute_table)
+        self.layers_panel.export_requested.connect(self.export_layer_interactive)
+        self.geoprocessing_panel.result_ready.connect(self._on_geoprocessing_result)
+        self.geoprocessing_panel.message.connect(self._on_controller_message)
 
     # ------------------------------------------------------------------
     # Messages
@@ -507,11 +535,100 @@ class MainWindow(QMainWindow):
         return self.controller.resolve_pending_changes(editing)
 
     def closeEvent(self, event) -> None:
-        """Avant de quitter, régler les modifications non enregistrées."""
-        if self.controller.resolve_pending_changes(self.editing_layers()):
+        """Avant de quitter : modifications non enregistrées et résultats temporaires."""
+        if self.controller.resolve_pending_changes(self.editing_layers()) \
+                and self._confirm_temporary_loss():
             event.accept()
         else:
             event.ignore()
+
+    # ------------------------------------------------------------------
+    # Géotraitement et export
+    # ------------------------------------------------------------------
+    def open_tool(self, key: str):
+        return self.geoprocessing_panel.open_tool(key)
+
+    def show_toolbox(self) -> None:
+        self.geoprocessing_panel.show_tools()
+        self.geoprocessing_panel.show()
+        self.geoprocessing_panel.raise_()
+
+    def _on_geoprocessing_result(self, result) -> None:
+        add_layer(self.project, result.layer)
+        self.show_message(
+            self.tr("« {0} » ajoutée à la carte ({1} entité(s)). C'est une couche temporaire : "
+                    "exportez-la (clic droit → Exporter…) pour la garder.")
+            .format(result.layer.name(), result.feature_count),
+            Qgis.MessageLevel.Success, duration=10,
+        )
+
+    def temporary_results(self) -> list:
+        return [layer for layer in self.project.mapLayers().values() if is_temporary_result(layer)]
+
+    def ask_lose_temporary(self, layers: list) -> bool:
+        """Demande confirmation avant de perdre des résultats temporaires."""
+        names = "\n".join(f"• {layer.name()}" for layer in layers)
+        answer = QMessageBox.question(
+            self, self.tr("Résultats temporaires"),
+            self.tr("Ces résultats temporaires n'ont pas été exportés et seront perdus :\n{0}\n\n"
+                    "Continuer quand même ?").format(names),
+        )
+        return answer == QMessageBox.StandardButton.Yes
+
+    def _confirm_temporary_loss(self) -> bool:
+        layers = self.temporary_results()
+        return not layers or self.ask_lose_temporary(layers)
+
+    def ask_export_path(self, layer) -> str:
+        """Demande où enregistrer la couche ; retourne le chemin, ou une chaîne vide."""
+        filters = ";;".join([
+            self.tr("GeoPackage") + " (*.gpkg)",
+            self.tr("Shapefile") + " (*.shp)",
+            self.tr("GeoJSON") + " (*.geojson)",
+        ])
+        suggested = os.path.join(self._last_directory(),
+                                 "".join(c if c.isalnum() or c in "-_" else "_"
+                                         for c in layer.name()) + ".gpkg")
+        path, chosen_filter = QFileDialog.getSaveFileName(
+            self, self.tr("Exporter « {0} »").format(layer.name()), suggested, filters)
+        if path and not os.path.splitext(path)[1]:
+            path += {"GeoPackage": ".gpkg", "Shapefile": ".shp"}.get(
+                chosen_filter.split(" (")[0], ".geojson")
+        return path
+
+    def ask_export_selected(self, layer) -> bool:
+        answer = QMessageBox.question(
+            self, self.tr("Exporter"),
+            self.tr("Exporter seulement les {0} entités sélectionnées ?")
+            .format(layer.selectedFeatureCount()),
+        )
+        return answer == QMessageBox.StandardButton.Yes
+
+    def export_layer_interactive(self, layer) -> bool:
+        """Exporte une couche vers un fichier choisi par l'utilisateur.
+
+        Un résultat temporaire exporté en entier est ensuite relié au fichier :
+        il devient permanent sans changer de place ni de style dans la carte.
+        """
+        if not isinstance(layer, QgsVectorLayer):
+            self.show_message(self.tr("Seules les couches vecteur peuvent être exportées."))
+            return False
+        path = self.ask_export_path(layer)
+        if not path:
+            return False
+        only_selected = layer.selectedFeatureCount() > 0 and self.ask_export_selected(layer)
+        try:
+            source = export_layer(layer, path, only_selected)
+        except LayerLoadError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return False
+        self._remember_directory(path)
+        if is_temporary_result(layer) and not only_selected:
+            layer.setDataSource(source, layer.name(), "ogr")
+            layer.removeCustomProperty(TEMPORARY_RESULT_PROPERTY)
+        self.show_message(self.tr("« {0} » exportée dans {1}.").format(layer.name(), path),
+                          Qgis.MessageLevel.Success)
+        return True
 
     # ------------------------------------------------------------------
     # Ajout de données
@@ -647,6 +764,8 @@ class MainWindow(QMainWindow):
         Retourne ``False`` si l'utilisateur annule (modifications en cours).
         """
         if not self.controller.resolve_pending_changes(self.editing_layers()):
+            return False
+        if not self._confirm_temporary_loss():
             return False
         self.tool_identify.clear_highlights()
         self.identify_panel.show_results([])

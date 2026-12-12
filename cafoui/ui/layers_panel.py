@@ -7,7 +7,7 @@ On s'appuie sur trois briques de QGIS :
 La synchronisation avec le canevas est faite par la fenêtre principale.
 
 Un clic droit sur une couche ouvre un menu : Ouvrir la table attributaire,
-Zoomer sur la couche, Renommer, Supprimer.
+Zoomer sur la couche, Exporter…, Renommer, Supprimer.
 """
 
 from qgis.core import QgsLayerTreeModel, QgsMapLayer, QgsProject, QgsVectorLayer
@@ -37,6 +37,8 @@ class LayersPanel(QDockWidget):
     zoom_to_layer_requested = pyqtSignal(QgsMapLayer)
     # Émis quand l'utilisateur demande « Ouvrir la table attributaire ».
     open_table_requested = pyqtSignal(QgsMapLayer)
+    # Émis quand l'utilisateur demande « Exporter… ».
+    export_requested = pyqtSignal(QgsMapLayer)
 
     def __init__(self, project: QgsProject, parent: QWidget = None):
         super().__init__(parent)
@@ -86,6 +88,9 @@ class LayersPanel(QDockWidget):
         zoom.triggered.connect(lambda: self.zoom_to_layer_requested.emit(layer))
         # Un fond de carte couvre le monde entier : zoomer dessus n'a pas de sens.
         zoom.setEnabled(not is_basemap(layer))
+        if isinstance(layer, QgsVectorLayer):
+            export = menu.addAction(icon("mActionFileSaveAs.svg"), self.tr("Exporter…"))
+            export.triggered.connect(lambda: self.export_requested.emit(layer))
         rename = menu.addAction(self.tr("Renommer"))
         rename.triggered.connect(self.view.defaultActions().renameGroupOrLayer)
         menu.addSeparator()
