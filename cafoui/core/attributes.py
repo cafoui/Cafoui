@@ -156,7 +156,7 @@ def expression_context(layer: QgsVectorLayer) -> QgsExpressionContext:
     return QgsExpressionContext(QgsExpressionContextUtils.globalProjectLayerScopes(layer))
 
 
-def _prepare(layer: QgsVectorLayer, text: str):
+def prepare_expression(layer: QgsVectorLayer, text: str):
     """Analyse une expression ; retourne ``(expression, contexte)`` ou lève une erreur."""
     if not text or not text.strip():
         raise FieldEditError(tr("L'expression est vide."))
@@ -180,7 +180,7 @@ def _prepare(layer: QgsVectorLayer, text: str):
 
 def check_expression(layer: QgsVectorLayer, text: str) -> None:
     """Vérifie qu'une expression est correcte et n'utilise que des champs existants."""
-    expression, _context = _prepare(layer, text)
+    expression, _context = prepare_expression(layer, text)
     names = set(layer.fields().names())
     unknown = [name for name in expression.referencedColumns()
                if name not in names and name != QgsFeatureRequest.ALL_ATTRIBUTES]
@@ -194,7 +194,7 @@ def preview_expression(layer: QgsVectorLayer, text: str):
     Retourne la valeur obtenue, ou ``None`` si la couche est vide.
     """
     check_expression(layer, text)
-    expression, context = _prepare(layer, text)
+    expression, context = prepare_expression(layer, text)
     request = QgsFeatureRequest().setLimit(1)
     if layer.selectedFeatureCount():
         request.setFilterFids(layer.selectedFeatureIds()[:1])
@@ -211,7 +211,7 @@ def preview_expression(layer: QgsVectorLayer, text: str):
 def matching_feature_ids(layer: QgsVectorLayer, text: str) -> list:
     """Identifiants des entités qui vérifient l'expression."""
     check_expression(layer, text)
-    expression, context = _prepare(layer, text)
+    expression, context = prepare_expression(layer, text)
     request = QgsFeatureRequest(expression, context)
     if not expression.needsGeometry():
         request.setFlags(QgsFeatureRequest.Flag.NoGeometry)
@@ -448,7 +448,7 @@ def calculate_field(layer: QgsVectorLayer, field_name: str, text: str,
         raise FieldEditError(tr("Champ inconnu : {0}").format(field_name))
     check_expression(layer, text)
     start_editing(layer)
-    expression, context = _prepare(layer, text)
+    expression, context = prepare_expression(layer, text)
     target = layer.fields().at(index)
 
     request = QgsFeatureRequest()

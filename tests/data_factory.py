@@ -156,3 +156,26 @@ def make_parcels(folder, driver: str = "GPKG") -> QgsVectorLayer:
     layer = QgsVectorLayer(path, "parcelles", "ogr")
     assert layer.isValid()
     return layer
+
+
+def memory_polygons(wkts_and_attributes, crs_authid: str = "EPSG:32631", name: str = "zones",
+                    fields=(("nom", "text"),)) -> QgsVectorLayer:
+    """Couche mémoire de polygones à partir de ``[(wkt, [valeurs…]), …]``."""
+    layer = QgsVectorLayer(f"Polygon?crs={crs_authid}", name, "memory")
+    types = {"text": QVariant.String, "integer": QVariant.Int, "decimal": QVariant.Double}
+    layer.dataProvider().addAttributes([QgsField(n, types[t]) for n, t in fields])
+    layer.updateFields()
+    features = []
+    for wkt, attributes in wkts_and_attributes:
+        feature = QgsFeature(layer.fields())
+        feature.setAttributes(list(attributes))
+        feature.setGeometry(QgsGeometry.fromWkt(wkt))
+        features.append(feature)
+    layer.dataProvider().addFeatures(features)
+    layer.updateExtents()
+    return layer
+
+
+def square(x0: float, y0: float, side: float) -> str:
+    return (f"POLYGON(({x0} {y0}, {x0 + side} {y0}, {x0 + side} {y0 + side}, "
+            f"{x0} {y0 + side}, {x0} {y0}))")
