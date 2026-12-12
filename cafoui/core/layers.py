@@ -176,3 +176,57 @@ def layer_extent_in_crs(layer: QgsMapLayer, crs: QgsCoordinateReferenceSystem,
         extent = QgsRectangle(center.x() - margin, center.y() - margin,
                               center.x() + margin, center.y() + margin)
     return extent
+
+
+# ----------------------------------------------------------------------
+# Export
+# ----------------------------------------------------------------------
+EXPORT_DRIVERS = {".gpkg": "GPKG", ".shp": "ESRI Shapefile", ".geojson": "GeoJSON",
+                  ".json": "GeoJSON"}
+
+
+def export_layer(layer, path: str, only_selected: bool = False) -> str:
+    """Enregistre une couche vecteur dans un fichier ; retourne la source de la nouvelle couche.
+
+    Le format dépend de l'extension : .gpkg, .shp, .geojson. Un GeoJSON est
+    écrit en WGS 84 (EPSG:4326), comme le veut la norme de ce format.
+    """
+    from qgis.core import (
+        QgsCoordinateReferenceSystem,
+        QgsCoordinateTransformContext,
+        QgsVectorFileWriter,
+        QgsVectorLayer,
+    )
+
+    if not isinstance(layer, QgsVectorLayer):
+        raise LayerLoadError(tr("Seules les couches vecteur peuvent être exportées."))
+    extension = os.path.splitext(path)[1].lower()
+    if extension not in EXPORT_DRIVERS:
+        raise LayerLoadError(
+            tr("Format d'export non pris en charge : {0} (choisissez .gpkg, .shp ou .geojson)")
+            .format(extension or path)
+        )
+    if only_selected and not layer.selectedFeatureCount():
+        raise LayerLoadError(tr("Aucune entité n'est sélectionnée dans « {0} ».").format(layer.name()))
+
+    options = QgsVectorFileWriter.SaveVectorOptions()
+    options.driverName = EXPORT_DRIVERS[extension]
+    options.fileEncoding = "UTF-8"
+    options.onlySelectedFeatures = only_selected
+    layer_name = os.path.splitext(os.path.basename(path))[0]
+    if options.driverName == "GPKG":
+        options.layerName = layer_name
+    if options.driverName == "GeoJSON":
+        options.ct = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem("EPSG:4326"),
+                                            QgsProject.instance().transformContext())
+    error, message, new_path, new_layer = QgsVectorFileWriter.writeAsVectorFormatV3(
+        layer, path, QgsCoordinateTransformContext(), options
+    )
+    if error != QgsVectorFileWriter.WriterError.NoError:
+        raise LayerLoadError(
+            tr("L'export de « {0} » a échoué : {1}").format(layer.name(), message)
+        )
+    source = new_path or path
+    if options.driverName == "GPKG" and "|layername=" not in source:
+        source = f"{source}|layername={layer_name}"
+    return source

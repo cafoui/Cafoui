@@ -430,7 +430,7 @@ def translate_error(message: str) -> GeoprocessingError:
     return GeoprocessingError(tr("Le traitement a échoué : {0}").format(message))
 
 
-class _ErrorCollector(QgsProcessingFeedback):
+class ErrorCollector(QgsProcessingFeedback):
     """Retient les messages d'erreur de QGIS pour les traduire ensuite."""
 
     def __init__(self, parent_feedback: QgsProcessingFeedback = None):
@@ -447,7 +447,7 @@ class _ErrorCollector(QgsProcessingFeedback):
 def _run_step(step: Step, context: QgsProcessingContext, feedback: QgsProcessingFeedback,
               previous_output=None) -> dict:
     algorithm = create_algorithm(step.algorithm_id)
-    collector = _ErrorCollector(feedback)
+    collector = ErrorCollector(feedback)
     if feedback is not None:
         collector.progressChanged.connect(feedback.setProgress)
     try:
@@ -459,6 +459,19 @@ def _run_step(step: Step, context: QgsProcessingContext, feedback: QgsProcessing
     if not ok:
         raise translate_error(" ".join(collector.errors) or tr("erreur inconnue"))
     return results
+
+
+def intermediate_output(job: Job, context: QgsProcessingContext, results: dict):
+    """Sortie d'une étape intermédiaire, à passer à l'étape suivante.
+
+    On sort la couche du contexte et on passe l'objet lui-même : en arrière-plan,
+    l'étape suivante ne retrouverait pas la couche par son seul identifiant.
+    """
+    layer = context.takeResultLayer(results.get("OUTPUT", ""))
+    if layer is None:
+        raise GeoprocessingError(tr("Une étape intermédiaire n'a produit aucune couche."))
+    job.keep_alive.append(layer)
+    return layer
 
 
 def finalize(job: Job, context: QgsProcessingContext, last_results: dict, duration: float) -> JobResult:
@@ -481,9 +494,10 @@ def run_job(job: Job, feedback: QgsProcessingFeedback = None, project: QgsProjec
     started = time.monotonic()
     previous = None
     results = {}
-    for step in job.steps:
+    for index, step in enumerate(job.steps):
         results = _run_step(step, context, feedback, previous)
-        previous = results.get("OUTPUT")
+        if index < len(job.steps) - 1:
+            previous = intermediate_output(job, context, results)
     return finalize(job, context, results, time.monotonic() - started)
 
 

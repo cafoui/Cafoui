@@ -107,3 +107,29 @@ def test_layer_extent_in_crs(qgis_app):
 
     empty = QgsVectorLayer("Point?crs=EPSG:4326", "vide", "memory")
     assert layer_extent_in_crs(empty, default_crs()) is None
+
+
+@pytest.mark.parametrize("extension", [".gpkg", ".shp", ".geojson"])
+def test_export_layer(qgis_app, tmp_path, extension):
+    from cafoui.core.layers import export_layer
+
+    parcels = factory.memory_parcels()
+    source = export_layer(parcels, str(tmp_path / f"export{extension}"))
+    copy = QgsVectorLayer(source, "copie", "ogr")
+    assert copy.isValid() and copy.featureCount() == 4
+    assert "L'Akpakpa" in [f["nom"] for f in copy.getFeatures()]
+    expected_crs = "EPSG:4326" if extension == ".geojson" else "EPSG:32631"
+    assert copy.crs().authid() == expected_crs
+
+
+def test_export_selected_and_errors(qgis_app, tmp_path):
+    from cafoui.core.layers import export_layer
+
+    parcels = factory.memory_parcels()
+    with pytest.raises(LayerLoadError, match="Aucune entité"):
+        export_layer(parcels, str(tmp_path / "a.gpkg"), only_selected=True)
+    parcels.selectByExpression('"code" = 2')
+    source = export_layer(parcels, str(tmp_path / "a.gpkg"), only_selected=True)
+    assert QgsVectorLayer(source, "c", "ogr").featureCount() == 1
+    with pytest.raises(LayerLoadError, match="non pris en charge"):
+        export_layer(parcels, str(tmp_path / "a.kml"))
