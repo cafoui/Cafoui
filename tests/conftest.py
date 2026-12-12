@@ -10,6 +10,13 @@ import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
+try:  # Choix explicite pour GDAL (évite un avertissement de GDAL 3.8+).
+    from osgeo import gdal
+
+    gdal.UseExceptions()
+except ImportError:
+    pass
+
 
 @pytest.fixture(scope="session")
 def qgis_app():

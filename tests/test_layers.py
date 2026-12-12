@@ -1,0 +1,109 @@
+"""Tests du chargement des fichiers (shapefile, GeoPackage, GeoJSON, GeoTIFF)."""
+
+import pytest
+from qgis.core import QgsProject, QgsRasterLayer, QgsVectorLayer
+
+from cafoui.core.layers import (
+    LayerLoadError,
+    add_layer,
+    file_kind,
+    is_basemap,
+    layer_extent_in_crs,
+    list_sublayers,
+    load_file,
+)
+from cafoui.core.project import default_crs
+from tests import data_factory as factory
+
+
+def test_file_kind():
+    assert file_kind("a/b/routes.SHP") == "vector"
+    assert file_kind("x.gpkg") == "vector"
+    assert file_kind("x.geojson") == "vector"
+    assert file_kind("mnt.tif") == "raster"
+    assert file_kind("points.csv") == "csv"
+    assert file_kind("notes.docx") is None
+
+
+def test_load_shapefile(qgis_app, tmp_path):
+    loaded = load_file(factory.make_shapefile(str(tmp_path)))
+    assert len(loaded) == 1
+    layer = loaded[0].layer
+    assert isinstance(layer, QgsVectorLayer)
+    assert layer.name() == "villes"
+    assert layer.featureCount() == 3
+    assert layer.crs().authid() == "EPSG:4326"
+    assert not loaded[0].crs_was_missing
+
+
+def test_shapefile_without_prj_gets_default_crs(qgis_app, tmp_path):
+    loaded = load_file(factory.make_shapefile(str(tmp_path), with_prj=False))
+    assert loaded[0].crs_was_missing
+    assert loaded[0].layer.crs().authid() == "EPSG:32631"
+
+
+def test_load_geojson(qgis_app, tmp_path):
+    loaded = load_file(factory.make_geojson(str(tmp_path)))
+    assert loaded[0].layer.featureCount() == 3
+    assert loaded[0].layer.name() == "villes"
+
+
+def test_geopackage_sublayers(qgis_app, tmp_path):
+    path = factory.make_geopackage(str(tmp_path))
+    names = sorted(detail.name() for detail in list_sublayers(path))
+    assert names == ["villes", "villes_bis"]
+
+    all_layers = load_file(path)
+    assert sorted(item.layer.name() for item in all_layers) == ["villes", "villes_bis"]
+
+    only_one = load_file(path, ["villes_bis"])
+    assert [item.layer.name() for item in only_one] == ["villes_bis"]
+
+    with pytest.raises(LayerLoadError):
+        load_file(path, ["inexistante"])
+
+
+def test_load_geotiff(qgis_app, tmp_path):
+    loaded = load_file(factory.make_geotiff(str(tmp_path)))
+    layer = loaded[0].layer
+    assert isinstance(layer, QgsRasterLayer)
+    assert layer.crs().authid() == "EPSG:32631"
+    assert layer.width() == 10
+
+
+def test_errors(qgis_app, tmp_path):
+    with pytest.raises(LayerLoadError, match="introuvable"):
+        load_file(str(tmp_path / "absent.shp"))
+    other = tmp_path / "notes.docx"
+    other.write_text("x")
+    with pytest.raises(LayerLoadError, match="non pris en charge"):
+        load_file(str(other))
+    broken = tmp_path / "casse.geojson"
+    broken.write_text("{ ceci n'est pas du json")
+    with pytest.raises(LayerLoadError):
+        load_file(str(broken))
+
+
+def test_add_layer_order(qgis_app):
+    project = QgsProject()
+    basemap = factory.memory_points(name="fond")
+    first = factory.memory_points(name="premiere")
+    second = factory.memory_points(name="seconde")
+    add_layer(project, first)
+    add_layer(project, basemap, basemap=True)
+    add_layer(project, second)
+    order = [layer.name() for layer in project.layerTreeRoot().layerOrder()]
+    # Les données sont au-dessus, le fond de carte tout en bas.
+    assert order == ["seconde", "premiere", "fond"]
+    assert is_basemap(basemap) and not is_basemap(first)
+
+
+def test_layer_extent_in_crs(qgis_app):
+    layer = factory.memory_points()
+    extent = layer_extent_in_crs(layer, default_crs())
+    # Cotonou en UTM 31N : X ≈ 435 km, Y ≈ 704 km.
+    assert extent.xMinimum() == pytest.approx(435_000, abs=2_000)
+    assert extent.yMinimum() == pytest.approx(704_000, abs=2_000)
+
+    empty = QgsVectorLayer("Point?crs=EPSG:4326", "vide", "memory")
+    assert layer_extent_in_crs(empty, default_crs()) is None

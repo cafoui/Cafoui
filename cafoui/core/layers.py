@@ -1,1 +1,176 @@
-"""Chargement et gestion des couches (module 2)."""
+"""Chargement des fichiers de données (vecteur et raster) et ajout au projet.
+
+Formats pris en charge : shapefile, GeoPackage, GeoJSON (via OGR) et
+GeoTIFF (via GDAL). Les CSV XY sont traités dans ``csv_xy.py``.
+
+Principe : on demande à QGIS la liste des « sous-couches » d'un fichier
+(``querySublayers``). Un shapefile en contient une ; un GeoPackage peut en
+contenir plusieurs. Chaque sous-couche se transforme ensuite en couche QGIS.
+Ce module ne dépend que de ``qgis.core`` : il fonctionne sans affichage.
+"""
+
+import os
+from dataclasses import dataclass
+
+from qgis.core import (
+    QgsCoordinateReferenceSystem,
+    QgsCoordinateTransform,
+    QgsMapLayer,
+    QgsProject,
+    QgsProviderRegistry,
+    QgsProviderSublayerDetails,
+    QgsRectangle,
+)
+
+from cafoui.core.project import default_crs
+
+VECTOR_EXTENSIONS = {".shp", ".gpkg", ".geojson", ".json"}
+RASTER_EXTENSIONS = {".tif", ".tiff"}
+CSV_EXTENSIONS = {".csv", ".txt"}
+SUPPORTED_EXTENSIONS = VECTOR_EXTENSIONS | RASTER_EXTENSIONS | CSV_EXTENSIONS
+
+# Propriété posée sur les couches de fond de carte (XYZ, WMS).
+BASEMAP_PROPERTY = "cafoui/basemap"
+
+
+class LayerLoadError(Exception):
+    """Erreur de chargement, avec un message en français destiné à l'utilisateur."""
+
+
+@dataclass
+class LoadedLayer:
+    """Une couche chargée, avec ce qu'il faut signaler à l'utilisateur."""
+
+    layer: QgsMapLayer
+    # Vrai si le fichier n'avait pas de SCR et qu'on lui a attribué EPSG:32631.
+    crs_was_missing: bool = False
+
+
+def file_kind(path: str):
+    """Retourne ``"vector"``, ``"raster"``, ``"csv"`` ou ``None`` selon l'extension."""
+    extension = os.path.splitext(path)[1].lower()
+    if extension in VECTOR_EXTENSIONS:
+        return "vector"
+    if extension in RASTER_EXTENSIONS:
+        return "raster"
+    if extension in CSV_EXTENSIONS:
+        return "csv"
+    return None
+
+
+def is_supported_file(path: str) -> bool:
+    return file_kind(path) is not None
+
+
+def _check_file(path: str) -> None:
+    if not os.path.isfile(path):
+        raise LayerLoadError(f"Fichier introuvable : {path}")
+    if file_kind(path) in (None, "csv"):
+        raise LayerLoadError(
+            f"Format non pris en charge pour un chargement direct : {os.path.basename(path)}"
+        )
+
+
+def list_sublayers(path: str) -> list:
+    """Liste les couches contenues dans un fichier (``QgsProviderSublayerDetails``).
+
+    Pour un GeoPackage, on obtient une entrée par table ; on ignore les
+    tables non spatiales et les styles enregistrés.
+    """
+    _check_file(path)
+    details = QgsProviderRegistry.instance().querySublayers(path)
+    # Les GeoPackages contiennent parfois une table « layer_styles » : on l'écarte.
+    details = [d for d in details if d.name() != "layer_styles"]
+    if not details:
+        raise LayerLoadError(
+            f"Aucune couche lisible dans le fichier : {os.path.basename(path)}"
+        )
+    return details
+
+
+def ensure_crs(layer: QgsMapLayer) -> bool:
+    """Attribue EPSG:32631 à une couche sans SCR. Retourne vrai si c'était le cas."""
+    if layer.crs().isValid():
+        return False
+    layer.setCrs(default_crs())
+    return True
+
+
+def _layer_name(details: QgsProviderSublayerDetails, path: str, single: bool) -> str:
+    base = os.path.splitext(os.path.basename(path))[0]
+    if single or not details.name():
+        return base
+    return details.name()
+
+
+def load_file(path: str, sublayer_names=None) -> list:
+    """Charge un fichier et retourne une liste de ``LoadedLayer``.
+
+    ``sublayer_names`` permet de ne charger que certaines couches d'un
+    GeoPackage ; par défaut, toutes sont chargées.
+    """
+    details = list_sublayers(path)
+    # Un fichier à une seule couche prend le nom du fichier ; sinon chaque
+    # couche garde son propre nom (même si on n'en charge qu'une).
+    single = len(details) == 1
+    if sublayer_names is not None:
+        wanted = set(sublayer_names)
+        details = [d for d in details if d.name() in wanted]
+        if not details:
+            raise LayerLoadError("Aucune des couches demandées n'existe dans ce fichier.")
+
+    options = QgsProviderSublayerDetails.LayerOptions(
+        QgsProject.instance().transformContext()
+    )
+    loaded = []
+    for detail in details:
+        layer = detail.toLayer(options)
+        if layer is None or not layer.isValid():
+            raise LayerLoadError(
+                f"Impossible de lire la couche « {detail.name() or path} » "
+                f"(fichier endommagé ou format inattendu)."
+            )
+        layer.setName(_layer_name(detail, path, single))
+        loaded.append(LoadedLayer(layer, ensure_crs(layer)))
+    return loaded
+
+
+def add_layer(project: QgsProject, layer: QgsMapLayer, basemap: bool = False) -> None:
+    """Ajoute une couche au projet.
+
+    Une couche de données se place en haut du panneau Contenu (elle est
+    dessinée par-dessus les autres) ; un fond de carte se place en bas.
+    """
+    project.addMapLayer(layer, False)
+    root = project.layerTreeRoot()
+    if basemap:
+        layer.setCustomProperty(BASEMAP_PROPERTY, True)
+        root.addLayer(layer)
+    else:
+        root.insertLayer(0, layer)
+
+
+def is_basemap(layer: QgsMapLayer) -> bool:
+    return bool(layer.customProperty(BASEMAP_PROPERTY, False))
+
+
+def layer_extent_in_crs(layer: QgsMapLayer, crs: QgsCoordinateReferenceSystem,
+                        project: QgsProject = None):
+    """Retourne l'emprise de la couche dans ``crs``, ou ``None`` si elle est vide.
+
+    Une couche réduite à un seul point reçoit une petite emprise autour de
+    ce point, pour que le zoom reste utilisable.
+    """
+    extent = layer.extent()
+    if extent.isNull():
+        return None
+    if layer.crs() != crs:
+        context = (project or QgsProject.instance()).transformContext()
+        transform = QgsCoordinateTransform(layer.crs(), crs, context)
+        extent = transform.transformBoundingBox(extent)
+    if extent.width() == 0 and extent.height() == 0:
+        margin = 0.001 if crs.isGeographic() else 100.0
+        center = extent.center()
+        extent = QgsRectangle(center.x() - margin, center.y() - margin,
+                              center.x() + margin, center.y() + margin)
+    return extent
