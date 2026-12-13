@@ -21,6 +21,7 @@ ni une étude hydraulique.
 import math
 import os
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from qgis.core import (
     Qgis,
@@ -45,6 +46,9 @@ from qgis.PyQt.QtGui import QColor
 
 from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr, tr_noop
+
+if TYPE_CHECKING:  # pour les annotations seulement : numpy reste chargé à la demande
+    import numpy
 
 WORK_CRS = "EPSG:32631"
 DEFAULT_THRESHOLDS = (1.0, 3.0, 5.0)

@@ -125,12 +125,14 @@ def main() -> int:
 
     window = MainWindow()
     # Une erreur imprévue ne ferme plus Cafoui : message, journal, et on continue.
-    reporter = errors.ErrorReporter(lambda message, report: show_error(window, message, report))
+    reporter = errors.ErrorReporter(
+        lambda message, report, parent=window: show_error(parent, message, report))
     reporter.install()
     window.show()
     code = app.exec()
     reporter.uninstall()
-    # Le Python de QGIS exige de détruire les fenêtres avant exitQgis().
-    del window
+    # Le Python de QGIS exige de détruire les fenêtres avant exitQgis() ;
+    # le rapporteur garde une référence à la fenêtre, on le libère d'abord.
+    del reporter, window
     app.exitQgis()
     return code

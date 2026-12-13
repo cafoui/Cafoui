@@ -97,7 +97,7 @@ def render(language: str, messages: list, existing: dict) -> str:
     for context, source, filename in messages:
         contexts.setdefault(context, []).append((source, filename))
     current = {(context, source) for context, source, _ in messages}
-    for (context, source), (text, kind) in existing.items():
+    for (context, source), (text, _kind) in existing.items():
         if (context, source) not in current and text:   # traduction d'un texte disparu
             contexts.setdefault(context, []).append((source, None))
 

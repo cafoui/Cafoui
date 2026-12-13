@@ -142,7 +142,7 @@ def parse_markers(text: str) -> list:
         except ValueError:
             if index == 1 and not markers:
                 continue  # ligne d'en-têtes (ex. « Borne X Y »)
-            raise LandError(tr("Ligne {0} illisible : « {1} ».").format(index, line.strip()))
+            raise LandError(tr("Ligne {0} illisible : « {1} ».").format(index, line.strip())) from None
         markers.append(Marker(name or f"B{len(markers) + 1}", x, y))
     return markers
 

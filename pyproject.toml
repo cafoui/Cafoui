@@ -30,3 +30,12 @@ testpaths = ["tests"]
 
 [tool.setuptools.package-data]
 "cafoui.resources" = ["icons/*.svg", "styles/*", "data/*", "i18n/*.ts", "help/*.html"]
+
+# Analyse statique : `ruff check cafoui tests tools`
+# F = erreurs Python (noms non définis, imports inutiles), E9 = erreurs de syntaxe,
+# B = pièges courants (bugbear).
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["F", "E9", "B"]

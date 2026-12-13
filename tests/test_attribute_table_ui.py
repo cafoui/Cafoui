@@ -1,6 +1,5 @@
 """Tests de l'interface du module 3 : table attributaire, sélection, modification, calculatrice."""
 
-import os
 
 import pytest
 from qgis.core import QgsProject, QgsVectorLayer
