@@ -46,7 +46,7 @@ from qgis.PyQt.QtCore import QVariant
 from qgis.PyQt.QtGui import QColor
 
 from cafoui.core.formatting import format_number
-from cafoui.core.i18n import tr
+from cafoui.core.i18n import tr, tr_noop
 
 WORK_CRS = "EPSG:32631"
 DEFAULT_THRESHOLDS = (1.0, 3.0, 5.0)
@@ -55,17 +55,17 @@ MAX_CELLS = 40_000_000       # au-delà, trop lourd pour un PC modeste
 WATER = 9                    # valeur des cellules d'eau dans le résultat
 NODATA = 0
 FLOOD_PROPERTY = "cafoui/flood_zones"
-WARNING_TEXT = ("Carte indicative calculée par Cafoui (hauteur au-dessus de l'eau la plus "
-                "proche) : elle ne remplace ni un plan de prévention des risques, ni une "
-                "étude hydraulique.")
+WARNING_TEXT = tr_noop("Carte indicative calculée par Cafoui (hauteur au-dessus de l'eau la "
+                       "plus proche) : elle ne remplace ni un plan de prévention des risques, "
+                       "ni une étude hydraulique.")
 
 # Valeur → (libellé, couleur)
 CLASSES = {
-    1: ("Très élevé", "#b2182b"),
-    2: ("Élevé", "#ef8a62"),
-    3: ("Modéré", "#fddbc7"),
-    4: ("Faible", "#e0e0e0"),
-    WATER: ("Cours d'eau / plan d'eau", "#4393c3"),
+    1: (tr_noop("Très élevé"), "#b2182b"),
+    2: (tr_noop("Élevé"), "#ef8a62"),
+    3: (tr_noop("Modéré"), "#fddbc7"),
+    4: (tr_noop("Faible"), "#e0e0e0"),
+    WATER: (tr_noop("Cours d'eau / plan d'eau"), "#4393c3"),
 }
 
 

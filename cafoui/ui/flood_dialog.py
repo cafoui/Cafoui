@@ -37,6 +37,7 @@ from cafoui.core.flood import (
     prepare,
 )
 from cafoui.core.formatting import format_value
+from cafoui.core.i18n import tr
 from cafoui.core.layers import is_basemap
 
 LAST_DIRECTORY_KEY = "cafoui/lastDataDirectory"
@@ -90,7 +91,7 @@ class FloodDialog(QDialog):
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.hide()
         layout.addWidget(self.table, 1)
-        warning = QLabel(self.tr(WARNING_TEXT), self)
+        warning = QLabel(tr(WARNING_TEXT), self)
         warning.setWordWrap(True)
         warning.setStyleSheet("color: #707070; font-size: 8pt;")
         layout.addWidget(warning)

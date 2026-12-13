@@ -33,6 +33,7 @@ from cafoui.core.attributes import (
     select_mode_label,
     validate_field_name,
 )
+from cafoui.core.i18n import tr
 from cafoui.ui.expression_widget import ExpressionWidget
 
 
@@ -41,7 +42,7 @@ def _buttons(dialog: QDialog, ok_text: str) -> QDialogButtonBox:
         QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, dialog
     )
     buttons.button(QDialogButtonBox.StandardButton.Ok).setText(ok_text)
-    buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(dialog.tr("Annuler"))
+    buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(tr("Annuler"))
     buttons.accepted.connect(dialog.accept)
     buttons.rejected.connect(dialog.reject)
     return buttons

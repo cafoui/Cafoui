@@ -39,7 +39,7 @@ from qgis.core import (
 
 from cafoui.core.attributes import FieldEditError, prepare_expression
 from cafoui.core.formatting import format_number
-from cafoui.core.i18n import tr
+from cafoui.core.i18n import tr, tr_noop
 from cafoui.core.project import DEFAULT_CRS_AUTHID
 
 # Propriété posée sur les couches résultats temporaires (perdues à la fermeture).
@@ -549,9 +549,11 @@ def is_temporary_result(layer) -> bool:
 # Statistiques
 # ----------------------------------------------------------------------
 NUMERIC_STATISTICS = [
-    ("Count", "Effectif"), ("Sum", "Somme"), ("Mean", "Moyenne"), ("Median", "Médiane"),
-    ("Min", "Minimum"), ("Max", "Maximum"), ("StDevSample", "Écart-type"),
-    ("Range", "Étendue"), ("Variety", "Valeurs distinctes"), ("CountMissing", "Valeurs vides"),
+    ("Count", tr_noop("Effectif")), ("Sum", tr_noop("Somme")),
+    ("Mean", tr_noop("Moyenne")), ("Median", tr_noop("Médiane")),
+    ("Min", tr_noop("Minimum")), ("Max", tr_noop("Maximum")),
+    ("StDevSample", tr_noop("Écart-type")), ("Range", tr_noop("Étendue")),
+    ("Variety", tr_noop("Valeurs distinctes")), ("CountMissing", tr_noop("Valeurs vides")),
 ]
 
 
@@ -662,8 +664,9 @@ def field_statistics(layer: QgsVectorLayer, field_or_expression: str,
     ]
 
 
-CATEGORY_COLUMNS = [("Count", "Effectif"), ("Sum", "Somme"), ("Mean", "Moyenne"),
-                    ("Min", "Minimum"), ("Max", "Maximum")]
+CATEGORY_COLUMNS = [("Count", tr_noop("Effectif")), ("Sum", tr_noop("Somme")),
+                    ("Mean", tr_noop("Moyenne")), ("Min", tr_noop("Minimum")),
+                    ("Max", tr_noop("Maximum"))]
 
 
 def statistics_by_category(layer: QgsVectorLayer, field_or_expression: str, category_field: str,
