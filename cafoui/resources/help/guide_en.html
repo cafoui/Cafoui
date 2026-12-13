@@ -65,6 +65,14 @@ field, for example the census by commune. The comparison ignores accents and cas
 (“SEME-PODJI” = “Sèmè-Podji”) and “012” = “12”. The report lists the features without a row and
 the unused rows. The result is a temporary layer: export it to keep it.</p>
 
+<h3>Checking a layer</h3>
+<p><b>Editing → Check the layer</b> looks for <b>invalid geometries</b> (an outline crossing
+itself, a ring not closed…, with the exact place), <b>empty</b> ones and <b>duplicates</b>; for
+polygons, <b>overlaps</b> and small <b>gaps between neighbours</b> (up to the chosen threshold:
+large holes, like a lake, are assumed to be intended). Double-click an issue to see it on the map.
+“Issues layer” places them on the map; “Repair (copy)” creates a corrected copy without touching
+the original. Overlaps and gaps are fixed by hand (editing session).</p>
+
 <h2><a name="dessin"></a>5. Drawing and editing geometries</h2>
 <ul>
 <li><b>Editing → New layer</b>: an empty layer of points, lines or polygons, saved in a

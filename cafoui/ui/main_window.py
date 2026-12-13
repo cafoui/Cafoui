@@ -144,6 +144,7 @@ from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
 from cafoui.ui.join_dialog import JoinDialog
 from cafoui.ui.package_dialog import PackageDialog
+from cafoui.ui.quality_dialog import QualityDialog
 from cafoui.ui.location_dialog import LocationDialog
 from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
@@ -594,6 +595,12 @@ class MainWindow(QMainWindow):
             self.tr("Exporter la mise en page en image PNG"),
             lambda: self.export_layout("png"),
         )
+        self.action_check_quality = self._make_action(
+            self.tr("Vérifier la couche"), "quality",
+            self.tr("Chercher les géométries invalides, vides ou en double, les chevauchements "
+                    "et les trous ; réparer dans une copie"),
+            lambda: self.open_quality_dialog(),
+        )
         self.action_package = self._make_action(
             self.tr("Paquet du projet"), "package",
             self.tr("Copier le projet et toutes ses données dans un dossier, pour l'ouvrir "
@@ -762,6 +769,8 @@ class MainWindow(QMainWindow):
         group.add_action(self.action_toggle_editing)
         group.add_small_actions([self.action_save_edits, self.action_discard_edits])
         group.add_small_actions([self.action_undo, self.action_redo])
+        group = tab.add_group(self.tr("Contrôle"))
+        group.add_action(self.action_check_quality)
 
         # Onglet Mise en page
         tab = self.ribbon.add_tab("layout", self.tr("Mise en page"))
@@ -1977,6 +1986,26 @@ class MainWindow(QMainWindow):
         self.show_message(self.tr("{0} fiche(s) enregistrée(s) : {1}").format(
             len(numbers), written), Qgis.MessageLevel.Success, duration=10)
         return written
+
+    # ------------------------------------------------------------------
+    # Qualité des données
+    # ------------------------------------------------------------------
+    def open_quality_dialog(self) -> QualityDialog:
+        dialog = QualityDialog(self.project, self)
+        dialog.refresh_layers(self.current_vector_layer())
+        dialog.show_issue.connect(self.go_to_point)
+        dialog.layer_ready.connect(self._on_quality_layer)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.quality_dialog = dialog
+        dialog.show()
+        return dialog
+
+    def _on_quality_layer(self, layer, message: str) -> None:
+        # Résultat temporaire : à exporter pour le garder.
+        layer.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+        add_layer(self.project, layer)
+        self.show_message(self.tr("« {0} » ajoutée. {1}").format(layer.name(), message),
+                          Qgis.MessageLevel.Success, duration=10)
 
     # ------------------------------------------------------------------
     # Paquet du projet

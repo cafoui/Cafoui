@@ -856,6 +856,36 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Anomalie</source>
+        <translation>Issue</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Entités</source>
+        <translation>Features</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Détail</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » : {1}</source>
+        <translation>“{0}”: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Anomalies — {0}</source>
+        <translation>Issues — {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » ajoutée à la carte. {1}</source>
+        <translation>“{0}” added to the map. {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Étiquettes « {0} » affichées sur « {1} ».</source>
         <translation>“{0}” labels shown on “{1}”.</translation>
     </message>
@@ -1288,6 +1318,16 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Chercher les chevauchements entre les polygones de {0}</source>
         <translation>Find overlaps between the polygons of {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Vérifier les géométries de {0} (invalides, vides, doublons, chevauchements, trous)</source>
+        <translation>Check the geometries of {0} (invalid, empty, duplicates, overlaps, gaps)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Réparer les géométries de {0} dans une copie</source>
+        <translation>Repair the geometries of {0} in a copy</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -2879,6 +2919,141 @@ Detail: {0}</translation>
         <translation>Cannot open project “{0}”: {1}</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Géométrie invalide</source>
+        <translation>Invalid geometry</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Géométrie vide</source>
+        <translation>Empty geometry</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Doublon</source>
+        <translation>Duplicate</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Chevauchement</source>
+        <translation>Overlap</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Trou entre polygones</source>
+        <translation>Gap between polygons</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>un anneau n'est pas fermé</source>
+        <translation>a ring is not closed</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>anneaux en double</source>
+        <translation>duplicate rings</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>un anneau se recoupe lui-même</source>
+        <translation>a ring intersects itself</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>le contour se croise lui-même</source>
+        <translation>the outline crosses itself</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>trop peu de sommets</source>
+        <translation>too few vertices</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>un trou est en dehors du contour</source>
+        <translation>a hole lies outside the outline</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>des trous sont emboîtés</source>
+        <translation>holes are nested</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>des contours sont emboîtés</source>
+        <translation>outlines are nested</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>l'intérieur est coupé en morceaux</source>
+        <translation>the interior is split into pieces</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>coordonnée invalide</source>
+        <translation>invalid coordinate</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>géométrie invalide</source>
+        <translation>invalid geometry</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Choisissez une couche vecteur avec des géométries.</source>
+        <translation>Choose a vector layer with geometries.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Vérification inconnue : {0}</source>
+        <translation>Unknown check: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>L'entité n'a pas de géométrie.</source>
+        <translation>The feature has no geometry.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>{0} entités ont exactement la même géométrie.</source>
+        <translation>{0} features have exactly the same geometry.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Surface commune : {0} m²</source>
+        <translation>Common area: {0} m²</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Trou de {0} m² entre des polygones voisins.</source>
+        <translation>Gap of {0} m² between neighbouring polygons.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>Aucune anomalie.</source>
+        <translation>No issues.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>{0} × {1}</source>
+        <translation>{0} × {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>{0} anomalie(s) : {1}</source>
+        <translation>{0} issue(s): {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>{0} entité(s) : {1} réparée(s), {2} vide(s) et {3} doublon(s) retirés.</source>
+        <translation>{0} feature(s): {1} repaired, {2} empty and {3} duplicate(s) removed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/quality.py"/>
+        <source>{0} (réparée)</source>
+        <translation>{0} (repaired)</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/relief.py"/>
         <source>« {0} » est trop grand pour ce calcul ({1} cellules) : découpez-le d'abord sur votre zone.</source>
         <translation>“{0}” is too large for this calculation ({1} cells): clip it to your area first.</translation>
@@ -3047,11 +3222,6 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/symbology.py"/>
         <source>« {0} » n'a pas de géométrie : rien à dessiner.</source>
         <translation>“{0}” has no geometry: nothing to draw.</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/symbology.py"/>
-        <source>Choisissez une couche vecteur avec des géométries.</source>
-        <translation>Choose a vector layer with geometries.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/symbology.py"/>
@@ -5343,6 +5513,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Vérifier la couche</source>
+        <translation>Check the layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Chercher les géométries invalides, vides ou en double, les chevauchements et les trous ; réparer dans une copie</source>
+        <translation>Find invalid, empty or duplicate geometries, overlaps and gaps; repair in a copy</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Paquet du projet</source>
         <translation>Project package</translation>
     </message>
@@ -5623,6 +5803,11 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Contrôle</source>
+        <translation>Control</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Mise en page</source>
         <translation>Layout</translation>
     </message>
@@ -5650,11 +5835,6 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Documents</source>
         <translation>Documents</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Contrôle</source>
-        <translation>Control</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -6099,6 +6279,11 @@ Continue anyway?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>« {0} » ajoutée. {1}</source>
+        <translation>“{0}” added. {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Choisissez une couche de parcelles (polygones) dans le panneau Contenu.</source>
         <translation>Choose a parcels layer (polygons) in the Contents panel.</translation>
     </message>
@@ -6491,6 +6676,84 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/profile_dialog.py"/>
         <source>Exporter le tableau</source>
         <translation>Export table</translation>
+    </message>
+</context>
+<context>
+    <name>QualityDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Vérifier la couche</source>
+        <translation>Check the layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Les trous plus grands sont supposés voulus (lac, enclave…) et ne sont pas signalés.</source>
+        <translation>Larger gaps are assumed to be intended (lake, enclave…) and are not reported.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Anomalie</source>
+        <translation>Issue</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Entités</source>
+        <translation>Features</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Détail</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Double-cliquez sur une ligne pour la voir sur la carte.</source>
+        <translation>Double-click a row to see it on the map.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Couche :</source>
+        <translation>Layer:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Vérifier :</source>
+        <translation>Check:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Trous signalés jusqu'à :</source>
+        <translation>Report gaps up to:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Vérifier</source>
+        <translation>Check</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Couche des anomalies</source>
+        <translation>Issues layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Réparer (copie)</source>
+        <translation>Repair (copy)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Crée une copie aux géométries corrigées, sans géométries vides ni doublons ; la couche d'origine n'est pas modifiée.</source>
+        <translation>Creates a copy with corrected geometries, without empty geometries or duplicates; the original layer is not changed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/quality_dialog.py"/>
+        <source>Anomalies — {0}</source>
+        <translation>Issues — {0}</translation>
     </message>
 </context>
 <context>

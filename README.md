@@ -164,6 +164,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 18a : atlas (une page par entité : PDF multipage ou une image par page, échelle arrondie)
   - [x] 18b : paquet du projet (projet + données + couches temporaires, chemins relatifs, ZIP)
   - [x] 18c : registre des parcelles (Excel, CSV) et toutes les fiches dans un seul PDF
+- [x] Module 19 : qualité des données
+  - [x] 19a : géométries invalides (raison et lieu), vides, en double ; réparation dans une copie
+  - [x] 19b : chevauchements et trous entre polygones voisins (seuil réglable)
+  - [x] 19c : dialogue « Vérifier la couche » (zoom sur chaque anomalie) et Kpanlingan (check_layer, repair)
 
 ### Risque d'inondation : méthode et limites
 

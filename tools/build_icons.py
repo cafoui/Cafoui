@@ -257,6 +257,9 @@ ICONS = {
     "parcel_register": table(O),
     "parcel_sheets": (rect(7, 2, 14, 17, W, 1.2) + rect(4.5, 4, 14, 17, W, 1.2) +
                       path("M8 13l4-2.5 4 2-1 6-5.5 1z", LG)),
+    # Vérifier la couche : un polygone et une coche verte
+    "quality": (path("M3 9l7-5.5 8 3.5-1.5 8-9 2z", LG) +
+                path("M12.5 17.5l3 3 6-7", extra=f'stroke="{G}" stroke-width="2.4"')),
     # Paquet du projet : un carton fermé
     "package": (path("M3 7.5l9-4.5 9 4.5v10l-9 4.5-9-4.5z", O) +
                 path("M3 7.5l9 4.5 9-4.5M12 12v10") +
