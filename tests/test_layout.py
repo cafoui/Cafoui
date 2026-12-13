@@ -1,6 +1,8 @@
 """Tests du cœur de la mise en page (module 5) : construction, enregistrement, export."""
 
 import datetime
+import os
+import re
 
 import pytest
 from qgis.core import (
@@ -319,3 +321,63 @@ def test_grid_is_drawn(project, tmp_path):
     changed = sum(1 for x in range(without.width()) for y in range(without.height())
                   if without.pixel(x, y) != with_grid.pixel(x, y))
     assert changed > 500
+
+
+# ----------------------------------------------------------------------
+# Atlas (module 18a)
+# ----------------------------------------------------------------------
+def communes_project(qgis_app):
+    from cafoui.core.benin import load_boundaries
+
+    project = QgsProject()
+    configure_project(project)
+    communes = load_boundaries("communes")
+    project.addMapLayer(communes)
+    communes.selectByExpression("\"nom\" IN ('Parakou', 'Cotonou', 'Djougou')")
+    return project, communes
+
+
+def test_atlas_one_page_per_selected_feature(qgis_app, tmp_path):
+    project, communes = communes_project(qgis_app)
+    settings = LayoutSettings(name="atlas", title="Communes", atlas_layer=communes.id(),
+                              atlas_field="nom", atlas_only_selected=True)
+    assert composer.atlas_feature_count(project, settings) == 3
+    layout = composer.build_layout(project, settings, TODAY)
+    assert composer.is_atlas(layout)
+    atlas = layout.atlas()
+    assert atlas.count() == 3
+    # Première page : Cotonou (ordre alphabétique), échelle arrondie, nom en sous-titre.
+    assert layout.itemById("sous_titre").currentText() == "Cotonou"
+    map_item = composer.layout_map(layout)
+    assert map_item.scale() == composer.nice_scale(map_item.scale())
+    assert composer.format_scale(map_item.scale()) in layout.itemById("cartouche").text()
+    cotonou_scale = map_item.scale()
+    atlas.next()
+    assert layout.itemById("sous_titre").currentText() == "Djougou"
+    assert map_item.scale() > cotonou_scale             # Djougou est bien plus grande
+    assert composer.format_scale(map_item.scale()) in layout.itemById("cartouche").text()
+
+    pdf = composer.export_pdf(layout, str(tmp_path / "atlas"))
+    with open(pdf, "rb") as handle:
+        assert len(re.findall(rb"/Type\s*/Page[^s]", handle.read())) == 3
+    pngs = composer.export_png(layout, str(tmp_path / "communes.png"), 50)
+    assert os.path.basename(pngs) == "communes_001.png"
+    assert sorted(os.listdir(tmp_path)) == ["atlas.pdf", "communes_001.png",
+                                             "communes_002.png", "communes_003.png"]
+    project.clear()
+    sip.delete(project)
+
+
+def test_atlas_settings_and_warnings(qgis_app):
+    project, communes = communes_project(qgis_app)
+    settings = LayoutSettings(name="a", atlas_layer=communes.id(), atlas_field="nom")
+    assert composer.atlas_feature_count(project, settings) == 77
+    assert LayoutSettings.from_dict(settings.to_dict()) == settings
+    communes.removeSelection()
+    settings.atlas_only_selected = True
+    assert any("aucune page" in w for w in composer.layout_warnings(project, settings))
+    settings.atlas_layer = "absente"
+    assert not composer.is_atlas(composer.build_layout(project, settings))
+    assert any("plus dans le projet" in w for w in composer.layout_warnings(project, settings))
+    project.clear()
+    sip.delete(project)

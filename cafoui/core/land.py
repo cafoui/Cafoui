@@ -7,6 +7,7 @@ comptés depuis le nord, dans le sens des aiguilles d'une montre, en grades
 """
 
 import math
+import os
 import re
 from dataclasses import dataclass, field
 
@@ -28,7 +29,7 @@ from qgis.core import (
 from qgis.PyQt.QtGui import QColor, QFont
 
 from cafoui.core.attributes import qt_field_types
-from cafoui.core.i18n import tr
+from cafoui.core.i18n import tr, tr_noop
 
 # Types de champ sous la forme attendue par cette version de QGIS (QMetaType ou QVariant).
 _T = qt_field_types()
@@ -404,3 +405,93 @@ def overlaps_layer(overlaps: list, crs_authid: str, name: str) -> QgsVectorLayer
     layer.dataProvider().addFeatures(features)
     layer.updateExtents()
     return layer
+
+
+# ----------------------------------------------------------------------
+# Registre des parcelles (tableau CSV ou Excel)
+# ----------------------------------------------------------------------
+REGISTER_COLUMNS = [
+    tr_noop("N°"), tr_noop("Propriétaire"), tr_noop("Commune"), tr_noop("Département"),
+    tr_noop("Surface (m²)"), tr_noop("Surface (ha a ca)"), tr_noop("Périmètre (m)"),
+    tr_noop("Bornes"), tr_noop("Observations"),
+]
+
+
+def _text(value) -> str:
+    return "" if value is None or str(value) == "NULL" else str(value)
+
+
+def parcel_register(parcels: QgsVectorLayer, markers_layer: QgsVectorLayer = None) -> list:
+    """Une ligne par parcelle, triée par numéro.
+
+    Surface et périmètre sont recalculés sur la géométrie (UTM 31N), au cas où la
+    parcelle aurait été modifiée après sa saisie.
+    """
+    counts = {}
+    if markers_layer is not None:
+        for feature in markers_layer.getFeatures():
+            counts[feature["parcelle"]] = counts.get(feature["parcelle"], 0) + 1
+    rows = []
+    for feature in parcels.getFeatures():
+        number = _text(feature["numero"])
+        geometry = feature.geometry()
+        area = geometry.area() if not geometry.isEmpty() else 0.0
+        rows.append([number, _text(feature["proprietaire"]), _text(feature["commune"]),
+                     _text(feature["departement"]), round(area, 2), format_area_haca(area),
+                     round(geometry.length(), 2) if not geometry.isEmpty() else 0.0,
+                     counts.get(number, 0), _text(feature["observations"])])
+    return sorted(rows, key=lambda row: _natural_key(row[0]))
+
+
+def _natural_key(text: str) -> list:
+    """« P-2 » avant « P-10 » : les nombres sont comparés comme des nombres."""
+    return [(0, int(part), "") if part.isdigit() else (1, 0, part.lower())
+            for part in re.split(r"(\d+)", text) if part]
+
+
+def export_register(rows: list, path: str) -> str:
+    """Écrit le registre en CSV (Excel français : « ; », virgule décimale) ou en XLSX."""
+    import csv
+
+    headings = [tr(column) for column in REGISTER_COLUMNS]
+    extension = os.path.splitext(path)[1].lower()
+    if extension not in (".csv", ".xlsx"):
+        path += ".csv"
+        extension = ".csv"
+    try:
+        if extension == ".csv":
+            with open(path, "w", encoding="utf-8-sig", newline="") as handle:
+                writer = csv.writer(handle, delimiter=";")
+                writer.writerow(headings)
+                for row in rows:
+                    writer.writerow([str(v).replace(".", ",") if isinstance(v, float) else v
+                                     for v in row])
+        else:
+            _write_xlsx(headings, rows, path)
+    except OSError as error:
+        raise LandError(tr("Impossible d'écrire « {0} » : {1}").format(
+            os.path.basename(path), error.strerror or error)) from error
+    return path
+
+
+def _write_xlsx(headings: list, rows: list, path: str) -> None:
+    """Classeur Excel par GDAL/OGR (aucune bibliothèque de plus à installer)."""
+    from osgeo import ogr
+
+    if os.path.exists(path):
+        os.remove(path)
+    dataset = ogr.GetDriverByName("XLSX").CreateDataSource(path)
+    if dataset is None:
+        raise OSError(0, tr("format XLSX indisponible"))
+    layer = dataset.CreateLayer(tr("Registre"), geom_type=ogr.wkbNone)
+    kinds = [ogr.OFTString, ogr.OFTString, ogr.OFTString, ogr.OFTString, ogr.OFTReal,
+             ogr.OFTString, ogr.OFTReal, ogr.OFTInteger, ogr.OFTString]
+    for heading, kind in zip(headings, kinds):
+        layer.CreateField(ogr.FieldDefn(heading, kind))
+    for row in rows:
+        feature = ogr.Feature(layer.GetLayerDefn())
+        for index, value in enumerate(row):
+            if value != "":
+                feature.SetField(index, value)
+        layer.CreateFeature(feature)
+    dataset = None

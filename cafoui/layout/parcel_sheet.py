@@ -132,3 +132,42 @@ def build_parcel_sheet(project: QgsProject, parcels, markers_layer, number: str,
                     "géomètre expert."))
     _add_label(layout, "\n".join(lines), INFO_RECT, 8, item_id="cartouche")
     return layout
+
+
+def export_parcel_sheets(project: QgsProject, parcels, markers_layer, numbers: list, path: str,
+                         dpi: int = 300, today: datetime.date = None) -> str:
+    """Toutes les fiches ``numbers`` dans un seul PDF (une page A4 par parcelle).
+
+    Chaque fiche est construite comme pour l'export d'une seule, puis dessinée sur
+    sa page d'un ``QPdfWriter`` (le dessin reste vectoriel).
+    """
+    from qgis.core import QgsLayoutExporter
+    from qgis.PyQt.QtCore import QMarginsF
+    from qgis.PyQt.QtGui import QPageLayout, QPageSize, QPainter, QPdfWriter
+
+    from cafoui.layout.composer import LayoutExportError
+
+    if not numbers:
+        raise LandError(tr("Aucune parcelle à imprimer."))
+    path = path if path.lower().endswith(".pdf") else path + ".pdf"
+    layouts = [build_parcel_sheet(project, parcels, markers_layer, number, today)
+               for number in numbers]
+    writer = QPdfWriter(path)
+    writer.setResolution(dpi)
+    writer.setPageLayout(QPageLayout(QPageSize(QPageSize.PageSizeId.A4),
+                                     QPageLayout.Orientation.Portrait, QMarginsF(0, 0, 0, 0)))
+    writer.setTitle(tr("Fiches parcellaires"))
+    writer.setCreator("Cafoui")
+    painter = QPainter()
+    if not painter.begin(writer):
+        raise LayoutExportError(tr(
+            "Impossible d'écrire le fichier « {0} » : vérifiez le dossier, et que le "
+            "fichier n'est pas ouvert dans un autre logiciel.").format(path))
+    try:
+        for index, layout in enumerate(layouts):
+            if index:
+                writer.newPage()
+            QgsLayoutExporter(layout).renderPage(painter, 0)
+    finally:
+        painter.end()
+    return path

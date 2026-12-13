@@ -9,6 +9,10 @@ On décrit la carte voulue avec un objet ``LayoutSettings`` (titre, format,
 - sur le côté (paysage) ou en bas (portrait) : légende, flèche du nord,
   barre d'échelle et cartouche (auteur, source, SCR, date).
 
+Atlas : avec ``atlas_layer``, la même page est répétée pour chaque entité
+d'une couche (une commune par page, par exemple). C'est l'« atlas » de QGIS
+(``QgsLayoutAtlas``) : la carte suit l'entité et le sous-titre donne son nom.
+
 Ce module ne dépend d'aucune fenêtre : il est testable sans affichage.
 Le placement automatique est propre à Cafoui ; les objets utilisés
 (``QgsLayoutItemMap``, ``QgsLayoutItemLegend``…) sont ceux de l'API de QGIS.
@@ -23,6 +27,7 @@ from dataclasses import asdict, dataclass, fields
 from qgis.core import (
     Qgis,
     QgsCoordinateReferenceSystem,
+    QgsExpression,
     QgsLayoutExporter,
     QgsLayoutItemLabel,
     QgsLayoutItemLegend,
@@ -37,6 +42,7 @@ from qgis.core import (
     QgsRectangle,
     QgsTextBufferSettings,
     QgsTextFormat,
+    QgsVectorLayer,
 )
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor, QFont
@@ -54,6 +60,10 @@ ORIENTATIONS = ("landscape", "portrait")
 DPI_CHOICES = (150, 300, 600)
 # Au-delà, une image PNG devient lourde pour un PC modeste (≈ 4 octets par pixel).
 LARGE_IMAGE_PIXELS = 60_000_000
+# Au-delà, l'atlas est refusé : un PDF de plusieurs centaines de pages est lent
+# à produire sur un PC modeste (filtrez avec la sélection).
+MAX_ATLAS_PAGES = 300
+ATLAS_MARGIN = 0.10     # marge autour de l'entité, en fraction de sa taille
 
 # Les réglages sont conservés dans la mise en page enregistrée dans le projet.
 SETTINGS_PROPERTY = "cafoui/layout_settings"
@@ -104,6 +114,11 @@ class LayoutSettings:
     source: str = ""
     show_date: bool = True
     show_grid: bool = False   # carroyage : lignes et coordonnées sur la carte
+    # Atlas : identifiant de la couche (une page par entité), champ du nom des pages,
+    # et limitation aux entités sélectionnées.
+    atlas_layer: str = ""
+    atlas_field: str = ""
+    atlas_only_selected: bool = False
 
     def to_dict(self) -> dict:
         data = asdict(self)
@@ -253,9 +268,38 @@ def default_extent(project: QgsProject, crs: QgsCoordinateReferenceSystem) -> Qg
     return extent
 
 
+def atlas_layer(project: QgsProject, settings: LayoutSettings):
+    """Couche de l'atlas (``None`` si pas d'atlas, ou couche absente du projet)."""
+    if not settings.atlas_layer:
+        return None
+    layer = project.mapLayer(settings.atlas_layer)
+    if isinstance(layer, QgsVectorLayer) and layer.isValid() and layer.isSpatial():
+        return layer
+    return None
+
+
+def atlas_feature_count(project: QgsProject, settings: LayoutSettings) -> int:
+    """Nombre de pages de l'atlas (0 sans atlas)."""
+    layer = atlas_layer(project, settings)
+    if layer is None:
+        return 0
+    if settings.atlas_only_selected:
+        return layer.selectedFeatureCount()
+    return layer.featureCount()
+
+
 def layout_warnings(project: QgsProject, settings: LayoutSettings, dpi: int = None) -> list:
     """Avertissements à montrer avant l'export (aucun ne bloque l'export)."""
     warnings = []
+    if settings.atlas_layer:
+        pages = atlas_feature_count(project, settings)
+        if atlas_layer(project, settings) is None:
+            warnings.append(tr("La couche de l'atlas n'est plus dans le projet."))
+        elif pages == 0:
+            warnings.append(tr("L'atlas n'a aucune page : aucune entité (sélectionnée)."))
+        elif pages > MAX_ATLAS_PAGES:
+            warnings.append(tr("L'atlas aurait {0} pages (maximum {1}) : sélectionnez "
+                               "moins d'entités.").format(pages, MAX_ATLAS_PAGES))
     if not legend_layers(project):
         warnings.append(tr("La carte ne contient aucune couche visible."))
     if settings.show_scale_bar and map_crs(project, settings).isGeographic():
@@ -470,22 +514,28 @@ def _add_tools(layout, settings, map_item, rect) -> dict:
         bar.setId("echelle")
         bar.setStyle("Single Box")
         bar.setLinkedMap(map_item)
-        length, unit, segments = scale_bar_segment(map_item.scale(), width * 0.85)
-        if unit == "km":
-            bar.setUnits(Qgis.DistanceUnit.Kilometers)
-        else:
-            bar.setUnits(Qgis.DistanceUnit.Meters)
-        bar.setUnitLabel(unit)
-        bar.setUnitsPerSegment(length)
-        bar.setNumberOfSegments(segments)
         bar.setNumberOfSegmentsLeft(0)
         bar.setHeight(3)
         bar.setTextFormat(_text_format(8))
+        _size_scale_bar(bar, map_item.scale(), width * 0.85)
         layout.addLayoutItem(bar)
         _place(bar, x, y + height / 2 - 6, width, 12)
         bar.update()
         items["scale_bar"] = bar
+        items["scale_bar_width"] = width * 0.85
     return items
+
+
+def _size_scale_bar(bar, scale: float, max_width_mm: float) -> None:
+    """Segments « propres » de la barre d'échelle pour l'échelle ``scale``."""
+    length, unit, segments = scale_bar_segment(scale, max_width_mm)
+    if unit == "km":
+        bar.setUnits(Qgis.DistanceUnit.Kilometers)
+    else:
+        bar.setUnits(Qgis.DistanceUnit.Meters)
+    bar.setUnitLabel(unit)
+    bar.setUnitsPerSegment(length)
+    bar.setNumberOfSegments(segments)
 
 
 def _info_lines(project, settings, map_item, today) -> list:
@@ -513,12 +563,18 @@ def build_layout(project: QgsProject, settings: LayoutSettings,
     La mise en page n'est pas ajoutée au projet : voir ``save_layout``.
     ``today`` permet de fixer la date (tests).
     """
+    original = settings
     layout = QgsPrintLayout(project)
     layout.initializeDefaults()
     layout.setName(settings.name or tr("Mise en page"))
     width, height = settings.page_size()
     layout.pageCollection().page(0).setPageSize(QgsLayoutSize(width, height))
 
+    coverage = atlas_layer(project, settings)
+    if coverage is not None and not settings.subtitle and settings.atlas_field:
+        # Sous-titre de chaque page : le nom de l'entité, calculé par QGIS.
+        settings = LayoutSettings.from_dict(settings.to_dict())
+        settings.subtitle = "[% {0} %]".format(QgsExpression.quotedColumnRef(settings.atlas_field))
     areas = _compute_areas(settings)
     if "title" in areas:
         _add_label(layout, settings.title, areas["title"], 20, bold=True,
@@ -531,11 +587,11 @@ def build_layout(project: QgsProject, settings: LayoutSettings,
         _add_grid(map_item)
     if "legend" in areas:
         _add_legend(layout, project, map_item, areas["legend"])
-    if "tools" in areas:
-        _add_tools(layout, settings, map_item, areas["tools"])
+    tools = _add_tools(layout, settings, map_item, areas["tools"]) if "tools" in areas else {}
+    info = None
     if "info" in areas:
         text = "\n".join(_info_lines(project, settings, map_item, today))
-        _add_label(layout, text, areas["info"], 7, item_id="cartouche")
+        info = _add_label(layout, text, areas["info"], 7, item_id="cartouche")
     else:
         credits = attributions(project)
         if credits:
@@ -545,8 +601,52 @@ def build_layout(project: QgsProject, settings: LayoutSettings,
                                align=Qt.AlignmentFlag.AlignRight, item_id="credit")
             label.setBackgroundEnabled(True)
             label.setBackgroundColor(QColor(255, 255, 255, 200))
-    layout.setCustomProperty(SETTINGS_PROPERTY, json.dumps(settings.to_dict()))
+    if coverage is not None:
+        def on_page(*_args):
+            # Chaque page : échelle arrondie, barre d'échelle et cartouche mis à jour.
+            map_item.setScale(nice_scale(map_item.scale()))
+            if "scale_bar" in tools:
+                _size_scale_bar(tools["scale_bar"], map_item.scale(), tools["scale_bar_width"])
+                tools["scale_bar"].update()
+            if info is not None:
+                info.setText("\n".join(_info_lines(project, settings, map_item, today)))
+
+        _setup_atlas(layout, coverage, map_item, settings, on_page)
+    layout.setCustomProperty(SETTINGS_PROPERTY, json.dumps(original.to_dict()))
     return layout
+
+
+def _setup_atlas(layout, coverage, map_item, settings: LayoutSettings, on_page) -> None:
+    """Active l'atlas : une page par entité de ``coverage``, carte centrée sur elle."""
+    atlas = layout.atlas()
+    atlas.setCoverageLayer(coverage)
+    atlas.setEnabled(True)
+    atlas.setHideCoverage(False)
+    if settings.atlas_field:
+        column = QgsExpression.quotedColumnRef(settings.atlas_field)
+        atlas.setPageNameExpression(column)
+        atlas.setSortFeatures(True)
+        atlas.setSortExpression(column)
+    if settings.atlas_only_selected:
+        ids = ",".join(str(i) for i in sorted(coverage.selectedFeatureIds())) or "-1"
+        atlas.setFilterFeatures(True)
+        atlas.setFilterExpression(f"$id IN ({ids})")
+    # Nom des fichiers PNG : préfixe + numéro de page sur 3 chiffres.
+    atlas.setFilenameExpression("@cafoui_prefix || lpad(to_string(@atlas_featurenumber), 3, '0')")
+    map_item.setAtlasDriven(True)
+    map_item.setAtlasScalingMode(QgsLayoutItemMap.AtlasScalingMode.Auto)
+    map_item.setAtlasMargin(ATLAS_MARGIN)
+    atlas.featureChanged.connect(on_page)
+    layout._cafoui_atlas_hook = on_page     # garde la fonction en vie avec la mise en page
+    # Aperçu : la mise en page montre la première page.
+    atlas.updateFeatures()
+    atlas.beginRender()
+    atlas.first()
+
+
+def is_atlas(layout) -> bool:
+    atlas = layout.atlas()
+    return atlas.enabled() and atlas.coverageLayer() is not None
 
 
 def layout_map(layout) -> QgsLayoutItemMap:
@@ -615,6 +715,11 @@ def export_pdf(layout, path: str, dpi: int = 300) -> str:
     settings = QgsLayoutExporter.PdfExportSettings()
     settings.dpi = dpi
     settings.rasterizeWholeImage = False
+    if is_atlas(layout):
+        # Atlas : toutes les pages dans un seul PDF.
+        result, _error = QgsLayoutExporter.exportToPdf(layout.atlas(), path, settings)
+        _check_result(result, path)
+        return path
     _check_result(QgsLayoutExporter(layout).exportToPdf(path, settings), path)
     return path
 
@@ -627,5 +732,24 @@ def export_png(layout, path: str, dpi: int = 300) -> str:
     settings.generateWorldFile = False
     # Pas de métadonnées : GDAL ne sait pas les ajouter à un PNG déjà écrit.
     settings.exportMetadata = False
+    if is_atlas(layout):
+        return export_atlas_png(layout, path, settings)[0]
     _check_result(QgsLayoutExporter(layout).exportToImage(path, settings), path)
     return path
+
+
+def export_atlas_png(layout, path: str, settings) -> list:
+    """Atlas en PNG : un fichier par page, « nom_001.png », « nom_002.png »…
+
+    Retourne la liste des fichiers écrits.
+    """
+    from qgis.core import QgsExpressionContextUtils
+
+    folder, name = os.path.split(path)
+    prefix = os.path.splitext(name)[0] + "_"
+    QgsExpressionContextUtils.setLayoutVariable(layout, "cafoui_prefix", prefix)
+    atlas = layout.atlas()
+    result, _error = QgsLayoutExporter.exportToImage(atlas, path, "png", settings)
+    _check_result(result, path)
+    count = atlas.count()
+    return [os.path.join(folder, f"{prefix}{i:03d}.png") for i in range(1, count + 1)]

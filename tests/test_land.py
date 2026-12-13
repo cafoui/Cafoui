@@ -154,3 +154,37 @@ def test_parcel_sheet(layers, tmp_path):
     del layout
     project.clear()
     sip.delete(project)
+
+
+def test_parcel_register_and_export(qgis_app, tmp_path):
+    from osgeo import ogr
+
+    from cafoui.core.land import (
+        Marker,
+        add_parcel,
+        export_register,
+        new_markers_layer,
+        new_parcels_layer,
+        parcel_register,
+    )
+
+    parcels, markers = new_parcels_layer(), new_markers_layer()
+    for number, x0 in (("P-10", 431000), ("P-2", 431200), ("A", 431400)):
+        add_parcel(parcels, markers, [Marker("B1", x0, 705000), Marker("B2", x0 + 40, 705000),
+                                      Marker("B3", x0 + 40, 705030)], number, "Koffi")
+    rows = parcel_register(parcels, markers)
+    assert [row[0] for row in rows] == ["A", "P-2", "P-10"]       # ordre naturel
+    assert rows[1][1:5] == ["Koffi", "Cotonou", "Littoral", 600.0]
+    assert rows[1][5] == "6 a 00 ca" and rows[1][7] == 3
+
+    csv_path = export_register(rows, str(tmp_path / "registre"))
+    assert csv_path.endswith(".csv")
+    with open(csv_path, encoding="utf-8-sig") as handle:
+        assert handle.read().splitlines()[2] == "P-2;Koffi;Cotonou;Littoral;600,0;6 a 00 ca;120,0;3;"
+
+    xlsx = export_register(rows, str(tmp_path / "registre.xlsx"))
+    dataset = ogr.Open(xlsx)
+    layer = dataset.GetLayer(0)
+    assert layer.GetName() == "Registre" and layer.GetFeatureCount() == 3
+    feature = layer.GetNextFeature()
+    assert feature.GetField("N°") == "A" and feature.GetFieldAsDouble("Surface (m²)") == 600.0
