@@ -160,6 +160,24 @@ description is sent (layer and field names): never geometries or values.</p>
 “colore les communes par population en 5 classes et affiche leur nom”,
 “mise en page en PDF intitulée Parcelles de Godomey”.</p>
 
+<h3>Talking to Kpanlingan (offline)</h3>
+<p>Press <b>F2</b> (or <b>Kpanlingan → Push to talk</b>), say your command, then pause:
+listening stops by itself (press F2 again to stop sooner). The microphone is never left open.
+Speech is transcribed <b>on this PC</b>; Kpanlingan answers in its panel and out loud.</p>
+<p>Commands understood offline (in French): “Ouvre la couche des communes”, “Zoome sur
+Cotonou”, “Fais un tampon de 500 mètres autour des écoles”, “Exporte la carte en PDF”,
+“Exporte la couche des parcelles en GeoJSON”, “Vérifie la couche des parcelles”, “Répare les
+parcelles”, “Supprime la couche des routes”, “Aide”. Any other sentence goes to the online
+Kpanlingan if it is configured. Before any action that changes or deletes data, Kpanlingan
+asks “Tu confirmes ?”: answer “oui” or “non” (F2, then the answer).</p>
+<p><b>One-time setup</b> (with Internet), in QGIS's Python (on Windows, the “OSGeo4W
+Shell”):<br>
+<code>python -m pip install vosk sounddevice piper-tts pyttsx3</code><br>
+<code>python scripts/download_models.py</code> (Vosk recognition model and the French Siwis
+voice). Optional, more accurate but heavier: <code>python -m pip install faster-whisper</code>
+then <code>python scripts/download_models.py --whisper</code>. Without a microphone or model,
+CGIS works normally and says so in a message.</p>
+
 <h2><a name="projets"></a>12. Projects</h2>
 <p>A project (<b>.qgz</b>) keeps layers, styles, the view and layouts, but <b>not the data</b>
 itself: it finds them through relative paths. Keep the project and its data in the same folder
@@ -183,6 +201,7 @@ ZIP archive can be created to send it. Only online basemaps stay online.</p>
 <tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Undo / redo (on the map or in the table)</td></tr>
 <tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>
 <tr><td><b>Ctrl+Enter</b></td><td>Send the request to Kpanlingan</td></tr>
+<tr><td><b>F2</b></td><td>Talk to Kpanlingan (push to talk)</td></tr>
 <tr><td><b>F1</b></td><td>This guide</td></tr>
 </table>
 

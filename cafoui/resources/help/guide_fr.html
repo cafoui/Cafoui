@@ -170,6 +170,28 @@ champs) : jamais les géométries ni les valeurs.</p>
 «&#160;colore les communes par population en 5 classes et affiche leur nom&#160;»,
 «&#160;mise en page en PDF intitulée Parcelles de Godomey&#160;».</p>
 
+<h3>Parler à Kpanlingan (sans Internet)</h3>
+<p>Appuyez sur <b>F2</b> (ou <b>Kpanlingan → Appuyer pour parler</b>), dites votre ordre puis
+faites une pause : l'écoute s'arrête seule (F2 à nouveau pour l'arrêter plus tôt). Le micro
+n'est jamais ouvert en permanence. La voix est transcrite <b>sur ce PC</b>, puis Kpanlingan
+répond par écrit dans son panneau et à voix haute.</p>
+<p>Ordres compris sans Internet : «&#160;Ouvre la couche des communes&#160;»,
+«&#160;Zoome sur Cotonou&#160;», «&#160;Fais un tampon de 500 mètres autour des écoles&#160;»,
+«&#160;Exporte la carte en PDF&#160;», «&#160;Exporte la couche des parcelles en GeoJSON&#160;»,
+«&#160;Vérifie la couche des parcelles&#160;», «&#160;Répare les parcelles&#160;»,
+«&#160;Supprime la couche des routes&#160;», «&#160;Aide&#160;». Une autre phrase est confiée à
+Kpanlingan en ligne s'il est configuré. Avant toute action qui modifie ou supprime des
+données, Kpanlingan demande «&#160;Tu confirmes ?&#160;» : répondez «&#160;oui&#160;» ou
+«&#160;non&#160;» (F2 puis la réponse).</p>
+<p><b>Installation, une seule fois</b> (avec Internet), dans le Python de QGIS (sous Windows,
+l'«&#160;OSGeo4W Shell&#160;») :<br>
+<code>python -m pip install vosk sounddevice piper-tts pyttsx3</code><br>
+<code>python scripts/download_models.py</code> (modèle de reconnaissance Vosk et voix
+française Siwis). En option, plus précis mais plus lourd :
+<code>python -m pip install faster-whisper</code> puis
+<code>python scripts/download_models.py --whisper</code>. Sans micro ni modèle, CGIS
+fonctionne normalement et l'explique d'un message.</p>
+
 <h2><a name="projets"></a>12. Projets</h2>
 <p>Un projet (<b>.qgz</b>) garde les couches, les styles, la vue et les mises en page, mais
 <b>pas les données</b> elles-mêmes : il les retrouve par des chemins relatifs. Gardez le projet
@@ -194,6 +216,7 @@ carte en ligne restent en ligne.</p>
 <tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Défaire / refaire (sur la carte ou dans la table)</td></tr>
 <tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>
 <tr><td><b>Ctrl+Entrée</b></td><td>Envoyer la demande à Kpanlingan</td></tr>
+<tr><td><b>F2</b></td><td>Parler à Kpanlingan (appuyer pour parler)</td></tr>
 <tr><td><b>F1</b></td><td>Ce guide</td></tr>
 </table>
 

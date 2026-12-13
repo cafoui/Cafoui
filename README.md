@@ -58,6 +58,27 @@ Kpanlingan propose un plan d'étapes et n'exécute rien sans votre clic. Seule l
 description du projet est envoyée (noms des couches et des champs, types, nombres
 d'entités), jamais les géométries ni les valeurs attributaires.
 
+## Parler à Kpanlingan (voix hors ligne, facultatif)
+
+**F2** (ou Kpanlingan → *Appuyer pour parler*) : dites un ordre en français,
+puis faites une pause. La voix est reconnue **sur le PC, sans Internet**, et
+Kpanlingan répond par écrit et à voix haute. Exemples : « Ouvre la couche des
+communes », « Zoome sur Cotonou », « Fais un tampon de 500 mètres autour des
+écoles », « Exporte la carte en PDF ». Avant de modifier ou de supprimer des
+données, il demande « Tu confirmes ? ».
+
+Installation, une seule fois (dans le Python de QGIS ; sous Windows, l'« OSGeo4W Shell ») :
+
+```
+python -m pip install vosk sounddevice piper-tts pyttsx3
+python scripts/download_models.py          # Vosk (≈ 40 Mo) + voix Siwis (≈ 60 Mo)
+python scripts/download_models.py --whisper  # facultatif : faster-whisper, plus précis
+```
+
+Les modèles vont dans `models/` (ignoré par Git) ou dans `CGIS_MODELS_DIR`.
+Sans micro, bibliothèque ou modèle, CGIS fonctionne normalement et l'explique
+d'un message.
+
 ## Langues
 
 L'interface est écrite en français. Elle est traduite en **anglais** ; le
@@ -172,6 +193,8 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 19a : géométries invalides (raison et lieu), vides, en double ; réparation dans une copie
   - [x] 19b : chevauchements et trous entre polygones voisins (seuil réglable)
   - [x] 19c : dialogue « Vérifier la couche » (zoom sur chaque anomalie) et Kpanlingan (check_layer, repair)
+- [x] Tâche A : nom CGIS, logo et écran de démarrage
+- [x] Tâche B : Kpanlingan à la voix, hors ligne (F2, Vosk / faster-whisper, Piper / pyttsx3)
 
 ### Risque d'inondation : méthode et limites
 

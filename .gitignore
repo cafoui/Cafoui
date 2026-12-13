@@ -6,3 +6,8 @@ dist/
 .pytest_cache/
 .venv/
 *.qgz~
+
+# Modèles vocaux (lourds) : téléchargés par scripts/download_models.py
+models/
+*.onnx
+*.onnx.json

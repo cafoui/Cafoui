@@ -182,6 +182,16 @@
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
+        <source>🎤 Tu as dit : « {0} »</source>
+        <translation>🎤 You said: “{0}”</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/assistant_panel.py"/>
+        <source>🔊 Kpanlingan : {0}</source>
+        <translation>🔊 Kpanlingan: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Mot de passe principal (il protège votre clé API sur ce PC) :</source>
         <translation>Master password (it protects your API key on this PC):</translation>
     </message>
@@ -3810,6 +3820,161 @@ Detail: {0}</translation>
         <translation>text</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/voice/audio.py"/>
+        <source>La bibliothèque « sounddevice » n'est pas installée : le micro est inutilisable. Installe-la avec : python -m pip install sounddevice</source>
+        <translation>The “sounddevice” library is not installed, so the microphone cannot be used. Install it with: python -m pip install sounddevice</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/audio.py"/>
+        <source>Le pilote audio PortAudio est introuvable : le micro est inutilisable.</source>
+        <translation>The PortAudio audio driver was not found, so the microphone cannot be used.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/audio.py"/>
+        <source>Aucun micro n'est branché ou activé sur ce PC.</source>
+        <translation>No microphone is plugged in or enabled on this PC.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/audio.py"/>
+        <source>Impossible d'ouvrir le micro : {0}</source>
+        <translation>Cannot open the microphone: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Tu peux dire par exemple : « Ouvre la couche des communes », « Zoome sur Cotonou », « Fais un tampon de 500 mètres autour des écoles », « Exporte la carte en PDF », « Vérifie la couche des parcelles » ou « Supprime la couche des routes ».</source>
+        <translation>You can say, in French, for example: “Ouvre la couche des communes”, “Zoome sur Cotonou”, “Fais un tampon de 500 mètres autour des écoles”, “Exporte la carte en PDF”, “Vérifie la couche des parcelles” or “Supprime la couche des routes”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Ordre compris : {0}.</source>
+        <translation>Command understood: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Tu confirmes ?</source>
+        <translation>Do you confirm?</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je n'ai pas compris de quelle couche il s'agit.</source>
+        <translation>I did not understand which layer you mean.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je ne trouve pas de couche « {0} » dans la carte.</source>
+        <translation>I cannot find a layer “{0}” in the map.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Plusieurs couches correspondent à « {0} » : {1}. Dis le nom exact.</source>
+        <translation>Several layers match “{0}”: {1}. Say the exact name.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Quelle distance pour le tampon ? Dis par exemple « un tampon de 500 mètres autour des écoles ».</source>
+        <translation>What distance for the buffer? Say for example “un tampon de 500 mètres autour des écoles”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Autour de quelle couche faut-il faire le tampon ?</source>
+        <translation>Around which layer should the buffer be made?</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Sur quoi faut-il zoomer ?</source>
+        <translation>What should I zoom to?</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je ne trouve ni couche ni commune « {0} ».</source>
+        <translation>I cannot find any layer or commune “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Quelle couche faut-il ouvrir ?</source>
+        <translation>Which layer should I open?</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je ne trouve pas de couche « {0} ». Pour ouvrir un fichier, utilise l'onglet Insérer.</source>
+        <translation>I cannot find a layer “{0}”. To open a file, use the Insert tab.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je vais retirer la couche « {0} » de la carte (le fichier n'est pas effacé). Tu confirmes ?</source>
+        <translation>I am going to remove the layer “{0}” from the map (the file is not deleted). Do you confirm?</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je n'ai rien entendu.</source>
+        <translation>I did not hear anything.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je n'ai pas compris.</source>
+        <translation>I did not understand.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/commands.py"/>
+        <source>Je n'ai pas compris « {0} ».</source>
+        <translation>I did not understand “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/stt.py"/>
+        <source>La reconnaissance vocale (Vosk) n'est pas installée. Installe-la avec : python -m pip install vosk</source>
+        <translation>Speech recognition (Vosk) is not installed. Install it with: python -m pip install vosk</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/stt.py"/>
+        <source>Le modèle vocal français est absent ({0}). Télécharge-le une fois avec : {1}</source>
+        <translation>The French speech model is missing ({0}). Download it once with: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/stt.py"/>
+        <source>faster-whisper n'est pas installé. Installe-le avec : python -m pip install faster-whisper</source>
+        <translation>faster-whisper is not installed. Install it with: python -m pip install faster-whisper</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/stt.py"/>
+        <source>Le modèle Whisper est absent. Télécharge-le avec : {0} --whisper</source>
+        <translation>The Whisper model is missing. Download it with: {0} --whisper</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/tts.py"/>
+        <source>Piper n'est pas installé.</source>
+        <translation>Piper is not installed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/tts.py"/>
+        <source>pyttsx3 n'est pas installé.</source>
+        <translation>pyttsx3 is not installed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/tts.py"/>
+        <source>Voix du système indisponible : {0}</source>
+        <translation>System voice unavailable: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/tts.py"/>
+        <source>Piper — {0}</source>
+        <translation>Piper — {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/tts.py"/>
+        <source>Système — {0}</source>
+        <translation>System — {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/tts.py"/>
+        <source>Voix Piper illisible : {0}</source>
+        <translation>Unreadable Piper voice: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/tts.py"/>
+        <source>Aucune voix n'est disponible : Kpanlingan répondra seulement par écrit. Pour l'entendre, installe Piper (python -m pip install piper-tts) puis télécharge une voix française avec : python scripts/download_models.py</source>
+        <translation>No voice is available: Kpanlingan will answer in writing only. To hear it, install Piper (python -m pip install piper-tts), then download a French voice with: python scripts/download_models.py</translation>
+    </message>
+    <message>
         <source>Kpanlingan n'est pas joignable : vérifiez la connexion Internet. Le reste de Cafoui fonctionne hors ligne.</source>
         <translation type="vanished">Kpanlingan cannot be reached: check the Internet connection. The rest of Cafoui works offline.</translation>
     </message>
@@ -5191,6 +5356,16 @@ Detail: {0}</translation>
     <name>MainWindow</name>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Appuyer pour parler</source>
+        <translation>Push to talk</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Donner un ordre à voix haute à Kpanlingan (F2). L'écoute s'arrête seule après une pause ; tout reste sur ce PC, sans Internet.</source>
+        <translation>Give Kpanlingan a spoken command (F2). Listening stops by itself after a pause; everything stays on this PC, without Internet.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Guide de démarrage</source>
         <translation>Getting started</translation>
     </message>
@@ -5978,6 +6153,11 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Clé API de Kpanlingan (enregistrée chiffrée)</source>
         <translation>Kpanlingan API key (stored encrypted)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Voix</source>
+        <translation>Voice</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -7053,6 +7233,14 @@ Commune: {4}</translation>
     </message>
 </context>
 <context>
+    <name>SpeechWorker</name>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>La voix ne fonctionne pas : {0}</source>
+        <translation>The voice does not work: {0}</translation>
+    </message>
+</context>
+<context>
     <name>SplashScreen</name>
     <message>
         <location filename="../../../cafoui/ui/splash.py"/>
@@ -7368,6 +7556,84 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/digitizing.py"/>
         <source>Aucun sommet ici : appuyez sur un sommet puis faites-le glisser.</source>
         <translation>No vertex here: press on a vertex, then drag it.</translation>
+    </message>
+</context>
+<context>
+    <name>VoiceController</name>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>La reconnaissance vocale ne démarre pas : {0}</source>
+        <translation>Speech recognition does not start: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Je t'écoute… (parle, puis fais une pause ; F2 pour arrêter)</source>
+        <translation>I am listening… (speak, then pause; F2 to stop)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Kpanlingan t'écoute…</source>
+        <translation>Kpanlingan is listening…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Je n'ai rien entendu. Appuie sur F2 et parle près du micro.</source>
+        <translation>I did not hear anything. Press F2 and speak close to the microphone.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Je réfléchis…</source>
+        <translation>Thinking…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>La reconnaissance vocale a échoué : {0}</source>
+        <translation>Speech recognition failed: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Je n'ai pas compris. Peux-tu répéter ?</source>
+        <translation>I did not understand. Can you repeat?</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>D'accord, j'annule : rien n'a été modifié.</source>
+        <translation>All right, cancelled: nothing was changed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Il n'y a rien à confirmer pour le moment.</source>
+        <translation>There is nothing to confirm right now.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Je ne connais pas cet ordre ; je demande à Kpanlingan en ligne.</source>
+        <translation>I do not know this command; I am asking the online Kpanlingan.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Cette couche n'est plus dans la carte.</source>
+        <translation>This layer is no longer in the map.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>La couche « {0} » est en cours de modification : enregistre ou annule d'abord ses modifications.</source>
+        <translation>The layer “{0}” is being edited: save or discard its changes first.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>La couche « {0} » a été retirée de la carte.</source>
+        <translation>The layer “{0}” was removed from the map.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>{0} Je lance ce plan ? Dis « oui » ou « non ».</source>
+        <translation>{0} Shall I run this plan? Say “oui” or “non”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/voice_controller.py"/>
+        <source>Kpanlingan n'a pas pu préparer de plan.</source>
+        <translation>Kpanlingan could not prepare a plan.</translation>
     </message>
 </context>
 <context>

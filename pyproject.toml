@@ -18,6 +18,10 @@ dependencies = []
 dev = ["pytest>=7"]
 # Kpanlingan (assistant IA, module 6) : seule fonction qui utilise Internet.
 assistant = ["anthropic>=2"]
+# Voix de Kpanlingan (tâche B), entièrement hors ligne. Modèles : scripts/download_models.py
+voix = ["vosk>=0.3.45", "sounddevice>=0.4", "piper-tts>=1.2", "pyttsx3>=2.90", "numpy"]
+# Reconnaissance plus précise, facultative (plus lourde).
+whisper = ["faster-whisper>=1.0"]
 
 [project.scripts]
 cafoui = "cafoui.app:main"

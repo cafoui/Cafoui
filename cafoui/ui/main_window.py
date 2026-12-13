@@ -156,6 +156,7 @@ from cafoui.ui.profile_dialog import ProfileDialog
 from cafoui.ui.relief_dialog import ReliefDialog
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
+from cafoui.ui.voice_controller import VoiceController
 
 LAST_DIRECTORY_KEY = "cafoui/lastDataDirectory"
 # Échelle de la vue rapprochée de « Aller à des coordonnées » (1:5 000).
@@ -189,6 +190,7 @@ class MainWindow(QMainWindow):
         self._create_assistant_panel()
         self._create_actions()
         self._create_ribbon()
+        self._register_shortcuts()
         self._create_status_bar()
         self._connect_signals()
 
@@ -279,6 +281,36 @@ class MainWindow(QMainWindow):
         self.assistant_panel.zoom_requested.connect(self.zoom_to_layer)
         self.assistant_panel.open_tool_requested.connect(self._open_tool_for_assistant)
         self.geoprocessing_panel.result_ready.connect(self.assistant_panel.on_manual_result)
+        self._create_voice()
+
+    def _register_shortcuts(self) -> None:
+        """Raccourcis actifs quel que soit l'onglet du ruban affiché.
+
+        Une action placée seulement dans un onglet caché du ruban n'écoute pas
+        son raccourci : Qt l'ignore tant que le bouton n'est pas visible. On
+        ajoute donc ces actions à la fenêtre elle-même.
+        """
+        for action in self.findChildren(QAction):
+            if (not action.shortcut().isEmpty()
+                    and action.shortcutContext() == Qt.ShortcutContext.WindowShortcut
+                    and action not in self.actions()):
+                self.addAction(action)
+
+    def _create_voice(self) -> None:
+        """Kpanlingan à la voix (tâche B) : F2 pour parler, réponses écrites et dites."""
+        self.voice = VoiceController(self.assistant_panel, self.project,
+                                     notify=self._on_controller_message, parent=self)
+        self.action_talk = self._make_action(
+            self.tr("Appuyer pour parler"), "microphone",
+            self.tr("Donner un ordre à voix haute à Kpanlingan (F2). L'écoute s'arrête seule "
+                    "après une pause ; tout reste sur ce PC, sans Internet."),
+            self.toggle_voice, checkable=True, shortcut="F2")
+        self.voice.listening_changed.connect(self.action_talk.setChecked)
+
+    def toggle_voice(self) -> None:
+        """F2 : commence ou arrête l'écoute du micro."""
+        self.voice.toggle_listening()
+        self.action_talk.setChecked(self.voice.is_listening())
 
     def _create_attribute_table_panel(self) -> None:
         # Le contrôleur regroupe les actions attributaires (ruban et tables).
@@ -805,6 +837,8 @@ class MainWindow(QMainWindow):
             self.tr("Réglages"), "settings",
             self.tr("Clé API de Kpanlingan (enregistrée chiffrée)"),
             self.assistant_panel.open_settings))
+        group = tab.add_group(self.tr("Voix"))
+        group.add_action(self.action_talk)
 
         # Onglet Aide
         tab = self.ribbon.add_tab("help", self.tr("Aide"))
@@ -1195,6 +1229,7 @@ class MainWindow(QMainWindow):
         """Avant de quitter : modifications non enregistrées et résultats temporaires."""
         if self.confirm_project_close():
             self.assistant_panel.shutdown()
+            self.voice.shutdown()
             self.close_flood_dialog()
             self.close_profile_dialog()
             # Outil neutre avant la destruction : l'outil de dessin QGIS, désactivé

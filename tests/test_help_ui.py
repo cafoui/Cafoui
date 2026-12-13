@@ -51,7 +51,7 @@ def test_guide_links_and_shortcuts(window, language):
     assert set(re.findall(r'href="#(\w+)"', html)) <= anchors
     shortcuts = {action.shortcut().toString() for action in window.findChildren(
         type(window.action_help))}
-    for shortcut in ("Ctrl+N", "Ctrl+O", "Ctrl+S", "Ctrl+G", "F6", "Ctrl+K", "F1"):
+    for shortcut in ("Ctrl+N", "Ctrl+O", "Ctrl+S", "Ctrl+G", "F6", "Ctrl+K", "F1", "F2"):
         assert shortcut in shortcuts and f"<b>{shortcut}</b>" in html
 
 

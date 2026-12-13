@@ -13,7 +13,7 @@ Un double-clic sur une couche ouvre sa symbologie (F2 pour la renommer).
 
 from qgis.core import QgsLayerTreeModel, QgsMapLayer, QgsProject, QgsVectorLayer
 from qgis.gui import QgsLayerTreeView, QgsLayerTreeViewMenuProvider
-from qgis.PyQt.QtCore import Qt, pyqtSignal
+from qgis.PyQt.QtCore import QEvent, Qt, pyqtSignal
 from qgis.PyQt.QtWidgets import QAbstractItemView, QDockWidget, QMenu, QWidget
 
 from cafoui.core.layers import is_basemap
@@ -76,6 +76,15 @@ class LayersPanel(QDockWidget):
         # Double-clic : symbologie de la couche (le renommage reste sur F2 et le menu).
         self.view.setEditTriggers(QAbstractItemView.EditTrigger.EditKeyPressed)
         self.view.doubleClicked.connect(self._on_double_click)
+        # F2 sert aussi à parler à Kpanlingan : dans cette liste, il garde son sens
+        # habituel (renommer la couche).
+        self.view.installEventFilter(self)
+
+    def eventFilter(self, watched, event) -> bool:
+        if (watched is self.view and event.type() == QEvent.Type.ShortcutOverride
+                and event.key() == Qt.Key.Key_F2 and self.view.currentIndex().isValid()):
+            event.accept()      # la touche va à la liste, pas au raccourci de la fenêtre
+        return super().eventFilter(watched, event)
 
     def _on_double_click(self, index) -> None:
         layer = self.view.layerForIndex(index)

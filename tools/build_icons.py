@@ -296,6 +296,9 @@ ICONS = {
                   f'<path d="M12 6.5l1.1 2.9 2.9 1.1-2.9 1.1L12 14.5l-1.1-2.9-2.9-1.1 2.9-1.1z" '
                   f'fill="{W}"/>'),
     "settings": gear(),
+    "microphone": (rect(8.5, 2.5, 7, 12, LG, 3.5) +
+                   path("M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7") +
+                   path("M10.5 6.5h3M10.5 9.5h3", extra=f'stroke="{G}"')),
     # Aide
     "help": (circle(12, 12, 9.5, G) +
              f'<path d="M9.2 9.4a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.1v.6" fill="none" '

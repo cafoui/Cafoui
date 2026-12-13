@@ -241,6 +241,17 @@ class AssistantPanel(QDockWidget):
         self.message_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         layout.addWidget(self.message_label)
 
+        # Échange vocal (F2) : ce qui a été entendu et ce que Kpanlingan répond.
+        self.voice_label = QLabel(content)
+        self.voice_label.setObjectName("voiceLabel")
+        self.voice_label.setWordWrap(True)
+        self.voice_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.voice_label.setStyleSheet(
+            "background: #eef6f0; border: 1px solid #cfe5d6; border-radius: 4px; padding: 4px;")
+        self.voice_label.hide()
+        layout.addWidget(self.voice_label)
+        self._voice_heard = ""
+
         self.steps_container = QWidget(content)
         self.steps_layout = QVBoxLayout(self.steps_container)
         self.steps_layout.setContentsMargins(0, 0, 0, 0)
@@ -283,6 +294,24 @@ class AssistantPanel(QDockWidget):
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         scroll.setWidget(content)
         self.setWidget(scroll)
+
+    # ------------------------------------------------------------------
+    # Échange vocal
+    # ------------------------------------------------------------------
+    def show_voice_heard(self, text: str) -> None:
+        """Affiche la phrase entendue au micro."""
+        self._voice_heard = text
+        self.voice_label.setText(self.tr("🎤 Tu as dit : « {0} »").format(text))
+        self.voice_label.show()
+
+    def show_voice_answer(self, text: str) -> None:
+        """Affiche la réponse de Kpanlingan (elle est aussi dite à voix haute)."""
+        lines = []
+        if self._voice_heard:
+            lines.append(self.tr("🎤 Tu as dit : « {0} »").format(self._voice_heard))
+        lines.append(self.tr("🔊 Kpanlingan : {0}").format(text))
+        self.voice_label.setText("\n".join(lines))
+        self.voice_label.show()
 
     def _set_status(self, text: str, color: str = "#505050") -> None:
         self.status_label.setText(text)
