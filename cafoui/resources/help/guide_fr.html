@@ -128,6 +128,24 @@ point sur la carte. Le profil s'exporte en image (PNG) ou en tableau (CSV).
 Le MNT utilisé est la couche choisie dans le panneau Contenu, sinon le premier MNT de la liste.</li>
 </ul>
 
+<p>Onglet <b>Imagerie</b>, pour les rasters (images satellites, MNT, cartes d'occupation du sol) :</p>
+<ul>
+<li><b>Statistiques zonales</b> : pour chaque polygone (communes, parcelles…), moyenne, minimum,
+maximum, somme, écart-type, nombre de cellules et valeur majoritaire. Résultat : une copie
+temporaire des zones avec ces champs (préfixe au choix, ex. <code>alt_moyenne</code>).</li>
+<li><b>Calculatrice raster</b> : une expression sur les bandes, écrites
+<code>"nom de la couche@numéro"</code>, ex. <code>"mnt@1" &gt; 100 ET "mnt@1" &lt; 200</code>
+(1 si vrai, 0 sinon). Les rasters d'une autre grille sont rééchantillonnés sur le premier.</li>
+<li><b>NDVI</b> : (PIR − Rouge) / (PIR + Rouge), bandes préremplies pour Sentinel-2 (B4, B8) et
+Landsat 8–9 (B4, B5). Couleurs du rouge (sol nu, eau) au vert (végétation dense).</li>
+<li><b>Reclassifier</b> : tranches «&#160;de… à…&#160;» → nouvelle valeur, ou classes égales en
+un clic ; légende lisible.</li>
+<li><b>Découper un raster</b> selon des polygones (ou les seules entités sélectionnées), ou selon
+une commune du Bénin.</li>
+</ul>
+<p>Les rasters produits sont des GeoTIFF : ils restent sur le disque. Un raster de plus de
+40 millions de cellules doit d'abord être découpé sur votre zone.</p>
+
 <h2><a name="mise_en_page"></a>8. Mise en page</h2>
 <p><b>Mise en page → Nouvelle mise en page</b> : titre, légende, barre d'échelle, flèche du nord
 et cartouche, <b>carroyage</b> (lignes et coordonnées : mètres en UTM, degrés en EPSG:4326),

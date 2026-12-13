@@ -656,11 +656,17 @@ def reclassify(raster: QgsRasterLayer, band: int, rules: list, path: str,
     return layer
 
 
+def short_number(value: float) -> str:
+    """« 2,5 », « 10 », « 0,125 » : sans zéros inutiles."""
+    text = format_number(float(value), 6)
+    return text.rstrip("0").rstrip(",") if "," in text else text
+
+
 def rule_label(rule: Rule) -> str:
     if rule.label:
         return rule.label
-    low = None if rule.minimum is None else format_number(rule.minimum)
-    high = None if rule.maximum is None else format_number(rule.maximum)
+    low = None if rule.minimum is None else short_number(rule.minimum)
+    high = None if rule.maximum is None else short_number(rule.maximum)
     if low is None and high is None:
         return tr("Toutes les valeurs")
     if low is None:
@@ -684,7 +690,7 @@ def style_classes(layer: QgsRasterLayer, rules: list) -> None:
         color = ramp.color(index / max(1, len(values) - 1)) if len(values) > 1 else \
             QColor("#2e8b57")
         classes.append(QgsPalettedRasterRenderer.Class(
-            float(value), color, tr("{0} — {1}").format(format_number(value), label)))
+            float(value), color, tr("{0} — {1}").format(short_number(value), label)))
     renderer = QgsPalettedRasterRenderer(layer.dataProvider(), 1, classes)
     layer.setRenderer(renderer)
     layer.triggerRepaint()

@@ -159,6 +159,30 @@ ICONS = {
                  path("M3 21.5h18", extra=f'stroke="{G}"')),
     "slope": (path("M3 20.5h18V5z", "#f3e27a") + path("M3 20.5L21 5", extra=f'stroke="{R}"') +
               path("M15 20.5a6 6 0 0 0-1.4-4", extra='stroke-width="1.2"')),
+    # Rasters (module 20)
+    "zonal_stats": (rect(2.5, 2.5, 19, 19, W) +
+                    "".join(rect(2.5 + 4.75 * i, 2.5 + 4.75 * j, 4.75, 4.75,
+                                 ("#d4ecdc", "#7cc06a", "#2e7d4f")[(i + j) % 3], 0,
+                                 'stroke-width="0.5"') for i in range(4) for j in range(4)) +
+                    path("M6 7l9-2 4 8-6 7-8-4z", "none", f'stroke="{O}" stroke-width="2"')),
+    "raster_calc": (rect(2.5, 2.5, 13, 13, LG, 1.5) +
+                    path("M5.5 6.5h7M5.5 11.5h7", extra=f'stroke="{G}"') +
+                    rect(11, 11, 10.5, 10.5, W, 1.5) +
+                    path("M13.5 16.25h5.5M16.25 13.5v5.5", extra=f'stroke="{D}" stroke-width="1.8"')),
+    "reclassify": ("".join(rect(2.5 + 4.75 * i, 2.5 + 4.75 * j, 4.75, 4.75,
+                                ("#eef7e8", "#c9e3b8", "#7cc06a", "#3a9e5a")[(i * 3 + j) % 4],
+                                0, 'stroke-width="0.5"') for i in range(2) for j in range(4)) +
+                   "".join(rect(13 + 4.25 * i, 2.5 + 4.75 * j, 4.25, 4.75,
+                                ("#2e8b57", "#f3e27a", "#e8743b", "#c0392b")[j], 0,
+                                'stroke-width="0.5"') for i in range(2) for j in range(4)) +
+                   path("M10 12h3.5M12 10l2 2-2 2", extra='stroke-width="1.6"')),
+    "ndvi": (rect(2.5, 2.5, 19, 19, "#f3e27a", 2) +
+             path("M12 21c0-6 0-9 0-12M12 13c-4 0-6-2-6.5-6 4 0 6.5 2 6.5 6zM12 11c0-4 2-6 6.5-6.5"
+                  " 0 4.5-2.5 6.5-6.5 6.5z", "#3a9e5a", f'stroke="{G}"')),
+    "clip_raster": ("".join(rect(2.5 + 4.75 * i, 2.5 + 4.75 * j, 4.75, 4.75,
+                                 ("#d6e8f7", "#6aa8d8")[(i + j) % 2], 0, 'stroke-width="0.5"')
+                            for i in range(4) for j in range(4)) +
+                    path("M7 5l11 3-2 11-10-3z", "none", f'stroke="{R}" stroke-width="2"')),
     "hillshade": (path("M2.5 20l7-11 4 5 3-3.5 5 9.5z", "#c8c8c8") +
                   path("M9.5 9l-3 11h-4z", "#7a7a7a", 'stroke="none"') +
                   path("M2.5 20l7-11 4 5 3-3.5 5 9.5z") + circle(19, 5, 2.4, O)),

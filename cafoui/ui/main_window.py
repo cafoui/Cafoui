@@ -153,6 +153,7 @@ from cafoui.ui.new_layer_dialog import NewLayerDialog
 from cafoui.ui.style_dialog import StyleDialog
 from cafoui.ui.parcel_dialog import ParcelDialog
 from cafoui.ui.profile_dialog import ProfileDialog
+from cafoui.ui.raster_dialog import RasterDialog
 from cafoui.ui.relief_dialog import ReliefDialog
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
@@ -772,6 +773,24 @@ class MainWindow(QMainWindow):
             self.tr("Relief ombré d'un MNT, pour mieux lire le terrain"),
             lambda: self.open_relief_dialog("hillshade"),
         )
+        # Rasters et imagerie (module 20)
+        raster_tools = [
+            ("zonal", self.tr("Statistiques zonales"), "zonal_stats",
+             self.tr("Moyenne, minimum, maximum… d'un raster dans chaque polygone "
+                     "(ex. altitude moyenne par commune)")),
+            ("calculator", self.tr("Calculatrice raster"), "raster_calc",
+             self.tr("Calculer un nouveau raster à partir de bandes (expression)")),
+            ("ndvi", self.tr("NDVI"), "ndvi",
+             self.tr("Indice de végétation d'une image satellite (rouge et proche infrarouge)")),
+            ("reclassify", self.tr("Reclassifier"), "reclassify",
+             self.tr("Regrouper les valeurs d'un raster en classes (ex. pentes 0–5 % → 1)")),
+            ("clip", self.tr("Découper un raster"), "clip_raster",
+             self.tr("Découper un raster selon des polygones ou une commune du Bénin")),
+        ]
+        self.raster_actions = {}
+        for key, text, icon_name, tooltip in raster_tools:
+            self.raster_actions[key] = self._make_action(
+                text, icon_name, tooltip, lambda _c=False, k=key: self.open_raster_dialog(k))
         self.action_go_to_xy = self._make_action(
             self.tr("Aller à des coordonnées"), "go_to_xy",
             self.tr("Saisir un point (UTM 31N ou degrés), le convertir et centrer la carte sur lui"),
@@ -833,6 +852,16 @@ class MainWindow(QMainWindow):
         group.add_action(self.action_flood)
         group = tab.add_group(self.tr("Outils"))
         group.add_action(self.action_toolbox)
+
+        # Onglet Imagerie (module 20)
+        tab = self.ribbon.add_tab("imagery", self.tr("Imagerie"))
+        group = tab.add_group(self.tr("Zones"))
+        group.add_action(self.raster_actions["zonal"])
+        group = tab.add_group(self.tr("Calculs"))
+        for key in ("calculator", "ndvi", "reclassify"):
+            group.add_action(self.raster_actions[key])
+        group = tab.add_group(self.tr("Découpe"))
+        group.add_action(self.raster_actions["clip"])
 
         # Onglet Édition
         tab = self.ribbon.add_tab("edit", self.tr("Édition"))
@@ -1823,6 +1852,24 @@ class MainWindow(QMainWindow):
         self.relief_dialog = dialog
         dialog.show()
         return dialog
+
+    def open_raster_dialog(self, tool: str = "zonal") -> RasterDialog:
+        """Rasters (module 20) : statistiques zonales, calculatrice, NDVI, reclassification,
+        découpe."""
+        dialog = RasterDialog(self.project, self)
+        dialog.set_tool(tool)
+        dialog.layer_ready.connect(self._on_raster_layer)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.raster_dialog = dialog
+        dialog.show()
+        return dialog
+
+    def _on_raster_layer(self, layer, message: str, temporary: bool) -> None:
+        if temporary:   # statistiques zonales : copie en mémoire, à exporter pour la garder
+            layer.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+            message = self.tr("« {0} » ajoutée. {1}").format(layer.name(), message)
+        add_layer(self.project, layer)
+        self.show_message(message, Qgis.MessageLevel.Success, duration=10)
 
     def _on_relief_layer(self, layer, message: str) -> None:
         """Résultat enregistré dans un fichier : ce n'est pas une couche temporaire."""

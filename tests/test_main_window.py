@@ -26,7 +26,7 @@ def window(qgis_app):
 
 def test_ribbon_has_expected_tabs(window):
     assert window.ribbon.tab_titles() == [
-        "Carte", "Insérer", "Analyse", "Édition", "Mise en page", "Foncier", "Kpanlingan", "Aide",
+        "Carte", "Insérer", "Analyse", "Imagerie", "Édition", "Mise en page", "Foncier", "Kpanlingan", "Aide",
     ]
 
 

@@ -122,6 +122,23 @@ dot along the line on the map. The profile can be exported as an image (PNG) or 
 The DEM used is the layer selected in the Contents panel, otherwise the first DEM in the list.</li>
 </ul>
 
+<p><b>Imagery</b> tab, for rasters (satellite images, DEMs, land-cover maps):</p>
+<ul>
+<li><b>Zonal statistics</b>: for each polygon (communes, parcels…), mean, minimum, maximum, sum,
+standard deviation, number of cells and majority value. Result: a temporary copy of the zones
+with these fields (optional prefix, e.g. <code>alt_moyenne</code>).</li>
+<li><b>Raster calculator</b>: an expression on bands, written <code>"layer name@number"</code>,
+e.g. <code>"dem@1" &gt; 100 AND "dem@1" &lt; 200</code> (1 if true, 0 otherwise). Rasters on
+another grid are resampled onto the first one.</li>
+<li><b>NDVI</b>: (NIR − Red) / (NIR + Red), with bands prefilled for Sentinel-2 (B4, B8) and
+Landsat 8–9 (B4, B5). Colours from red (bare soil, water) to green (dense vegetation).</li>
+<li><b>Reclassify</b>: “from… to…” ranges → new value, or equal classes in one click; readable
+legend.</li>
+<li><b>Clip a raster</b> by polygons (or only the selected features), or by a commune of Benin.</li>
+</ul>
+<p>Output rasters are GeoTIFF files: they stay on disk. A raster with more than 40 million
+cells must first be clipped to your area.</p>
+
 <h2><a name="mise_en_page"></a>8. Layout</h2>
 <p><b>Layout → New layout</b>: title, legend, scale bar, north arrow, title block and <b>grid</b>
 (lines and coordinates: metres in UTM, degrees in EPSG:4326), then export

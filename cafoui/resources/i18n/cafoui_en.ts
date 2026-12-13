@@ -6253,6 +6253,56 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Statistiques zonales</source>
+        <translation>Zonal statistics</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Moyenne, minimum, maximum… d'un raster dans chaque polygone (ex. altitude moyenne par commune)</source>
+        <translation>Mean, minimum, maximum… of a raster in each polygon (e.g. mean elevation per commune)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Calculatrice raster</source>
+        <translation>Raster calculator</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Calculer un nouveau raster à partir de bandes (expression)</source>
+        <translation>Compute a new raster from bands (expression)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>NDVI</source>
+        <translation>NDVI</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Indice de végétation d'une image satellite (rouge et proche infrarouge)</source>
+        <translation>Vegetation index of a satellite image (red and near infrared)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Reclassifier</source>
+        <translation>Reclassify</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Regrouper les valeurs d'un raster en classes (ex. pentes 0–5 % → 1)</source>
+        <translation>Group raster values into classes (e.g. slopes 0–5 % → 1)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Découper un raster</source>
+        <translation>Clip a raster</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Découper un raster selon des polygones ou une commune du Bénin</source>
+        <translation>Clip a raster by polygons or by a commune of Benin</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Aller à des coordonnées</source>
         <translation>Go to coordinates</translation>
     </message>
@@ -6345,6 +6395,26 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Outils</source>
         <translation>Tools</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Imagerie</source>
+        <translation>Imagery</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Zones</source>
+        <translation>Zones</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Calculs</source>
+        <translation>Calculations</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Découpe</source>
+        <translation>Clipping</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -6779,6 +6849,11 @@ Continue anyway?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>« {0} » ajoutée. {1}</source>
+        <translation>“{0}” added. {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajoutez d'abord un MNT (raster des altitudes) à la carte.</source>
         <translation>First add a DEM (elevation raster) to the map.</translation>
     </message>
@@ -6851,11 +6926,6 @@ Continue anyway?</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>{0} fiche(s) enregistrée(s) : {1}</source>
         <translation>{0} sheet(s) saved: {1}</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>« {0} » ajoutée. {1}</source>
-        <translation>“{0}” added. {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -7491,6 +7561,269 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/quality_dialog.py"/>
         <source>Anomalies — {0}</source>
         <translation>Issues — {0}</translation>
+    </message>
+</context>
+<context>
+    <name>RasterDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Rasters</source>
+        <translation>Rasters</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Statistiques zonales</source>
+        <translation>Zonal statistics</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Calculatrice</source>
+        <translation>Calculator</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>NDVI</source>
+        <translation>NDVI</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Reclassification</source>
+        <translation>Reclassification</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Découper</source>
+        <translation>Clip</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Fichier résultat :</source>
+        <translation>Output file:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Calculer</source>
+        <translation>Compute</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Pour chaque polygone, résume les valeurs du raster qu'il recouvre (ex. altitude moyenne par commune, NDVI moyen par parcelle). Le résultat est une copie des zones.</source>
+        <translation>For each polygon, summarizes the raster values it covers (e.g. mean elevation per commune, mean NDVI per parcel). The result is a copy of the zones.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Entités sélectionnées seulement</source>
+        <translation>Selected features only</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Zones (polygones) :</source>
+        <translation>Zones (polygons):</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Raster :</source>
+        <translation>Raster:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Bande :</source>
+        <translation>Band:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Statistiques :</source>
+        <translation>Statistics:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>ex. alt_ (facultatif)</source>
+        <translation>e.g. alt_ (optional)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Préfixe des champs :</source>
+        <translation>Field prefix:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Double-cliquez sur une bande pour l'insérer. Exemple : ("image@4" - "image@3") / ("image@4" + "image@3"). Une condition donne 1 (vrai) ou 0 (faux) : "mnt@1" &gt; 100.</source>
+        <translation>Double-click a band to insert it. Example: ("image@4" - "image@3") / ("image@4" + "image@3"). A condition gives 1 (true) or 0 (false): "dem@1" &gt; 100.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Fonctions : abs, sqrt, ln, log10, exp, min(a, b), max(a, b), round, floor, ceil. Sans donnée ou division par zéro → cellule sans donnée.</source>
+        <translation>Functions: abs, sqrt, ln, log10, exp, min(a, b), max(a, b), round, floor, ceil. No data or division by zero → no-data cell.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>NDVI = (PIR − Rouge) / (PIR + Rouge), de −1 à 1 : végétation dense vers 1, sol nu vers 0, eau en dessous de 0.</source>
+        <translation>NDVI = (NIR − Red) / (NIR + Red), from −1 to 1: dense vegetation near 1, bare soil near 0, water below 0.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Autre (choisir les bandes)</source>
+        <translation>Other (choose the bands)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Image :</source>
+        <translation>Image:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Raster du rouge :</source>
+        <translation>Red raster:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Bande rouge :</source>
+        <translation>Red band:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Raster du proche infrarouge :</source>
+        <translation>Near-infrared raster:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Bande proche infrarouge :</source>
+        <translation>Near-infrared band:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Chaque ligne : valeurs de « De » (compris) à « À » (exclu) → nouvelle valeur. Case vide : sans limite.</source>
+        <translation>Each row: values from “From” (included) to “To” (excluded) → new value. Empty cell: no limit.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>De</source>
+        <translation>From</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>À</source>
+        <translation>To</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Nouvelle valeur</source>
+        <translation>New value</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Libellé</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Ajouter</source>
+        <translation>Add</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Retirer</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Classes égales</source>
+        <translation>Equal classes</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Découpe l'étendue des valeurs du raster en tranches égales</source>
+        <translation>Splits the range of the raster values into equal intervals</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Garder la valeur d'origine hors des classes (sinon : sans donnée)</source>
+        <translation>Keep the original value outside the classes (otherwise: no data)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Raster à découper :</source>
+        <translation>Raster to clip:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Selon une couche de polygones</source>
+        <translation>By a polygon layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Selon une commune du Bénin</source>
+        <translation>By a commune of Benin</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Polygones :</source>
+        <translation>Polygons:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Commune :</source>
+        <translation>Commune:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Hors de la zone, les cellules deviennent « sans donnée » ; le raster est réduit à l'emprise de la zone.</source>
+        <translation>Outside the area, cells become “no data”; the raster is reduced to the extent of the area.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>✔ Expression correcte</source>
+        <translation>✔ Valid expression</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Ajoutez d'abord un raster à la carte.</source>
+        <translation>First add a raster to the map.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Ligne {0} : nombre illisible.</source>
+        <translation>Row {0}: unreadable number.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Ligne {0} : nouvelle valeur manquante.</source>
+        <translation>Row {0}: new value missing.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Fichier résultat</source>
+        <translation>Output file</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Ajoutez d'abord un raster à la carte (onglet Insérer).</source>
+        <translation>First add a raster to the map (Insert tab).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Ajoutez d'abord une couche de polygones (zones).</source>
+        <translation>First add a polygon layer (zones).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>Ajoutez d'abord une couche de polygones.</source>
+        <translation>First add a polygon layer.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/raster_dialog.py"/>
+        <source>« {0} » ajoutée à la carte ({1}).</source>
+        <translation>“{0}” added to the map ({1}).</translation>
     </message>
 </context>
 <context>
