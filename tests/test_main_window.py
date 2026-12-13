@@ -77,9 +77,13 @@ def test_cursor_coordinates_in_status_bar(window):
 
 
 def test_scale_combo_follows_canvas_and_vice_versa(window, qgis_app):
+    # Qt 6 : la taille définitive du canevas arrive un peu plus tard ; QGIS garde
+    # alors l'étendue et l'échelle bouge légèrement. On laisse la fenêtre se poser.
+    qgis_app.processEvents()
     window.canvas.zoomScale(50_000)
     qgis_app.processEvents()
-    assert window.scale_combo.scale() == pytest.approx(50_000, rel=1e-3)
+    assert window.scale_combo.scale() == pytest.approx(window.canvas.scale(), abs=1)
+    assert window.scale_combo.scale() == pytest.approx(50_000, rel=1e-2)
 
     window.scale_combo.setScale(25_000)
     qgis_app.processEvents()

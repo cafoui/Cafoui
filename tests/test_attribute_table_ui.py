@@ -56,7 +56,10 @@ def edit_cell(table, row: int, field_name: str, text: str) -> None:
     model = table.filter_model
     column = table.layer.fields().indexOf(field_name)
     index = model.index(row, column)
-    delegate = table.view.itemDelegate(index)
+    view = table.view
+    # Qt 6 : itemDelegateForIndex() ; Qt 5 : itemDelegate(index).
+    delegate = (view.itemDelegateForIndex(index) if hasattr(view, "itemDelegateForIndex")
+                else view.itemDelegate(index))
     editor = delegate.createEditor(table.view.viewport(), QStyleOptionViewItem(), index)
     delegate.setEditorData(editor, index)
     line_edit = editor if isinstance(editor, QLineEdit) else editor.findChild(QLineEdit)

@@ -68,7 +68,11 @@ def _init_editor_widgets() -> None:
 
 
 def create_application(argv=None) -> QgsApplication:
-    """Crée et initialise l'application QGIS autonome (une seule fois)."""
+    """Crée et initialise l'application QGIS autonome (une seule fois).
+
+    L'appelant doit garder la valeur renvoyée tant qu'il utilise QGIS : sinon
+    Python détruit l'application aussitôt (PyQt6 plante alors au premier usage).
+    """
     existing = QgsApplication.instance()
     if existing is not None:
         return existing

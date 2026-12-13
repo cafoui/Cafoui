@@ -13,7 +13,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SCRIPT = """
 import json, os, sys, time
+HEAVY = ("numpy", "osgeo.gdal", "anthropic", "processing", "scipy")
 start = time.perf_counter()
+# Ce que QGIS charge de lui-même (QGIS 3.40 importe numpy dans qgis.core) :
+# Cafoui n'y peut rien, on ne compte que ce qu'il ajoute.
+import qgis.core, qgis.gui
+by_qgis = {name for name in HEAVY if name in sys.modules}
 from cafoui.app import create_application
 app = create_application([])
 from qgis.core import QgsProject
@@ -21,8 +26,7 @@ from cafoui.ui.main_window import MainWindow
 window = MainWindow(QgsProject.instance())
 window.show()
 app.processEvents()
-heavy = [name for name in ("numpy", "osgeo.gdal", "anthropic", "processing", "scipy")
-         if name in sys.modules]
+heavy = [name for name in HEAVY if name in sys.modules and name not in by_qgis]
 print(json.dumps({"heavy": heavy, "seconds": time.perf_counter() - start}))
 sys.stdout.flush()
 os._exit(0)

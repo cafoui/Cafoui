@@ -11,6 +11,7 @@ Auteur : Noël Précieux C. AMOUSSOU (Cafoui), géomaticien. Licence : GPL v3.
 - QGIS 3.40 LTR ou plus récent, avec ses bibliothèques Python.
   - Windows : installateur **OSGeo4W** ou installateur autonome « QGIS 3.x » (qgis.org).
   - Linux (Debian/Ubuntu) : paquets `python3-qgis` et `qgis-providers`.
+- Versions vérifiées par la suite de tests : QGIS 3.34 et 3.40 (Qt 5), QGIS 4.4 (Qt 6).
 
 ## Lancer
 
@@ -70,7 +71,13 @@ Un texte non traduit reste en français : une traduction partielle est utilisabl
 
 ```bash
 QT_QPA_PLATFORM=offscreen pytest
+ruff check cafoui tests tools      # analyse statique (pip install ruff)
 ```
+
+Pour essayer une autre version de QGIS sans toucher à celle du système,
+un environnement conda-forge suffit, par exemple :
+`micromamba create -p ./qgis44 -c conda-forge qgis=4.4 pytest`, puis
+`micromamba run -p ./qgis44 python -m pytest`.
 
 ## Avancement
 
@@ -93,6 +100,10 @@ QT_QPA_PLATFORM=offscreen pytest
   - [x] 9a : démarrage plus léger (numpy et GDAL chargés à l'usage)
   - [x] 9b : une erreur imprévue ne ferme plus Cafoui (message, rapport, journal)
   - [x] 9c : onglet Aide (guide hors ligne F1, diagnostic, À propos)
+- [ ] Module 10 : compatibilité et contrôle qualité
+  - [x] 10a : analyse statique (ruff)
+  - [x] 10b : QGIS 3.40 LTR et QGIS 4 (Qt 6) vérifiés
+  - [ ] 10c : intégration continue (GitHub Actions)
 
 ### Risque d'inondation : méthode et limites
 

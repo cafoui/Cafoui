@@ -367,6 +367,7 @@ class _FakeClient:
 
 
 def test_transport_request_parameters():
+    pytest.importorskip("anthropic")  # facultatif sous QGIS : on saute le test s'il manque
     fake = _FakeClient(_Response(answer("question", "?")))
     reply = AnthropicTransport(client=fake).send("consignes", [{"role": "user", "content": "x"}])
     assert json.loads(reply.text)["kind"] == "question"
@@ -382,6 +383,7 @@ def test_transport_request_parameters():
 @pytest.mark.parametrize("stop_reason, expected", [("refusal", "ne peut pas traiter"),
                                                    ("max_tokens", "coupée")])
 def test_transport_stop_reasons(stop_reason, expected):
+    pytest.importorskip("anthropic")
     fake = _FakeClient(_Response("{}", stop_reason))
     with pytest.raises(AssistantError, match=expected):
         AnthropicTransport(client=fake).send("s", [])

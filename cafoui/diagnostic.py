@@ -246,7 +246,8 @@ def main() -> int:
     """Affiche le diagnostic ; code de sortie 1 en cas d'erreur."""
     from cafoui.app import create_application
 
-    create_application([sys.argv[0]])
+    app = create_application([sys.argv[0]])  # à garder : voir create_application
     checks = run_checks()
     print(report(checks))
+    del app
     return 1 if any(check.status == ERROR for check in checks) else 0

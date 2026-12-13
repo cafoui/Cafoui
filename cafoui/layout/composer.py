@@ -386,7 +386,10 @@ def _add_legend(layout, project, map_item, rect) -> QgsLayoutItemLegend:
     legend.setTitle(tr("Légende"))
     legend.setLinkedMap(map_item)
     # On choisit nous-mêmes les couches : visibles et sans fond de carte.
-    legend.setAutoUpdateModel(False)
+    if hasattr(legend, "setSyncMode"):  # QGIS 4.0+
+        legend.setSyncMode(Qgis.LegendSyncMode.Manual)
+    else:
+        legend.setAutoUpdateModel(False)
     root = legend.model().rootGroup()
     root.removeAllChildren()
     for layer in layers:

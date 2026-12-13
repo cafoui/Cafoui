@@ -1,5 +1,7 @@
 """Tests des fonds de carte XYZ et WMS (sans accès Internet)."""
 
+from urllib.parse import parse_qsl
+
 import pytest
 
 from cafoui.core.layers import LayerLoadError
@@ -107,6 +109,9 @@ def test_parse_invalid_capabilities():
 
 def test_wms_uri_and_crs_choice():
     uri = wms_uri("https://exemple.bj/wms", "communes", "EPSG:32631")
-    assert "layers=communes" in uri and "crs=EPSG:32631" in uri and "format=image/png" in uri
+    # QGIS 4 encode toutes les valeurs (%3A pour « : ») : on compare les valeurs décodées.
+    params = dict(parse_qsl(uri, keep_blank_values=True))
+    assert params["layers"] == "communes" and params["crs"] == "EPSG:32631"
+    assert params["format"] == "image/png" and params["url"] == "https://exemple.bj/wms"
     assert choose_wms_crs(["EPSG:4326", "EPSG:32631"], ["EPSG:32631"]) == "EPSG:32631"
     assert choose_wms_crs(["EPSG:3857"], ["EPSG:32631", "EPSG:4326"]) == "EPSG:3857"
