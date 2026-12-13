@@ -680,3 +680,42 @@ def test_quality_operations(project):
     again = execute_step(plan.steps[2], project, outputs)
     # Restent les chevauchements et le trou : la réparation ne touche pas la topologie.
     assert {row[0] for row in again.table[1]} == {"Chevauchement", "Trou entre polygones"}
+
+
+def test_raster_operations(project, tmp_path):
+    """Module 20 : statistiques zonales et découpe d'un raster par Kpanlingan."""
+    import numpy
+    from qgis.core import QgsRasterLayer
+
+    from tests.test_raster import SIZE, X0, Y0, square, write_tif
+
+    rows = numpy.repeat(numpy.arange(SIZE, dtype=float)[:, None], SIZE, axis=1)
+    dem = QgsRasterLayer(write_tif(tmp_path / "alti.tif", [rows]), "alti")
+    project.addMapLayer(dem)
+    zones = square(0, 0, 0, name="quartiers", features=[("A", X0, Y0, 50),
+                                                        ("B", X0 + 100, Y0 - 100, 50)])
+    zones.dataProvider().renameAttributes({0: "nom"})
+    project.addMapLayer(zones)
+    plan = plan_of(project, step("zonal_statistics", layer="quartiers", overlay="alti"),
+                   step("clip_raster", layer="alti", overlay="quartiers"),
+                   step("clip_raster", layer="alti", commune="cotonou"),
+                   step("zonal_statistics", layer="alti", overlay="quartiers"),
+                   step("clip_raster", layer="alti"),
+                   step("clip_raster", layer="quartiers", overlay="quartiers"))
+    errors = [s.error for s in plan.steps]
+    assert errors[:3] == ["", "", ""]
+    assert "polygones" in errors[3] and "commune" in errors[4] and "raster" in errors[5]
+    assert plan.steps[2].arguments["commune"] == "Cotonou"
+    assert describe_step(plan.steps[0]) == \
+        "Statistiques du raster « alti » dans chaque polygone de « quartiers »"
+    assert describe_step(plan.steps[2]) == "Découper le raster « alti » sur la commune de Cotonou"
+
+    outputs = {}
+    result = execute_step(plan.steps[0], project, outputs)
+    headers, rows_table = result.table
+    assert headers == ["nom", "Moyenne", "Minimum", "Maximum", "Nombre de cellules"]
+    assert rows_table == [["A", 2.0, 0.0, 4.0, 25], ["B", 12.0, 10.0, 14.0, 25]]
+    clipped = execute_step(plan.steps[1], project, outputs,
+                           lambda kind, name: str(tmp_path / f"{name}.{kind}"))
+    assert clipped.layer.name() == "alti (découpé)"
+    assert os.path.isfile(clipped.path) and clipped.path.endswith("alti_decoupe.tif")

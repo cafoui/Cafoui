@@ -988,6 +988,31 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Moyenne</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Minimum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Maximum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Nombre de cellules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » ajoutée. {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Aucun fichier de destination.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1173,6 +1198,16 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Indiquez overlay (polygones) ou commune pour la découpe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » n'est pas un raster.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Intervalle invalide : {0}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1354,6 +1389,21 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Réparer les géométries de {0} dans une copie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Statistiques du raster {0} dans chaque polygone de {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Découper le raster {0} sur la commune de {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Découper le raster {0} selon {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2415,22 +2465,7 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
-        <source>Moyenne</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Médiane</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/geoprocessing.py"/>
-        <source>Minimum</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/geoprocessing.py"/>
-        <source>Maximum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3116,11 +3151,6 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/raster.py"/>
         <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/raster.py"/>
-        <source>Nombre de cellules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

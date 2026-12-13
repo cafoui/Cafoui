@@ -291,6 +291,9 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
         return StepResult(tr("« {0} » ajoutée à la carte. {1}").format(
             result.name(), report.text()), layer=result)
 
+    if op in ("zonal_statistics", "clip_raster"):
+        return _raster_step(step, layer, project, outputs, ask_path)
+
     if op == "style":
         return _style(step, layer)
 
@@ -397,6 +400,55 @@ def _relief(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
     return StepResult(tr("« {0} » ajoutée à la carte ({1}).").format(
         layer.name(), layer.source().split("|")[0]), layer=layer,
         path=layer.source().split("|")[0])
+
+
+def _raster_step(step: Step, layer, project, outputs: dict, ask_path) -> StepResult:
+    """Module 20 : statistiques zonales et découpe d'un raster."""
+    from cafoui.core.layers import name_field
+    from cafoui.core.raster import (
+        RasterError,
+        clip_raster,
+        clip_raster_to_commune,
+        zonal_statistics,
+    )
+
+    a = step.arguments
+    overlay = resolve_layer(a["overlay"], project, outputs) if a.get("overlay") else None
+    only_selected = bool(a.get("only_selected"))
+    try:
+        if step.operation == "zonal_statistics":
+            stats = ("mean", "min", "max", "count")
+            result, report = zonal_statistics(layer, overlay, stats=stats,
+                                              only_selected=only_selected, project=project)
+            result.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+            add_layer(project, result)
+            outputs[step.number] = result
+            label = name_field(result) or ""
+            names = report.fields
+            headers = ([label] if label else []) + [tr("Moyenne"), tr("Minimum"), tr("Maximum"),
+                                                    tr("Nombre de cellules")]
+            rows = []
+            for feature in result.getFeatures():
+                row = [feature[label]] if label else []
+                for name, stat in zip(names, stats):
+                    value = feature[name]
+                    row.append(None if value is None else
+                               (value if stat == "count" else round(float(value), 2)))
+                rows.append(row)
+            return StepResult(tr("« {0} » ajoutée. {1}").format(result.name(), report.message()),
+                              layer=result, table=(headers, rows))
+        path = _ask(ask_path, "tif", f"{layer.name()}_decoupe")
+        if a.get("commune"):
+            result = clip_raster_to_commune(layer, a["commune"], path, project)
+        else:
+            result = clip_raster(layer, path, overlay, only_selected, project=project)
+    except RasterError as error:
+        raise StepError(str(error)) from None
+    add_layer(project, result)
+    outputs[step.number] = result
+    return StepResult(tr("« {0} » ajoutée à la carte ({1}).").format(
+        result.name(), result.source().split("|")[0]), layer=result,
+        path=result.source().split("|")[0], zoom_layer=result)
 
 
 def _ask(ask_path, kind: str, suggested: str) -> str:

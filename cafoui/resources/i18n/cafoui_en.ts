@@ -1020,6 +1020,31 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Moyenne</source>
+        <translation>Mean</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Maximum</source>
+        <translation>Maximum</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Nombre de cellules</source>
+        <translation>Number of cells</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » ajoutée. {1}</source>
+        <translation>“{0}” added. {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Aucun fichier de destination.</source>
         <translation>No destination file.</translation>
     </message>
@@ -1205,6 +1230,16 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Indiquez overlay (polygones) ou commune pour la découpe.</source>
+        <translation>Give overlay (polygons) or commune for the clipping.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » n'est pas un raster.</source>
+        <translation>“{0}” is not a raster.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Intervalle invalide : {0}.</source>
         <translation>Invalid interval: {0}.</translation>
     </message>
@@ -1387,6 +1422,21 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Réparer les géométries de {0} dans une copie</source>
         <translation>Repair the geometries of {0} in a copy</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Statistiques du raster {0} dans chaque polygone de {1}</source>
+        <translation>Statistics of the raster {0} in each polygon of {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Découper le raster {0} sur la commune de {1}</source>
+        <translation>Clip the raster {0} to the commune of {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Découper le raster {0} selon {1}</source>
+        <translation>Clip the raster {0} by {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -2449,23 +2499,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
-        <source>Moyenne</source>
-        <translation>Mean</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Médiane</source>
         <translation>Median</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/geoprocessing.py"/>
-        <source>Minimum</source>
-        <translation>Minimum</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/geoprocessing.py"/>
-        <source>Maximum</source>
-        <translation>Maximum</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
@@ -3151,11 +3186,6 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/raster.py"/>
         <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
         <translation>The file “{0}” could not be opened.</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/raster.py"/>
-        <source>Nombre de cellules</source>
-        <translation>Number of cells</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/raster.py"/>

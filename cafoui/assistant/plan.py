@@ -69,6 +69,10 @@ OPERATIONS = {
         Operation("overlaps", ("layer",), ("layer",)),
         Operation("check_layer", ("layer",), ("layer",)),
         Operation("repair", ("layer",), ("layer",), produces_layer=True),
+        Operation("zonal_statistics", ("layer", "overlay", "only_selected"), ("layer", "overlay"),
+                  produces_layer=True, accepts_raster=True),
+        Operation("clip_raster", ("layer", "overlay", "commune", "only_selected"), ("layer",),
+                  produces_layer=True, accepts_raster=True),
         Operation("flood_zones", ("layer", "overlay"), ("layer", "overlay"),
                   produces_layer=True, accepts_raster=True),
         Operation("exposure", ("layer", "overlay"), ("layer", "overlay"),
@@ -319,6 +323,8 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
         _validate_location(step)
     if operation in ("contours", "slope", "hillshade"):
         _validate_relief(step, layer)
+    if operation in ("zonal_statistics", "clip_raster"):
+        _validate_raster(plan, step, layer, project)
     if operation == "exposure":
         if layer is not None and layer.type() != QgsMapLayer.LayerType.VectorLayer:
             raise ValueError(tr("« {0} » n'est pas une couche vecteur.").format(layer.name()))
@@ -465,6 +471,31 @@ def _validate_location(step: Step) -> None:
         args["distance"] = distance
 
 
+def _validate_raster(plan: Plan, step: Step, layer, project) -> None:
+    """Statistiques zonales (zones + raster) et découpe d'un raster (raster + polygones
+    ou commune)."""
+    args = step.arguments
+    zones, source = (layer, None) if step.operation == "zonal_statistics" else (None, layer)
+    overlay = _check_reference(plan, step, args["overlay"], project) if "overlay" in args \
+        else None
+    if step.operation == "zonal_statistics":
+        source = overlay
+    else:
+        zones = overlay
+        if "overlay" not in args and "commune" not in args:
+            raise ValueError(tr("Indiquez overlay (polygones) ou commune pour la découpe."))
+        if "commune" in args:
+            try:
+                args["commune"] = resolve_commune(args["commune"]).name
+            except BoundariesError as error:
+                raise ValueError(str(error)) from None
+    if zones is not None and (zones.type() != QgsMapLayer.LayerType.VectorLayer
+                              or zones.geometryType() != Qgis.GeometryType.Polygon):
+        raise ValueError(tr("« {0} » ne contient pas de polygones.").format(zones.name()))
+    if source is not None and source.type() != QgsMapLayer.LayerType.RasterLayer:
+        raise ValueError(tr("« {0} » n'est pas un raster.").format(source.name()))
+
+
 def _validate_relief(step: Step, layer) -> None:
     """Courbes, pentes, ombrage : un MNT, un intervalle positif, une unité connue."""
     from cafoui.core.relief import SLOPE_UNITS, is_dem_candidate
@@ -581,6 +612,13 @@ def describe_step(step: Step) -> str:
                   "trous)").format(layer)
     elif op == "repair":
         text = tr("Réparer les géométries de {0} dans une copie").format(layer)
+    elif op == "zonal_statistics":
+        text = tr("Statistiques du raster {0} dans chaque polygone de {1}").format(overlay, layer)
+    elif op == "clip_raster":
+        if a.get("commune"):
+            text = tr("Découper le raster {0} sur la commune de {1}").format(layer, a["commune"])
+        else:
+            text = tr("Découper le raster {0} selon {1}").format(layer, overlay)
     elif op == "style":
         mode = a.get("style_mode")
         if mode == "categories":

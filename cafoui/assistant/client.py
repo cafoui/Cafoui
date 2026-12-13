@@ -72,6 +72,11 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   ajoute une couche des anomalies et un tableau.
 - repair : copie de layer aux géométries réparées, sans géométries vides ni
   doublons (la couche d'origine n'est pas modifiée).
+- zonal_statistics : moyenne, minimum, maximum et nombre de cellules d'un raster
+  (overlay, ex. un MNT ou un NDVI) dans chaque polygone de layer (ex. altitude
+  moyenne par commune). Produit une copie de layer avec ces champs et un tableau.
+- clip_raster : découper le raster layer selon les polygones overlay, ou selon
+  une commune du Bénin (commune). CGIS demandera où enregistrer le GeoTIFF.
 - flood_zones : zones inondables indicatives ; layer = modèle numérique de
   terrain (raster), overlay = cours d'eau (lignes) ou plans d'eau (polygones).
   CGIS demandera où enregistrer le résultat (GeoTIFF).

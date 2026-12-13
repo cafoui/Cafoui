@@ -201,6 +201,7 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 20a : statistiques zonales (moyenne, min, max, somme, écart-type, cellules, majorité)
   - [x] 20b : calculatrice raster, NDVI (Sentinel-2, Landsat), reclassification
   - [x] 20c : découpe d'un raster par polygones ou par commune du Bénin
+  - [x] 20d : Kpanlingan (zonal_statistics, clip_raster)
 - [x] Tâche A : nom CGIS, logo et écran de démarrage
 - [x] Tâche B : Kpanlingan à la voix, hors ligne (F2, Vosk / faster-whisper, Piper / pyttsx3)
 - [x] Tâche C : accueil selon l'heure, prénom, Préférences de la voix
