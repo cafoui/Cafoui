@@ -2034,6 +2034,11 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
+        <source>Méthode inconnue : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/flood.py"/>
         <source>Les seuils doivent être croissants et positifs (ex. 1 m, 3 m, 5 m).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2105,6 +2110,11 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Aucun cours d'eau ni plan d'eau ne recouvre le MNT : vérifiez que les deux couches se superposent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/flood.py"/>
+        <source>Le MNT est trop grand pour la méthode « écoulement » ({0} cellules, maximum {1}) : découpez-le ou choisissez la méthode « eau la plus proche ».</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2511,6 +2521,151 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>(vide)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Le MNT ne contient aucune altitude valide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Le seuil des cours d'eau doit être positif.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>{0} tronçons de cours d'eau ({1} km, ordre de Strahler jusqu'à {2}).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>{0} bassin(s) versant(s).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>{0} : {1} km²</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Le dossier « {0} » n'existe pas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>« {0} » est trop grand pour l'hydrologie ({1} cellules, maximum {2}) : découpez-le sur votre zone (onglet Imagerie, Découper un raster).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Choisissez une couche de points (les exutoires).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Bassin {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Aucun point n'est sélectionné dans « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>« {0} » ne contient aucun point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Calcul hydrologique inconnu : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>La distance d'accrochage ne peut pas être négative.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Le MNT est trop grand ({0} cellules) : découpez-le sur la zone d'étude.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Cellules non carrées : la taille moyenne est utilisée.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Aucun cours d'eau : aucune cellule ne draine {0} km². Baissez le seuil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Aucun cours d'eau : baissez le seuil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>{0} exutoire(s) hors du MNT ignoré(s).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Aucun exutoire ne tombe sur le MNT : vérifiez que les points et le MNT se superposent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>{0} exutoire(s) accroché(s) à la même cellule qu'un autre : rapprochez-les du cours d'eau ou réduisez l'accrochage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Aucun bassin ne draine {0} km² : baissez le seuil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Aucun bassin n'a pu être délimité.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Surface drainée (km²)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Sens de l'écoulement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Cours d'eau calculés</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Bassins versants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Ordre {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/hydrology.py"/>
+        <source>Sortie du MNT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3140,17 +3295,7 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/core/raster.py"/>
-        <source>Le dossier « {0} » n'existe pas.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/raster.py"/>
         <source>GDAL ne peut pas lire « {0} ».</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/raster.py"/>
-        <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3421,6 +3566,56 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/relief.py"/>
         <source>Ombrage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Nord</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Nord-est</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Est</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Sud-est</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Sud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Sud-ouest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Ouest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Nord-ouest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>GDAL n'a pas pu calculer l'exposition.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Exposition des versants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

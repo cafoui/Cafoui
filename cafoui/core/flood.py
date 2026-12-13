@@ -10,6 +10,12 @@ HAND des hydrologues, sans modéliser l'écoulement) :
 3. hauteur = altitude du terrain − altitude de l'eau voisine ;
 4. classes : très élevé (≤ 1 m), élevé (≤ 3 m), modéré (≤ 5 m), faible (au-delà).
 
+Variante « écoulement » (``FloodSettings.method = "flow"``, module hydrologie) :
+l'eau de chaque cellule suit la plus forte pente (sens D8, cuvettes comblées)
+jusqu'à un cours d'eau ; la hauteur est mesurée au-dessus de *ce* cours d'eau,
+et la distance maximale est comptée le long du chemin de l'eau. C'est la
+méthode HAND proprement dite : plus juste quand deux vallées sont proches.
+
 Le calcul se fait en trois temps, pour ne pas figer l'interface :
 ``prepare`` (fil principal : lit les couches QGIS), ``compute`` (GDAL et numpy
 seulement, peut tourner en arrière-plan), ``load_result`` (fil principal).
@@ -61,6 +67,7 @@ MAX_CELLS = 40_000_000       # au-delà, trop lourd pour un PC modeste
 WATER = 9                    # valeur des cellules d'eau dans le résultat
 NODATA = 0
 FLOOD_PROPERTY = "cafoui/flood_zones"
+METHODS = ("distance", "flow")
 WARNING_TEXT = tr_noop("Carte indicative calculée par CGIS (hauteur au-dessus de l'eau la "
                        "plus proche) : elle ne remplace ni un plan de prévention des risques, "
                        "ni une étude hydraulique.")
@@ -87,8 +94,13 @@ class FloodError(Exception):
 class FloodSettings:
     thresholds: tuple = DEFAULT_THRESHOLDS   # m : très élevé, élevé, modéré
     max_distance: float = DEFAULT_MAX_DISTANCE  # m depuis l'eau
+    # « distance » : eau la plus proche à vol d'oiseau (méthode d'origine) ;
+    # « flow » : eau où arrive réellement l'écoulement (sens D8, module hydrologie).
+    method: str = "distance"
 
     def check(self) -> None:
+        if self.method not in METHODS:
+            raise FloodError(tr("Méthode inconnue : {0}").format(self.method))
         low, mid, high = self.thresholds
         if not 0 < low < mid < high:
             raise FloodError(tr("Les seuils doivent être croissants et positifs "
@@ -213,7 +225,6 @@ def compute(inp: FloodInput, progress=None) -> FloodResult:
     """Calcule et écrit le raster des classes de risque (GeoTIFF)."""
     # Chargés ici seulement : numpy et GDAL ralentiraient le démarrage de Cafoui.
     import numpy
-    from osgeo import gdal
 
     def step(value):
         if progress is not None:
@@ -242,6 +253,42 @@ def compute(inp: FloodInput, progress=None) -> FloodResult:
                             "les deux couches se superposent."))
     step(30)
 
+    if inp.settings.method == "flow":
+        height, reached = _flow_height(dem, valid, water, cell, inp.settings, step)
+    else:
+        height, reached = _distance_height(dataset, dem, water, geo, cell, inp.settings)
+    step(75)
+    return _finish(inp, dataset, geo, valid, water, height, reached, notes, cell, step)
+
+
+def _flow_height(dem, valid, water, cell, settings, step):
+    """Hauteur au-dessus de l'eau où arrive l'écoulement (méthode HAND, sens D8)."""
+    import numpy
+
+    from cafoui.core.hydrology import MAX_CELLS as FLOW_MAX_CELLS
+    from cafoui.core.hydrology import HydrologyError, flow_grid, height_above_drainage
+
+    if dem.size > FLOW_MAX_CELLS:
+        raise FloodError(tr("Le MNT est trop grand pour la méthode « écoulement » ({0} "
+                            "cellules, maximum {1}) : découpez-le ou choisissez la méthode "
+                            "« eau la plus proche ».").format(format_number(dem.size),
+                                                              format_number(FLOW_MAX_CELLS)))
+    try:
+        grid = flow_grid(dem, valid, cell, lambda share: step(30 + share * 40))
+    except HydrologyError as error:
+        raise FloodError(str(error)) from None
+    height, distance = height_above_drainage(grid, dem, water)
+    with numpy.errstate(invalid="ignore"):
+        reached = numpy.isfinite(height) & (distance <= settings.max_distance)
+    return numpy.where(reached, height, 0.0).astype(numpy.float32), reached
+
+
+def _distance_height(dataset, dem, water, geo, cell, settings):
+    """Hauteur au-dessus de l'eau la plus proche (méthode d'origine)."""
+    import numpy
+    from osgeo import gdal
+
+    columns, rows = dataset.RasterXSize, dataset.RasterYSize
     # Surface de l'eau : altitude du terrain sous l'eau, prolongée vers les terres.
     fill_nodata = numpy.float32(-99999)
     surface = numpy.where(water, dem, fill_nodata).astype(numpy.float32)
@@ -251,14 +298,19 @@ def compute(inp: FloodInput, progress=None) -> FloodResult:
     work_band = work.GetRasterBand(1)
     work_band.SetNoDataValue(float(fill_nodata))
     work_band.WriteArray(surface)
-    max_cells = max(1, int(math.ceil(inp.settings.max_distance / cell)))
+    max_cells = max(1, int(math.ceil(settings.max_distance / cell)))
     gdal.FillNodata(work_band, None, max_cells, 0)
     surface = work_band.ReadAsArray()
     reached = surface != fill_nodata
-    step(75)
+    return dem - surface, reached
 
-    # Hauteur au-dessus de l'eau voisine, puis classes.
-    height = dem - surface
+
+def _finish(inp, dataset, geo, valid, water, height, reached, notes, cell, step):
+    """Classes de risque, écriture du GeoTIFF et surfaces."""
+    import numpy
+    from osgeo import gdal
+
+    columns, rows = dataset.RasterXSize, dataset.RasterYSize
     low, mid, high = inp.settings.thresholds
     classes = numpy.full((rows, columns), NODATA, dtype=numpy.uint8)
     study = valid & reached

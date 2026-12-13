@@ -8,6 +8,7 @@ chargé seulement à l'usage pour garder un démarrage rapide.
 - **Pentes** : en pourcentage ou en degrés.
 - **Ombrage** : relief éclairé (soleil au nord-ouest par défaut), à poser
   sous les autres couches ou en transparence sur le MNT.
+- **Exposition** : direction vers laquelle regarde chaque versant (8 directions).
 - **Profil en long** : altitudes lues le long d'une ligne, distances au sol.
 
 Un MNT en degrés (EPSG:4326) est accepté : GDAL reçoit alors l'échelle
@@ -34,10 +35,10 @@ from qgis.core import (
 from qgis.PyQt.QtGui import QColor
 
 from cafoui.core.formatting import format_number
-from cafoui.core.i18n import tr
+from cafoui.core.i18n import tr, tr_noop
 
 CONTOURS_PROPERTY = "cafoui/contours"
-# Rasters calculés ici (« slope », « hillshade ») : ce ne sont pas des MNT.
+# Rasters calculés ici (« slope », « hillshade », « aspect ») : ce ne sont pas des MNT.
 RELIEF_PROPERTY = "cafoui/relief"
 MASTER_EVERY = 5               # une courbe maîtresse toutes les 5 courbes
 MAX_LEVELS = 2000              # au-delà, l'intervalle est trop petit pour le MNT
@@ -262,15 +263,73 @@ def hillshade(dem: QgsRasterLayer, output_path: str, azimuth: float = 315.0,
     return layer
 
 
+# Exposition : (borne haute en degrés, libellé, couleur) ; 0° = nord, sens horaire.
+ASPECT_CLASSES = (
+    (22.5, tr_noop("Nord"), "#3b6fb6"),
+    (67.5, tr_noop("Nord-est"), "#4fb3bf"),
+    (112.5, tr_noop("Est"), "#8cc152"),
+    (157.5, tr_noop("Sud-est"), "#f6d55c"),
+    (202.5, tr_noop("Sud"), "#ed8a3f"),
+    (247.5, tr_noop("Sud-ouest"), "#d9534f"),
+    (292.5, tr_noop("Ouest"), "#b05aa8"),
+    (337.5, tr_noop("Nord-ouest"), "#6a5acd"),
+    (360.0, tr_noop("Nord"), "#3b6fb6"),
+)
+
+
+def aspect(dem: QgsRasterLayer, output_path: str) -> QgsRasterLayer:
+    """Exposition des versants, en degrés (0 = nord, 90 = est…), en 8 directions
+    colorées ; les zones plates restent sans valeur."""
+    from osgeo import gdal
+    from qgis.core import QgsColorRampShader, QgsRasterShader, QgsSingleBandPseudoColorRenderer
+
+    source = dem_path(dem)
+    output_path = _output(output_path, ".tif")
+    try:
+        result = gdal.DEMProcessing(output_path, source, "aspect", computeEdges=True,
+                                    scale=_scale(dem))
+    except RuntimeError:
+        result = None
+    if result is None:
+        raise ReliefError(tr("GDAL n'a pas pu calculer l'exposition."))
+    result = None
+    layer = _raster(output_path, tr("Exposition des versants"))
+    items = [QgsColorRampShader.ColorRampItem(bound, QColor(color), tr(label))
+             for bound, label, color in ASPECT_CLASSES]
+    ramp = QgsColorRampShader(0.0, 360.0)
+    ramp.setColorRampType(QgsColorRampShader.Type.Discrete)
+    ramp.setColorRampItemList(items)
+    shader = QgsRasterShader()
+    shader.setRasterShaderFunction(ramp)
+    renderer = QgsSingleBandPseudoColorRenderer(layer.dataProvider(), 1, shader)
+    renderer.setClassificationMin(0.0)
+    renderer.setClassificationMax(360.0)
+    layer.setRenderer(renderer)
+    layer.setCustomProperty(RELIEF_PROPERTY, "aspect")
+    layer.triggerRepaint()
+    return layer
+
+
+def aspect_label(degrees: float) -> str:
+    """Direction (« Nord », « Sud-est »…) d'une exposition en degrés."""
+    degrees = degrees % 360.0
+    for bound, label, _color in ASPECT_CLASSES:
+        if degrees < bound:
+            return tr(label)
+    return tr(ASPECT_CLASSES[0][1])  # pragma: no cover
+
+
 def is_dem_candidate(layer) -> bool:
     """Raster à une bande lisible par GDAL, qui n'est ni un fond de carte ni un
     résultat (pentes, ombrage, zones inondables)."""
     from cafoui.core.flood import is_flood_layer
+    from cafoui.core.hydrology import is_hydrology_layer
     from cafoui.core.layers import is_basemap
 
     return (isinstance(layer, QgsRasterLayer) and layer.isValid()
             and layer.providerType() == "gdal" and layer.bandCount() == 1
             and not is_basemap(layer) and not is_flood_layer(layer)
+            and not is_hydrology_layer(layer)
             and not layer.customProperty(RELIEF_PROPERTY, ""))
 
 
