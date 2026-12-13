@@ -243,48 +243,48 @@ class MainWindow(QMainWindow):
     def _create_actions(self) -> None:
         # Projet
         self.action_new_project = self._make_action(
-            self.tr("Nouveau"), "mActionFileNew.svg",
+            self.tr("Nouveau"), "file_new",
             self.tr("Nouveau projet (vide la carte)"), self.new_project, shortcut="Ctrl+N",
         )
         self.action_open_project = self._make_action(
-            self.tr("Ouvrir"), "mActionFileOpen.svg",
+            self.tr("Ouvrir"), "file_open",
             self.tr("Ouvrir un projet (.qgz ou .qgs)"),
             lambda: self.open_project(), shortcut="Ctrl+O",
         )
         self.action_save_project = self._make_action(
-            self.tr("Enregistrer"), "mActionFileSave.svg",
+            self.tr("Enregistrer"), "file_save",
             self.tr("Enregistrer le projet (couches, styles, vue, mises en page)"),
             self.save_project, shortcut="Ctrl+S",
         )
         self.action_save_project_as = self._make_action(
-            self.tr("Enregistrer sous"), "mActionFileSaveAs.svg",
+            self.tr("Enregistrer sous"), "file_save_as",
             self.tr("Enregistrer le projet sous un autre nom"),
             self.save_project_as, shortcut="Ctrl+Shift+S",
         )
 
         # Outils de carte : un seul peut être actif à la fois.
         self.action_pan = self._make_action(
-            self.tr("Déplacer"), "mActionPan.svg",
+            self.tr("Déplacer"), "pan",
             self.tr("Déplacer la carte (cliquer-glisser)"),
             lambda: self.canvas.setMapTool(self.tool_pan), checkable=True,
         )
         self.action_zoom_in = self._make_action(
-            self.tr("Zoom avant"), "mActionZoomIn.svg",
+            self.tr("Zoom avant"), "zoom_in",
             self.tr("Zoom avant (cliquer ou tracer un rectangle)"),
             lambda: self.canvas.setMapTool(self.tool_zoom_in), checkable=True,
         )
         self.action_zoom_out = self._make_action(
-            self.tr("Zoom arrière"), "mActionZoomOut.svg",
+            self.tr("Zoom arrière"), "zoom_out",
             self.tr("Zoom arrière (cliquer ou tracer un rectangle)"),
             lambda: self.canvas.setMapTool(self.tool_zoom_out), checkable=True,
         )
         self.action_identify = self._make_action(
-            self.tr("Identifier"), "mActionIdentify.svg",
+            self.tr("Identifier"), "identify",
             self.tr("Cliquer sur la carte pour afficher les attributs d'une entité"),
             self.activate_identify, checkable=True, shortcut="Ctrl+Shift+I",
         )
         self.action_select = self._make_action(
-            self.tr("Sélectionner"), "mActionSelectRectangle.svg",
+            self.tr("Sélectionner"), "select_rectangle",
             self.tr("Sélectionner des entités de la couche courante : clic ou rectangle "
                     "(Maj : ajouter, Ctrl : retirer)"),
             lambda: self.canvas.setMapTool(self.tool_select), checkable=True,
@@ -299,16 +299,16 @@ class MainWindow(QMainWindow):
             tool.setAction(action)
 
         self.action_full_extent = self._make_action(
-            self.tr("Étendue totale"), "mActionZoomFullExtent.svg",
+            self.tr("Étendue totale"), "zoom_full",
             self.tr("Afficher toutes les couches (ou le Bénin si la carte est vide)"),
             self.zoom_full,
         )
         self.action_zoom_previous = self._make_action(
-            self.tr("Précédente"), "mActionZoomLast.svg",
+            self.tr("Précédente"), "zoom_previous",
             self.tr("Revenir à l'étendue précédente"), self.canvas.zoomToPreviousExtent,
         )
         self.action_zoom_next = self._make_action(
-            self.tr("Suivante"), "mActionZoomNext.svg",
+            self.tr("Suivante"), "zoom_next",
             self.tr("Aller à l'étendue suivante"), self.canvas.zoomToNextExtent,
         )
         self.action_zoom_previous.setEnabled(False)
@@ -316,7 +316,7 @@ class MainWindow(QMainWindow):
 
         # Affichage : afficher ou masquer le panneau Contenu.
         self.action_show_contents = self.layers_panel.toggleViewAction()
-        self.action_show_contents.setIcon(icon("mIconLayerTree.svg"))
+        self.action_show_contents.setIcon(icon("contents"))
         self.action_show_contents.setText(self.tr("Contenu"))
         self.action_show_contents.setToolTip(self.tr("Afficher ou masquer le panneau Contenu"))
 
@@ -324,50 +324,50 @@ class MainWindow(QMainWindow):
         on_layer = self._on_current_layer
         ctrl = self.controller
         self.action_select_expression = self._make_action(
-            self.tr("Par expression"), "mIconExpressionSelect.svg",
+            self.tr("Par expression"), "select_expression",
             self.tr("Sélectionner les entités qui vérifient une expression"),
             on_layer(ctrl.select_by_expression),
         )
         self.action_clear_selection = self._make_action(
-            self.tr("Effacer"), "mActionDeselectAll.svg",
+            self.tr("Effacer"), "select_clear",
             self.tr("Effacer la sélection de la couche courante"),
             on_layer(ctrl.clear_selection),
         )
         self.action_zoom_selection = self._make_action(
-            self.tr("Zoomer"), "mActionZoomToSelected.svg",
+            self.tr("Zoomer"), "zoom_selection",
             self.tr("Zoomer sur les entités sélectionnées"),
             on_layer(ctrl.zoom_to_selection),
         )
         self.action_open_table = self._make_action(
-            self.tr("Table attributaire"), "mActionOpenTable.svg",
+            self.tr("Table attributaire"), "table",
             self.tr("Ouvrir la table attributaire de la couche courante (F6)"),
             on_layer(self.open_attribute_table), shortcut="F6",
         )
         self.action_calculator = self._make_action(
-            self.tr("Calculatrice de champs"), "mActionCalculateField.svg",
+            self.tr("Calculatrice de champs"), "field_calculator",
             self.tr("Calculer les valeurs d'un champ à partir d'une expression"),
             on_layer(ctrl.calculate),
         )
         self.action_add_field = self._make_action(
-            self.tr("Ajouter un champ"), "mActionNewAttribute.svg", None,
+            self.tr("Ajouter un champ"), "field_add", None,
             on_layer(ctrl.add_field),
         )
         self.action_delete_fields = self._make_action(
-            self.tr("Supprimer des champs"), "mActionDeleteAttribute.svg", None,
+            self.tr("Supprimer des champs"), "field_delete", None,
             on_layer(ctrl.delete_fields),
         )
         self.action_toggle_editing = self._make_action(
-            self.tr("Modifier"), "mActionToggleEditing.svg",
+            self.tr("Modifier"), "edit_toggle",
             self.tr("Ouvrir ou fermer la session de modification de la couche courante"),
             on_layer(ctrl.toggle_editing), checkable=True,
         )
         self.action_save_edits = self._make_action(
-            self.tr("Enregistrer"), "mActionSaveEdits.svg",
+            self.tr("Enregistrer"), "edit_save",
             self.tr("Écrire les modifications dans le fichier (Ctrl+S)"),
             on_layer(ctrl.save), shortcut="Ctrl+S",
         )
         self.action_discard_edits = self._make_action(
-            self.tr("Abandonner"), "mActionCancelEdits.svg",
+            self.tr("Abandonner"), "edit_cancel",
             self.tr("Abandonner les modifications non enregistrées"),
             on_layer(ctrl.discard),
         )
@@ -385,84 +385,84 @@ class MainWindow(QMainWindow):
                                        lambda _checked=False, k=key: self.open_tool(k))
             self.tool_actions[key] = action
         self.action_toolbox = self._make_action(
-            self.tr("Boîte à outils"), "processingAlgorithm.svg",
+            self.tr("Boîte à outils"), "toolbox",
             self.tr("Afficher la liste des outils de géotraitement"), self.show_toolbox,
         )
 
         # Mise en page
         self.action_new_layout = self._make_action(
-            self.tr("Nouvelle mise en page"), "mActionNewLayout.svg",
+            self.tr("Nouvelle mise en page"), "layout_new",
             self.tr("Préparer une carte à imprimer : titre, légende, échelle, flèche du nord"),
             self.new_layout,
         )
         self.action_open_layout = self._make_action(
-            self.tr("Mises en page du projet"), "mActionLayoutManager.svg",
+            self.tr("Mises en page du projet"), "layout_manager",
             self.tr("Rouvrir une mise en page enregistrée dans le projet"), self.open_layout,
         )
         self.action_export_pdf = self._make_action(
-            self.tr("PDF"), "mActionSaveAsPDF.svg",
+            self.tr("PDF"), "export_pdf",
             self.tr("Exporter la mise en page en PDF"),
             lambda: self.export_layout("pdf"),
         )
         self.action_export_png = self._make_action(
-            self.tr("PNG"), "mActionSaveMapAsImage.svg",
+            self.tr("PNG"), "export_png",
             self.tr("Exporter la mise en page en image PNG"),
             lambda: self.export_layout("png"),
         )
 
         # Insérer
         self.action_add_data = self._make_action(
-            self.tr("Ajouter des données"), "mActionAddLayer.svg",
+            self.tr("Ajouter des données"), "data_add",
             self.tr("Ajouter un shapefile, GeoPackage, GeoJSON, GeoTIFF ou CSV "
                     "(on peut aussi glisser-déposer les fichiers sur la carte)"),
             self.choose_data_files, shortcut="Ctrl+Shift+A",
         )
         self.action_add_csv = self._make_action(
-            self.tr("Points XY (CSV)"), "mActionAddDelimitedTextLayer.svg",
+            self.tr("Points XY (CSV)"), "csv_xy",
             self.tr("Créer une couche de points à partir d'un fichier CSV"),
             self.choose_csv_file,
         )
         self.action_add_basemap = self._make_action(
-            self.tr("Fond de carte"), "mActionAddXyzLayer.svg",
+            self.tr("Fond de carte"), "basemap",
             self.tr("Ajouter OpenStreetMap, un service de tuiles XYZ ou un service WMS "
                     "(connexion Internet nécessaire)"),
             self.add_basemap,
         )
         self.action_add_communes = self._make_action(
-            self.tr("Communes"), "mActionAddOgrLayer.svg",
+            self.tr("Communes"), "boundaries",
             self.tr("Ajouter les 77 communes du Bénin (données intégrées, sans Internet)"),
             lambda: self.add_benin_boundaries(COMMUNES_LAYER),
         )
         self.action_add_departments = self._make_action(
-            self.tr("Départements"), "mActionAddOgrLayer.svg",
+            self.tr("Départements"), "boundaries",
             self.tr("Ajouter les 12 départements du Bénin (données intégrées, sans Internet)"),
             lambda: self.add_benin_boundaries(DEPARTMENTS_LAYER),
         )
         # Inondation
         self.action_flood = self._make_action(
-            self.tr("Zones inondables"), "mIconRaster.svg",
+            self.tr("Zones inondables"), "flood",
             self.tr("Zones inondables indicatives à partir d'un MNT et des cours d'eau ; "
                     "éléments exposés"),
             lambda: self.open_flood_dialog(),
         )
         # Foncier
         self.action_new_parcel = self._make_action(
-            self.tr("Nouvelle parcelle"), "mActionAddPolygon.svg",
+            self.tr("Nouvelle parcelle"), "parcel_new",
             self.tr("Créer une parcelle à partir des coordonnées de ses bornes"),
             lambda: self.new_parcel(),
         )
         self.action_parcel_sheet = self._make_action(
-            self.tr("Fiche parcellaire"), "mActionSaveAsPDF.svg",
+            self.tr("Fiche parcellaire"), "parcel_sheet",
             self.tr("Plan de la parcelle, tableau des bornes et des côtés, en PDF"),
             lambda: self.export_parcel_sheet(),
         )
         self.action_check_overlaps = self._make_action(
-            self.tr("Chevauchements"), "algorithms/mAlgorithmIntersect.svg",
+            self.tr("Chevauchements"), "overlaps",
             self.tr("Trouver les parcelles qui se superposent dans la couche choisie"),
             lambda: self.check_overlaps(),
         )
         self.action_go_to_commune = self._make_action(
-            self.tr("Aller à une commune"), "mActionZoomToArea.svg",
+            self.tr("Aller à une commune"), "go_to_commune",
             self.tr("Chercher une commune du Bénin et centrer la carte sur elle"),
             lambda: self.go_to_commune(), shortcut="Ctrl+G",
         )
@@ -548,11 +548,11 @@ class MainWindow(QMainWindow):
         tab = self.ribbon.add_tab("assistant", self.tr("Kpanlingan"))
         group = tab.add_group(self.tr("Assistant"))
         group.add_action(self._make_action(
-            self.tr("Demander à Kpanlingan"), "mActionHelpContents.svg",
+            self.tr("Demander à Kpanlingan"), "assistant",
             self.tr("Décrire une analyse en français : Kpanlingan propose un plan à valider"),
             self.show_assistant, shortcut="Ctrl+K"))
         group.add_action(self._make_action(
-            self.tr("Réglages"), "mActionOptions.svg",
+            self.tr("Réglages"), "settings",
             self.tr("Clé API de Kpanlingan (enregistrée chiffrée)"),
             self.assistant_panel.open_settings))
 

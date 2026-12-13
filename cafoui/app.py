@@ -70,6 +70,8 @@ def create_application(argv=None) -> QgsApplication:
     app.setApplicationVersion(__version__)
     app.setOrganizationName(APP_NAME)
     app.initQgis()
+    from cafoui.ui.icons import app_icon  # après QgsApplication : QIcon a besoin de Qt
+    app.setWindowIcon(app_icon())
     _install_translations(app)
     _init_editor_widgets()
     return app

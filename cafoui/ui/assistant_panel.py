@@ -120,7 +120,7 @@ class StepWidget(QFrame):
         self.buttons_row = QWidget(self)
         buttons = QHBoxLayout(self.buttons_row)
         buttons.setContentsMargins(0, 0, 0, 0)
-        self.run_button = QPushButton(icon("mActionStart.svg"), self.tr("Exécuter"), self)
+        self.run_button = QPushButton(icon("run"), self.tr("Exécuter"), self)
         self.edit_button = QPushButton(self.tr("Modifier"), self)
         self.edit_button.setToolTip(self.tr("Ouvrir l'outil, déjà rempli, pour ajuster "
                                             "les paramètres avant d'exécuter"))
@@ -247,7 +247,7 @@ class AssistantPanel(QDockWidget):
         self.steps_layout.addStretch(1)
         layout.addWidget(self.steps_container)
 
-        self.run_all_button = QPushButton(icon("mActionStart.svg"), self.tr("Tout exécuter"),
+        self.run_all_button = QPushButton(icon("run"), self.tr("Tout exécuter"),
                                           content)
         self.run_all_button.setToolTip(self.tr(
             "Exécuter les étapes restantes dans l'ordre ; arrêt à la première erreur"))
@@ -262,7 +262,7 @@ class AssistantPanel(QDockWidget):
         self.result_table.setMaximumHeight(200)
         self.result_table.hide()
         layout.addWidget(self.result_table)
-        self.copy_button = QPushButton(icon("mActionEditCopy.svg"), self.tr("Copier le tableau"),
+        self.copy_button = QPushButton(icon("copy"), self.tr("Copier le tableau"),
                                        content)
         self.copy_button.clicked.connect(self.copy_table)
         self.copy_button.hide()

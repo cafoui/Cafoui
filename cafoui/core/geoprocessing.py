@@ -115,7 +115,7 @@ class Tool:
     label: str
     description: str
     parameters: list
-    icon: str = "processingAlgorithm.svg"
+    icon: str = "toolbox"
     # Faux pour les statistiques : le résultat est un tableau, pas une couche.
     produces_layer: bool = True
 
@@ -133,7 +133,7 @@ def _tools() -> dict:
                 ToolParameter("segments", "integer", tr("Segments par quart de cercle"), 8),
                 ToolParameter("dissolve", "bool", tr("Fusionner les tampons qui se touchent"), False),
             ],
-            icon="mAlgorithmBuffer.svg",
+            icon="buffer",
         ),
         "intersection": Tool(
             "intersection", tr("Intersection"),
@@ -142,7 +142,7 @@ def _tools() -> dict:
                 ToolParameter("input", "vector", tr("Couche")),
                 ToolParameter("overlay", "vector", tr("Couche de superposition")),
             ],
-            icon="mAlgorithmIntersect.svg",
+            icon="intersection",
         ),
         "clip": Tool(
             "clip", tr("Découpe"),
@@ -152,7 +152,7 @@ def _tools() -> dict:
                 ToolParameter("input", "vector", tr("Couche à découper")),
                 ToolParameter("overlay", "vector", tr("Polygones de découpe"), geometry="polygon"),
             ],
-            icon="mAlgorithmClip.svg",
+            icon="clip",
         ),
         "union": Tool(
             "union", tr("Union"),
@@ -162,7 +162,7 @@ def _tools() -> dict:
                 ToolParameter("input", "vector", tr("Couche")),
                 ToolParameter("overlay", "vector", tr("Couche de superposition")),
             ],
-            icon="mAlgorithmUnion.svg",
+            icon="union",
         ),
         "dissolve": Tool(
             "dissolve", tr("Fusion"),
@@ -173,7 +173,7 @@ def _tools() -> dict:
                 ToolParameter("fields", "fields", tr("Champs de regroupement"), [], required=False,
                               parent="input"),
             ],
-            icon="mAlgorithmDissolve.svg",
+            icon="dissolve",
         ),
         "reproject": Tool(
             "reproject", tr("Reprojection"),
@@ -182,7 +182,7 @@ def _tools() -> dict:
                 ToolParameter("input", "vector", tr("Couche")),
                 ToolParameter("crs", "crs", tr("Nouveau système de coordonnées"), DEFAULT_CRS_AUTHID),
             ],
-            icon="mActionReprojectLayer.svg",
+            icon="reproject",
         ),
         "statistics": Tool(
             "statistics", tr("Statistiques"),
@@ -196,6 +196,7 @@ def _tools() -> dict:
                               required=False, parent="input"),
             ],
             produces_layer=False,
+            icon="statistics",
         ),
         "by_commune": Tool(
             "by_commune", tr("Résumer par commune"),
@@ -207,7 +208,7 @@ def _tools() -> dict:
                 ToolParameter("field", "field", tr("Champ à additionner (points, facultatif)"),
                               "", required=False, parent="input", numeric_only=True),
             ],
-            icon="mActionCalculateField.svg",
+            icon="by_commune",
         ),
     }
 

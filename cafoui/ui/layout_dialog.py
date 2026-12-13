@@ -198,13 +198,13 @@ class LayoutDialog(QDialog):
         splitter.setSizes([410, 740])
 
         # Boutons
-        self.save_button = QPushButton(icon("mActionFileSave.svg"),
+        self.save_button = QPushButton(icon("file_save"),
                                        self.tr("Enregistrer dans le projet"), self)
         self.save_button.clicked.connect(self.save_to_project)
-        self.pdf_button = QPushButton(icon("mActionSaveAsPDF.svg"),
+        self.pdf_button = QPushButton(icon("export_pdf"),
                                       self.tr("Exporter en PDF…"), self)
         self.pdf_button.clicked.connect(self.export_pdf_interactive)
-        self.png_button = QPushButton(icon("mActionSaveMapAsImage.svg"),
+        self.png_button = QPushButton(icon("export_png"),
                                       self.tr("Exporter en PNG…"), self)
         self.png_button.clicked.connect(self.export_png_interactive)
         close_button = QPushButton(self.tr("Fermer"), self)

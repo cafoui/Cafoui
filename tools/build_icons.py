@@ -1,0 +1,265 @@
+"""Génère les icônes originales de Cafoui (cafoui/resources/icons/*.svg).
+
+Chaque icône est un petit dessin SVG de 24 × 24 unités, tracé ici à la main
+avec une palette commune : un seul fichier à modifier pour changer le style
+de toutes les icônes. Dessins originaux, sous GPL v3 (projet Cafoui).
+
+Usage : python tools/build_icons.py
+"""
+
+import math
+import os
+import re
+
+OUTPUT = os.path.join(os.path.dirname(__file__), "..", "cafoui", "resources", "icons")
+
+# Palette de Cafoui.
+D = "#24302a"     # traits
+G = "#2e7d4f"     # vert Cafoui
+LG = "#d4ecdc"    # vert clair
+O = "#e3a23b"     # ocre (sélection, mise en valeur)
+B = "#3b82c4"     # eau, information
+LB = "#d6e8f7"    # bleu clair
+R = "#c0392b"     # suppression, alerte
+W = "#ffffff"
+
+# Style de trait commun ; ``extra`` (ex. 'stroke="#c0392b"') remplace une valeur.
+STROKE = {"stroke": D, "stroke-width": "1.5", "stroke-linejoin": "round",
+          "stroke-linecap": "round"}
+
+
+def _style(extra: str) -> str:
+    attributes = dict(STROKE)
+    attributes.update(re.findall(r'([\w-]+)="([^"]*)"', extra))
+    return " ".join(f'{key}="{value}"' for key, value in attributes.items())
+
+
+def path(d, fill="none", extra=""):
+    return f'<path d="{d}" fill="{fill}" {_style(extra)}/>'
+
+
+def rect(x, y, w, h, fill="none", rx=0, extra=""):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
+            f'{_style(extra)}/>')
+
+
+def circle(cx, cy, r, fill="none", extra=""):
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" {_style(extra)}/>'
+
+
+# --- Éléments réutilisés -------------------------------------------------
+def badge_plus():
+    return (circle(18, 18, 5, G) +
+            f'<path d="M18 15.5v5M15.5 18h5" stroke="{W}" stroke-width="1.8" '
+            f'stroke-linecap="round"/>')
+
+
+def badge_minus():
+    return (circle(18, 18, 5, R) +
+            f'<path d="M15.5 18h5" stroke="{W}" stroke-width="1.8" stroke-linecap="round"/>')
+
+
+def badge_cross():
+    return (circle(18, 18, 5, R) +
+            f'<path d="M16.2 16.2l3.6 3.6M19.8 16.2l-3.6 3.6" stroke="{W}" '
+            f'stroke-width="1.7" stroke-linecap="round"/>')
+
+
+def badge_check():
+    return (circle(18, 18, 5, G) +
+            f'<path d="M15.6 18.2l1.7 1.7 3.2-3.4" fill="none" stroke="{W}" '
+            f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def document(fill=W):
+    return path("M5 2.5h9l4.5 4.5v14.5H5z", fill) + path("M14 2.5V7h4.5")
+
+
+def magnifier(inner=""):
+    return circle(10, 10, 6.5, W) + inner + path("M14.8 14.8l6 6", extra='stroke-width="2.6"')
+
+
+def layers():
+    return (path("M3 16.5l9 4.5 9-4.5", W) + path("M3 12.5l9 4.5 9-4.5", W) +
+            path("M12 4l9 4.5-9 4.5-9-4.5z", LG))
+
+
+def floppy():
+    return (rect(3.5, 3.5, 17, 17, G, 2) + rect(7.5, 3.5, 8.5, 5.5, W) +
+            rect(6.5, 12.5, 11, 8, W) + path("M8.5 15.5h7M8.5 18h5"))
+
+
+def pencil():
+    return (path("M4 20l1-4.6L15.6 4.8l3.6 3.6L8.6 19z", O) + path("M13.6 6.8l3.6 3.6") +
+            path("M5 15.4l3.6 3.6"))
+
+
+def table(fill_header=G):
+    return (rect(2.5, 4, 19, 16, W, 1) + rect(2.5, 4, 19, 4.5, fill_header, 1) +
+            path("M2.5 12.5h19M2.5 16.5h19M9 8.5v11.5M15 8.5v11.5"))
+
+
+def region(fill=LG):
+    return path("M3.5 5.5l6.5-2.5 7 2 4 5.5-2 7-6.5 3.5-6-2-3.5-6z", fill)
+
+
+def pin(x, y, fill=R):
+    # Pointe en (x, y).
+    return (path(f"M{x} {y}c-2.6-3-4-5.2-4-7a4 4 0 0 1 8 0c0 1.8-1.4 4-4 7z", fill) +
+            f'<circle cx="{x}" cy="{y - 7}" r="1.4" fill="{W}"/>')
+
+
+def gear(cx=12, cy=12, outer=9.5, inner=7, teeth=8, hole=3):
+    points = []
+    for i in range(teeth * 2):
+        angle_a = math.pi * 2 * i / (teeth * 2) - math.pi / (teeth * 4)
+        angle_b = angle_a + math.pi / (teeth * 2)
+        radius = outer if i % 2 == 0 else inner
+        for angle in (angle_a, angle_b):
+            points.append(f"{cx + radius * math.cos(angle):.2f} {cy + radius * math.sin(angle):.2f}")
+    return path("M" + "L".join(points) + "z", O) + circle(cx, cy, hole, W)
+
+
+def arrow_left(color=B):
+    return (f'<path d="M20 12H5M10.5 6.5 5 12l5.5 5.5" fill="none" stroke="{color}" '
+            f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def mirror(content):
+    return f'<g transform="matrix(-1 0 0 1 24 0)">{content}</g>'
+
+
+ICONS = {
+    # Projet
+    "file_new": document() + badge_plus(),
+    "file_open": (path("M2.5 19.5V5h6l2 2h8.5v3", "#f6dfb4") +
+                  path("M2.5 19.5l3-9H22l-3 9z", O)),
+    "file_save": floppy(),
+    "file_save_as": floppy() + path("M13.5 22l.7-3 5.8-5.8 2.3 2.3-5.8 5.8z", O),
+    # Navigation
+    "pan": (path("M12 2.5v19M2.5 12h19") +
+            path("M9 5.5 12 2.5l3 3M9 18.5l3 3 3-3M5.5 9 2.5 12l3 3M18.5 9l3 3-3 3")),
+    "zoom_in": magnifier(path("M10 7v6M7 10h6", extra=f'stroke="{G}" stroke-width="2"')),
+    "zoom_out": magnifier(path("M7 10h6", extra=f'stroke="{R}" stroke-width="2"')),
+    "zoom_full": (rect(7, 7, 10, 10, LG) + path("M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5",
+                                                extra='stroke-width="2"')),
+    "zoom_previous": arrow_left(),
+    "zoom_next": mirror(arrow_left()),
+    "zoom_layer": magnifier(path("M10 6.5l3.5 2-3.5 2-3.5-2z", LG) +
+                            path("M6.5 11l3.5 2 3.5-2")),
+    "zoom_selection": magnifier(rect(7.5, 7.5, 5, 5, O)),
+    "go_to_commune": region() + pin(14, 16),
+    "contents": layers(),
+    "identify": (circle(12, 12, 9.5, B) +
+                 f'<path d="M12 10.5v6.5" stroke="{W}" stroke-width="2.4" stroke-linecap="round"/>'
+                 f'<circle cx="12" cy="7.2" r="1.5" fill="{W}"/>'),
+    # Sélection
+    "select_rectangle": (rect(3, 3, 14, 12, LB, 0, 'stroke-dasharray="2.5 2"') +
+                         path("M12.5 10.5l8.5 3.6-3.6 1.3 2.8 3.6-1.7 1.4-2.8-3.6-2.2 3z", W)),
+    "select_expression": (path("M8 3.5C6 3.5 6 4.5 6 6.5v2.5c0 1.6-1 3-2.5 3 1.5 0 2.5 1.4 "
+                               "2.5 3v2.5c0 2 0 3 2 3") +
+                          path("M16 3.5c2 0 2 1 2 3v2.5c0 1.6 1 3 2.5 3-1.5 0-2.5 1.4-2.5 "
+                               "3v2.5c0 2 0 3-2 3") + rect(9.5, 9.5, 5, 5, O)),
+    "select_clear": rect(2.5, 3, 14, 12, O, 0, 'stroke-dasharray="2.5 2"') + badge_cross(),
+    "select_invert": (rect(3, 3, 11, 11, O) +
+                      rect(10, 10, 11, 11, W, 0, 'stroke-dasharray="2.5 2"')),
+    # Table attributaire
+    "table": table(),
+    "field_calculator": (rect(5, 2.5, 14, 19, W, 2) + rect(7.5, 5, 9, 4, LG) +
+                         "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="{D}"/>'
+                                 for y in (12.5, 15.5, 18.5) for x in (8.5, 12, 15.5))),
+    "field_add": table() + badge_plus(),
+    "field_delete": table() + badge_minus(),
+    "edit_toggle": pencil(),
+    "edit_save": pencil() + badge_check(),
+    "edit_cancel": pencil() + badge_cross(),
+    "undo": path("M9 4.5 4 9.5l5 5M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11",
+                 extra=f'stroke="{B}" stroke-width="2.2"'),
+    "redo": mirror(path("M9 4.5 4 9.5l5 5M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11",
+                        extra=f'stroke="{B}" stroke-width="2.2"')),
+    # Données
+    "data_add": layers() + badge_plus(),
+    "remove_layer": layers() + badge_minus(),
+    "csv_xy": (document() + "".join(f'<circle cx="{x}" cy="{y}" r="0.9" fill="{D}"/>'
+                                    for y in (11, 14, 17) for x in (8, 11)) + pin(16.5, 22)),
+    "basemap": (circle(12, 12, 9.5, LB) + path("M2.5 12h19M12 2.5c-5 5-5 14 0 19M12 2.5c5 5 5 14 0 19") +
+                path("M5 7.5c2 1 4 0 5 2s-1 4 1 5", extra=f'stroke="{G}"')),
+    "boundaries": region() + path("M10 3l1.5 8.5-8 1.5M11.5 11.5l6.5 2.5M11.5 11.5l2 9",
+                                  extra='stroke-dasharray="2 1.6"'),
+    # Géotraitements
+    "toolbox": (path("M8.5 9V6h7v3") + rect(2.5, 9, 19, 11, O, 1.5) + path("M2.5 13.5h19") +
+                rect(10.5, 12, 3, 3, W)),
+    "buffer": (rect(2.5, 7, 19, 10, LG, 5, 'stroke-dasharray="2.5 1.8"') +
+               path("M7.5 12h9", extra=f'stroke="{G}" stroke-width="2.4"')),
+    "intersection": (circle(9, 12, 6) + circle(15, 12, 6) +
+                     path("M12 6.8A6 6 0 0 1 12 17.2 6 6 0 0 1 12 6.8z", O)),
+    "clip": (path("M2.5 6 9 2.5l12 3.5-1 12-8 3.5-9-4z", "none",
+                  f'stroke-dasharray="2 1.6" stroke="{G}"') + rect(6.5, 6.5, 11, 11, G)),
+    "union": (path("M12 6.8A6 6 0 1 0 12 17.2 6 6 0 1 0 12 6.8z", O)),
+    "dissolve": (rect(3, 5, 18, 14, G) +
+                 path("M9 5v14M15 5v14", extra=f'stroke="{W}" stroke-dasharray="1.6 1.6"')),
+    "reproject": (circle(8, 8.5, 5.5, LB) + path("M2.5 8.5h11M8 3c-2.4 2.8-2.4 8.2 0 11") +
+                  rect(13.5, 13.5, 8, 8, LG) + path("M17.5 13.5v8M13.5 17.5h8") +
+                  path("M13 4.5c4 0 6.5 2.5 6.5 6.5M17.5 9.2l2 1.8 1.8-2",
+                       extra=f'stroke="{G}" stroke-width="1.8"')),
+    "statistics": (path("M3 3v18h18") + rect(6, 12, 3, 9, G) + rect(11, 7, 3, 14, O) +
+                   rect(16, 10, 3, 11, G)),
+    "by_commune": (path("M3.5 5.5l6.5-2.5 1.5 9-8 1.5z", G) + path("M10 3l7 2 4 5.5-9.5 1.5z", LG) +
+                   path("M11.5 12l9.5-1.5-2 7-6.5 3.5z", O) +
+                   path("M3.5 13.5l8-1.5 1 9.5-6-2z", "#8cc79f")),
+    "run": path("M7 4.5v15l12-7.5z", G),
+    "copy": rect(8, 7, 12, 14.5, W, 1) + path("M5 17V3.5h11", extra=""),
+    # Mise en page
+    "layout_new": (rect(4, 2.5, 16, 19, W, 1) + rect(6.5, 6.5, 11, 8, LG) +
+                   path("M6.5 4.5h7") + badge_plus()),
+    "layout_manager": (rect(7, 2.5, 14, 17, W, 1) + rect(3, 5.5, 14, 16, W, 1) +
+                       rect(5, 9, 10, 7, LG)),
+    "export_pdf": (document() + rect(3, 13, 14, 7, R, 1) +
+                   f'<text x="10" y="18.6" font-family="sans-serif" font-size="5.6" '
+                   f'font-weight="bold" fill="{W}" text-anchor="middle">PDF</text>'),
+    "export_png": (rect(2.5, 4, 19, 16, LB, 1.5) + path("M2.5 18l6-7 4.5 5 3-3 5.5 5", G) +
+                   circle(16.5, 8.5, 2, O)),
+    # Métiers
+    "flood": (path("M5 13V8.5l6-5 6 5V13", W) + rect(9.5, 9, 3, 4, B) +
+              path("M2 15.5c2-1.6 3.5 1.6 5 0s3.5 1.6 5 0 3.5 1.6 5 0 3.5 1.6 5 0",
+                   extra=f'stroke="{B}" stroke-width="2"') +
+              path("M2 19.5c2-1.6 3.5 1.6 5 0s3.5 1.6 5 0 3.5 1.6 5 0 3.5 1.6 5 0",
+                   extra=f'stroke="{B}" stroke-width="2"')),
+    "parcel_new": (path("M3 8l7-5 7 4-2 9-9 1z", LG) +
+                   "".join(circle(x, y, 1.4, W) for x, y in ((3, 8), (10, 3), (17, 7), (15, 16), (6, 17)))
+                   + badge_plus()),
+    "parcel_sheet": (document() + path("M7.5 11l4-2.5 4 2-1 6-5.5 1z", LG)),
+    "overlaps": (path("M2.5 5h11v11h-11z", LG) + path("M9 9h12.5v11H9z", LG) +
+                 path("M9 9h4.5v7H9z", R)),
+    # Kpanlingan et réglages
+    "assistant": (path("M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-9l-5 4.5V17H4a1.5 "
+                       "1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4z", G) +
+                  f'<path d="M12 6.5l1.1 2.9 2.9 1.1-2.9 1.1L12 14.5l-1.1-2.9-2.9-1.1 2.9-1.1z" '
+                  f'fill="{W}"/>'),
+    "settings": gear(),
+    # Logo de l'application
+    "cafoui": (f'<rect x="1" y="1" width="22" height="22" rx="5" fill="{G}"/>'
+               f'<path d="M12 20.5c-3.6-4.2-5.6-7.2-5.6-9.8a5.6 5.6 0 0 1 11.2 0c0 2.6-2 5.6-5.6 9.8z" '
+               f'fill="{W}"/>'
+               f'<circle cx="12" cy="10.6" r="2.4" fill="{O}"/>'),
+}
+
+
+def build(output: str = OUTPUT) -> list:
+    """Écrit toutes les icônes ; renvoie la liste des fichiers."""
+    os.makedirs(output, exist_ok=True)
+    written = []
+    for name, body in sorted(ICONS.items()):
+        svg = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<!-- Icône de Cafoui — dessin original, GPL v3 (tools/build_icons.py). -->\n'
+               '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" '
+               f'viewBox="0 0 24 24">{body}</svg>\n')
+        target = os.path.join(output, f"{name}.svg")
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(svg)
+        written.append(target)
+    return written
+
+
+if __name__ == "__main__":
+    print(f"{len(build())} icônes écrites dans {os.path.abspath(OUTPUT)}")

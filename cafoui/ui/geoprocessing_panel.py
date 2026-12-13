@@ -298,7 +298,7 @@ class GeoprocessingPanel(QDockWidget):
         self.form_area.setWidgetResizable(True)
         self.form_area.setFrameShape(QScrollArea.Shape.NoFrame)
 
-        self.run_button = QPushButton(icon("mActionStart.svg"), self.tr("Exécuter"), page)
+        self.run_button = QPushButton(icon("run"), self.tr("Exécuter"), page)
         self.run_button.clicked.connect(self.run)
         self.cancel_button = QPushButton(self.tr("Annuler"), page)
         self.cancel_button.clicked.connect(self.runner.cancel)
@@ -323,7 +323,7 @@ class GeoprocessingPanel(QDockWidget):
         self.stats_table.verticalHeader().hide()
         self.stats_table.horizontalHeader().setStretchLastSection(True)
         self.stats_table.hide()
-        self.copy_button = QPushButton(icon("mActionEditCopy.svg"), self.tr("Copier le tableau"), page)
+        self.copy_button = QPushButton(icon("copy"), self.tr("Copier le tableau"), page)
         self.copy_button.setToolTip(self.tr("Copier pour coller dans un tableur"))
         self.copy_button.clicked.connect(self.copy_statistics)
         self.copy_button.hide()

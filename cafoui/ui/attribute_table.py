@@ -95,7 +95,7 @@ class AttributeTableWidget(QWidget):
     # Construction
     # ------------------------------------------------------------------
     def _action(self, text, icon_name, slot, tooltip=None, checkable=False) -> QAction:
-        action = QAction(icon(icon_name) if icon_name else icon("processingAlgorithm.svg"),
+        action = QAction(icon(icon_name) if icon_name else icon("toolbox"),
                          text, self)
         action.setToolTip(tooltip or text)
         action.setCheckable(checkable)
@@ -109,20 +109,20 @@ class AttributeTableWidget(QWidget):
         layer, ctrl = self.layer, self.controller
 
         self.action_edit = self._action(
-            self.tr("Modifier"), "mActionToggleEditing.svg",
+            self.tr("Modifier"), "edit_toggle",
             lambda: ctrl.toggle_editing(layer), self.tr("Ouvrir ou fermer la session de modification"),
             checkable=True)
         self.action_save = self._action(
-            self.tr("Enregistrer"), "mActionSaveEdits.svg", lambda: ctrl.save(layer),
+            self.tr("Enregistrer"), "edit_save", lambda: ctrl.save(layer),
             self.tr("Écrire les modifications dans le fichier"))
         self.action_discard = self._action(
-            self.tr("Abandonner"), "mActionCancelEdits.svg", lambda: ctrl.discard(layer),
+            self.tr("Abandonner"), "edit_cancel", lambda: ctrl.discard(layer),
             self.tr("Abandonner les modifications non enregistrées"))
         self.action_undo = self._action(
-            self.tr("Défaire"), "mActionUndo.svg", lambda: layer.undoStack().undo(),
+            self.tr("Défaire"), "undo", lambda: layer.undoStack().undo(),
             self.tr("Défaire la dernière modification (Ctrl+Z)"))
         self.action_redo = self._action(
-            self.tr("Refaire"), "mActionRedo.svg", lambda: layer.undoStack().redo(),
+            self.tr("Refaire"), "redo", lambda: layer.undoStack().redo(),
             self.tr("Refaire la modification défaite (Ctrl+Y)"))
         self.action_undo.setShortcut("Ctrl+Z")
         self.action_redo.setShortcut("Ctrl+Y")
@@ -133,26 +133,26 @@ class AttributeTableWidget(QWidget):
         self.toolbar.addSeparator()
 
         self.action_add_field = self._action(
-            self.tr("Ajouter un champ"), "mActionNewAttribute.svg", lambda: ctrl.add_field(layer))
+            self.tr("Ajouter un champ"), "field_add", lambda: ctrl.add_field(layer))
         self.action_delete_fields = self._action(
-            self.tr("Supprimer des champs"), "mActionDeleteAttribute.svg",
+            self.tr("Supprimer des champs"), "field_delete",
             lambda: ctrl.delete_fields(layer))
         self.action_calculator = self._action(
-            self.tr("Calculatrice"), "mActionCalculateField.svg", lambda: ctrl.calculate(layer),
+            self.tr("Calculatrice"), "field_calculator", lambda: ctrl.calculate(layer),
             self.tr("Calculatrice de champs"))
         self.toolbar.addSeparator()
 
         self.action_select_expression = self._action(
-            self.tr("Sélectionner par expression"), "mIconExpressionSelect.svg",
+            self.tr("Sélectionner par expression"), "select_expression",
             lambda: ctrl.select_by_expression(layer))
         self.action_invert = self._action(
-            self.tr("Inverser la sélection"), "mActionInvertSelection.svg",
+            self.tr("Inverser la sélection"), "select_invert",
             lambda: ctrl.invert_selection(layer))
         self.action_clear = self._action(
-            self.tr("Effacer la sélection"), "mActionDeselectAll.svg",
+            self.tr("Effacer la sélection"), "select_clear",
             lambda: ctrl.clear_selection(layer))
         self.action_zoom_selection = self._action(
-            self.tr("Zoomer sur la sélection"), "mActionZoomToSelected.svg",
+            self.tr("Zoomer sur la sélection"), "zoom_selection",
             lambda: ctrl.zoom_to_selection(layer))
         self.toolbar.addSeparator()
 

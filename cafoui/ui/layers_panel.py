@@ -81,20 +81,20 @@ class LayersPanel(QDockWidget):
             return None
         menu = QMenu(self)
         if isinstance(layer, QgsVectorLayer):
-            table = menu.addAction(icon("mActionOpenTable.svg"),
+            table = menu.addAction(icon("table"),
                                    self.tr("Ouvrir la table attributaire"))
             table.triggered.connect(lambda: self.open_table_requested.emit(layer))
-        zoom = menu.addAction(icon("mActionZoomToLayer.svg"), self.tr("Zoomer sur la couche"))
+        zoom = menu.addAction(icon("zoom_layer"), self.tr("Zoomer sur la couche"))
         zoom.triggered.connect(lambda: self.zoom_to_layer_requested.emit(layer))
         # Un fond de carte couvre le monde entier : zoomer dessus n'a pas de sens.
         zoom.setEnabled(not is_basemap(layer))
         if isinstance(layer, QgsVectorLayer):
-            export = menu.addAction(icon("mActionFileSaveAs.svg"), self.tr("Exporter…"))
+            export = menu.addAction(icon("file_save_as"), self.tr("Exporter…"))
             export.triggered.connect(lambda: self.export_requested.emit(layer))
         rename = menu.addAction(self.tr("Renommer"))
         rename.triggered.connect(self.view.defaultActions().renameGroupOrLayer)
         menu.addSeparator()
-        remove = menu.addAction(icon("mActionRemoveLayer.svg"), self.tr("Supprimer"))
+        remove = menu.addAction(icon("remove_layer"), self.tr("Supprimer"))
         remove.triggered.connect(self.remove_selected_layers)
         return menu
 

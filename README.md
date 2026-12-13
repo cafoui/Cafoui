@@ -72,9 +72,9 @@ ouvrages et le sens réel de l'écoulement. Elle aide à repérer les secteurs �
 étudier ; elle ne remplace ni un plan de prévention des risques ni une étude
 hydraulique. Pour un MNT libre du Bénin : SRTM 30 m ou Copernicus GLO-30.
 
-Les icônes affichées pour l'instant proviennent du thème par défaut de QGIS
-(GPL, © contributeurs QGIS). Elles seront remplacées par des icônes originales
-dans `cafoui/resources/icons/`.
+Les icônes (`cafoui/resources/icons/`) sont des dessins originaux de Cafoui,
+sous GPL v3, générés par `tools/build_icons.py` : pour changer une couleur ou
+un dessin, modifier ce script puis le relancer.
 
 ## Données intégrées
 
