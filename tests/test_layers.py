@@ -132,7 +132,7 @@ def test_export_selected_and_errors(qgis_app, tmp_path):
     source = export_layer(parcels, str(tmp_path / "a.gpkg"), only_selected=True)
     assert QgsVectorLayer(source, "c", "ogr").featureCount() == 1
     with pytest.raises(LayerLoadError, match="non pris en charge"):
-        export_layer(parcels, str(tmp_path / "a.kml"))
+        export_layer(parcels, str(tmp_path / "a.dxf"))
 
 
 # ----------------------------------------------------------------------
@@ -170,3 +170,53 @@ def test_kml_and_kmz(qgis_app, tmp_path, zipped):
     assert loaded["Puits"].geometryType() == Qgis.GeometryType.Point
     assert loaded["Zones"].geometryType() == Qgis.GeometryType.Polygon
     assert "Puits 1" in [f["Name"] for f in loaded["Puits"].getFeatures()]
+
+
+# ----------------------------------------------------------------------
+# Export vers GPS et téléphone : GPX, KML (module 17c)
+# ----------------------------------------------------------------------
+def _memory(kind, rows, fields="nom:string&field=prof:double"):
+    layer = QgsVectorLayer(f"{kind}?crs=EPSG:32631&field={fields}", "forages", "memory")
+    from qgis.core import QgsFeature, QgsGeometry
+
+    for wkt, values in rows:
+        feature = QgsFeature(layer.fields())
+        feature.setGeometry(QgsGeometry.fromWkt(wkt))
+        feature.setAttributes(values)
+        layer.dataProvider().addFeature(feature)
+    return layer
+
+
+def test_export_gpx_points_and_tracks(qgis_app, tmp_path):
+    from cafoui.core.layers import export_layer
+
+    wells = _memory("MultiPoint", [("MULTIPOINT((431250 705120), (431300 705150))", ["F1", 42.5]),
+                                   ("MULTIPOINT((431400 705200))", ["F2", 30.0])])
+    source = export_layer(wells, str(tmp_path / "forages.gpx"))
+    assert source.endswith("|layername=waypoints")
+    loaded = {item.layer.name(): item.layer for item in load_file(str(tmp_path / "forages.gpx"))}
+    points = next(layer for name, layer in loaded.items() if "Points GPS" in name or
+                  name == "forages")
+    assert points.crs().authid() == "EPSG:4326"
+    assert sorted(f["name"] for f in points.getFeatures()) == ["F1", "F1", "F2"]
+    assert points.extent().xMinimum() == pytest.approx(2.3783, abs=0.001)   # degrés
+
+    road = _memory("LineString", [("LINESTRING(431250 705120, 432000 706000)", ["Piste", 0])])
+    source = export_layer(road, str(tmp_path / "piste.gpx"))
+    tracks = QgsVectorLayer(source, "traces", "ogr")
+    assert tracks.featureCount() == 1 and next(tracks.getFeatures())["name"] == "Piste"
+
+    with pytest.raises(LayerLoadError, match="KML"):
+        export_layer(factory.memory_parcels(), str(tmp_path / "parcelles.gpx"))
+
+
+def test_export_kml_keeps_polygons_and_names(qgis_app, tmp_path):
+    from cafoui.core.layers import export_layer, name_field
+
+    parcels = factory.memory_parcels()
+    assert name_field(parcels) == "nom"
+    source = export_layer(parcels, str(tmp_path / "parcelles.kml"))
+    copy = QgsVectorLayer(source, "copie", "ogr")
+    assert copy.isValid() and copy.featureCount() == 4
+    assert copy.crs().authid() == "EPSG:4326"
+    assert "L'Akpakpa" in [f["Name"] for f in copy.getFeatures()]

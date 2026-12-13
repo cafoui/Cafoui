@@ -41,6 +41,10 @@ couches et des champs, types, nombres d'entités), jamais les données elles-mê
 Catalogue des opérations (champ "operation") et de leurs paramètres :
 - select : sélectionner des entités. layer, expression, selection_mode
   ("new" par défaut, "add", "remove" ou "intersect").
+- select_location : sélectionner les entités de layer d'après leur position par
+  rapport à overlay ; method "intersects" (touchent ou recoupent), "within"
+  (entièrement dedans), "near" (à moins de distance mètres) ou "outside" (ne
+  touchent pas) ; selection_mode comme pour select.
 - buffer : tampon. layer, distance (en mètres, négative pour rétrécir des
   polygones), merge (true pour fusionner les tampons qui se touchent).
 - intersection : partie commune de layer et overlay, avec les champs des deux.
@@ -84,8 +88,9 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
 - labels : écrire le champ field de layer sur la carte (field null pour
   retirer les étiquettes).
 - zoom : centrer la carte sur layer.
-- export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp" ou
-  "geojson". Cafoui demandera l'emplacement à l'utilisateur.
+- export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp",
+  "geojson", "gpx" (points et lignes, pour un GPS) ou "kml" (Google Earth,
+  téléphone). Cafoui demandera l'emplacement à l'utilisateur.
 - layout : mise en page de la carte avec titre (title), légende, échelle et
   flèche du nord, centrée sur layer (facultatif) ; format "pdf" ou "png" ;
   grid true pour un carroyage (lignes et coordonnées).

@@ -27,6 +27,7 @@ from cafoui.core.benin import (
     load_boundaries,
 )
 from cafoui.core.flood import FloodError, exposure, flood_zones, load_result
+from cafoui.core.location import LocationError, select_by_location
 from cafoui.core.relief import ReliefError, contours, hillshade, slope
 from cafoui.core.geoprocessing import (
     TEMPORARY_RESULT_PROPERTY,
@@ -163,6 +164,17 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
 
     if op == "select":
         count = select_by_expression(layer, a["expression"], a.get("selection_mode", "new"))
+        return StepResult(tr("{0} entité(s) sélectionnée(s) dans « {1} ».").format(
+            count, layer.name()))
+
+    if op == "select_location":
+        reference = resolve_layer(a["overlay"], project, outputs)
+        try:
+            count = select_by_location(layer, reference, a["method"],
+                                       float(a.get("distance") or 0),
+                                       a.get("selection_mode", "new"), project=project)
+        except LocationError as error:
+            raise StepError(str(error)) from None
         return StepResult(tr("{0} entité(s) sélectionnée(s) dans « {1} ».").format(
             count, layer.name()))
 

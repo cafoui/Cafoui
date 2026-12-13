@@ -162,7 +162,7 @@ def test_valid_plan(project):
      "Mode de sélection inconnu"),
     (step("dissolve", layer="communes", fields=["region"]), "Champ inconnu dans « communes »"),
     (step("reproject", layer="parcelles", crs="EPSG:999999"), "Système de coordonnées inconnu"),
-    (step("export_layer", layer="parcelles", format="kml"), "Format non pris en charge"),
+    (step("export_layer", layer="parcelles", format="dxf"), "Format non pris en charge"),
     (step("statistics", layer="parcelles", expression="\"valeur\"", category_field="commune"),
      "Champ inconnu"),
     (step("calculate_field", layer="parcelles", field="x", field_type="blob", expression="1"),
@@ -630,3 +630,27 @@ def test_relief_operations(project, tmp_path):
     # « Annuler » dans le choix du fichier : l'étape est abandonnée sans erreur.
     with pytest.raises(StepCancelled):
         execute_step(plan.steps[2], project, {}, lambda kind, name: "")
+
+
+def test_select_location_operation(project):
+    plan = plan_of(project,
+                   step("select_location", layer="villes", overlay="communes", method="within"),
+                   step("select_location", layer="villes", overlay="communes", method="near",
+                        distance=30000, selection_mode="add"),
+                   step("select_location", layer="villes", overlay="communes", method="loin"),
+                   step("select_location", layer="villes", overlay="communes", method="near"),
+                   step("export_layer", layer="villes", format="gpx", only_selected=True))
+    errors = [s.error for s in plan.steps]
+    assert errors[:2] == ["", ""] and errors[4] == ""
+    assert "Relation inconnue" in errors[2]
+    assert "Distance invalide" in errors[3]
+    assert describe_step(plan.steps[0]) == \
+        "Sélectionner les entités de « villes » entièrement dans « communes »"
+    assert describe_step(plan.steps[1]) == \
+        "Ajouter à la sélection les entités de « villes » à moins de 30 000 m de « communes »"
+    villes = project.mapLayersByName("villes")[0]
+    result = execute_step(plan.steps[0], project, {})
+    assert result.message == "1 entité(s) sélectionnée(s) dans « villes »."
+    assert [f["nom"] for f in villes.getSelectedFeatures()] == ["Cotonou"]
+    result = execute_step(plan.steps[1], project, {})
+    assert sorted(f["nom"] for f in villes.getSelectedFeatures()) == ["Cotonou", "Porto-Novo"]

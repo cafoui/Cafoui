@@ -37,12 +37,14 @@ class Operation:
 
 
 # Formats d'export.
-LAYER_FORMATS = ("gpkg", "shp", "geojson")
+LAYER_FORMATS = ("gpkg", "shp", "geojson", "gpx", "kml")
 LAYOUT_FORMATS = ("pdf", "png")
 
 OPERATIONS = {
     op.key: op for op in [
         Operation("select", ("layer", "expression", "selection_mode"), ("layer", "expression")),
+        Operation("select_location", ("layer", "overlay", "method", "distance",
+                                      "selection_mode"), ("layer", "overlay", "method")),
         Operation("buffer", ("layer", "distance", "merge", "only_selected"), ("layer", "distance"),
                   produces_layer=True),
         Operation("intersection", ("layer", "overlay", "only_selected"), ("layer", "overlay"),
@@ -311,6 +313,8 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
                                                                   Qgis.GeometryType.Polygon)):
             raise ValueError(tr("« {0} » doit contenir des cours d'eau (lignes) ou des plans "
                                 "d'eau (polygones).").format(water.name()))
+    if operation == "select_location":
+        _validate_location(step)
     if operation in ("contours", "slope", "hillshade"):
         _validate_relief(step, layer)
     if operation == "exposure":
@@ -438,6 +442,27 @@ def layer_label(value: str) -> str:
     return f"« {value} »"
 
 
+def _validate_location(step: Step) -> None:
+    """Sélection par localisation : relation connue ; distance positive pour « near »."""
+    from cafoui.core.location import RELATIONS
+
+    args = step.arguments
+    if args["method"] not in RELATIONS:
+        raise ValueError(tr("Relation inconnue : {0} (possibles : {1}).")
+                         .format(args["method"], ", ".join(RELATIONS)))
+    mode = args.setdefault("selection_mode", "new")
+    if mode not in SELECT_MODES:
+        raise ValueError(tr("Mode de sélection inconnu : {0}.").format(mode))
+    if args["method"] == "near":
+        try:
+            distance = float(args.get("distance"))
+        except (TypeError, ValueError):
+            raise ValueError(tr("Distance invalide : {0}.").format(args.get("distance"))) from None
+        if distance <= 0:
+            raise ValueError(tr("La distance doit être positive."))
+        args["distance"] = distance
+
+
 def _validate_relief(step: Step, layer) -> None:
     """Courbes, pentes, ombrage : un MNT, un intervalle positif, une unité connue."""
     from cafoui.core.relief import SLOPE_UNITS, is_dem_candidate
@@ -473,6 +498,26 @@ def describe_step(step: Step) -> str:
                  "intersect": tr("Garder dans la sélection")}
         text = tr("{0} les entités de {1} où {2}").format(
             modes.get(a.get("selection_mode", "new"), tr("Sélectionner")), layer, a.get("expression"))
+    elif op == "select_location":
+        modes = {"new": tr("Sélectionner"), "add": tr("Ajouter à la sélection"),
+                 "remove": tr("Retirer de la sélection"),
+                 "intersect": tr("Garder dans la sélection")}
+        verb = modes.get(a.get("selection_mode", "new"), tr("Sélectionner"))
+        relation = a.get("method")
+        if relation == "near":
+            try:
+                distance = format_number(float(a.get("distance")), 0)
+            except (TypeError, ValueError):
+                distance = str(a.get("distance"))
+            text = tr("{0} les entités de {1} à moins de {2} m de {3}").format(
+                verb, layer, distance, overlay)
+        elif relation == "within":
+            text = tr("{0} les entités de {1} entièrement dans {2}").format(verb, layer, overlay)
+        elif relation == "outside":
+            text = tr("{0} les entités de {1} qui ne touchent pas {2}").format(
+                verb, layer, overlay)
+        else:
+            text = tr("{0} les entités de {1} qui touchent {2}").format(verb, layer, overlay)
     elif op == "buffer":
         distance = a.get("distance", 0)
         try:

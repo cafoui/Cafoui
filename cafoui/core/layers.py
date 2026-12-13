@@ -228,14 +228,79 @@ def layer_extent_in_crs(layer: QgsMapLayer, crs: QgsCoordinateReferenceSystem,
 # Export
 # ----------------------------------------------------------------------
 EXPORT_DRIVERS = {".gpkg": "GPKG", ".shp": "ESRI Shapefile", ".geojson": "GeoJSON",
-                  ".json": "GeoJSON"}
+                  ".json": "GeoJSON", ".gpx": "GPX", ".kml": "KML"}
+# Formats lus par les GPS et les téléphones : toujours en WGS 84.
+WGS84_DRIVERS = {"GeoJSON", "GPX", "KML"}
+# Champ affiché comme nom du point ou de la trace sur le GPS ou dans Google Earth.
+NAME_FIELDS = ("name", "nom", "numero", "libelle", "label", "id")
+
+
+def name_field(layer) -> str:
+    """Premier champ qui ressemble à un nom (« nom », « numero »…), ou ``""``."""
+    names = {field.name().lower(): field.name() for field in layer.fields()}
+    return next((names[key] for key in NAME_FIELDS if key in names), "")
+
+
+def _gpx_copy(layer, only_selected: bool):
+    """Copie en WGS 84 prête pour le GPX : champ « name », points simples, traces.
+
+    Le format GPX n'a que des points (waypoints) et des lignes (traces) ; les
+    multipoints sont séparés en points.
+    """
+    from qgis.core import (
+        Qgis,
+        QgsCoordinateReferenceSystem,
+        QgsFeature,
+        QgsField,
+        QgsGeometry,
+        QgsVectorLayer,
+    )
+
+    geometry_type = layer.geometryType()
+    if geometry_type not in (Qgis.GeometryType.Point, Qgis.GeometryType.Line):
+        raise LayerLoadError(tr("Le format GPX n'accepte que des points et des lignes : "
+                                "exportez « {0} » en KML.").format(layer.name()))
+    label = name_field(layer)
+    kind = "Point" if geometry_type == Qgis.GeometryType.Point else "MultiLineString"
+    copy = QgsVectorLayer(f"{kind}?crs=EPSG:4326", layer.name(), "memory")
+    # « name » est réservé au nom affiché ; les autres champs suivent en extensions GPX.
+    fields = [QgsField(f) for f in layer.fields() if f.name() != label
+              and f.name().lower() != "name"]
+    from cafoui.core.attributes import qt_field_types
+
+    copy.dataProvider().addAttributes([QgsField("name", qt_field_types()["text"])] + fields)
+    copy.updateFields()
+    transform = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem("EPSG:4326"),
+                                       QgsProject.instance().transformContext())
+    source = layer.getSelectedFeatures() if only_selected else layer.getFeatures()
+    features = []
+    for feature in source:
+        if not feature.hasGeometry():
+            continue
+        geometry = QgsGeometry(feature.geometry())
+        geometry.transform(transform)
+        name = feature[label] if label else None
+        values = [None if name is None else str(name)] + [feature[f.name()] for f in fields]
+        parts = ([QgsGeometry(part.clone()) for part in geometry.constParts()]
+                 if kind == "Point" else [QgsGeometry(geometry)])
+        for part in parts:
+            if kind != "Point":
+                part.convertToMultiType()
+            out = QgsFeature(copy.fields())
+            out.setGeometry(part)
+            out.setAttributes(values)
+            features.append(out)
+    copy.dataProvider().addFeatures(features)
+    return copy
 
 
 def export_layer(layer, path: str, only_selected: bool = False) -> str:
     """Enregistre une couche vecteur dans un fichier ; retourne la source de la nouvelle couche.
 
-    Le format dépend de l'extension : .gpkg, .shp, .geojson. Un GeoJSON est
-    écrit en WGS 84 (EPSG:4326), comme le veut la norme de ce format.
+    Le format dépend de l'extension : .gpkg, .shp, .geojson, .gpx, .kml.
+    GeoJSON, GPX et KML sont écrits en WGS 84 (EPSG:4326), comme le veulent ces
+    formats. En GPX et KML, le champ « nom » (ou « numero »…) devient le nom
+    affiché par le GPS, le téléphone ou Google Earth.
     """
     from qgis.core import (
         QgsCoordinateReferenceSystem,
@@ -249,7 +314,8 @@ def export_layer(layer, path: str, only_selected: bool = False) -> str:
     extension = os.path.splitext(path)[1].lower()
     if extension not in EXPORT_DRIVERS:
         raise LayerLoadError(
-            tr("Format d'export non pris en charge : {0} (choisissez .gpkg, .shp ou .geojson)")
+            tr("Format d'export non pris en charge : {0} (choisissez .gpkg, .shp, .geojson, "
+               ".gpx ou .kml)")
             .format(extension or path)
         )
     if only_selected and not layer.selectedFeatureCount():
@@ -257,12 +323,18 @@ def export_layer(layer, path: str, only_selected: bool = False) -> str:
 
     options = QgsVectorFileWriter.SaveVectorOptions()
     options.driverName = EXPORT_DRIVERS[extension]
+    if options.driverName == "GPX":
+        layer = _gpx_copy(layer, only_selected)
+        only_selected = False
+        options.datasourceOptions = ["GPX_USE_EXTENSIONS=YES"]
+    elif options.driverName == "KML" and name_field(layer):
+        options.datasourceOptions = [f"NameField={name_field(layer)}"]
     options.fileEncoding = "UTF-8"
     options.onlySelectedFeatures = only_selected
     layer_name = os.path.splitext(os.path.basename(path))[0]
     if options.driverName == "GPKG":
         options.layerName = layer_name
-    if options.driverName == "GeoJSON":
+    if options.driverName in WGS84_DRIVERS and layer.crs().authid() != "EPSG:4326":
         options.ct = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem("EPSG:4326"),
                                             QgsProject.instance().transformContext())
     error, message, new_path, new_layer = QgsVectorFileWriter.writeAsVectorFormatV3(
@@ -275,4 +347,9 @@ def export_layer(layer, path: str, only_selected: bool = False) -> str:
     source = new_path or path
     if options.driverName == "GPKG" and "|layername=" not in source:
         source = f"{source}|layername={layer_name}"
+    if options.driverName == "GPX":
+        from qgis.core import Qgis
+
+        gpx_layer = "waypoints" if layer.geometryType() == Qgis.GeometryType.Point else "tracks"
+        source = f"{source}|layername={gpx_layer}"
     return source
