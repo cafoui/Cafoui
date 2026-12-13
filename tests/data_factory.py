@@ -234,3 +234,36 @@ def make_kml(folder, zipped: bool = False) -> str:
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("doc.kml", KML_TEXT)
     return path
+
+
+# ----------------------------------------------------------------------
+# MNT synthétique : une colline ronde sur un plateau
+# ----------------------------------------------------------------------
+DEM_ORIGIN = (430_000, 710_000)   # coin haut-gauche, UTM 31N
+DEM_SIZE = 100                    # 100 × 100 cellules de 10 m (1 km de côté)
+
+
+def make_dem(folder, epsg: int = 32631) -> str:
+    """Colline de 50 m (sommet à 60 m au centre) sur un plateau à 10 m.
+
+    En ``epsg`` autre que 32631, le MNT est reprojeté (ex. 4326 pour des degrés).
+    """
+    import numpy
+
+    rows, columns = numpy.mgrid[0:DEM_SIZE, 0:DEM_SIZE]
+    distance = numpy.hypot(rows - 50, columns - 50) * 10          # mètres au centre
+    dem = (10 + 50 * numpy.clip(1 - distance / 400, 0, None)).astype(numpy.float32)
+    path = os.path.join(folder, "mnt.tif")
+    dataset = gdal.GetDriverByName("GTiff").Create(path, DEM_SIZE, DEM_SIZE, 1,
+                                                   gdal.GDT_Float32)
+    dataset.SetGeoTransform((DEM_ORIGIN[0], 10, 0, DEM_ORIGIN[1], 0, -10))
+    srs = osr.SpatialReference()
+    srs.ImportFromEPSG(32631)
+    dataset.SetProjection(srs.ExportToWkt())
+    dataset.GetRasterBand(1).WriteArray(dem)
+    dataset = None
+    if epsg != 32631:
+        warped = os.path.join(folder, f"mnt_{epsg}.tif")
+        gdal.Warp(warped, path, dstSRS=f"EPSG:{epsg}")
+        return warped
+    return path
