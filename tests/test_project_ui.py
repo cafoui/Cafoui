@@ -183,3 +183,25 @@ def test_drop_project_file(window, data_folder, tmp_path, monkeypatch):
     QTimer.singleShot(50, loop.quit)
     loop.exec()
     assert window.project.mapLayersByName("villes")
+
+
+def test_ctrl_s_is_never_ambiguous(window):
+    """Un seul Ctrl+S dans la fenêtre : celui du projet (la table a le sien, local)."""
+    from cafoui.ui.main_window import QAction  # QtGui (Qt 6) ou QtWidgets (Qt 5)
+
+    owners = [action.text() for action in window.findChildren(QAction)
+              if action.shortcut().toString() == "Ctrl+S"
+              and action.shortcutContext() != Qt.ShortcutContext.WidgetWithChildrenShortcut]
+    assert owners == ["Enregistrer"]
+    assert window.action_save_edits.shortcut().isEmpty()
+
+
+def test_save_project_warns_about_unsaved_edits(window, data_folder, tmp_path, monkeypatch):
+    layer = add_shapefile(window, data_folder)
+    layer.startEditing()
+    layer.changeAttributeValue(next(layer.getFeatures()).id(), 1, "modifié")
+    monkeypatch.setattr(window, "ask_project_save_path", lambda: str(tmp_path / "zou"))
+    assert window.save_project()
+    assert any("pas encore écrites dans les données" in text and layer.name() in text
+               for text in messages(window))
+    layer.rollBack()

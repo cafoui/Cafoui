@@ -365,8 +365,10 @@ class MainWindow(QMainWindow):
         )
         self.action_save_edits = self._make_action(
             self.tr("Enregistrer"), "edit_save",
-            self.tr("Écrire les modifications dans le fichier (Ctrl+S)"),
-            on_layer(ctrl.save), shortcut="Ctrl+S",
+            # Pas de Ctrl+S ici : il enregistre le projet. Dans la table
+            # attributaire, Ctrl+S enregistre les modifications de la couche.
+            self.tr("Écrire les modifications dans le fichier"),
+            on_layer(ctrl.save),
         )
         self.action_discard_edits = self._make_action(
             self.tr("Abandonner"), "edit_cancel",
@@ -844,8 +846,18 @@ class MainWindow(QMainWindow):
             return False
         self._remember_directory(written)
         self._update_title()
-        self.show_message(self.tr("Projet enregistré : {0}").format(written),
-                          Qgis.MessageLevel.Success)
+        pending = [layer.name() for layer in self.editing_layers() if layer.isModified()]
+        if pending:
+            # Le projet ne contient pas les données : les modifications des
+            # couches s'écrivent à part (Édition → Enregistrer).
+            self.show_message(
+                self.tr("Projet enregistré : {0}. Attention : les modifications de {1} ne sont "
+                        "pas encore écrites dans les données (onglet Édition → Enregistrer).")
+                .format(written, ", ".join(f"« {name} »" for name in pending)),
+                Qgis.MessageLevel.Warning, duration=15)
+        else:
+            self.show_message(self.tr("Projet enregistré : {0}").format(written),
+                              Qgis.MessageLevel.Success)
         return True
 
     def open_project(self, path: str = None) -> bool:

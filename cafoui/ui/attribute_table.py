@@ -114,7 +114,7 @@ class AttributeTableWidget(QWidget):
             checkable=True)
         self.action_save = self._action(
             self.tr("Enregistrer"), "edit_save", lambda: ctrl.save(layer),
-            self.tr("Écrire les modifications dans le fichier"))
+            self.tr("Écrire les modifications dans le fichier (Ctrl+S)"))
         self.action_discard = self._action(
             self.tr("Abandonner"), "edit_cancel", lambda: ctrl.discard(layer),
             self.tr("Abandonner les modifications non enregistrées"))
@@ -126,7 +126,9 @@ class AttributeTableWidget(QWidget):
             self.tr("Refaire la modification défaite (Ctrl+Y)"))
         self.action_undo.setShortcut("Ctrl+Z")
         self.action_redo.setShortcut("Ctrl+Y")
-        for action in (self.action_undo, self.action_redo):
+        # Dans la table, Ctrl+S enregistre la couche (ailleurs : le projet).
+        self.action_save.setShortcut("Ctrl+S")
+        for action in (self.action_undo, self.action_redo, self.action_save):
             action.setShortcutContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         layer.undoStack().canUndoChanged.connect(self.update_actions)
         layer.undoStack().canRedoChanged.connect(self.update_actions)

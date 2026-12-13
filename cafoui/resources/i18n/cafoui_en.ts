@@ -290,8 +290,8 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
-        <source>Écrire les modifications dans le fichier</source>
-        <translation>Write the changes to the file</translation>
+        <source>Écrire les modifications dans le fichier (Ctrl+S)</source>
+        <translation>Write the changes to the file (Ctrl+S)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
@@ -412,6 +412,10 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>{0} sélectionnée(s) sur {1} — {2} affichée(s)</source>
         <translation>{0} selected out of {1} — {2} shown</translation>
+    </message>
+    <message>
+        <source>Écrire les modifications dans le fichier</source>
+        <translation type="vanished">Write the changes to the file</translation>
     </message>
 </context>
 <context>
@@ -3639,8 +3643,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Écrire les modifications dans le fichier (Ctrl+S)</source>
-        <translation>Write the changes to the file (Ctrl+S)</translation>
+        <source>Écrire les modifications dans le fichier</source>
+        <translation>Write the changes to the file</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -4089,6 +4093,11 @@ Save the project anyway?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Projet enregistré : {0}. Attention : les modifications de {1} ne sont pas encore écrites dans les données (onglet Édition → Enregistrer).</source>
+        <translation>Project saved: {0}. Warning: the changes to {1} are not yet written to the data (Editing tab → Save).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Projet enregistré : {0}</source>
         <translation>Project saved: {0}</translation>
     </message>
@@ -4272,6 +4281,10 @@ Continue anyway?</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>SCR : {0}</source>
         <translation>CRS: {0}</translation>
+    </message>
+    <message>
+        <source>Écrire les modifications dans le fichier (Ctrl+S)</source>
+        <translation type="vanished">Write the changes to the file (Ctrl+S)</translation>
     </message>
 </context>
 <context>

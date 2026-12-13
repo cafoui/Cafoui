@@ -286,7 +286,7 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
-        <source>Écrire les modifications dans le fichier</source>
+        <source>Écrire les modifications dans le fichier (Ctrl+S)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3631,7 +3631,7 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Écrire les modifications dans le fichier (Ctrl+S)</source>
+        <source>Écrire les modifications dans le fichier</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4072,6 +4072,11 @@ Détail : {0}</source>
 Pour les garder, annulez et exportez-les d'abord (clic droit → Exporter…).
 
 Enregistrer le projet quand même ?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Projet enregistré : {0}. Attention : les modifications de {1} ne sont pas encore écrites dans les données (onglet Édition → Enregistrer).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
