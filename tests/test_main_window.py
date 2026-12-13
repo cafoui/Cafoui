@@ -37,12 +37,13 @@ def test_every_ribbon_tab_has_groups_and_actions(window):
             assert group.actions_list(), group.title()
 
 
-def test_future_actions_are_disabled_with_tooltip(window):
+def test_assistant_action_opens_panel(window):
     group = window.ribbon.tab("assistant").groups()[0]
     assistant_action = group.actions_list()[0]
     assert assistant_action.text() == "Demander à Kpanlingan"
-    assert not assistant_action.isEnabled()
-    assert "module 6" in assistant_action.toolTip()
+    assert assistant_action.isEnabled()
+    assistant_action.trigger()
+    assert window.assistant_panel.isVisibleTo(window)
 
 
 def test_window_layout(window):

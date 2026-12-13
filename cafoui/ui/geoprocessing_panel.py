@@ -199,6 +199,37 @@ class ToolForm(QWidget):
     def only_selected(self) -> bool:
         return self.only_selected_check.isChecked()
 
+    def set_values(self, values: dict, only_selected: bool = False) -> None:
+        """Remplit le formulaire (ex. avec une étape proposée par Kpanlingan).
+
+        Les couches d'abord : les listes de champs en dépendent.
+        """
+        ordered = sorted(self.tool.parameters, key=lambda p: p.kind != "vector")
+        for parameter in ordered:
+            if parameter.name not in values:
+                continue
+            value = values[parameter.name]
+            widget = self.widgets[parameter.name]
+            kind = parameter.kind
+            if kind in ("vector", "field"):
+                index = widget.findData(value)
+                if index >= 0:
+                    widget.setCurrentIndex(index)
+            elif kind in ("distance", "integer"):
+                widget.setValue(value)
+            elif kind == "bool":
+                widget.setChecked(bool(value))
+            elif kind == "crs":
+                widget.set_authid(value)
+            elif kind == "fields":
+                for i in range(widget.count()):
+                    item = widget.item(i)
+                    checked = item.text() in value
+                    item.setCheckState(Qt.CheckState.Checked if checked
+                                       else Qt.CheckState.Unchecked)
+        if only_selected and self.only_selected_check.isEnabled():
+            self.only_selected_check.setChecked(True)
+
 
 class GeoprocessingPanel(QDockWidget):
     """Panneau ancrable : choisir un outil, le paramétrer, l'exécuter."""

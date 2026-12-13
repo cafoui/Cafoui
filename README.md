@@ -1,8 +1,8 @@
 # Cafoui — Le SIG intelligent, made in Bénin
 
 Cafoui est un logiciel SIG de bureau, autonome et en français, construit sur le
-moteur de QGIS (PyQGIS). Il sera accompagné de **Kpanlingan**, un assistant IA
-qui exécute des analyses à partir de demandes en langage naturel.
+moteur de QGIS (PyQGIS). Il est accompagné de **Kpanlingan**, un assistant IA
+qui prépare des analyses à partir de demandes en langage naturel.
 
 Auteur : Noël Précieux C. AMOUSSOU (Cafoui), géomaticien. Licence : GPL v3.
 
@@ -19,6 +19,24 @@ Auteur : Noël Précieux C. AMOUSSOU (Cafoui), géomaticien. Licence : GPL v3.
 python -m cafoui
 ```
 
+## Kpanlingan (assistant IA, facultatif)
+
+Kpanlingan utilise l'IA Claude d'Anthropic et demande donc Internet ; tout le
+reste de Cafoui fonctionne hors ligne.
+
+1. Installez la bibliothèque : `python -m pip install anthropic`
+   (sous Windows, depuis l'« OSGeo4W Shell »).
+2. Donnez un accès à l'API, au choix :
+   - `ant auth login` (connexion par le navigateur, sans clé à copier) ;
+   - ou une clé API créée sur console.anthropic.com, à saisir dans
+     **Kpanlingan → Réglages**. Elle est chiffrée dans la base
+     d'authentification de QGIS, protégée par un mot de passe principal.
+     La variable d'environnement `ANTHROPIC_API_KEY` marche aussi.
+
+Kpanlingan propose un plan d'étapes et n'exécute rien sans votre clic. Seule la
+description du projet est envoyée (noms des couches et des champs, types, nombres
+d'entités), jamais les géométries ni les valeurs attributaires.
+
 ## Tests
 
 ```bash
@@ -33,7 +51,7 @@ QT_QPA_PLATFORM=offscreen pytest
 - [x] Module 4 : géotraitements (tampon, intersection, découpe, union, fusion, reprojection, statistiques, export)
 - [x] Module 5 : mise en page guidée (titre, légende, échelle, flèche du nord, cartouche ; export PDF et PNG)
 - [x] Projets : ouvrir et enregistrer (.qgz, chemins relatifs au dossier du projet)
-- [ ] Module 6 : Kpanlingan
+- [x] Module 6 : Kpanlingan (plan proposé en français, vérifié, puis exécuté étape par étape)
 - [ ] Module 7 : modules métiers
 
 Les icônes affichées pour l'instant proviennent du thème par défaut de QGIS

@@ -74,6 +74,7 @@ from cafoui.core.project import (
 from cafoui.core.geoprocessing import TEMPORARY_RESULT_PROPERTY, is_temporary_result, tools
 from cafoui.core.web_services import ATTRIBUTION_PROPERTY
 from cafoui.layout.composer import load_layout_settings, saved_layout_names
+from cafoui.ui.assistant_panel import AssistantPanel
 from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
@@ -109,6 +110,7 @@ class MainWindow(QMainWindow):
         self._create_identify_panel()
         self._create_attribute_table_panel()
         self._create_geoprocessing_panel()
+        self._create_assistant_panel()
         self._create_actions()
         self._create_ribbon()
         self._create_status_bar()
@@ -175,6 +177,17 @@ class MainWindow(QMainWindow):
         self.tabifyDockWidget(self.identify_panel, self.geoprocessing_panel)
         self.geoprocessing_panel.hide()
 
+    def _create_assistant_panel(self) -> None:
+        # Kpanlingan rejoint la colonne de droite, en onglet.
+        self.assistant_panel = AssistantPanel(self.project, parent=self)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_panel)
+        self.tabifyDockWidget(self.geoprocessing_panel, self.assistant_panel)
+        self.assistant_panel.hide()
+        self.assistant_panel.message.connect(self._on_controller_message)
+        self.assistant_panel.zoom_requested.connect(self.zoom_to_layer)
+        self.assistant_panel.open_tool_requested.connect(self._open_tool_for_assistant)
+        self.geoprocessing_panel.result_ready.connect(self.assistant_panel.on_manual_result)
+
     def _create_attribute_table_panel(self) -> None:
         # Le contrôleur regroupe les actions attributaires (ruban et tables).
         self.controller = EditingController(self, self.canvas)
@@ -194,15 +207,6 @@ class MainWindow(QMainWindow):
             action.setShortcut(QKeySequence(shortcut))
         if slot is not None:
             action.triggered.connect(slot)
-        return action
-
-    def _future_action(self, text, icon_name, module_number) -> QAction:
-        """Crée une action grisée, prévue pour un module ultérieur."""
-        action = self._make_action(text, icon_name)
-        action.setEnabled(False)
-        action.setToolTip(
-            self.tr("{0} — disponible au module {1}").format(text, module_number)
-        )
         return action
 
     def _create_actions(self) -> None:
@@ -396,7 +400,6 @@ class MainWindow(QMainWindow):
 
     def _create_ribbon(self) -> None:
         self.ribbon = Ribbon(self)
-        future = self._future_action
 
         # Onglet Carte
         tab = self.ribbon.add_tab("map", self.tr("Carte"))
@@ -461,7 +464,14 @@ class MainWindow(QMainWindow):
         # Onglet Kpanlingan
         tab = self.ribbon.add_tab("assistant", self.tr("Kpanlingan"))
         group = tab.add_group(self.tr("Assistant"))
-        group.add_action(future(self.tr("Demander à Kpanlingan"), "mActionHelpContents.svg", 6))
+        group.add_action(self._make_action(
+            self.tr("Demander à Kpanlingan"), "mActionHelpContents.svg",
+            self.tr("Décrire une analyse en français : Kpanlingan propose un plan à valider"),
+            self.show_assistant, shortcut="Ctrl+K"))
+        group.add_action(self._make_action(
+            self.tr("Réglages"), "mActionOptions.svg",
+            self.tr("Clé API de Kpanlingan (enregistrée chiffrée)"),
+            self.assistant_panel.open_settings))
 
         # Le « menu widget » de QMainWindow est placé tout en haut : idéal pour un ruban.
         self.setMenuWidget(self.ribbon)
@@ -594,6 +604,7 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event) -> None:
         """Avant de quitter : modifications non enregistrées et résultats temporaires."""
         if self.confirm_project_close():
+            self.assistant_panel.shutdown()
             event.accept()
         else:
             event.ignore()
@@ -805,6 +816,16 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------------
     def open_tool(self, key: str):
         return self.geoprocessing_panel.open_tool(key)
+
+    def show_assistant(self) -> None:
+        self.assistant_panel.show()
+        self.assistant_panel.raise_()
+        self.assistant_panel.request_edit.setFocus()
+
+    def _open_tool_for_assistant(self, key: str, values: dict, only_selected: bool) -> None:
+        """« Modifier » dans Kpanlingan : l'outil s'ouvre, déjà rempli."""
+        form = self.open_tool(key)
+        form.set_values(values, only_selected)
 
     def show_toolbox(self) -> None:
         self.geoprocessing_panel.show_tools()
@@ -1053,6 +1074,7 @@ class MainWindow(QMainWindow):
         self.tool_identify.clear_highlights()
         self.identify_panel.show_results([])
         self.close_layout_dialog()
+        self.assistant_panel.clear_plan()
 
     def zoom_to_benin(self) -> None:
         self.canvas.setExtent(benin_extent(self.canvas.mapSettings().destinationCrs()))
