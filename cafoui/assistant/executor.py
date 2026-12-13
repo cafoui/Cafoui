@@ -40,6 +40,7 @@ from cafoui.core.geoprocessing import (
 from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr
 from cafoui.core.land import LandError, find_overlaps, overlaps_layer, style_overlaps
+from cafoui.core.quality import QualityError, check_layer, issues_layer, repair_layer, summary
 from cafoui.core.layers import add_layer, export_layer, layer_extent_in_crs
 from cafoui.core.symbology import (
     StyleError,
@@ -263,6 +264,32 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
         return StepResult(tr("{0} chevauchement(s) dans « {1} ».").format(
             len(overlaps), layer.name()), layer=result, table=(headers, rows),
             zoom_layer=result)
+
+    if op == "check_layer":
+        try:
+            issues = check_layer(layer, project=project)
+        except QualityError as error:
+            raise StepError(str(error)) from None
+        headers = [tr("Anomalie"), tr("Entités"), tr("Détail")]
+        rows = [[i.label, ", ".join(i.features), i.detail] for i in issues]
+        if not any(issue.point is not None for issue in issues):
+            return StepResult(tr("« {0} » : {1}").format(layer.name(), summary(issues)),
+                              table=(headers, rows) if rows else None)
+        result = issues_layer(issues, layer.crs(), tr("Anomalies — {0}").format(layer.name()))
+        result.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+        add_layer(project, result)
+        return StepResult(tr("« {0} » : {1}").format(layer.name(), summary(issues)),
+                          layer=result, table=(headers, rows), zoom_layer=result)
+
+    if op == "repair":
+        try:
+            result, report = repair_layer(layer)
+        except QualityError as error:
+            raise StepError(str(error)) from None
+        add_layer(project, result)
+        outputs[step.number] = result
+        return StepResult(tr("« {0} » ajoutée à la carte. {1}").format(
+            result.name(), report.text()), layer=result)
 
     if op == "style":
         return _style(step, layer)

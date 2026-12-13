@@ -67,6 +67,8 @@ OPERATIONS = {
         Operation("boundaries", ("level",), ("level",), produces_layer=True),
         Operation("commune", ("commune",), ("commune",), produces_layer=True),
         Operation("overlaps", ("layer",), ("layer",)),
+        Operation("check_layer", ("layer",), ("layer",)),
+        Operation("repair", ("layer",), ("layer",), produces_layer=True),
         Operation("flood_zones", ("layer", "overlay"), ("layer", "overlay"),
                   produces_layer=True, accepts_raster=True),
         Operation("exposure", ("layer", "overlay"), ("layer", "overlay"),
@@ -574,6 +576,11 @@ def describe_step(step: Step) -> str:
         text = tr("Relief ombré d'après le MNT {0}").format(layer)
     elif op == "overlaps":
         text = tr("Chercher les chevauchements entre les polygones de {0}").format(layer)
+    elif op == "check_layer":
+        text = tr("Vérifier les géométries de {0} (invalides, vides, doublons, chevauchements, "
+                  "trous)").format(layer)
+    elif op == "repair":
+        text = tr("Réparer les géométries de {0} dans une copie").format(layer)
     elif op == "style":
         mode = a.get("style_mode")
         if mode == "categories":

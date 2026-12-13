@@ -67,6 +67,11 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   facultatifs) dans une couche, par exemple pour découper ou zoomer dessus.
 - overlaps : trouver les polygones de layer qui se superposent (ex. parcelles
   en conflit) ; ajoute une couche des zones de chevauchement et un tableau.
+- check_layer : vérifier la qualité de layer (géométries invalides, vides, en
+  double ; pour des polygones, chevauchements et petits trous entre voisins) ;
+  ajoute une couche des anomalies et un tableau.
+- repair : copie de layer aux géométries réparées, sans géométries vides ni
+  doublons (la couche d'origine n'est pas modifiée).
 - flood_zones : zones inondables indicatives ; layer = modèle numérique de
   terrain (raster), overlay = cours d'eau (lignes) ou plans d'eau (polygones).
   Cafoui demandera où enregistrer le résultat (GeoTIFF).

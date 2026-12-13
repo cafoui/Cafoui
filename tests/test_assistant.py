@@ -654,3 +654,29 @@ def test_select_location_operation(project):
     assert [f["nom"] for f in villes.getSelectedFeatures()] == ["Cotonou"]
     result = execute_step(plan.steps[1], project, {})
     assert sorted(f["nom"] for f in villes.getSelectedFeatures()) == ["Cotonou", "Porto-Novo"]
+
+
+def test_quality_operations(project):
+    from tests.test_quality import make_layer
+
+    parcels = make_layer()
+    parcels.setName("lots")      # le projet de test a déjà une couche « parcelles »
+    project.addMapLayer(parcels)
+    plan = plan_of(project, step("check_layer", layer="lots"),
+                   step("repair", layer="lots"),
+                   step("check_layer", layer="@2"),
+                   step("check_layer", layer="absente"))
+    errors = [s.error for s in plan.steps]
+    assert errors[:3] == ["", "", ""] and errors[3]
+    assert describe_step(plan.steps[1]) == \
+        "Réparer les géométries de « lots » dans une copie"
+
+    outputs = {}
+    first = execute_step(plan.steps[0], project, outputs)
+    assert first.message.startswith("« lots » : 6 anomalie(s)")
+    assert first.layer.name() == "Anomalies — lots" and len(first.table[1]) == 6
+    repaired = execute_step(plan.steps[1], project, outputs)
+    assert outputs[2] is repaired.layer and "1 réparée(s)" in repaired.message
+    again = execute_step(plan.steps[2], project, outputs)
+    # Restent les chevauchements et le trou : la réparation ne touche pas la topologie.
+    assert {row[0] for row in again.table[1]} == {"Chevauchement", "Trou entre polygones"}
