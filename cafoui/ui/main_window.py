@@ -108,6 +108,7 @@ from cafoui.ui.basemap_dialog import BasemapDialog
 from cafoui.ui.commune_dialog import CommuneDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
 from cafoui.ui.editing import EditingController
+from cafoui.ui.flood_dialog import FloodDialog
 from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
 from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
@@ -437,6 +438,13 @@ class MainWindow(QMainWindow):
             self.tr("Ajouter les 12 départements du Bénin (données intégrées, sans Internet)"),
             lambda: self.add_benin_boundaries(DEPARTMENTS_LAYER),
         )
+        # Inondation
+        self.action_flood = self._make_action(
+            self.tr("Zones inondables"), "mIconRaster.svg",
+            self.tr("Zones inondables indicatives à partir d'un MNT et des cours d'eau ; "
+                    "éléments exposés"),
+            lambda: self.open_flood_dialog(),
+        )
         # Foncier
         self.action_new_parcel = self._make_action(
             self.tr("Nouvelle parcelle"), "mActionAddPolygon.svg",
@@ -501,6 +509,8 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Statistiques"))
         group.add_action(self.tool_actions["statistics"])
         group.add_action(self.tool_actions["by_commune"])
+        group = tab.add_group(self.tr("Inondation"))
+        group.add_action(self.action_flood)
         group = tab.add_group(self.tr("Outils"))
         group.add_action(self.action_toolbox)
 
@@ -678,6 +688,7 @@ class MainWindow(QMainWindow):
         """Avant de quitter : modifications non enregistrées et résultats temporaires."""
         if self.confirm_project_close():
             self.assistant_panel.shutdown()
+            self.close_flood_dialog()
             event.accept()
         else:
             event.ignore()
@@ -1122,6 +1133,33 @@ class MainWindow(QMainWindow):
         return True
 
     # ------------------------------------------------------------------
+    # Inondation
+    # ------------------------------------------------------------------
+    def open_flood_dialog(self) -> FloodDialog:
+        if getattr(self, "flood_dialog", None) is None:
+            self.flood_dialog = FloodDialog(self.project, self)
+            self.flood_dialog.layer_ready.connect(self._on_flood_layer)
+        self.flood_dialog.refresh_layers()
+        self.flood_dialog.show()
+        self.flood_dialog.raise_()
+        return self.flood_dialog
+
+    def close_flood_dialog(self) -> None:
+        dialog = getattr(self, "flood_dialog", None)
+        if dialog is not None:
+            dialog.wait()
+            dialog.close()
+            dialog.deleteLater()
+            self.flood_dialog = None
+
+    def _on_flood_layer(self, layer, message: str) -> None:
+        if isinstance(layer, QgsVectorLayer):
+            # Copie en mémoire : à exporter pour la garder.
+            layer.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+        add_layer(self.project, layer)
+        self.show_message(message, Qgis.MessageLevel.Success, duration=10)
+
+    # ------------------------------------------------------------------
     # Foncier
     # ------------------------------------------------------------------
     def _land_layer(self, prop: str):
@@ -1332,6 +1370,7 @@ class MainWindow(QMainWindow):
         self.tool_identify.clear_highlights()
         self.identify_panel.show_results([])
         self.close_layout_dialog()
+        self.close_flood_dialog()
         self.assistant_panel.clear_plan()
 
     def zoom_to_benin(self) -> None:
