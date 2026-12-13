@@ -234,7 +234,10 @@ def make_ramp(ramp_key: str) -> QgsGradientColorRamp:
 def apply_classes(layer: QgsVectorLayer, field_name: str, method: str = "jenks",
                   classes: int = 5, ramp_key: str = "oranges",
                   style: SymbolStyle = None) -> list:
-    """Dégradé selon un champ numérique ; retourne les bornes [(min, max), …]."""
+    """Dégradé selon un champ numérique ; retourne les bornes [(min, max), …].
+
+    Il peut y avoir moins de classes que demandé si le champ a peu de valeurs.
+    """
     _check_vector(layer)
     field = layer.fields().field(field_name) if field_name in layer.fields().names() else None
     if field is None:
@@ -256,6 +259,13 @@ def apply_classes(layer: QgsVectorLayer, field_name: str, method: str = "jenks",
     if not renderer.ranges():
         raise StyleError(tr("Le champ « {0} » n'a pas de valeurs à classer.")
                          .format(field_name))
+    # Avec peu de valeurs distinctes, QGIS peut produire des classes vides
+    # (« 0 - 0 ») : on les retire, puis on répartit le dégradé sur les autres.
+    for index in reversed(range(len(renderer.ranges()))):
+        item = renderer.ranges()[index]
+        if len(renderer.ranges()) > 1 and item.lowerValue() == item.upperValue():
+            renderer.deleteClass(index)
+    renderer.updateColorRamp(make_ramp(ramp_key))
     _finish(layer, renderer, style)
     return [(item.lowerValue(), item.upperValue()) for item in renderer.ranges()]
 

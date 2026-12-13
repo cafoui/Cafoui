@@ -2314,6 +2314,126 @@ Détail : {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Orangés</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Bleus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Verts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Rouges</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Vert → jaune → rouge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Relief (vert → brun → blanc)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Seuils naturels (Jenks)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Quantiles (effectifs égaux)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Intervalles égaux</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>« {0} » n'a pas de géométrie : rien à dessiner.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Choisissez une couche vecteur avec des géométries.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le champ « {0} » est vide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>(sans valeur)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Autres valeurs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Dégradé inconnu : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>« {0} » n'est pas un champ numérique : utilisez plutôt les catégories.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Méthode de classement inconnue : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Choisissez entre {0} et {1} classes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le champ « {0} » n'a pas de valeurs à classer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Cette couche n'a ni catégories ni classes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Cette catégorie n'existe pas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Choisissez une couche raster.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>La bande {0} n'existe pas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le minimum doit être inférieur au maximum.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>© contributeurs OpenStreetMap</source>
         <translation type="unfinished"></translation>
@@ -3497,6 +3617,11 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
+        <source>Symbologie…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Zoomer sur la couche</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4063,6 +4188,16 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Symbologie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Couleurs, catégories, classes et étiquettes de la couche courante</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Supprimer</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4499,6 +4634,11 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Entité ajoutée à « {0} » ({1} au total). Pensez à enregistrer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Choisissez d'abord une couche dans le panneau Contenu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5052,6 +5192,174 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✎ Ouverte dans le panneau Géotraitement : son résultat sera repris ici.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StyleDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Symbologie — {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Appliquer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Annuler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Apparence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Symbole unique</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Catégories (une couleur par valeur)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Classes (dégradé sur un nombre)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Représentation :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Couleur :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Champ :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Champ numérique :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Découpage :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Nombre de classes :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Dégradé :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Contour :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Épaisseur :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Épaisseur du contour :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Taille des points :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Opacité :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Double-clic : changer la couleur. Libellé modifiable (il sert à la légende).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Couleur</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Étiquettes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Champ à écrire :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Taille :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Halo blanc (lisible sur tous les fonds)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Dégradé de couleurs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Bande :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Valeur minimale :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Valeur maximale :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>continu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Paliers :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Cette couche n'a pas de champ numérique.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

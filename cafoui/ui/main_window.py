@@ -138,6 +138,7 @@ from cafoui.ui.layers_panel import LayersPanel
 from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
 from cafoui.ui.new_layer_dialog import NewLayerDialog
+from cafoui.ui.style_dialog import StyleDialog
 from cafoui.ui.parcel_dialog import ParcelDialog
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
@@ -492,6 +493,11 @@ class MainWindow(QMainWindow):
         for action in (self.action_undo, self.action_redo):
             action.setShortcutContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
             self.canvas.addAction(action)
+        self.action_style = self._make_action(
+            self.tr("Symbologie"), "symbology",
+            self.tr("Couleurs, catégories, classes et étiquettes de la couche courante"),
+            lambda _checked=False: self.open_style_dialog(),
+        )
         self.action_delete_features = self._make_action(
             self.tr("Supprimer"), "delete_feature",
             self.tr("Supprimer les entités sélectionnées de la couche courante"),
@@ -619,7 +625,7 @@ class MainWindow(QMainWindow):
         group.add_small_actions([self.action_select_expression, self.action_clear_selection,
                                  self.action_zoom_selection])
         group = tab.add_group(self.tr("Affichage"))
-        group.add_action(self.action_show_contents)
+        group.add_small_actions([self.action_show_contents, self.action_style])
 
         # Onglet Insérer
         tab = self.ribbon.add_tab("insert", self.tr("Insérer"))
@@ -808,6 +814,7 @@ class MainWindow(QMainWindow):
                        root.nameChanged, self.project.crsChanged):
             signal.connect(self._mark_project_dirty)
         self.layers_panel.zoom_to_layer_requested.connect(self.zoom_to_layer)
+        self.layers_panel.style_requested.connect(self.open_style_dialog)
         self.tool_identify.results_ready.connect(self.identify_panel.show_results)
         self.tool_select.message.connect(self.show_message)
         for tool in self.draw_tools.values():
@@ -1047,6 +1054,17 @@ class MainWindow(QMainWindow):
         self.show_message(self.tr("Entité ajoutée à « {0} » ({1} au total). Pensez à "
                                   "enregistrer.").format(layer.name(), layer.featureCount()),
                           Qgis.MessageLevel.Success, duration=3)
+
+    def open_style_dialog(self, layer=None):
+        """Ouvre la symbologie de ``layer`` (par défaut : la couche courante)."""
+        layer = layer or self.layers_panel.view.currentLayer()
+        if layer is None or is_basemap(layer):
+            self.show_message(self.tr("Choisissez d'abord une couche dans le panneau Contenu."),
+                              Qgis.MessageLevel.Warning)
+            return None
+        dialog = StyleDialog(layer, self)
+        dialog.exec()
+        return dialog
 
     def open_attribute_table(self, layer: QgsVectorLayer):
         return self.table_panel.open_layer(layer)

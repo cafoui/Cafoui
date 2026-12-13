@@ -166,3 +166,13 @@ def test_style_is_saved_in_project(zones, tmp_path):
     again = reopened.mapLayersByName("zones")[0]
     assert legend_items(again)[0][1] == "#123456"
     assert label_settings(again)["size"] == 12
+
+
+def test_few_values_give_no_empty_class(qgis_app):
+    """Avec peu de valeurs, Jenks de QGIS crée des classes « 0 - 0 » : elles sont retirées."""
+    rows = [(factory.square(431000 + i * 100, 705000, 80), [i * 10]) for i in range(8)]
+    layer = factory.memory_polygons(rows, fields=(("population", "integer"),))
+    bounds = apply_classes(layer, "population", "jenks", 5, "oranges")
+    assert all(low < high for low, high in bounds) and bounds[0][0] == 0
+    colors = [color for _, color in legend_items(layer)]
+    assert colors[0] == "#fdeee0" and colors[-1] == "#a4410a"    # dégradé complet

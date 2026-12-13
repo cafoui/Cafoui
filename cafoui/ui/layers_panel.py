@@ -7,13 +7,14 @@ On s'appuie sur trois briques de QGIS :
 La synchronisation avec le canevas est faite par la fenêtre principale.
 
 Un clic droit sur une couche ouvre un menu : Ouvrir la table attributaire,
-Zoomer sur la couche, Exporter…, Renommer, Supprimer.
+Symbologie…, Zoomer sur la couche, Exporter…, Renommer, Supprimer.
+Un double-clic sur une couche ouvre sa symbologie (F2 pour la renommer).
 """
 
 from qgis.core import QgsLayerTreeModel, QgsMapLayer, QgsProject, QgsVectorLayer
 from qgis.gui import QgsLayerTreeView, QgsLayerTreeViewMenuProvider
 from qgis.PyQt.QtCore import Qt, pyqtSignal
-from qgis.PyQt.QtWidgets import QDockWidget, QMenu, QWidget
+from qgis.PyQt.QtWidgets import QAbstractItemView, QDockWidget, QMenu, QWidget
 
 from cafoui.core.layers import is_basemap
 from cafoui.ui.icons import icon
@@ -39,6 +40,8 @@ class LayersPanel(QDockWidget):
     open_table_requested = pyqtSignal(QgsMapLayer)
     # Émis quand l'utilisateur demande « Exporter… ».
     export_requested = pyqtSignal(QgsMapLayer)
+    # Émis quand l'utilisateur demande la symbologie (menu ou double-clic).
+    style_requested = pyqtSignal(QgsMapLayer)
 
     def __init__(self, project: QgsProject, parent: QWidget = None):
         super().__init__(parent)
@@ -70,6 +73,14 @@ class LayersPanel(QDockWidget):
         # On garde une référence Python au fournisseur de menu.
         self._menu_provider = _MenuProvider(self)
         self.view.setMenuProvider(self._menu_provider)
+        # Double-clic : symbologie de la couche (le renommage reste sur F2 et le menu).
+        self.view.setEditTriggers(QAbstractItemView.EditTrigger.EditKeyPressed)
+        self.view.doubleClicked.connect(self._on_double_click)
+
+    def _on_double_click(self, index) -> None:
+        layer = self.view.layerForIndex(index)
+        if layer is not None and not is_basemap(layer):
+            self.style_requested.emit(layer)
 
     def selected_layers(self) -> list:
         return self.view.selectedLayers()
@@ -84,6 +95,9 @@ class LayersPanel(QDockWidget):
             table = menu.addAction(icon("table"),
                                    self.tr("Ouvrir la table attributaire"))
             table.triggered.connect(lambda: self.open_table_requested.emit(layer))
+        if not is_basemap(layer):
+            style = menu.addAction(icon("symbology"), self.tr("Symbologie…"))
+            style.triggered.connect(lambda: self.style_requested.emit(layer))
         zoom = menu.addAction(icon("zoom_layer"), self.tr("Zoomer sur la couche"))
         zoom.triggered.connect(lambda: self.zoom_to_layer_requested.emit(layer))
         # Un fond de carte couvre le monde entier : zoomer dessus n'a pas de sens.

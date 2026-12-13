@@ -6,7 +6,7 @@
 Le système de coordonnées par défaut est <b>EPSG:32631 — WGS 84 / UTM zone 31N</b>,
 en mètres.</p>
 <p><a href="#donnees">Données</a> · <a href="#carte">Carte</a> · <a href="#selection">Sélection</a> ·
-<a href="#table">Table</a> · <a href="#dessin">Dessin</a> · <a href="#analyse">Analyse</a> · <a href="#mise_en_page">Mise en page</a> ·
+<a href="#table">Table</a> · <a href="#dessin">Dessin</a> · <a href="#symbologie">Symbologie</a> · <a href="#analyse">Analyse</a> · <a href="#mise_en_page">Mise en page</a> ·
 <a href="#foncier">Foncier</a> · <a href="#inondation">Inondation</a> ·
 <a href="#kpanlingan">Kpanlingan</a> · <a href="#projets">Projets</a> ·
 <a href="#raccourcis">Raccourcis</a> · <a href="#probleme">En cas de problème</a></p>
@@ -20,7 +20,7 @@ GeoTIFF, CSV. Vous pouvez aussi <b>glisser-déposer</b> les fichiers sur la cart
 <li><b>Insérer → Fond de carte</b> : OpenStreetMap, tuiles XYZ ou service WMS (Internet nécessaire).</li>
 </ul>
 <p>Le panneau <b>Contenu</b> liste les couches : cochez pour afficher, glissez pour changer
-l'ordre, clic droit pour la table, le zoom, l'export ou la suppression.</p>
+l'ordre, double-clic pour la symbologie, clic droit pour la table, le zoom, l'export ou la suppression.</p>
 
 <h2><a name="carte"></a>2. Se déplacer sur la carte</h2>
 <ul>
@@ -61,18 +61,32 @@ pour des limites communes sans trou ni chevauchement.</li>
 (Ctrl+Z / Ctrl+Y sur la carte), puis <b>Enregistrer</b> ou <b>Abandonner</b>.</li>
 </ul>
 
-<h2><a name="analyse"></a>6. Analyses</h2>
+<h2><a name="symbologie"></a>6. Symbologie et étiquettes</h2>
+<p><b>Double-cliquez</b> sur une couche du panneau Contenu (ou <b>Carte → Symbologie</b>) :</p>
+<ul>
+<li><b>Symbole unique</b> : couleur, contour, taille des points, opacité.</li>
+<li><b>Catégories</b> : une couleur par valeur d'un champ (ex. type de sol). Double-cliquez
+une catégorie pour changer sa couleur ; son libellé, repris par la légende, se modifie aussi.</li>
+<li><b>Classes</b> : un dégradé selon un champ numérique, découpé en seuils naturels (Jenks),
+quantiles ou intervalles égaux.</li>
+<li><b>Étiquettes</b> : le texte d'un champ écrit sur la carte, avec un halo blanc.</li>
+<li>Pour un <b>raster</b> (MNT) : un dégradé entre deux altitudes, continu ou par paliers.</li>
+</ul>
+<p><b>Appliquer</b> montre le résultat sans fermer ; <b>Annuler</b> remet le style d'origine.
+Le style est enregistré dans le projet et repris par la légende de la mise en page.</p>
+
+<h2><a name="analyse"></a>7. Analyses</h2>
 <p>Onglet <b>Analyse</b> : tampon, intersection, découpe, union, fusion, reprojection,
 statistiques, résumé par commune. Les résultats sont des <b>couches temporaires</b> :
 pour les garder, clic droit → <b>Exporter…</b> (GeoPackage conseillé).
 Si les couches n'ont pas le même système de coordonnées, Cafoui les accorde lui-même.</p>
 
-<h2><a name="mise_en_page"></a>7. Mise en page</h2>
+<h2><a name="mise_en_page"></a>8. Mise en page</h2>
 <p><b>Mise en page → Nouvelle mise en page</b> : titre, légende, barre d'échelle, flèche du nord
 et cartouche, puis export en <b>PDF</b> ou <b>PNG</b>. «&#160;Enregistrer dans le projet&#160;» permet de
 la rouvrir plus tard.</p>
 
-<h2><a name="foncier"></a>8. Foncier</h2>
+<h2><a name="foncier"></a>9. Foncier</h2>
 <ul>
 <li><b>Nouvelle parcelle</b> : saisissez les bornes dans l'ordre du contour, en UTM 31N (mètres),
 ou collez trois colonnes (nom, X, Y) depuis un tableur. Cafoui calcule la surface (ha a ca),
@@ -82,20 +96,20 @@ le périmètre et la commune.</li>
 </ul>
 <p>La fiche est un document de travail : elle ne remplace pas un plan visé par un géomètre expert.</p>
 
-<h2><a name="inondation"></a>9. Risque d'inondation</h2>
+<h2><a name="inondation"></a>10. Risque d'inondation</h2>
 <p><b>Analyse → Zones inondables</b> : choisissez un modèle numérique de terrain (MNT, par exemple
 SRTM ou Copernicus) et une couche de cours d'eau. Cafoui classe chaque lieu selon sa hauteur
 au-dessus de l'eau la plus proche (très élevé, élevé, modéré, faible). L'onglet
 <b>Éléments exposés</b> donne la classe de risque de chaque école, parcelle ou route.
 Cette carte est <b>indicative</b> : elle ne remplace pas une étude hydraulique.</p>
 
-<h2><a name="kpanlingan"></a>10. Kpanlingan, l'assistant</h2>
+<h2><a name="kpanlingan"></a>11. Kpanlingan, l'assistant</h2>
 <p><b>Ctrl+K</b> ouvre Kpanlingan. Décrivez votre analyse en français ; il propose un plan
 d'étapes, que vous relisez puis exécutez. Il faut Internet et une clé API
 (Kpanlingan → Réglages). Seule la description du projet est envoyée (noms des couches et des
 champs) : jamais les géométries ni les valeurs.</p>
 
-<h2><a name="projets"></a>11. Projets</h2>
+<h2><a name="projets"></a>12. Projets</h2>
 <p>Un projet (<b>.qgz</b>) garde les couches, les styles, la vue et les mises en page, mais
 <b>pas les données</b> elles-mêmes : il les retrouve par des chemins relatifs. Gardez le projet
 et ses données dans le même dossier pour pouvoir le déplacer ou le copier.</p>

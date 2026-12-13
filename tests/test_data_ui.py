@@ -267,8 +267,8 @@ def test_layers_panel_menu(window, tmp_path):
     panel.view.setCurrentLayer(layer)
     menu = panel.create_context_menu()
     texts = [action.text() for action in menu.actions() if not action.isSeparator()]
-    assert texts == ["Ouvrir la table attributaire", "Zoomer sur la couche", "Exporter…",
-                     "Renommer", "Supprimer"]
+    assert texts == ["Ouvrir la table attributaire", "Symbologie…", "Zoomer sur la couche",
+                     "Exporter…", "Renommer", "Supprimer"]
 
     window.zoom_to_benin()
     next(a for a in menu.actions() if a.text() == "Zoomer sur la couche").trigger()

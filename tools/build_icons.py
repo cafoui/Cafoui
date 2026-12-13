@@ -250,6 +250,11 @@ ICONS = {
     "delete_feature": (path("M3 15l3-10 9 2 1.5 8z", LG) + badge_cross()),
     "snapping": (path("M6 3v9a6 6 0 0 0 12 0V3h-4v9a2 2 0 0 1-4 0V3z", R) +
                  rect(6, 3, 4, 3, W) + rect(14, 3, 4, 3, W)),
+    # Symbologie : une palette de peintre et trois touches de couleur
+    "symbology": (path("M12 3a9 9 0 1 0 0 18c1.4 0 2-.8 2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.5-.8"
+                       "-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z", W) +
+                  circle(7.5, 11, 1.6, R) + circle(9.5, 7, 1.6, O) + circle(14.5, 7, 1.6, B) +
+                  circle(17, 10.6, 1.4, G)),
     # Kpanlingan et réglages
     "assistant": (path("M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-9l-5 4.5V17H4a1.5 "
                        "1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4z", G) +

@@ -140,6 +140,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 12b : dessiner une entité, puis saisir ses attributs dans un formulaire
   - [x] 12c : modifier (sommets, déplacement, suppression) ; Défaire / Refaire sur la carte
   - [x] 12d : accrochage aux sommets et aux bords (barre d'état, enregistré avec le projet)
+- [x] Module 13 : symbologie et étiquettes
+  - [x] 13a : symbole unique, catégories, classes (Jenks, quantiles, intervalles égaux), étiquettes, dégradé raster
+  - [x] 13b : dialogue « Symbologie » (double-clic sur une couche ; Appliquer / Annuler)
+  - [x] 13c : styles enregistrés dans le projet et repris par la légende
 
 ### Risque d'inondation : méthode et limites
 

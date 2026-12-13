@@ -2324,6 +2324,126 @@ Detail: {0}</translation>
         <translation>Cannot open project “{0}”: {1}</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Orangés</source>
+        <translation>Oranges</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Bleus</source>
+        <translation>Blues</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Verts</source>
+        <translation>Greens</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Rouges</source>
+        <translation>Reds</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Vert → jaune → rouge</source>
+        <translation>Green → yellow → red</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Relief (vert → brun → blanc)</source>
+        <translation>Relief (green → brown → white)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Seuils naturels (Jenks)</source>
+        <translation>Natural breaks (Jenks)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Quantiles (effectifs égaux)</source>
+        <translation>Quantiles (equal counts)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Intervalles égaux</source>
+        <translation>Equal intervals</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>« {0} » n'a pas de géométrie : rien à dessiner.</source>
+        <translation>“{0}” has no geometry: nothing to draw.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Choisissez une couche vecteur avec des géométries.</source>
+        <translation>Choose a vector layer with geometries.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le champ « {0} » est vide.</source>
+        <translation>The field “{0}” is empty.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>(sans valeur)</source>
+        <translation>(no value)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Autres valeurs</source>
+        <translation>Other values</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Dégradé inconnu : {0}</source>
+        <translation>Unknown colour ramp: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>« {0} » n'est pas un champ numérique : utilisez plutôt les catégories.</source>
+        <translation>“{0}” is not a numeric field: use categories instead.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Méthode de classement inconnue : {0}</source>
+        <translation>Unknown classification method: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Choisissez entre {0} et {1} classes.</source>
+        <translation>Choose between {0} and {1} classes.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le champ « {0} » n'a pas de valeurs à classer.</source>
+        <translation>The field “{0}” has no values to classify.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Cette couche n'a ni catégories ni classes.</source>
+        <translation>This layer has neither categories nor classes.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Cette catégorie n'existe pas.</source>
+        <translation>This category does not exist.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Choisissez une couche raster.</source>
+        <translation>Choose a raster layer.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>La bande {0} n'existe pas.</source>
+        <translation>Band {0} does not exist.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le minimum doit être inférieur au maximum.</source>
+        <translation>The minimum must be lower than the maximum.</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>© contributeurs OpenStreetMap</source>
         <translation>© OpenStreetMap contributors</translation>
@@ -3509,6 +3629,11 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
+        <source>Symbologie…</source>
+        <translation>Symbology…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Zoomer sur la couche</source>
         <translation>Zoom to the layer</translation>
     </message>
@@ -4075,6 +4200,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Symbologie</source>
+        <translation>Symbology</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Couleurs, catégories, classes et étiquettes de la couche courante</source>
+        <translation>Colours, categories, classes and labels of the current layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
@@ -4512,6 +4647,11 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Entité ajoutée à « {0} » ({1} au total). Pensez à enregistrer.</source>
         <translation>Feature added to “{0}” ({1} in total). Remember to save.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Choisissez d'abord une couche dans le panneau Contenu.</source>
+        <translation>First choose a layer in the Contents panel.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -5079,6 +5219,174 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✎ Ouverte dans le panneau Géotraitement : son résultat sera repris ici.</source>
         <translation>✎ Opened in the Geoprocessing panel: its result will be picked up here.</translation>
+    </message>
+</context>
+<context>
+    <name>StyleDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Symbologie — {0}</source>
+        <translation>Symbology — {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Appliquer</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Apparence</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Symbole unique</source>
+        <translation>Single symbol</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Catégories (une couleur par valeur)</source>
+        <translation>Categories (one colour per value)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Classes (dégradé sur un nombre)</source>
+        <translation>Classes (gradient on a number)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Représentation :</source>
+        <translation>Rendering:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Couleur :</source>
+        <translation>Colour:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Champ :</source>
+        <translation>Field:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Champ numérique :</source>
+        <translation>Numeric field:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Découpage :</source>
+        <translation>Classification:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Nombre de classes :</source>
+        <translation>Number of classes:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Dégradé :</source>
+        <translation>Colour ramp:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Contour :</source>
+        <translation>Outline:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Épaisseur :</source>
+        <translation>Width:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Épaisseur du contour :</source>
+        <translation>Outline width:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Taille des points :</source>
+        <translation>Point size:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Opacité :</source>
+        <translation>Opacity:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Double-clic : changer la couleur. Libellé modifiable (il sert à la légende).</source>
+        <translation>Double-click: change the colour. The label can be edited (it is used in the legend).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Couleur</source>
+        <translation>Colour</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Étiquettes</source>
+        <translation>Labels</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Champ à écrire :</source>
+        <translation>Field to write:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Taille :</source>
+        <translation>Size:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Halo blanc (lisible sur tous les fonds)</source>
+        <translation>White halo (readable on any background)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Dégradé de couleurs</source>
+        <translation>Colour ramp</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Bande :</source>
+        <translation>Band:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Valeur minimale :</source>
+        <translation>Minimum value:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Valeur maximale :</source>
+        <translation>Maximum value:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>continu</source>
+        <translation>continuous</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Paliers :</source>
+        <translation>Steps:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Cette couche n'a pas de champ numérique.</source>
+        <translation>This layer has no numeric field.</translation>
     </message>
 </context>
 <context>
