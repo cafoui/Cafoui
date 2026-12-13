@@ -1,7 +1,8 @@
 """Fenêtre principale de Cafoui.
 
 Disposition :
-- en haut, le ruban (onglets Carte, Insérer, Analyse, Édition, Mise en page, Kpanlingan) ;
+- en haut, le ruban (onglets Carte, Insérer, Analyse, Édition, Mise en page, Foncier,
+  Kpanlingan) ;
 - au centre, une barre de messages puis le canevas de carte (``QgsMapCanvas``) ;
 - à gauche, le panneau « Contenu » ; à droite, les panneaux « Identification » et
   « Géotraitement » ;
@@ -14,6 +15,8 @@ import os
 from qgis.core import (
     Qgis,
     QgsCoordinateReferenceSystem,
+    QgsCoordinateTransform,
+    QgsGeometry,
     QgsMapLayer,
     QgsPointXY,
     QgsProject,
@@ -57,7 +60,18 @@ from cafoui.core.benin import (
     load_boundaries,
 )
 from cafoui.core.csv_xy import load_csv_xy
-from cafoui.core.formatting import format_coordinates
+from cafoui.core.land import (
+    MARKERS_PROPERTY,
+    PARCELS_PROPERTY,
+    LandError,
+    add_parcel,
+    find_overlaps,
+    new_markers_layer,
+    new_parcels_layer,
+    overlaps_layer,
+    style_overlaps,
+)
+from cafoui.core.formatting import format_coordinates, format_number
 from cafoui.core.layers import (
     LayerLoadError,
     add_layer,
@@ -81,7 +95,13 @@ from cafoui.core.project import (
 )
 from cafoui.core.geoprocessing import TEMPORARY_RESULT_PROPERTY, is_temporary_result, tools
 from cafoui.core.web_services import ATTRIBUTION_PROPERTY
-from cafoui.layout.composer import load_layout_settings, saved_layout_names
+from cafoui.layout.composer import (
+    LayoutExportError,
+    export_pdf,
+    load_layout_settings,
+    saved_layout_names,
+)
+from cafoui.layout.parcel_sheet import build_parcel_sheet
 from cafoui.ui.assistant_panel import AssistantPanel
 from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
@@ -94,6 +114,7 @@ from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
 from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
+from cafoui.ui.parcel_dialog import ParcelDialog
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
 
@@ -416,6 +437,22 @@ class MainWindow(QMainWindow):
             self.tr("Ajouter les 12 départements du Bénin (données intégrées, sans Internet)"),
             lambda: self.add_benin_boundaries(DEPARTMENTS_LAYER),
         )
+        # Foncier
+        self.action_new_parcel = self._make_action(
+            self.tr("Nouvelle parcelle"), "mActionAddPolygon.svg",
+            self.tr("Créer une parcelle à partir des coordonnées de ses bornes"),
+            lambda: self.new_parcel(),
+        )
+        self.action_parcel_sheet = self._make_action(
+            self.tr("Fiche parcellaire"), "mActionSaveAsPDF.svg",
+            self.tr("Plan de la parcelle, tableau des bornes et des côtés, en PDF"),
+            lambda: self.export_parcel_sheet(),
+        )
+        self.action_check_overlaps = self._make_action(
+            self.tr("Chevauchements"), "algorithms/mAlgorithmIntersect.svg",
+            self.tr("Trouver les parcelles qui se superposent dans la couche choisie"),
+            lambda: self.check_overlaps(),
+        )
         self.action_go_to_commune = self._make_action(
             self.tr("Aller à une commune"), "mActionZoomToArea.svg",
             self.tr("Chercher une commune du Bénin et centrer la carte sur elle"),
@@ -488,6 +525,14 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Exporter"))
         group.add_action(self.action_export_pdf)
         group.add_action(self.action_export_png)
+
+        # Onglet Foncier
+        tab = self.ribbon.add_tab("land", self.tr("Foncier"))
+        group = tab.add_group(self.tr("Parcelles"))
+        group.add_action(self.action_new_parcel)
+        group.add_action(self.action_parcel_sheet)
+        group = tab.add_group(self.tr("Contrôle"))
+        group.add_action(self.action_check_overlaps)
 
         # Onglet Kpanlingan
         tab = self.ribbon.add_tab("assistant", self.tr("Kpanlingan"))
@@ -1075,6 +1120,149 @@ class MainWindow(QMainWindow):
         self.canvas.refresh()
         self.canvas.flashGeometries([geometry], crs)
         return True
+
+    # ------------------------------------------------------------------
+    # Foncier
+    # ------------------------------------------------------------------
+    def _land_layer(self, prop: str):
+        for layer in self.project.mapLayers().values():
+            if layer.customProperty(prop, False):
+                return layer
+        return None
+
+    def land_layers(self, create: bool = False) -> tuple:
+        """Couches « Parcelles » et « Bornes » du projet (créées au besoin)."""
+        parcels = self._land_layer(PARCELS_PROPERTY)
+        markers = self._land_layer(MARKERS_PROPERTY)
+        if create and parcels is None:
+            parcels = new_parcels_layer()
+            parcels.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+            add_layer(self.project, parcels)
+        if create and markers is None:
+            markers = new_markers_layer()
+            markers.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+            add_layer(self.project, markers)
+        return parcels, markers
+
+    def _parcel_numbers(self) -> list:
+        parcels, _markers = self.land_layers()
+        if parcels is None:
+            return []
+        return [str(f["numero"]) for f in parcels.getFeatures()]
+
+    def ask_parcel(self):
+        """Ouvre le dialogue de saisie ; retourne le dialogue accepté, ou ``None``."""
+        numbers = self._parcel_numbers()
+        dialog = ParcelDialog(numbers, f"P-{len(numbers) + 1:03d}", self)
+        return dialog if dialog.exec() else None
+
+    def new_parcel(self, dialog=None) -> bool:
+        """Ajoute une parcelle saisie par ses bornes, puis centre la carte dessus."""
+        dialog = dialog or self.ask_parcel()
+        if dialog is None:
+            return False
+        parcels, markers = self.land_layers(create=True)
+        try:
+            feature = add_parcel(parcels, markers, dialog.markers, dialog.number,
+                                 dialog.owner, dialog.notes)
+        except LandError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return False
+        geometry = QgsGeometry(feature.geometry())
+        canvas_crs = self.canvas.mapSettings().destinationCrs()
+        geometry.transform(QgsCoordinateTransform(parcels.crs(), canvas_crs, self.project))
+        extent = geometry.boundingBox()
+        extent.grow(max(extent.width(), extent.height()) * 0.5 + 10)
+        self.canvas.setExtent(extent)
+        self.canvas.refresh()
+        self.show_message(self.tr("Parcelle n° {0} ajoutée : {1}. Les couches « Parcelles » et "
+                                  "« Bornes » sont temporaires : exportez-les pour les garder.")
+                          .format(dialog.number, feature["surface"]),
+                          Qgis.MessageLevel.Success, duration=10)
+        return True
+
+    def ask_parcel_number(self, numbers: list) -> str:
+        number, accepted = QInputDialog.getItem(
+            self, self.tr("Fiche parcellaire"), self.tr("Parcelle :"), numbers, 0, False)
+        return number if accepted else ""
+
+    def ask_sheet_path(self, suggested: str) -> str:
+        path, _ = QFileDialog.getSaveFileName(
+            self, self.tr("Enregistrer la fiche parcellaire"),
+            os.path.join(self._last_directory(), suggested + ".pdf"),
+            self.tr("Document PDF") + " (*.pdf)")
+        return path
+
+    def export_parcel_sheet(self, number: str = None) -> str:
+        """Exporte la fiche d'une parcelle en PDF (et la garde dans le projet)."""
+        parcels, markers = self.land_layers()
+        numbers = self._parcel_numbers()
+        if parcels is None or markers is None or not numbers:
+            self.show_message(self.tr("Aucune parcelle : créez-en une avec « Nouvelle "
+                                      "parcelle »."))
+            return ""
+        if number is None:
+            selected = [f["numero"] for f in parcels.getSelectedFeatures()]
+            ordered = selected + [n for n in numbers if n not in selected]
+            number = self.ask_parcel_number(ordered)
+            if not number:
+                return ""
+        try:
+            layout = build_parcel_sheet(self.project, parcels, markers, number)
+        except LandError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return ""
+        safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in number)
+        path = self.ask_sheet_path(self.tr("fiche_parcelle_{0}").format(safe))
+        if not path:
+            return ""
+        try:
+            written = export_pdf(layout, path)
+        except LayoutExportError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return ""
+        manager = self.project.layoutManager()
+        previous = manager.layoutByName(layout.name())
+        if previous is not None:
+            manager.removeLayout(previous)
+        manager.addLayout(layout)
+        self.show_message(self.tr("Fiche parcellaire enregistrée : {0}").format(written),
+                          Qgis.MessageLevel.Success, duration=10)
+        return written
+
+    def check_overlaps(self, layer=None) -> list:
+        """Cherche les chevauchements ; ajoute une couche des zones en conflit."""
+        if layer is None:
+            current = self.current_vector_layer()
+            if current is not None and current.geometryType() == Qgis.GeometryType.Polygon:
+                layer = current
+            else:
+                layer = self.land_layers()[0]
+        if layer is None:
+            self.show_message(self.tr("Choisissez une couche de parcelles (polygones) dans "
+                                      "le panneau Contenu."), Qgis.MessageLevel.Warning)
+            return []
+        label = "numero" if layer.fields().indexOf("numero") >= 0 else ""
+        try:
+            overlaps = find_overlaps(layer, label)
+        except LandError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Warning)
+            return []
+        if not overlaps:
+            self.show_message(self.tr("Aucun chevauchement dans « {0} ».").format(layer.name()),
+                              Qgis.MessageLevel.Success)
+            return []
+        result = overlaps_layer(overlaps, layer.crs().authid(),
+                                self.tr("Chevauchements — {0}").format(layer.name()))
+        style_overlaps(result)
+        result.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+        add_layer(self.project, result)
+        first = "; ".join(self.tr("{0} / {1} : {2} m²").format(
+            o.first, o.second, format_number(o.area, 2)) for o in overlaps[:3])
+        more = self.tr(" …") if len(overlaps) > 3 else ""
+        self.show_message(self.tr("{0} chevauchement(s) dans « {1} » : {2}{3}").format(
+            len(overlaps), layer.name(), first, more), Qgis.MessageLevel.Warning, duration=15)
+        return overlaps
 
     def add_basemap(self) -> None:
         dialog = BasemapDialog(self.project.crs().authid(), self)
