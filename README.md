@@ -89,6 +89,10 @@ QT_QPA_PLATFORM=offscreen pytest
   - [x] 8a : icônes originales et ruban adapté aux écrans de portable
   - [x] 8b : lanceur Windows (`lancer_cafoui.bat`) et diagnostic d'installation
   - [x] 8c : traductions (anglais complet ; fichiers fon et yoruba prêts à traduire)
+- [x] Module 9 : fiabilité et légèreté
+  - [x] 9a : démarrage plus léger (numpy et GDAL chargés à l'usage)
+  - [x] 9b : une erreur imprévue ne ferme plus Cafoui (message, rapport, journal)
+  - [x] 9c : onglet Aide (guide hors ligne F1, diagnostic, À propos)
 
 ### Risque d'inondation : méthode et limites
 

@@ -2,6 +2,94 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fon" sourcelanguage="fr">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>À propos de Cafoui</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>&lt;h2&gt;Cafoui {0}&lt;/h2&gt;&lt;p&gt;Le SIG intelligent, made in Bénin&lt;/p&gt;&lt;p&gt;Noël Précieux C. AMOUSSOU (Cafoui), géomaticien&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Licence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Cafoui est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la Licence publique générale GNU, version 3 ou (à votre choix) toute version ultérieure. Il est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie implicite de qualité marchande ou d'adéquation à un usage particulier. Texte de la licence : &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses&lt;/a&gt;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Construit avec</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>QGIS (moteur SIG) — GPL v2 ou ultérieure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>GDAL/OGR, PROJ, GEOS — formats, projections, géométrie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Qt et PyQt — interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Données</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Limites du Bénin : geoBoundaries (Runfola et al., 2020), CC BY 4.0 ; communes : domaine public.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Fond OpenStreetMap (si utilisé) : © contributeurs OpenStreetMap, licence ODbL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Kpanlingan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>L'assistant facultatif utilise l'IA Claude d'Anthropic, par Internet. Seule la description du projet est envoyée.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Icônes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Dessins originaux de Cafoui, GPL v3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Versions</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AddFieldDialog</name>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
@@ -2612,6 +2700,29 @@ Détail : {0}</source>
     </message>
 </context>
 <context>
+    <name>DiagnosticDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Diagnostic de l'installation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Copier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Ouvrir le dossier du journal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EditingController</name>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
@@ -3134,6 +3245,19 @@ Détail : {0}</source>
     </message>
 </context>
 <context>
+    <name>HelpDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Guide de démarrage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>IdentifyPanel</name>
     <message>
         <location filename="../../../cafoui/ui/identify.py"/>
@@ -3429,6 +3553,46 @@ Détail : {0}</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Guide de démarrage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Guide de Cafoui, consultable sans Internet (F1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Diagnostic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Vérifier l'installation (versions, formats, projections…)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Dossier du journal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Ouvrir le dossier du journal des erreurs (cafoui.log)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>À propos</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Version, licence et crédits de Cafoui</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Nouveau</source>
@@ -3942,6 +4106,16 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Clé API de Kpanlingan (enregistrée chiffrée)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Aide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Cafoui</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

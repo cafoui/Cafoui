@@ -112,6 +112,7 @@ from cafoui.ui.csv_dialog import CsvXyDialog
 from cafoui.ui.editing import EditingController
 from cafoui.ui.flood_dialog import FloodDialog
 from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
+from cafoui.ui.help_dialogs import AboutDialog, DiagnosticDialog, HelpDialog, open_log_folder
 from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
@@ -242,7 +243,43 @@ class MainWindow(QMainWindow):
             action.triggered.connect(slot)
         return action
 
+    def _create_help_actions(self) -> None:
+        self.action_help = self._make_action(
+            self.tr("Guide de démarrage"), "help",
+            self.tr("Guide de Cafoui, consultable sans Internet (F1)"), self.show_help,
+            shortcut="F1")
+        self.action_diagnostic = self._make_action(
+            self.tr("Diagnostic"), "diagnostic",
+            self.tr("Vérifier l'installation (versions, formats, projections…)"),
+            self.show_diagnostic)
+        self.action_log_folder = self._make_action(
+            self.tr("Dossier du journal"), "file_open",
+            self.tr("Ouvrir le dossier du journal des erreurs (cafoui.log)"), open_log_folder)
+        self.action_about = self._make_action(
+            self.tr("À propos"), "cafoui",
+            self.tr("Version, licence et crédits de Cafoui"), self.show_about)
+
+    def show_help(self) -> HelpDialog:
+        if getattr(self, "help_dialog", None) is None:
+            self.help_dialog = HelpDialog(self)
+        self.help_dialog.show()
+        self.help_dialog.raise_()
+        return self.help_dialog
+
+    def show_diagnostic(self) -> DiagnosticDialog:
+        dialog = DiagnosticDialog(self)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.show()
+        return dialog
+
+    def show_about(self) -> AboutDialog:
+        dialog = AboutDialog(self)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.show()
+        return dialog
+
     def _create_actions(self) -> None:
+        self._create_help_actions()
         # Projet
         self.action_new_project = self._make_action(
             self.tr("Nouveau"), "file_new",
@@ -563,6 +600,15 @@ class MainWindow(QMainWindow):
             self.tr("Réglages"), "settings",
             self.tr("Clé API de Kpanlingan (enregistrée chiffrée)"),
             self.assistant_panel.open_settings))
+
+        # Onglet Aide
+        tab = self.ribbon.add_tab("help", self.tr("Aide"))
+        group = tab.add_group(self.tr("Aide"))
+        group.add_action(self.action_help)
+        group.add_action(self.action_diagnostic)
+        group.add_small_actions([self.action_log_folder])
+        group = tab.add_group(self.tr("Cafoui"))
+        group.add_action(self.action_about)
 
         # Le « menu widget » de QMainWindow est placé tout en haut : idéal pour un ruban.
         self.setMenuWidget(self.ribbon)

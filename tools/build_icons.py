@@ -237,6 +237,15 @@ ICONS = {
                   f'<path d="M12 6.5l1.1 2.9 2.9 1.1-2.9 1.1L12 14.5l-1.1-2.9-2.9-1.1 2.9-1.1z" '
                   f'fill="{W}"/>'),
     "settings": gear(),
+    # Aide
+    "help": (circle(12, 12, 9.5, G) +
+             f'<path d="M9.2 9.4a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.1v.6" fill="none" '
+             f'stroke="{W}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<circle cx="12" cy="17.6" r="1.4" fill="{W}"/>'),
+    "diagnostic": (rect(4.5, 4, 15, 17.5, W, 1.5) + rect(8.5, 2.5, 7, 3.5, LG, 1) +
+                   path("M7.5 10.5l1.3 1.3 2.2-2.4M7.5 15.5l1.3 1.3 2.2-2.4",
+                        extra=f'stroke="{G}" stroke-width="1.8"') +
+                   path("M13 11h4M13 16h4")),
     # Logo de l'application
     "cafoui": (f'<rect x="1" y="1" width="22" height="22" rx="5" fill="{G}"/>'
                f'<path d="M12 20.5c-3.6-4.2-5.6-7.2-5.6-9.8a5.6 5.6 0 0 1 11.2 0c0 2.6-2 5.6-5.6 9.8z" '

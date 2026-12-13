@@ -1,0 +1,104 @@
+<!-- Cafoui getting started guide (English). Original text, GPL v3. -->
+<html><head><meta charset="utf-8"><title>Getting started</title></head><body>
+<h1>Welcome to Cafoui</h1>
+<p>Cafoui is a desktop GIS that works <b>without Internet</b> (only online basemaps and the
+Kpanlingan assistant need it). The default coordinate system is
+<b>EPSG:32631 — WGS 84 / UTM zone 31N</b>, in metres.</p>
+<p><a href="#donnees">Data</a> · <a href="#carte">Map</a> · <a href="#selection">Selection</a> ·
+<a href="#table">Table</a> · <a href="#analyse">Analysis</a> · <a href="#mise_en_page">Layout</a> ·
+<a href="#foncier">Land</a> · <a href="#inondation">Flooding</a> ·
+<a href="#kpanlingan">Kpanlingan</a> · <a href="#projets">Projects</a> ·
+<a href="#raccourcis">Shortcuts</a> · <a href="#probleme">Troubleshooting</a></p>
+
+<h2><a name="donnees"></a>1. Adding data</h2>
+<ul>
+<li><b>Insert → Add data</b> (Ctrl+Shift+A): shapefile, GeoPackage, GeoJSON, GeoTIFF, CSV.
+You can also <b>drag and drop</b> files onto the map.</li>
+<li><b>Insert → XY points (CSV)</b>: a table with X and Y columns becomes a point layer.</li>
+<li><b>Insert → Communes / Departments</b>: the boundaries of Benin are built into Cafoui.</li>
+<li><b>Insert → Basemap</b>: OpenStreetMap, XYZ tiles or a WMS service (Internet needed).</li>
+</ul>
+<p>The <b>Contents</b> panel lists the layers: tick to show, drag to reorder, right-click for
+the table, zoom, export or removal.</p>
+
+<h2><a name="carte"></a>2. Moving around the map</h2>
+<ul>
+<li><b>Map</b> tab: Pan, Zoom in, Zoom out, Full extent, Previous, Next. The mouse wheel zooms too.</li>
+<li><b>Go to a commune</b> (Ctrl+G): type a name, even without accents (“Seme”, “Djougou”).</li>
+<li>The status bar shows the cursor coordinates, the scale (editable) and the coordinate system
+(click it to change).</li>
+</ul>
+
+<h2><a name="selection"></a>3. Querying and selecting</h2>
+<ul>
+<li><b>Identify</b> (Ctrl+Shift+I): click a feature to see its attributes.</li>
+<li><b>Select</b>: click or rectangle on the current layer (Shift: add, Ctrl: remove).</li>
+<li><b>By expression</b>: for example <code>"population" &gt; 10000</code>.</li>
+</ul>
+
+<h2><a name="table"></a>4. Attribute table</h2>
+<p><b>F6</b> opens the table of the current layer: sort by clicking a header, filter, select.
+To change values, start the <b>editing session</b> (Editing → Edit), change the cells, then
+<b>Save</b> (Ctrl+S while the cursor is in the table). The <b>field calculator</b> fills a field
+from an expression (e.g. <code>$area / 10000</code> for the area in hectares).</p>
+
+<h2><a name="analyse"></a>5. Analysis</h2>
+<p><b>Analysis</b> tab: buffer, intersection, clip, union, dissolve, reprojection, statistics,
+summary by commune. Results are <b>temporary layers</b>: to keep them, right-click →
+<b>Export…</b> (GeoPackage recommended). If the layers do not share a coordinate system,
+Cafoui reconciles them itself.</p>
+
+<h2><a name="mise_en_page"></a>6. Layout</h2>
+<p><b>Layout → New layout</b>: title, legend, scale bar, north arrow and title block, then export
+to <b>PDF</b> or <b>PNG</b>. “Save in the project” lets you reopen it later.</p>
+
+<h2><a name="foncier"></a>7. Land</h2>
+<ul>
+<li><b>New parcel</b>: enter the markers in the order of the outline, in UTM 31N (metres), or
+paste three columns (name, X, Y) from a spreadsheet. Cafoui computes the area (ha a ca), the
+perimeter and the commune.</li>
+<li><b>Parcel sheet</b>: plan, table of markers and sides (bearings in gon), as PDF.</li>
+<li><b>Overlaps</b>: finds parcels that overlap.</li>
+</ul>
+<p>The sheet is a working document: it does not replace a plan certified by a licensed surveyor.</p>
+
+<h2><a name="inondation"></a>8. Flood risk</h2>
+<p><b>Analysis → Flood zones</b>: choose a digital elevation model (DEM, e.g. SRTM or
+Copernicus) and a layer of rivers. Cafoui classes each place by its height above the nearest
+water (very high, high, moderate, low). The <b>Exposed elements</b> tab gives the risk class of
+each school, parcel or road. This map is <b>indicative</b>: it does not replace a hydraulic study.</p>
+
+<h2><a name="kpanlingan"></a>9. Kpanlingan, the assistant</h2>
+<p><b>Ctrl+K</b> opens Kpanlingan. Describe your analysis; it proposes a plan of steps, which you
+review and then run. It needs Internet and an API key (Kpanlingan → Settings). Only the project
+description is sent (layer and field names): never geometries or values.</p>
+
+<h2><a name="projets"></a>10. Projects</h2>
+<p>A project (<b>.qgz</b>) keeps layers, styles, the view and layouts, but <b>not the data</b>
+itself: it finds them through relative paths. Keep the project and its data in the same folder
+so you can move or copy it.</p>
+
+<h2><a name="raccourcis"></a>Keyboard shortcuts</h2>
+<table border="0" cellspacing="2" cellpadding="3">
+<tr><td><b>Ctrl+N</b></td><td>New project</td></tr>
+<tr><td><b>Ctrl+O</b></td><td>Open a project</td></tr>
+<tr><td><b>Ctrl+S</b></td><td>Save the project (in the table: save the layer)</td></tr>
+<tr><td><b>Ctrl+Shift+S</b></td><td>Save the project as</td></tr>
+<tr><td><b>Ctrl+Shift+A</b></td><td>Add data</td></tr>
+<tr><td><b>Ctrl+Shift+I</b></td><td>Identify</td></tr>
+<tr><td><b>Ctrl+G</b></td><td>Go to a commune</td></tr>
+<tr><td><b>F6</b></td><td>Attribute table</td></tr>
+<tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Undo / redo (in the table)</td></tr>
+<tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>
+<tr><td><b>Ctrl+Enter</b></td><td>Send the request to Kpanlingan</td></tr>
+<tr><td><b>F1</b></td><td>This guide</td></tr>
+</table>
+
+<h2><a name="probleme"></a>Troubleshooting</h2>
+<ul>
+<li><b>Help → Diagnostic</b> checks the installation and suggests a fix for each problem.</li>
+<li>If an unexpected error occurs, Cafoui does not close: a message appears, with a
+“Copy the report” button. The error is also written to the <code>cafoui.log</code> log.</li>
+<li>When asking for help, attach the diagnostic and the error report.</li>
+</ul>
+</body></html>
