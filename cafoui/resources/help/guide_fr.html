@@ -24,6 +24,9 @@ les points des traces (souvent très nombreux) restent décochés.</li>
 </ul>
 <p>Le panneau <b>Contenu</b> liste les couches : cochez pour afficher, glissez pour changer
 l'ordre, double-clic pour la symbologie, clic droit pour la table, le zoom, l'export ou la suppression.</p>
+<p><b>Exporter…</b> propose aussi le <b>GPX</b> (points et traces, pour un GPS de terrain) et le
+<b>KML</b> (Google Earth, téléphone). Les deux sont écrits en degrés WGS 84, avec le champ
+«&#160;nom&#160;» comme nom des points ; le GPX n'accepte pas les polygones.</p>
 
 <h2><a name="carte"></a>2. Se déplacer sur la carte</h2>
 <ul>
@@ -44,6 +47,10 @@ coordonnées (cliquez dessus pour en changer).</li>
 <li><b>Identifier</b> (Ctrl+Maj+I) : cliquez sur une entité pour voir ses attributs.</li>
 <li><b>Sélectionner</b> : clic ou rectangle sur la couche courante (Maj : ajouter, Ctrl : retirer).</li>
 <li><b>Par expression</b> : par exemple <code>"population" &gt; 10000</code>.</li>
+<li><b>Par localisation</b> : sélectionne les entités d'une couche d'après une autre couche :
+<i>touchent ou recoupent</i>, <i>sont entièrement dans</i>, <i>sont à moins de</i> une distance en
+mètres (ex. les forages à moins de 500&#160;m d'une rivière) ou <i>ne touchent pas</i>.
+«&#160;Seulement les entités sélectionnées de la référence&#160;» limite la référence à sa sélection.</li>
 <li><b>Mesurer → Distance / Surface</b> : cliquez chaque point, clic droit pour terminer
 (Retour arrière retire le dernier point, Échap efface). Le résultat s'affiche en haut à gauche
 de la carte ; aucune couche n'est créée. La mesure est donnée <b>sur le terrain</b> (ellipsoïde WGS 84)
@@ -57,6 +64,11 @@ Pour modifier des valeurs, ouvrez la <b>session de modification</b> (Édition �
 changez les cellules, puis <b>Enregistrer</b> (Ctrl+S quand le curseur est dans la table).
 La <b>calculatrice de champs</b> remplit un champ à partir d'une expression
 (ex. <code>$area / 10000</code> pour la surface en hectares).</p>
+<p><b>Joindre une table</b> (Édition) rattache un tableau CSV, Excel ou ODS à une couche par un
+champ commun, par exemple le recensement par commune. La comparaison ignore les accents et les
+majuscules («&#160;SEME-PODJI&#160;» = «&#160;Sèmè-Podji&#160;») et «&#160;012&#160;» = «&#160;12&#160;».
+Le bilan indique les entités sans ligne et les lignes inutilisées. Le résultat est une couche
+temporaire : exportez-la pour la garder.</p>
 
 <h2><a name="dessin"></a>5. Dessiner et modifier des géométries</h2>
 <ul>

@@ -467,6 +467,8 @@ class AssistantPanel(QDockWidget):
             "gpkg": self.tr("GeoPackage (*.gpkg)"),
             "shp": self.tr("Shapefile (*.shp)"),
             "geojson": self.tr("GeoJSON (*.geojson)"),
+            "gpx": self.tr("GPS (*.gpx)"),
+            "kml": self.tr("KML (*.kml)"),
             "tif": self.tr("GeoTIFF (*.tif)"),
         }
         directory = QgsSettings().value(LAST_DIRECTORY_KEY, os.path.expanduser("~"))

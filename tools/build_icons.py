@@ -149,6 +149,11 @@ ICONS = {
                             path("M6.5 11l3.5 2 3.5-2")),
     "zoom_selection": magnifier(rect(7.5, 7.5, 5, 5, O)),
     "go_to_commune": region() + pin(14, 16),
+    # Jointure : un tableau relié à une couche ; localisation : points dans une zone
+    "join": (table() + path("M17 13.5h4.5", extra=f'stroke="{G}" stroke-width="2"') +
+             circle(18.5, 18.5, 3.2, O)),
+    "select_location": (region(LB) + circle(9, 11, 1.8, O) + circle(14, 9, 1.8, O) +
+                        circle(19.5, 19.5, 1.8, W)),
     # Relief : courbes emboîtées, flanc incliné, colline ombrée, profil
     "contours": (path("M3 19c2-6 5-9 9-9s7 3 9 9", LG) + path("M7 19c1.5-3.5 3-5 5-5s3.5 1.5 5 5") +
                  path("M3 21.5h18", extra=f'stroke="{G}"')),

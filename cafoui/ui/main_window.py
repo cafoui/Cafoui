@@ -11,6 +11,7 @@ Disposition :
 """
 
 import os
+import re
 
 from qgis.core import (
     Qgis,
@@ -139,6 +140,8 @@ from cafoui.ui.help_dialogs import AboutDialog, DiagnosticDialog, HelpDialog, op
 from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
+from cafoui.ui.join_dialog import JoinDialog
+from cafoui.ui.location_dialog import LocationDialog
 from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
 from cafoui.ui.measure import MeasureOverlay, MeasureTool
@@ -468,8 +471,19 @@ class MainWindow(QMainWindow):
             self.tr("Effacer la sélection de la couche courante"),
             on_layer(ctrl.clear_selection),
         )
+        self.action_select_location = self._make_action(
+            self.tr("Par localisation"), "select_location",
+            self.tr("Sélectionner les entités d'après leur position par rapport à une autre "
+                    "couche (dans, touchant, à moins de… mètres)"),
+            lambda: self.open_location_dialog(),
+        )
+        self.action_join = self._make_action(
+            self.tr("Joindre une table"), "join",
+            self.tr("Rattacher un tableau (CSV, Excel, ODS) à la couche par un champ commun"),
+            lambda: self.open_join_dialog(),
+        )
         self.action_zoom_selection = self._make_action(
-            self.tr("Zoomer"), "zoom_selection",
+            self.tr("Zoom sélection"), "zoom_selection",
             self.tr("Zoomer sur les entités sélectionnées"),
             on_layer(ctrl.zoom_to_selection),
         )
@@ -671,15 +685,16 @@ class MainWindow(QMainWindow):
         group.add_small_actions([self.action_zoom_in, self.action_zoom_out,
                                  self.action_full_extent])
         group.add_small_actions([self.action_zoom_previous, self.action_zoom_next])
-        group.add_small_actions([self.action_go_to_commune, self.action_go_to_xy])
+        group.add_small_actions([self.action_go_to_commune, self.action_go_to_xy,
+                                 self.action_zoom_selection])
         group = tab.add_group(self.tr("Interroger"))
         group.add_action(self.action_identify)
         group = tab.add_group(self.tr("Mesurer"))
         group.add_small_actions([self.action_measure_distance, self.action_measure_area])
         group = tab.add_group(self.tr("Sélection"))
         group.add_action(self.action_select)
-        group.add_small_actions([self.action_select_expression, self.action_clear_selection,
-                                 self.action_zoom_selection])
+        group.add_small_actions([self.action_select_expression, self.action_select_location,
+                                 self.action_clear_selection])
         group = tab.add_group(self.tr("Affichage"))
         group.add_small_actions([self.action_show_contents, self.action_style])
 
@@ -718,7 +733,8 @@ class MainWindow(QMainWindow):
         group.add_small_actions([self.action_vertex, self.action_move_feature,
                                  self.action_delete_features])
         group = tab.add_group(self.tr("Données attributaires"))
-        group.add_small_actions([self.action_open_table, self.action_calculator])
+        group.add_small_actions([self.action_open_table, self.action_calculator,
+                                 self.action_join])
         group = tab.add_group(self.tr("Champs"))
         group.add_small_actions([self.action_add_field, self.action_delete_fields])
         group = tab.add_group(self.tr("Session de modification"))
@@ -1418,6 +1434,8 @@ class MainWindow(QMainWindow):
             self.tr("GeoPackage") + " (*.gpkg)",
             self.tr("Shapefile") + " (*.shp)",
             self.tr("GeoJSON") + " (*.geojson)",
+            self.tr("GPS (GPX : points et traces)") + " (*.gpx)",
+            self.tr("Google Earth, téléphone (KML)") + " (*.kml)",
         ])
         suggested = os.path.join(self._last_directory(),
                                  "".join(c if c.isalnum() or c in "-_" else "_"
@@ -1425,8 +1443,9 @@ class MainWindow(QMainWindow):
         path, chosen_filter = QFileDialog.getSaveFileName(
             self, self.tr("Exporter « {0} »").format(layer.name()), suggested, filters)
         if path and not os.path.splitext(path)[1]:
-            path += {"GeoPackage": ".gpkg", "Shapefile": ".shp"}.get(
-                chosen_filter.split(" (")[0], ".geojson")
+            # Extension du filtre choisi : « … (*.gpx) » → « .gpx ».
+            match = re.search(r"\*(\.\w+)\)", chosen_filter or "")
+            path += match.group(1) if match else ".gpkg"
         return path
 
     def ask_export_selected(self, layer) -> bool:
@@ -1647,6 +1666,31 @@ class MainWindow(QMainWindow):
         if marker is not None:
             self.canvas.scene().removeItem(marker)
             self.position_marker = None
+
+    # ------------------------------------------------------------------
+    # Jointure et sélection par localisation
+    # ------------------------------------------------------------------
+    def open_join_dialog(self) -> JoinDialog:
+        dialog = JoinDialog(self.project, self)
+        dialog.refresh_layers(self.current_layer())
+        dialog.layer_ready.connect(self._on_join_layer)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.join_dialog = dialog
+        dialog.show()
+        return dialog
+
+    def _on_join_layer(self, layer, message: str) -> None:
+        add_layer(self.project, layer)   # couche temporaire, à exporter pour la garder
+        self.show_message(message, Qgis.MessageLevel.Success, duration=10)
+
+    def open_location_dialog(self) -> LocationDialog:
+        dialog = LocationDialog(self.project, self)
+        dialog.refresh_layers(self.current_layer())
+        dialog.selected.connect(lambda _layer, _count: self.update_layer_actions())
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.location_dialog = dialog
+        dialog.show()
+        return dialog
 
     # ------------------------------------------------------------------
     # Relief

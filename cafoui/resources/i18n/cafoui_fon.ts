@@ -236,6 +236,16 @@
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
+        <source>GPS (*.gpx)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/assistant_panel.py"/>
+        <source>KML (*.kml)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>GeoTIFF (*.tif)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1088,6 +1098,16 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Relation inconnue : {0} (possibles : {1}).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>La distance doit être positive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Intervalle invalide : {0}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1124,6 +1144,26 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>{0} les entités de {1} où {2}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} les entités de {1} à moins de {2} m de {3}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} les entités de {1} entièrement dans {2}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} les entités de {1} qui ne touchent pas {2}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} les entités de {1} qui touchent {2}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2364,6 +2404,71 @@ Détail : {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Colonne inconnue dans « {0} » : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Le classeur « {0} » n'a pas pu être lu.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Format de tableau non pris en charge : {0} (CSV, XLSX, XLS ou ODS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Le tableau « {0} » est vide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Le tableau « {0} » a trop de lignes (plus de {1}).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Feuille introuvable : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>{0} entité(s) sur {1} ont trouvé leur ligne dans le tableau.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Sans correspondance dans le tableau ({0}) : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Lignes du tableau non utilisées ({0}) : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Clés en double dans le tableau, première ligne retenue ({0}) : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Choisissez une couche vecteur.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>Choisissez au moins une colonne à ajouter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/joins.py"/>
+        <source>{0} + {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Ligne {0} illisible : « {1} ».</source>
         <translation type="unfinished"></translation>
@@ -2485,17 +2590,57 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
+        <source>Le format GPX n'accepte que des points et des lignes : exportez « {0} » en KML.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/layers.py"/>
         <source>Seules les couches vecteur peuvent être exportées.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
-        <source>Format d'export non pris en charge : {0} (choisissez .gpkg, .shp ou .geojson)</source>
+        <source>Format d'export non pris en charge : {0} (choisissez .gpkg, .shp, .geojson, .gpx ou .kml)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>L'export de « {0} » a échoué : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/location.py"/>
+        <source>touchent ou recoupent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/location.py"/>
+        <source>sont entièrement dans</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/location.py"/>
+        <source>sont à moins de … de</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/location.py"/>
+        <source>ne touchent pas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/location.py"/>
+        <source>Choisissez deux couches vecteur avec des géométries.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/location.py"/>
+        <source>Relation inconnue : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/location.py"/>
+        <source>Mode de sélection inconnu : {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3287,6 +3432,21 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_runner.py"/>
         <source>Un traitement est déjà en cours.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>entier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>décimal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>texte</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4147,6 +4307,94 @@ Détail : {0}</source>
     </message>
 </context>
 <context>
+    <name>JoinDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Joindre une table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Fichier CSV, Excel (.xlsx, .xls) ou ODS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Feuille :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>facultatif, ex. rgph_</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Couche :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Champ commun de la couche :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Tableau :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Colonne correspondante :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Colonnes à ajouter :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Préfixe des nouveaux champs :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Les accents, majuscules et tirets sont ignorés : « SEME-PODJI » correspond à « Sèmè-Podji ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Joindre</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Choisir un tableau</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>Tableaux (*.csv *.txt *.xlsx *.xls *.ods)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/join_dialog.py"/>
+        <source>{0} ligne(s), {1} colonne(s).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LayersPanel</name>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
@@ -4418,6 +4666,59 @@ Détail : {0}</source>
     </message>
 </context>
 <context>
+    <name>LocationDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>Sélection par localisation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>Distance :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>Seulement les entités sélectionnées de la référence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>Sélectionner les entités de :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>qui :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>la couche :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>Sélection :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>Sélectionner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/location_dialog.py"/>
+        <source>{0} entité(s) sélectionnée(s) dans « {1} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -4671,7 +4972,27 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Zoomer</source>
+        <source>Par localisation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Sélectionner les entités d'après leur position par rapport à une autre couche (dans, touchant, à moins de… mètres)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Joindre une table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Rattacher un tableau (CSV, Excel, ODS) à la couche par un champ commun</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Zoom sélection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5395,6 +5716,16 @@ Continuer quand même ?</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>GeoJSON</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>GPS (GPX : points et traces)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Google Earth, téléphone (KML)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

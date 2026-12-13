@@ -156,6 +156,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 16a : courbes de niveau (maîtresses cotées), pentes (% ou degrés), ombrage
   - [x] 16b : profil en long (ligne tracée, dénivelés, survol relié à la carte, export PNG et CSV)
   - [x] 16c : Kpanlingan trace courbes, pentes et ombrage (« courbes de niveau tous les 5 m »)
+- [x] Module 17 : tables et relations spatiales
+  - [x] 17a : jointure d'un tableau CSV, Excel ou ODS (sans souci des accents, bilan des correspondances)
+  - [x] 17b : sélection par localisation (intersecte, dans, à moins de… m, hors de), aussi via Kpanlingan
+  - [x] 17c : export GPX (points et traces) et KML pour le terrain
 
 ### Risque d'inondation : méthode et limites
 
