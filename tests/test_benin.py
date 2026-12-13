@@ -162,3 +162,18 @@ def test_summary_is_a_choropleth(qgis_app):
     assert renderer.type() == "graduatedSymbol"
     assert renderer.classAttribute() == "nombre"
     assert renderer.ranges()
+
+
+def test_summary_steps_stay_fast_on_large_layers(qgis_app):
+    """Garde-fous de performance (mesures : tools/benchmark.py, 50 000 bâtiments).
+
+    - communes copiées en mémoire : l'intersection les relit pour chaque entité
+      (4,1 s depuis le fichier, 1,3 s en mémoire) ;
+    - géométries retirées avant l'agrégation, qui sinon les fusionne pour rien
+      (3,0 s au lieu de 0,3 s).
+    """
+    job = build_job("by_commune", {"input": factory.memory_parcels()})
+    ids = [step.algorithm_id for step in job.steps]
+    assert ids.index("native:dropgeometries") < ids.index("native:aggregate")
+    intersection = job.steps[ids.index("native:intersection")]
+    assert intersection.parameters["OVERLAY"].providerType() == "memory"

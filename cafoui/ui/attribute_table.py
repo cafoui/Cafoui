@@ -13,6 +13,7 @@ from qgis.core import Qgis, QgsProject, QgsVectorLayer, QgsVectorLayerCache
 from qgis.gui import QgsAttributeTableFilterModel, QgsAttributeTableModel, QgsAttributeTableView
 from qgis.PyQt.QtCore import Qt, pyqtSignal
 from qgis.PyQt.QtWidgets import (
+    QApplication,
     QComboBox,
     QDockWidget,
     QHBoxLayout,
@@ -37,6 +38,7 @@ from cafoui.core.attributes import (
     build_filter,
     matching_feature_ids,
     operator_label,
+    undo_last,
 )
 from cafoui.ui.icons import icon
 
@@ -119,7 +121,7 @@ class AttributeTableWidget(QWidget):
             self.tr("Abandonner"), "edit_cancel", lambda: ctrl.discard(layer),
             self.tr("Abandonner les modifications non enregistrées"))
         self.action_undo = self._action(
-            self.tr("Défaire"), "undo", lambda: layer.undoStack().undo(),
+            self.tr("Défaire"), "undo", self.undo,
             self.tr("Défaire la dernière modification (Ctrl+Z)"))
         self.action_redo = self._action(
             self.tr("Refaire"), "redo", lambda: layer.undoStack().redo(),
@@ -264,6 +266,14 @@ class AttributeTableWidget(QWidget):
                 self.layer.selectedFeatureCount(), self.layer.featureCount(),
                 self.displayed_count())
         )
+
+    def undo(self) -> None:
+        """Défait la dernière étape (curseur d'attente : cela peut prendre du temps)."""
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            undo_last(self.layer)
+        finally:
+            QApplication.restoreOverrideCursor()
 
     def update_actions(self, *args) -> None:
         editable = self.layer.isEditable()

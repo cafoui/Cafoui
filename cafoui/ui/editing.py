@@ -5,9 +5,11 @@ dialogues et les messages. Les questions posées à l'utilisateur passent par
 des méthodes dédiées (``ask_*``), que les tests peuvent remplacer.
 """
 
+import contextlib
+
 from qgis.core import Qgis, QgsVectorLayer
-from qgis.PyQt.QtCore import QObject, pyqtSignal
-from qgis.PyQt.QtWidgets import QMessageBox
+from qgis.PyQt.QtCore import QObject, Qt, pyqtSignal
+from qgis.PyQt.QtWidgets import QApplication, QMessageBox
 
 from cafoui.core.attributes import (
     FieldEditError,
@@ -21,6 +23,7 @@ from cafoui.core.attributes import (
     select_by_expression,
     start_editing,
 )
+
 from cafoui.ui.field_dialogs import (
     AddFieldDialog,
     CalculationRequest,
@@ -30,6 +33,16 @@ from cafoui.ui.field_dialogs import (
 )
 
 SAVE, DISCARD, CANCEL = "save", "discard", "cancel"
+
+@contextlib.contextmanager
+def busy():
+    """Curseur d'attente pendant un travail long fait dans la fenêtre (ex. 200 000 valeurs)."""
+    QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+    try:
+        yield
+    finally:
+        QApplication.restoreOverrideCursor()
+
 
 
 class EditingController(QObject):
@@ -211,7 +224,9 @@ class EditingController(QObject):
                 target = spec["name"]
             else:
                 target = request.target_field
-            result = calculate_field(layer, target, request.expression, request.only_selected)
+            with busy():
+                result = calculate_field(layer, target, request.expression,
+                                         request.only_selected)
         except FieldEditError as error:
             self._error(error)
             return None

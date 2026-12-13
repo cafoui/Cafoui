@@ -280,6 +280,24 @@ def _source(layer: QgsVectorLayer, only_selected: bool, job: Job):
     return copy
 
 
+# Au-delà, la couche de superposition reste lue dans son fichier (mémoire limitée).
+OVERLAY_MEMORY_LIMIT = 100_000
+
+
+def overlay_in_memory(layer: QgsVectorLayer, job: Job) -> QgsVectorLayer:
+    """Copie en mémoire une couche de superposition de taille raisonnable.
+
+    L'intersection et l'union relisent la couche de superposition pour chaque
+    entité d'entrée : depuis un fichier, c'est environ 3 fois plus lent
+    (50 000 bâtiments × communes : 4,1 s au lieu de 1,3 s).
+    """
+    if layer.providerType() == "memory" or layer.featureCount() > OVERLAY_MEMORY_LIMIT:
+        return layer
+    copy = layer.materialize(QgsFeatureRequest())
+    job.keep_alive.append(copy)
+    return copy
+
+
 def _uses_meters(crs: QgsCoordinateReferenceSystem) -> bool:
     return crs.isValid() and not crs.isGeographic() and crs.mapUnits() == Qgis.DistanceUnit.Meters
 
@@ -370,6 +388,7 @@ def build_job(tool_key: str, values: dict, only_selected: bool = False,
                      "union": "native:union"}[tool_key]
         parameters = {"INPUT": source, "OVERLAY": overlay_source, "OUTPUT": temporary}
         if tool_key in ("intersection", "union"):
+            parameters["OVERLAY"] = overlay_in_memory(overlay_source, job)
             parameters["OVERLAY_FIELDS_PREFIX"] = ""
         job.steps.append(Step(algorithm, parameters))
         pattern = {

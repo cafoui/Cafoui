@@ -162,10 +162,53 @@ def save_edits(layer: QgsVectorLayer, stop_editing: bool = True) -> None:
 
 
 def discard_edits(layer: QgsVectorLayer, stop_editing: bool = True) -> None:
-    """Abandonne toutes les modifications non enregistrées."""
-    if layer.isEditable():
-        layer.rollBack(stop_editing)
-        layer.triggerRepaint()
+    """Abandonne toutes les modifications non enregistrées.
+
+    ``layer.rollBack()`` seul rejoue l'historique d'annulation modification par
+    modification, et chaque pas recopie toute la liste des modifications : le coût
+    croît comme le carré de leur nombre (20 000 valeurs calculées : 21 s ;
+    200 000 : plus d'une demi-heure). On vide d'abord l'historique, puis on jette
+    le tampon de modifications d'un coup (quelques centièmes de seconde). Rien
+    n'ayant été écrit dans le fichier, le résultat est le même.
+    """
+    if not layer.isEditable():
+        return
+    layer.undoStack().clear()
+    # Toujours supprimer le tampon : rollBack(False) avec un historique vide
+    # garderait les modifications. On rouvre la session ensuite si besoin.
+    layer.rollBack(True)
+    # Les champs ajoutés ou supprimés pendant la session étaient retirés par le
+    # rejeu de l'historique : on rafraîchit la liste des champs nous-mêmes.
+    layer.updateFields()
+    # Idem pour les valeurs : la table attributaire et ses caches se rechargent.
+    layer.dataChanged.emit()
+    if not stop_editing:
+        layer.startEditing()
+    layer.triggerRepaint()
+
+
+# Au-delà, défaire une étape par l'historique de QGIS devient lent : le temps
+# croît comme le carré du nombre de valeurs (20 000 : 30 s).
+LARGE_EDIT_STEP = 2000
+
+
+def undo_last(layer: QgsVectorLayer) -> bool:
+    """Défait la dernière étape (Ctrl+Z) ; ``False`` s'il n'y a rien à défaire.
+
+    Cas fréquent : un gros calcul est la seule étape de la session. Le défaire
+    revient exactement au contenu du fichier : on abandonne alors les
+    modifications d'un coup (instantané), au lieu de rejouer l'historique.
+    La session reste ouverte ; seul « Refaire » n'est plus possible.
+    """
+    stack = layer.undoStack()
+    if stack is None or not stack.canUndo():
+        return False
+    command = stack.command(stack.index() - 1)
+    if stack.index() == 1 and command is not None and command.childCount() > LARGE_EDIT_STEP:
+        discard_edits(layer, stop_editing=False)
+    else:
+        stack.undo()
+    return True
 
 
 # ----------------------------------------------------------------------

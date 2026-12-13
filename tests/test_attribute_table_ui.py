@@ -7,6 +7,7 @@ from qgis.PyQt import sip
 from qgis.PyQt.QtCore import QModelIndex, QPoint, Qt
 from qgis.PyQt.QtWidgets import QLineEdit, QStyleOptionViewItem
 
+from cafoui.core.attributes import start_editing
 from cafoui.core.csv_xy import guess_params
 from cafoui.ui import editing
 from cafoui.ui.field_dialogs import (
@@ -201,6 +202,17 @@ def test_undo_and_discard(window, parcels, monkeypatch):
     window.action_discard_edits.trigger()
     assert sorted(f["code"] for f in parcels.getFeatures()) == [1, 2, 3, 4]
     assert sorted(f["code"] for f in reopen(parcels).getFeatures()) == [1, 2, 3, 4]
+    # La table affiche bien les valeurs d'origine (pas celles gardées en cache).
+    model, column = table.filter_model, parcels.fields().indexOf("code")
+    shown = sorted(int(model.data(model.index(row, column), Qt.ItemDataRole.DisplayRole)) for row in range(model.rowCount()))
+    assert shown == [1, 2, 3, 4]
+
+    # Entité supprimée puis modifications abandonnées : la ligne revient dans la table.
+    start_editing(parcels)
+    assert parcels.deleteFeature(next(parcels.getFeatures()).id())
+    assert model.rowCount() == 3
+    window.action_discard_edits.trigger()
+    assert model.rowCount() == 4 and parcels.featureCount() == 4
 
 
 def test_read_only_layer_message(window, tmp_path, monkeypatch):

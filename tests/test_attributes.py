@@ -22,6 +22,7 @@ from cafoui.core.attributes import (
     select_in_rectangle,
     set_before_editing,
     start_editing,
+    undo_last,
     validate_field_name,
 )
 from cafoui.core.csv_xy import guess_params, load_csv_xy
@@ -215,3 +216,72 @@ def test_before_editing_hook_runs_once_per_session(parcels):
     finally:
         set_before_editing(None)
         parcels.rollBack()
+
+
+def test_discard_edits_after_every_kind_of_change(parcels):
+    """Ajouts, suppressions, géométries, champs : tout revient comme dans le fichier."""
+    from qgis.core import QgsFeature, QgsGeometry
+
+    before = {f["nom"]: f.geometry().asWkt() for f in parcels.getFeatures()}
+    start_editing(parcels)
+    first = next(parcels.getFeatures())
+    parcels.deleteFeature(first.id())
+    second = next(parcels.getFeatures())
+    parcels.changeGeometry(second.id(), QgsGeometry.fromWkt("POLYGON((0 0, 1 0, 1 1, 0 0))"))
+    new = QgsFeature(parcels.fields())
+    new.setAttributes([None, "nouvelle", 9, 0.0])
+    parcels.addFeature(new)
+    add_field(parcels, "temp", "text")
+    delete_fields(parcels, ["valeur"])
+    discard_edits(parcels, stop_editing=False)
+    assert parcels.isEditable() and not parcels.isModified()
+    assert parcels.fields().names() == ["fid", "nom", "code", "valeur"]
+    assert {f["nom"]: f.geometry().asWkt() for f in parcels.getFeatures()} == before
+    discard_edits(parcels)
+    assert not parcels.isEditable()
+
+
+def test_discard_many_edits_is_fast(qgis_app, tmp_path):
+    """Abandonner 20 000 valeurs calculées : instantané (21 s avec rollBack seul)."""
+    import time
+
+    from qgis.core import QgsVectorLayer
+
+    from tools.benchmark import make_buildings
+
+    path = make_buildings(str(tmp_path / "b.gpkg"), 20_000)
+    layer = QgsVectorLayer(path, "b", "ogr")
+    calculate_field(layer, "nom", "'x'")
+    start = time.perf_counter()
+    discard_edits(layer)
+    assert time.perf_counter() - start < 2
+    assert "x" not in {f["nom"] for f in layer.getFeatures()}
+
+
+def test_undo_large_single_step_is_fast(qgis_app, tmp_path):
+    """Défaire un gros calcul, seule étape de la session : instantané (30 s sinon)."""
+    import time
+
+    from qgis.core import QgsVectorLayer
+
+    from tools.benchmark import make_buildings
+
+    layer = QgsVectorLayer(make_buildings(str(tmp_path / "b.gpkg"), 20_000), "b", "ogr")
+    calculate_field(layer, "nom", "'x'")
+    start = time.perf_counter()
+    assert undo_last(layer)
+    assert time.perf_counter() - start < 2
+    assert layer.isEditable() and not layer.isModified()
+    assert "x" not in {f["nom"] for f in layer.getFeatures()}
+    assert not undo_last(layer)            # plus rien à défaire
+
+
+def test_undo_small_or_later_steps_use_history(parcels):
+    calculate_field(parcels, "code", '"code" * 10')
+    calculate_field(parcels, "code", '"code" + 1')
+    assert undo_last(parcels)               # 2e étape : historique normal
+    assert sorted(f["code"] for f in parcels.getFeatures()) == [10, 20, 30, 40]
+    assert parcels.undoStack().canRedo()
+    assert undo_last(parcels)               # petite étape : historique normal aussi
+    assert sorted(f["code"] for f in parcels.getFeatures()) == [1, 2, 3, 4]
+    assert parcels.undoStack().canRedo()

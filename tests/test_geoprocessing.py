@@ -269,3 +269,10 @@ def test_invalid_geometry_recognized_in_english_and_french(message):
 
 def test_other_errors_are_not_invalid_geometry():
     assert not translate_error("Could not load source layer").invalid_geometry
+
+
+def test_overlay_is_read_from_memory(qgis_app, tmp_path):
+    """L'intersection relit la superposition pour chaque entité : en mémoire, 3 fois plus vite."""
+    parcels = factory.make_parcels(str(tmp_path))          # GeoPackage
+    job = build_job("intersection", {"input": factory.memory_parcels(), "overlay": parcels})
+    assert job.steps[-1].parameters["OVERLAY"].providerType() == "memory"
