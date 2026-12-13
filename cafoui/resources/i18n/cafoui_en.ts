@@ -3113,14 +3113,249 @@ Detail: {0}</translation>
         <translation>{0} (repaired)</translation>
     </message>
     <message>
-        <location filename="../../../cafoui/core/relief.py"/>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Choisissez une couche raster valide.</source>
+        <translation>Choose a valid raster layer.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
         <source>« {0} » est trop grand pour ce calcul ({1} cellules) : découpez-le d'abord sur votre zone.</source>
         <translation>“{0}” is too large for this calculation ({1} cells): clip it to your area first.</translation>
     </message>
     <message>
-        <location filename="../../../cafoui/core/relief.py"/>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>La bande {0} n'existe pas dans « {1} » ({2} bande(s)).</source>
+        <translation>Band {0} does not exist in “{1}” ({2} band(s)).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Bande {0}</source>
+        <translation>Band {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} : {1}</source>
+        <translation>{0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
         <source>Le dossier « {0} » n'existe pas.</source>
         <translation>The folder “{0}” does not exist.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>GDAL ne peut pas lire « {0} ».</source>
+        <translation>GDAL cannot read “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
+        <translation>The file “{0}” could not be opened.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Nombre de cellules</source>
+        <translation>Number of cells</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Valeur majoritaire</source>
+        <translation>Majority value</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Statistiques calculées pour {0} zone(s).</source>
+        <translation>Statistics computed for {0} zone(s).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} zone(s) sans valeur (hors du raster ou sans donnée).</source>
+        <translation>{0} zone(s) without a value (outside the raster or no data).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les rasters tournés ne sont pas pris en charge.</source>
+        <translation>Rotated rasters are not supported.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Choisissez une couche de polygones pour les zones.</source>
+        <translation>Choose a polygon layer for the zones.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Choisissez au moins une statistique.</source>
+        <translation>Choose at least one statistic.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} — statistiques de {1}</source>
+        <translation>{0} — statistics of {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Citez au moins une bande, sous la forme "nom de la couche@1".</source>
+        <translation>Refer to at least one band, as "layer name@1".</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte : vérifiez les parenthèses et les opérateurs.</source>
+        <translation>Incorrect expression: check the parentheses and operators.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte : élément non permis.</source>
+        <translation>Incorrect expression: element not allowed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Nom inconnu dans l'expression : {0}. Les bandes s'écrivent "nom@1", entre guillemets.</source>
+        <translation>Unknown name in the expression: {0}. Bands are written "name@1", in double quotes.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Fonction inconnue. Fonctions permises : {0}.</source>
+        <translation>Unknown function. Allowed functions: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte : seuls les nombres sont permis.</source>
+        <translation>Incorrect expression: only numbers are allowed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0}() attend {1} argument(s).</source>
+        <translation>{0}() expects {1} argument(s).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte.</source>
+        <translation>Incorrect expression.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>« {0} » ne peut pas être ramené sur la grille du calcul.</source>
+        <translation>“{0}” cannot be brought onto the calculation grid.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Raster inconnu dans l'expression : « {0} ».</source>
+        <translation>Unknown raster in the expression: “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Plusieurs rasters s'appellent « {0} ».</source>
+        <translation>Several rasters are named “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Calcul raster</source>
+        <translation>Raster calculation</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les bandes rouge et proche infrarouge doivent être différentes.</source>
+        <translation>The red and near-infrared bands must be different.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les deux rasters portent le même nom : renommez l'un d'eux.</source>
+        <translation>Both rasters have the same name: rename one of them.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>NDVI</source>
+        <translation>NDVI</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Sentinel-2 (B4, B8)</source>
+        <translation>Sentinel-2 (B4, B8)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Landsat 8–9 (B4, B5)</source>
+        <translation>Landsat 8–9 (B4, B5)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Image R, V, B, PIR (bandes 1 et 4)</source>
+        <translation>R, G, B, NIR image (bands 1 and 4)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Ajoutez au moins une classe.</source>
+        <translation>Add at least one class.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Classe {0} : le minimum doit être inférieur au maximum.</source>
+        <translation>Class {0}: the minimum must be lower than the maximum.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Classe {0} : nouvelle valeur manquante.</source>
+        <translation>Class {0}: new value missing.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Intervalle ou nombre de classes incorrect.</source>
+        <translation>Incorrect range or number of classes.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} (reclassé)</source>
+        <translation>{0} (reclassified)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Toutes les valeurs</source>
+        <translation>All values</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>moins de {0}</source>
+        <translation>less than {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} et plus</source>
+        <translation>{0} and more</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} à {1}</source>
+        <translation>{0} to {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>La découpe demande une couche de polygones.</source>
+        <translation>Clipping needs a polygon layer.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>« {0} » ne contient aucun polygone.</source>
+        <translation>“{0}” contains no polygon.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les polygones de « {0} » sont inutilisables (géométries invalides ?).</source>
+        <translation>The polygons of “{0}” cannot be used (invalid geometries?).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>La zone de découpe ne recouvre pas « {0} ».</source>
+        <translation>The clipping area does not overlap “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>GDAL n'a pas pu découper « {0} ».</source>
+        <translation>GDAL could not clip “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} (découpé)</source>
+        <translation>{0} (clipped)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/relief.py"/>
@@ -3146,11 +3381,6 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/relief.py"/>
         <source>Courbes de niveau ({0} m)</source>
         <translation>Contour lines ({0} m)</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/relief.py"/>
-        <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
-        <translation>The file “{0}” could not be opened.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/relief.py"/>
@@ -3256,6 +3486,11 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/symbology.py"/>
         <source>Vert → jaune → rouge</source>
         <translation>Green → yellow → red</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>NDVI (rouge → jaune → vert)</source>
+        <translation>NDVI (red → yellow → green)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/symbology.py"/>

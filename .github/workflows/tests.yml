@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff
-      - run: ruff check cafoui tests tools
+      - run: ruff check cafoui tests tools scripts
 
   tests:
     name: Tests — QGIS ${{ matrix.qgis }}

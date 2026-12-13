@@ -3079,13 +3079,248 @@ Détail : {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../cafoui/core/relief.py"/>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Choisissez une couche raster valide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
         <source>« {0} » est trop grand pour ce calcul ({1} cellules) : découpez-le d'abord sur votre zone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../cafoui/core/relief.py"/>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>La bande {0} n'existe pas dans « {1} » ({2} bande(s)).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Bande {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
         <source>Le dossier « {0} » n'existe pas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>GDAL ne peut pas lire « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Nombre de cellules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Valeur majoritaire</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Statistiques calculées pour {0} zone(s).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} zone(s) sans valeur (hors du raster ou sans donnée).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les rasters tournés ne sont pas pris en charge.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Choisissez une couche de polygones pour les zones.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Choisissez au moins une statistique.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} — statistiques de {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Citez au moins une bande, sous la forme "nom de la couche@1".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte : vérifiez les parenthèses et les opérateurs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte : élément non permis.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Nom inconnu dans l'expression : {0}. Les bandes s'écrivent "nom@1", entre guillemets.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Fonction inconnue. Fonctions permises : {0}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte : seuls les nombres sont permis.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0}() attend {1} argument(s).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Expression incorrecte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>« {0} » ne peut pas être ramené sur la grille du calcul.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Raster inconnu dans l'expression : « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Plusieurs rasters s'appellent « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Calcul raster</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les bandes rouge et proche infrarouge doivent être différentes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les deux rasters portent le même nom : renommez l'un d'eux.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>NDVI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Sentinel-2 (B4, B8)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Landsat 8–9 (B4, B5)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Image R, V, B, PIR (bandes 1 et 4)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Ajoutez au moins une classe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Classe {0} : le minimum doit être inférieur au maximum.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Classe {0} : nouvelle valeur manquante.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Intervalle ou nombre de classes incorrect.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} (reclassé)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Toutes les valeurs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>moins de {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} et plus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} à {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>La découpe demande une couche de polygones.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>« {0} » ne contient aucun polygone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>Les polygones de « {0} » sont inutilisables (géométries invalides ?).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>La zone de découpe ne recouvre pas « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>GDAL n'a pas pu découper « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/raster.py"/>
+        <source>{0} (découpé)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3111,11 +3346,6 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/relief.py"/>
         <source>Courbes de niveau ({0} m)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/relief.py"/>
-        <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3221,6 +3451,11 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/symbology.py"/>
         <source>Vert → jaune → rouge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>NDVI (rouge → jaune → vert)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

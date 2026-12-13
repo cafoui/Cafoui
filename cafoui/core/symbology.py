@@ -67,6 +67,7 @@ COLOR_RAMPS = {
     "verts": (tr_noop("Verts"), ("#eef7e8", "#7cc06a", "#1d5b28")),
     "rouges": (tr_noop("Rouges"), ("#fde8e6", "#e8695b", "#8a1511")),
     "vert_rouge": (tr_noop("Vert → jaune → rouge"), ("#2e8b57", "#f3e27a", "#c0392b")),
+    "ndvi": (tr_noop("NDVI (rouge → jaune → vert)"), ("#a50026", "#f4e98a", "#1a9850")),
     "relief": (tr_noop("Relief (vert → brun → blanc)"),
                ("#3f8f4f", "#c9d77a", "#c08a4a", "#7a5a3a", "#f7f7f2")),
 }
