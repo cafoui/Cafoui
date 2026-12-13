@@ -1,0 +1,382 @@
+"""Plans de Kpanlingan : catalogue des opérations, lecture, vérification et description.
+
+Kpanlingan ne manipule jamais les données lui-même. Il répond par un **plan** :
+une suite d'étapes prises dans un catalogue fermé (``OPERATIONS``). Cafoui
+vérifie chaque étape (couches, champs, expressions), la décrit en français,
+puis l'exécute seulement quand l'utilisateur le demande.
+
+Une étape désigne une couche par son nom exact, ou par ``@N`` pour « le
+résultat de l'étape N » (ex. ``@1``).
+"""
+
+import json
+from dataclasses import dataclass, field
+
+from qgis.core import QgsCoordinateReferenceSystem, QgsMapLayer, Qgis
+
+from cafoui.core.attributes import FIELD_TYPES, SELECT_MODES, FieldEditError, check_expression
+from cafoui.core.formatting import format_number
+from cafoui.core.i18n import tr
+
+
+@dataclass(frozen=True)
+class Operation:
+    """Une opération du catalogue."""
+
+    key: str
+    arguments: tuple          # arguments utiles
+    required: tuple           # arguments obligatoires
+    produces_layer: bool = False
+    accepts_raster: bool = False
+    formats: tuple = ()       # formats d'export admis
+
+
+# Formats d'export.
+LAYER_FORMATS = ("gpkg", "shp", "geojson")
+LAYOUT_FORMATS = ("pdf", "png")
+
+OPERATIONS = {
+    op.key: op for op in [
+        Operation("select", ("layer", "expression", "selection_mode"), ("layer", "expression")),
+        Operation("buffer", ("layer", "distance", "merge", "only_selected"), ("layer", "distance"),
+                  produces_layer=True),
+        Operation("intersection", ("layer", "overlay", "only_selected"), ("layer", "overlay"),
+                  produces_layer=True),
+        Operation("clip", ("layer", "overlay", "only_selected"), ("layer", "overlay"),
+                  produces_layer=True),
+        Operation("union", ("layer", "overlay", "only_selected"), ("layer", "overlay"),
+                  produces_layer=True),
+        Operation("dissolve", ("layer", "fields", "only_selected"), ("layer",),
+                  produces_layer=True),
+        Operation("reproject", ("layer", "crs", "only_selected"), ("layer", "crs"),
+                  produces_layer=True),
+        Operation("statistics", ("layer", "expression", "category_field", "only_selected"),
+                  ("layer", "expression")),
+        Operation("calculate_field",
+                  ("layer", "field", "field_type", "expression", "only_selected"),
+                  ("layer", "field", "expression")),
+        Operation("zoom", ("layer",), ("layer",), accepts_raster=True),
+        Operation("export_layer", ("layer", "format", "only_selected"), ("layer", "format"),
+                  formats=LAYER_FORMATS),
+        Operation("layout", ("title", "layer", "format"), ("format",), accepts_raster=True,
+                  formats=LAYOUT_FORMATS),
+    ]
+}
+
+# Opérations qui passent par les outils de géotraitement (module 4).
+GEOPROCESSING_OPERATIONS = ("buffer", "intersection", "clip", "union", "dissolve", "reproject")
+
+
+# ----------------------------------------------------------------------
+# Schéma JSON imposé à la réponse de l'IA
+# ----------------------------------------------------------------------
+def _nullable(json_type: str) -> dict:
+    return {"anyOf": [{"type": json_type}, {"type": "null"}]}
+
+
+_STEP_PROPERTIES = {
+    "operation": {"type": "string", "enum": list(OPERATIONS)},
+    "explanation": {"type": "string"},
+    "layer": _nullable("string"),
+    "overlay": _nullable("string"),
+    "distance": _nullable("number"),
+    "merge": {"type": "boolean"},
+    "expression": _nullable("string"),
+    "selection_mode": _nullable("string"),
+    "field": _nullable("string"),
+    "field_type": _nullable("string"),
+    "category_field": _nullable("string"),
+    "fields": {"type": "array", "items": {"type": "string"}},
+    "crs": _nullable("string"),
+    "title": _nullable("string"),
+    "format": _nullable("string"),
+    "only_selected": {"type": "boolean"},
+}
+
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["kind", "message", "steps"],
+    "properties": {
+        "kind": {"type": "string", "enum": ["plan", "question", "impossible"]},
+        "message": {"type": "string"},
+        "steps": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": list(_STEP_PROPERTIES),
+                "properties": _STEP_PROPERTIES,
+            },
+        },
+    },
+}
+
+
+# ----------------------------------------------------------------------
+# Plan et étapes
+# ----------------------------------------------------------------------
+PENDING, RUNNING, DONE, FAILED, SKIPPED = "pending", "running", "done", "failed", "skipped"
+
+
+class PlanFormatError(Exception):
+    """La réponse de l'IA n'est pas un plan lisible."""
+
+
+@dataclass
+class Step:
+    number: int
+    operation: str
+    arguments: dict
+    explanation: str = ""
+    error: str = ""
+    status: str = PENDING
+
+    @property
+    def spec(self) -> Operation:
+        return OPERATIONS[self.operation]
+
+    def is_valid(self) -> bool:
+        return not self.error
+
+
+@dataclass
+class Plan:
+    kind: str                 # "plan", "question" ou "impossible"
+    message: str
+    steps: list = field(default_factory=list)
+
+    def errors(self) -> list:
+        return [(step.number, step.error) for step in self.steps if step.error]
+
+    def is_executable(self) -> bool:
+        return self.kind == "plan" and bool(self.steps) and not self.errors()
+
+
+def _clean(value):
+    if isinstance(value, str):
+        value = value.strip()
+        return value or None
+    return value
+
+
+def parse_plan(text: str) -> Plan:
+    """Lit la réponse JSON de l'IA."""
+    try:
+        data = json.loads(text)
+        kind = data["kind"]
+        message = str(data.get("message", "")).strip()
+        raw_steps = data.get("steps") or []
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise PlanFormatError(tr("Réponse illisible de Kpanlingan ({0}).").format(error)) from error
+    if kind not in ("plan", "question", "impossible"):
+        raise PlanFormatError(tr("Réponse inattendue de Kpanlingan : « {0} ».").format(kind))
+    steps = []
+    for number, raw in enumerate(raw_steps if kind == "plan" else [], start=1):
+        operation = raw.get("operation") if isinstance(raw, dict) else None
+        if operation not in OPERATIONS:
+            raise PlanFormatError(tr("Opération inconnue dans la réponse : {0}.").format(operation))
+        spec = OPERATIONS[operation]
+        arguments = {}
+        for name in spec.arguments:
+            value = _clean(raw.get(name))
+            if name == "fields":
+                value = [str(v).strip() for v in (value or []) if str(v).strip()]
+            # Attention : en Python, 0 == False ; une distance 0 doit rester visible.
+            if value is not None and value is not False and value != []:
+                arguments[name] = value
+        steps.append(Step(number, operation, arguments, str(raw.get("explanation") or "").strip()))
+    return Plan(kind, message, steps)
+
+
+# ----------------------------------------------------------------------
+# Références de couches
+# ----------------------------------------------------------------------
+def step_reference(value: str):
+    """``"@3"`` → 3 ; autre chose → ``None``."""
+    if isinstance(value, str) and value.startswith("@") and value[1:].isdigit():
+        return int(value[1:])
+    return None
+
+
+def find_layer(project, name: str):
+    """La couche de ce nom ; erreur en français si elle est absente ou ambiguë."""
+    layers = project.mapLayersByName(name)
+    if not layers:
+        raise ValueError(tr("Couche inconnue : « {0} ».").format(name))
+    if len(layers) > 1:
+        raise ValueError(tr("Plusieurs couches s'appellent « {0} ».").format(name))
+    return layers[0]
+
+
+def _check_reference(plan: Plan, step: Step, value: str, project):
+    """Vérifie une référence de couche ; retourne la couche du projet, ou ``None`` pour ``@N``."""
+    number = step_reference(value)
+    if number is not None:
+        if not 1 <= number < step.number:
+            raise ValueError(tr("« {0} » ne désigne pas une étape précédente.").format(value))
+        if not plan.steps[number - 1].spec.produces_layer:
+            raise ValueError(tr("L'étape {0} ne produit pas de couche.").format(number))
+        return None
+    layer = find_layer(project, value)
+    if not layer.isValid():
+        raise ValueError(tr("Les données de « {0} » sont introuvables.").format(value))
+    if layer.type() != QgsMapLayer.LayerType.VectorLayer and not step.spec.accepts_raster:
+        raise ValueError(tr("« {0} » n'est pas une couche vecteur.").format(value))
+    return layer
+
+
+def _check_field(layer, name: str) -> None:
+    if layer is not None and layer.fields().indexOf(name) < 0:
+        raise ValueError(tr("Champ inconnu dans « {0} » : {1}").format(layer.name(), name))
+
+
+def _validate_step(plan: Plan, step: Step, project) -> None:
+    """Lève ``ValueError`` (message en français) si l'étape est incorrecte."""
+    args = step.arguments
+    for name in step.spec.required:
+        if args.get(name) in (None, "", []):
+            raise ValueError(tr("Paramètre manquant : {0}.").format(name))
+    layer = _check_reference(plan, step, args["layer"], project) if "layer" in args else None
+    vector = layer if layer is not None and layer.type() == QgsMapLayer.LayerType.VectorLayer \
+        else None
+    if "overlay" in args:
+        overlay = _check_reference(plan, step, args["overlay"], project)
+        if (step.operation == "clip" and overlay is not None
+                and overlay.geometryType() != Qgis.GeometryType.Polygon):
+            raise ValueError(tr("La découpe demande une couche de polygones (« {0} »).")
+                             .format(overlay.name()))
+
+    operation = step.operation
+    if operation == "buffer":
+        try:
+            distance = float(args["distance"])
+        except (TypeError, ValueError):
+            raise ValueError(tr("Distance invalide : {0}.").format(args["distance"])) from None
+        if distance == 0:
+            raise ValueError(tr("La distance du tampon ne peut pas être nulle."))
+        args["distance"] = distance
+    if operation == "select":
+        mode = args.setdefault("selection_mode", "new")
+        if mode not in SELECT_MODES:
+            raise ValueError(tr("Mode de sélection inconnu : {0}.").format(mode))
+    if operation in ("select", "statistics") and vector is not None:
+        _check_expression(vector, args["expression"])
+    if operation == "statistics" and "category_field" in args:
+        _check_field(vector, args["category_field"])
+    if operation == "dissolve":
+        for name in args.get("fields", []):
+            _check_field(vector, name)
+    if operation == "reproject":
+        if not QgsCoordinateReferenceSystem(args["crs"]).isValid():
+            raise ValueError(tr("Système de coordonnées inconnu : {0}.").format(args["crs"]))
+    if operation == "calculate_field":
+        exists = vector is not None and vector.fields().indexOf(args["field"]) >= 0
+        if not exists:
+            args.setdefault("field_type", "decimal")
+        if "field_type" in args and args["field_type"] not in FIELD_TYPES:
+            raise ValueError(tr("Type de champ inconnu : {0}.").format(args["field_type"]))
+        if vector is not None:
+            # Le nouveau champ n'existe pas encore : on vérifie l'expression seule.
+            _check_expression(vector, args["expression"])
+    if step.spec.formats:
+        fmt = str(args.get("format", "")).lower().lstrip(".")
+        if fmt not in step.spec.formats:
+            raise ValueError(tr("Format non pris en charge : {0} (possibles : {1}).")
+                             .format(args.get("format"), ", ".join(step.spec.formats)))
+        args["format"] = fmt
+
+
+def _check_expression(layer, expression: str) -> None:
+    try:
+        check_expression(layer, expression)
+    except FieldEditError as error:
+        raise ValueError(tr("Expression incorrecte « {0} » : {1}").format(expression, error)) \
+            from None
+
+
+def validate_plan(plan: Plan, project) -> list:
+    """Vérifie chaque étape et renseigne ``step.error`` ; retourne les erreurs ``(n°, message)``."""
+    for step in plan.steps:
+        step.error = ""
+        try:
+            _validate_step(plan, step, project)
+        except ValueError as error:
+            step.error = str(error)
+    # Une étape qui dépend d'une étape fausse est fausse aussi.
+    for step in plan.steps:
+        if step.error:
+            continue
+        for name in ("layer", "overlay"):
+            number = step_reference(step.arguments.get(name))
+            if number is not None and plan.steps[number - 1].error:
+                step.error = tr("Dépend de l'étape {0}, qui est incorrecte.").format(number)
+    return plan.errors()
+
+
+# ----------------------------------------------------------------------
+# Description en français
+# ----------------------------------------------------------------------
+def layer_label(value: str) -> str:
+    number = step_reference(value)
+    if number is not None:
+        return tr("le résultat de l'étape {0}").format(number)
+    return f"« {value} »"
+
+
+def describe_step(step: Step) -> str:
+    """Phrase courte décrivant l'étape, pour l'utilisateur."""
+    a = step.arguments
+    op = step.operation
+    layer = layer_label(a["layer"]) if "layer" in a else ""
+    overlay = layer_label(a["overlay"]) if "overlay" in a else ""
+    if op == "select":
+        modes = {"new": tr("Sélectionner"), "add": tr("Ajouter à la sélection"),
+                 "remove": tr("Retirer de la sélection"),
+                 "intersect": tr("Garder dans la sélection")}
+        text = tr("{0} les entités de {1} où {2}").format(
+            modes.get(a.get("selection_mode", "new"), tr("Sélectionner")), layer, a.get("expression"))
+    elif op == "buffer":
+        distance = a.get("distance", 0)
+        try:
+            distance_text = format_number(float(distance), 0 if float(distance).is_integer() else 1)
+        except (TypeError, ValueError):
+            distance_text = str(distance)
+        text = tr("Tampon de {0} m autour de {1}").format(distance_text, layer)
+        if a.get("merge"):
+            text += tr(", tampons fusionnés")
+    elif op == "intersection":
+        text = tr("Intersection de {0} avec {1}").format(layer, overlay)
+    elif op == "clip":
+        text = tr("Découper {0} par {1}").format(layer, overlay)
+    elif op == "union":
+        text = tr("Union de {0} et {1}").format(layer, overlay)
+    elif op == "dissolve":
+        if a.get("fields"):
+            text = tr("Fusionner les entités de {0} par {1}").format(layer, ", ".join(a["fields"]))
+        else:
+            text = tr("Fusionner toutes les entités de {0}").format(layer)
+    elif op == "reproject":
+        text = tr("Reprojeter {0} en {1}").format(layer, a.get("crs"))
+    elif op == "statistics":
+        text = tr("Statistiques de {0} pour {1}").format(a.get("expression"), layer)
+        if a.get("category_field"):
+            text += tr(", par {0}").format(a["category_field"])
+    elif op == "calculate_field":
+        text = tr("Calculer le champ « {0} » de {1} : {2}").format(
+            a.get("field"), layer, a.get("expression"))
+    elif op == "zoom":
+        text = tr("Zoomer sur {0}").format(layer)
+    elif op == "export_layer":
+        text = tr("Exporter {0} en {1}").format(layer, str(a.get("format", "")).upper())
+    elif op == "layout":
+        title = a.get("title") or tr("sans titre")
+        text = tr("Mise en page « {0} », exportée en {1}").format(
+            title, str(a.get("format", "")).upper())
+        if layer:
+            text += tr(", centrée sur {0}").format(layer)
+    else:
+        text = op
+    if a.get("only_selected"):
+        text += tr(" (entités sélectionnées seulement)")
+    return text

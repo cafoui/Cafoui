@@ -16,6 +16,8 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+# Kpanlingan (assistant IA, module 6) : seule fonction qui utilise Internet.
+assistant = ["anthropic>=2"]
 
 [project.scripts]
 cafoui = "cafoui.app:main"

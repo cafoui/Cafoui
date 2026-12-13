@@ -1,0 +1,434 @@
+"""Tests du cœur de Kpanlingan (module 6), sans réseau : l'IA est simulée."""
+
+import json
+import os
+import sys
+
+import pytest
+from qgis.core import QgsProject
+from qgis.PyQt import sip
+
+from cafoui.assistant import client as client_module
+from cafoui.assistant import credentials
+from cafoui.assistant.client import (
+    SYSTEM_PROMPT,
+    AnthropicTransport,
+    AssistantError,
+    AssistantUnavailable,
+    Conversation,
+    Reply,
+)
+from cafoui.assistant.context import describe_project
+from cafoui.assistant.executor import StepCancelled, StepError, execute_step
+from cafoui.assistant.plan import (
+    OPERATIONS,
+    RESPONSE_SCHEMA,
+    PlanFormatError,
+    describe_step,
+    parse_plan,
+    validate_plan,
+)
+from cafoui.core.layers import add_layer
+from cafoui.core.project import configure_project
+from cafoui.layout.composer import saved_layout_names
+from tests import data_factory as factory
+from tests.data_factory import square
+
+
+# ----------------------------------------------------------------------
+# Données et IA simulée
+# ----------------------------------------------------------------------
+@pytest.fixture
+def project(qgis_app):
+    project = QgsProject()
+    configure_project(project)
+    add_layer(project, factory.memory_parcels())
+    add_layer(project, factory.memory_polygons(
+        [(square(434_000, 703_000, 4000), ["Cotonou"]),
+         (square(429_000, 703_000, 2000), ["Abomey-Calavi"])], name="communes"))
+    add_layer(project, factory.memory_points(crs_authid="EPSG:4326", name="villes"))
+    yield project
+    project.clear()
+    sip.delete(project)
+
+
+def step(operation, **values):
+    """Étape au format JSON de l'IA (tous les champs présents, comme l'impose le schéma)."""
+    data = {name: None for name in RESPONSE_SCHEMA["properties"]["steps"]["items"]["properties"]}
+    data.update({"operation": operation, "explanation": "", "merge": False, "fields": [],
+                 "only_selected": False})
+    data.update(values)
+    return data
+
+
+def answer(kind="plan", message="", steps=()):
+    return json.dumps({"kind": kind, "message": message, "steps": list(steps)})
+
+
+class FakeTransport:
+    """IA simulée : renvoie les réponses préparées, dans l'ordre."""
+
+    def __init__(self, *responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def send(self, system, messages):
+        self.calls.append([dict(m) for m in messages])
+        response = self.responses.pop(0)
+        if isinstance(response, Exception):
+            raise response
+        return Reply(response, [{"type": "text", "text": response}])
+
+
+def plan_of(project, *steps):
+    plan = parse_plan(answer(steps=steps))
+    validate_plan(plan, project)
+    return plan
+
+
+# ----------------------------------------------------------------------
+# Description du projet : aucune donnée ne sort
+# ----------------------------------------------------------------------
+def test_project_description_has_no_data(project):
+    description = describe_project(project)
+    assert description["scr_du_projet"] == "EPSG:32631"
+    layers = {layer["nom"]: layer for layer in description["couches"]}
+    parcels, cities = layers["parcelles"], layers["villes"]
+    assert parcels == {
+        "nom": "parcelles", "scr": "EPSG:32631", "type": "vecteur", "geometrie": "polygone",
+        "entites": 4, "entites_selectionnees": 0,
+        "champs": [{"nom": "nom", "type": "texte"}, {"nom": "code", "type": "nombre"},
+                   {"nom": "valeur", "type": "nombre"}],
+    }
+    assert cities["geometrie"] == "point" and cities["scr"] == "EPSG:4326"
+    text = json.dumps(description, ensure_ascii=False)
+    # Ni valeurs attributaires, ni coordonnées.
+    for secret in ("Akpakpa", "Cotonou", "Abomey", "435000", "6.36"):
+        assert secret not in text
+
+
+# ----------------------------------------------------------------------
+# Lecture et vérification des plans
+# ----------------------------------------------------------------------
+def test_schema_and_prompt_cover_the_catalog():
+    items = RESPONSE_SCHEMA["properties"]["steps"]["items"]
+    assert items["additionalProperties"] is False
+    assert set(items["required"]) == set(items["properties"])
+    assert items["properties"]["operation"]["enum"] == list(OPERATIONS)
+    for key in OPERATIONS:
+        assert f"- {key} :" in SYSTEM_PROMPT
+
+
+def test_parse_question_and_errors():
+    plan = parse_plan(answer("question", "Quelle couche de routes ?"))
+    assert plan.kind == "question" and plan.steps == []
+    with pytest.raises(PlanFormatError):
+        parse_plan("pas du JSON")
+    with pytest.raises(PlanFormatError):
+        parse_plan(json.dumps({"kind": "autre", "message": "", "steps": []}))
+
+
+def test_parse_keeps_only_useful_arguments(project):
+    plan = parse_plan(answer(steps=[step("buffer", layer="parcelles", distance=500,
+                                         expression="inutile", crs="EPSG:4326")]))
+    assert plan.steps[0].arguments == {"layer": "parcelles", "distance": 500}
+
+
+def test_valid_plan(project):
+    plan = plan_of(
+        project,
+        step("select", layer="communes", expression="\"nom\" = 'Cotonou'"),
+        step("buffer", layer="parcelles", distance=200, merge=True),
+        step("clip", layer="@2", overlay="communes"),
+        step("statistics", layer="@3", expression="$area / 10000", category_field=None),
+        step("calculate_field", layer="parcelles", field="surf_ha", expression="$area / 10000"),
+        step("layout", title="Parcelles", layer="@3", format="PDF"),
+    )
+    assert plan.errors() == []
+    assert plan.is_executable()
+    assert plan.steps[0].arguments["selection_mode"] == "new"
+    assert plan.steps[4].arguments["field_type"] == "decimal"  # nouveau champ
+    assert plan.steps[5].arguments["format"] == "pdf"
+
+
+@pytest.mark.parametrize("bad_step, expected", [
+    (step("buffer", layer="routes", distance=100), "Couche inconnue : « routes »"),
+    (step("buffer", layer="parcelles", distance=0), "ne peut pas être nulle"),
+    (step("buffer", layer="parcelles", distance=None), "Paramètre manquant : distance"),
+    (step("clip", layer="parcelles", overlay="villes"), "couche de polygones"),
+    (step("select", layer="parcelles", expression="\"surface\" > 3"), "Champ inconnu"),
+    (step("select", layer="parcelles", expression="\"code\" >", ), "Expression incorrecte"),
+    (step("select", layer="parcelles", expression="1=1", selection_mode="tout"),
+     "Mode de sélection inconnu"),
+    (step("dissolve", layer="communes", fields=["region"]), "Champ inconnu dans « communes »"),
+    (step("reproject", layer="parcelles", crs="EPSG:999999"), "Système de coordonnées inconnu"),
+    (step("export_layer", layer="parcelles", format="kml"), "Format non pris en charge"),
+    (step("statistics", layer="parcelles", expression="\"valeur\"", category_field="commune"),
+     "Champ inconnu"),
+    (step("calculate_field", layer="parcelles", field="x", field_type="blob", expression="1"),
+     "Type de champ inconnu"),
+    (step("buffer", layer="@1", distance=10), "ne désigne pas une étape précédente"),
+])
+def test_invalid_steps(project, bad_step, expected):
+    plan = plan_of(project, bad_step)
+    assert len(plan.errors()) == 1
+    assert expected in plan.steps[0].error
+    assert not plan.is_executable()
+
+
+def test_references_and_dependencies(project):
+    plan = plan_of(
+        project,
+        step("select", layer="parcelles", expression="\"code\" < 3"),
+        step("buffer", layer="@1", distance=10),          # select ne produit pas de couche
+        step("buffer", layer="inconnue", distance=10),
+        step("clip", layer="@3", overlay="communes"),     # dépend d'une étape fausse
+    )
+    assert "ne produit pas de couche" in plan.steps[1].error
+    assert "Dépend de l'étape 3" in plan.steps[3].error
+
+
+def test_ambiguous_layer_name(project):
+    add_layer(project, factory.memory_parcels())  # deuxième couche « parcelles »
+    plan = plan_of(project, step("zoom", layer="parcelles"))
+    assert "Plusieurs couches" in plan.steps[0].error
+
+
+def test_describe_steps(project):
+    plan = plan_of(
+        project,
+        step("select", layer="communes", expression="\"nom\" = 'Cotonou'"),
+        step("buffer", layer="parcelles", distance=500, merge=True, only_selected=True),
+        step("clip", layer="@2", overlay="communes"),
+        step("dissolve", layer="communes", fields=[]),
+        step("statistics", layer="@3", expression="$area / 10000", category_field="nom"),
+        step("layout", title="Ma carte", format="png"),
+    )
+    texts = [describe_step(s) for s in plan.steps]
+    assert texts[0] == "Sélectionner les entités de « communes » où \"nom\" = 'Cotonou'"
+    assert texts[1] == ("Tampon de 500 m autour de « parcelles », tampons fusionnés "
+                        "(entités sélectionnées seulement)")
+    assert texts[2] == "Découper le résultat de l'étape 2 par « communes »"
+    assert texts[3] == "Fusionner toutes les entités de « communes »"
+    assert texts[4] == "Statistiques de $area / 10000 pour le résultat de l'étape 3, par nom"
+    assert texts[5] == "Mise en page « Ma carte », exportée en PNG"
+
+
+# ----------------------------------------------------------------------
+# Exécution
+# ----------------------------------------------------------------------
+def test_execute_full_plan(project, tmp_path):
+    plan = plan_of(
+        project,
+        step("buffer", layer="parcelles", distance=100),
+        step("clip", layer="@1", overlay="communes"),
+        step("statistics", layer="@2", expression="$area / 10000"),
+        step("calculate_field", layer="parcelles", field="surf_ha", expression="$area / 10000"),
+        step("zoom", layer="@2"),
+        step("export_layer", layer="@2", format="gpkg"),
+        step("layout", title="Parcelles tamponnées", layer="@2", format="pdf"),
+    )
+    assert plan.errors() == []
+    outputs = {}
+    asked = []
+
+    def ask_path(kind, suggested):
+        asked.append((kind, suggested))
+        return str(tmp_path / suggested)
+
+    results = [execute_step(s, project, outputs, ask_path) for s in plan.steps]
+
+    buffered = results[0].layer
+    assert buffered.featureCount() == 4 and outputs[1] is buffered
+    assert project.mapLayer(buffered.id()) is not None
+    # Les parcelles 1, 2 et 4 touchent une commune ; la 3 est dehors.
+    assert results[1].layer.featureCount() == 3
+    headers, rows = results[2].table
+    assert headers == ["Statistique", "Valeur"] and rows[0] == ["Effectif", 3]
+    parcels = project.mapLayersByName("parcelles")[0]
+    assert parcels.fields().indexOf("surf_ha") >= 0 and parcels.isEditable()
+    assert "Champ créé" in results[3].message
+    assert results[4].zoom_layer is results[1].layer
+    assert os.path.exists(results[5].path) and results[5].path.endswith(".gpkg")
+    assert os.path.exists(results[6].path) and results[6].path.endswith(".pdf")
+    assert saved_layout_names(project) == ["Mise en page 1"]
+    assert asked[0][0] == "gpkg" and asked[1] == ("pdf", "Parcelles tamponnées")
+    parcels.rollBack()
+
+
+def test_select_then_only_selected(project):
+    plan = plan_of(
+        project,
+        step("select", layer="parcelles", expression="\"code\" <= 2"),
+        step("buffer", layer="parcelles", distance=10, only_selected=True),
+    )
+    outputs = {}
+    first = execute_step(plan.steps[0], project, outputs)
+    assert first.message == "2 entité(s) sélectionnée(s) dans « parcelles »."
+    assert execute_step(plan.steps[1], project, outputs).layer.featureCount() == 2
+
+
+def test_execution_errors(project):
+    plan = plan_of(project,
+                   step("buffer", layer="parcelles", distance=10),
+                   step("clip", layer="@1", overlay="communes"),
+                   step("export_layer", layer="parcelles", format="shp"))
+    with pytest.raises(StepError, match="Exécutez d'abord l'étape 1"):
+        execute_step(plan.steps[1], project, {})
+    with pytest.raises(StepCancelled):
+        execute_step(plan.steps[2], project, {}, ask_path=lambda kind, name: "")
+    # Le résultat d'une étape retiré de la carte entre-temps.
+    outputs = {}
+    layer = execute_step(plan.steps[0], project, outputs).layer
+    project.removeMapLayer(layer.id())
+    with pytest.raises(StepError, match="retiré de la carte"):
+        execute_step(plan.steps[1], project, outputs)
+
+
+# ----------------------------------------------------------------------
+# Conversation
+# ----------------------------------------------------------------------
+def test_conversation_plan(project):
+    transport = FakeTransport(answer(message="Tampon puis zoom.", steps=[
+        step("buffer", layer="parcelles", distance=300), step("zoom", layer="@1")]))
+    conversation = Conversation(lambda: transport)
+    plan = conversation.ask("Tampon de 300 m autour des parcelles", project)
+    assert plan.is_executable() and plan.message == "Tampon puis zoom."
+    [messages] = transport.calls
+    assert len(messages) == 1 and messages[0]["role"] == "user"
+    assert "Tampon de 300 m autour des parcelles" in messages[0]["content"]
+    assert '"nom": "parcelles"' in messages[0]["content"]
+    assert [m["role"] for m in conversation.history] == ["user", "assistant"]
+
+
+def test_conversation_repairs_once(project):
+    transport = FakeTransport(
+        answer(steps=[step("buffer", layer="routes", distance=50)]),
+        answer(steps=[step("buffer", layer="parcelles", distance=50)]),
+    )
+    conversation = Conversation(lambda: transport)
+    plan = conversation.ask("tampon", project)
+    assert plan.errors() == []
+    assert len(transport.calls) == 2
+    repair = transport.calls[1][-1]
+    assert repair["role"] == "user" and "Couche inconnue : « routes »" in repair["content"]
+    assert [m["role"] for m in conversation.history] == ["user", "assistant", "user", "assistant"]
+
+    # Toujours faux après la correction : le plan est rendu avec ses erreurs.
+    transport.responses = [answer(steps=[step("zoom", layer="x")]),
+                           answer(steps=[step("zoom", layer="y")])]
+    plan = conversation.ask("zoom", project)
+    assert "Couche inconnue : « y »" in plan.steps[0].error
+    assert len(transport.calls) == 4
+
+
+def test_conversation_question_and_failures(project):
+    transport = FakeTransport(answer("question", "Quel rayon ?"),
+                              AssistantError("hors ligne"))
+    conversation = Conversation(lambda: transport)
+    plan = conversation.ask("tampon autour des écoles", project)
+    assert plan.kind == "question" and plan.message == "Quel rayon ?"
+    with pytest.raises(AssistantError, match="hors ligne"):
+        conversation.ask("encore", project)
+    # La demande restée sans réponse est retirée : l'historique alterne toujours.
+    assert [m["role"] for m in conversation.history] == ["user", "assistant"]
+    with pytest.raises(AssistantError, match="Écrivez d'abord"):
+        conversation.start("   ", project)
+    conversation.reset()
+    assert conversation.history == []
+
+
+# ----------------------------------------------------------------------
+# Appel à l'IA (sans réseau)
+# ----------------------------------------------------------------------
+class _Block:
+    def __init__(self, text):
+        self.type, self.text = "text", text
+
+
+class _Response:
+    def __init__(self, text, stop_reason="end_turn"):
+        self.content = [_Block(text)]
+        self.stop_reason = stop_reason
+
+
+class _FakeClient:
+    """Imite ``client.beta.messages.create`` et retient les paramètres."""
+
+    def __init__(self, response):
+        self.kwargs = None
+        self.beta = self
+        self.messages = self
+        self._response = response
+
+    def create(self, **kwargs):
+        self.kwargs = kwargs
+        return self._response
+
+
+def test_transport_request_parameters():
+    fake = _FakeClient(_Response(answer("question", "?")))
+    reply = AnthropicTransport(client=fake).send("consignes", [{"role": "user", "content": "x"}])
+    assert json.loads(reply.text)["kind"] == "question"
+    kwargs = fake.kwargs
+    assert kwargs["model"] == "claude-opus-5-5"
+    assert kwargs["betas"] == ["server-side-fallback-2026-07-01"]
+    assert kwargs["fallbacks"] == "default"
+    assert kwargs["output_config"]["format"] == {"type": "json_schema", "schema": RESPONSE_SCHEMA}
+    assert kwargs["output_config"]["effort"] == "medium"
+    assert kwargs["system"][0]["cache_control"] == {"type": "ephemeral"}
+
+
+@pytest.mark.parametrize("stop_reason, expected", [("refusal", "ne peut pas traiter"),
+                                                   ("max_tokens", "coupée")])
+def test_transport_stop_reasons(stop_reason, expected):
+    fake = _FakeClient(_Response("{}", stop_reason))
+    with pytest.raises(AssistantError, match=expected):
+        AnthropicTransport(client=fake).send("s", [])
+
+
+def test_transport_offline():
+    """Serveur injoignable (comme sans Internet) : message clair, pas de plantage."""
+    anthropic = pytest.importorskip("anthropic")
+    client = anthropic.Anthropic(api_key="cle-de-test", base_url="http://127.0.0.1:9",
+                                 max_retries=0, timeout=5)
+    with pytest.raises(AssistantError, match="pas joignable"):
+        AnthropicTransport(client=client).send("s", [{"role": "user", "content": "x"}])
+
+
+def test_transport_without_key(monkeypatch, tmp_path):
+    anthropic = pytest.importorskip("anthropic")
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    client = anthropic.Anthropic(base_url="http://127.0.0.1:9", max_retries=0)
+    with pytest.raises(AssistantUnavailable, match="Aucune clé"):
+        AnthropicTransport(client=client).send("s", [{"role": "user", "content": "x"}])
+
+
+def test_missing_library(monkeypatch):
+    monkeypatch.setitem(sys.modules, "anthropic", None)
+    with pytest.raises(AssistantUnavailable, match="python -m pip install anthropic"):
+        client_module.load_sdk()
+
+
+# ----------------------------------------------------------------------
+# Clé API chiffrée
+# ----------------------------------------------------------------------
+def test_api_key_storage(qgis_app):
+    assert not credentials.has_saved_key()
+    assert credentials.load_api_key() == ""
+    with pytest.raises(credentials.CredentialsError, match="Saisissez la clé"):
+        credentials.save_api_key("  ", "secret")
+    credentials.save_api_key("sk-ant-test-1", "mot-de-passe-principal")
+    assert credentials.has_saved_key() and credentials.is_unlocked()
+    assert credentials.master_password_exists()
+    assert credentials.load_api_key() == "sk-ant-test-1"
+    # Remplacer la clé garde la même configuration.
+    config_id = credentials.saved_config_id()
+    credentials.save_api_key("sk-ant-test-2")
+    assert credentials.saved_config_id() == config_id
+    assert credentials.load_api_key() == "sk-ant-test-2"
+    credentials.forget_api_key()
+    assert not credentials.has_saved_key()

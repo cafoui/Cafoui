@@ -1,0 +1,275 @@
+"""Dialogue avec l'IA de Kpanlingan (Claude, via la bibliothèque officielle ``anthropic``).
+
+Organisation :
+
+- ``Conversation`` garde l'historique d'une discussion et transforme chaque
+  demande en ``Plan`` vérifié. En cas d'étape incorrecte, elle renvoie les
+  erreurs à l'IA **une seule fois** pour correction.
+- ``AnthropicTransport`` fait l'appel réseau. C'est la seule partie de
+  Cafoui qui utilise Internet ; la bibliothèque ``anthropic`` n'est chargée
+  qu'au premier usage (démarrage rapide, Cafoui fonctionne sans elle).
+
+Pour l'interface, l'échange est découpé en trois temps : ``start`` (fil
+principal : lit le projet), ``exchange`` (réseau, peut tourner dans un fil
+secondaire : ne touche pas à QGIS), ``finish`` (fil principal : vérifie).
+"""
+
+import json
+from dataclasses import dataclass
+
+from cafoui.assistant.context import describe_project
+from cafoui.assistant.plan import RESPONSE_SCHEMA, PlanFormatError, parse_plan, validate_plan
+from cafoui.core.i18n import tr
+
+MODEL = "claude-opus-5-5"
+EFFORT = "medium"
+MAX_TOKENS = 16000
+TIMEOUT_SECONDS = 120.0
+# Repli côté serveur : si le modèle décline la demande, un autre modèle la reprend.
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+MAX_REPAIRS = 1
+
+INSTALL_HINT = "python -m pip install anthropic"
+
+SYSTEM_PROMPT = """Tu es Kpanlingan, l'assistant du logiciel SIG Cafoui, conçu au Bénin.
+L'utilisateur décrit en français une analyse à faire sur les couches de son projet.
+Tu réponds par un plan : une suite d'étapes prises dans le catalogue ci-dessous.
+Tu n'exécutes rien toi-même : Cafoui montre le plan à l'utilisateur, qui le relit
+et l'exécute étape par étape. Tu ne vois que la description du projet (noms des
+couches et des champs, types, nombres d'entités), jamais les données elles-mêmes.
+
+Catalogue des opérations (champ "operation") et de leurs paramètres :
+- select : sélectionner des entités. layer, expression, selection_mode
+  ("new" par défaut, "add", "remove" ou "intersect").
+- buffer : tampon. layer, distance (en mètres, négative pour rétrécir des
+  polygones), merge (true pour fusionner les tampons qui se touchent).
+- intersection : partie commune de layer et overlay, avec les champs des deux.
+- clip : découper layer par overlay (overlay doit être une couche de polygones).
+- union : réunion de layer et overlay.
+- dissolve : fusionner les entités de layer ; fields = champs de regroupement
+  (liste vide pour tout fusionner en une entité).
+- reproject : reprojeter layer dans crs (ex. "EPSG:4326", "EPSG:32631").
+- statistics : statistiques d'un champ ou d'une expression (expression) pour
+  layer ; category_field pour regrouper (ex. superficie par commune).
+- calculate_field : calculer le champ field de layer avec expression ; s'il
+  n'existe pas, il est créé avec field_type ("decimal", "integer", "text", "date").
+- zoom : centrer la carte sur layer.
+- export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp" ou
+  "geojson". Cafoui demandera l'emplacement à l'utilisateur.
+- layout : mise en page de la carte avec titre (title), légende, échelle et
+  flèche du nord, centrée sur layer (facultatif) ; format "pdf" ou "png".
+  Cafoui demandera l'emplacement du fichier.
+Toutes les opérations qui lisent une couche acceptent only_selected (true pour
+ne traiter que les entités sélectionnées, par exemple après une étape select).
+
+Règles :
+1. Désigne une couche par son nom exact tel qu'il figure dans la description,
+   ou par "@N" pour le résultat de l'étape N (ex. "@1"). N'invente jamais de
+   couche ni de champ.
+2. Les expressions suivent la syntaxe des expressions QGIS : noms de champs
+   entre guillemets doubles ("commune"), textes entre apostrophes ('Abomey').
+   Superficie : $area en m² ($area / 10000 pour des hectares) ; longueur :
+   $length en mètres. Les mesures sont faites sur l'ellipsoïde.
+3. Les distances sont en mètres. Le système de coordonnées par défaut de Cafoui
+   est EPSG:32631 (WGS 84 / UTM zone 31N).
+4. Tu ne connais pas les valeurs des champs : reprends les valeurs citées par
+   l'utilisateur telles quelles.
+5. Si la demande est ambiguë (couche introuvable, plusieurs couches possibles,
+   valeur manquante), réponds kind "question" avec une seule question courte
+   dans message, et steps vide.
+6. Si le catalogue ne permet pas de répondre, réponds kind "impossible" et
+   explique brièvement dans message ce que Cafoui peut faire à la place.
+7. Sinon, réponds kind "plan" : message résume le plan en une ou deux phrases ;
+   chaque étape a une explication courte (explanation) en français.
+8. Fais le plan le plus court possible. Mets null, [] ou false dans les
+   paramètres qui ne servent pas à l'opération.
+9. Les nouveaux messages de l'utilisateur peuvent corriger ou compléter le plan
+   précédent (« plutôt 300 m ») : renvoie alors le plan complet corrigé. Une
+   description du projet à jour accompagne chaque message.
+"""
+
+
+class AssistantError(Exception):
+    """Kpanlingan n'a pas pu répondre (message en français pour l'utilisateur)."""
+
+
+class AssistantUnavailable(AssistantError):
+    """Kpanlingan n'est pas utilisable : bibliothèque absente ou pas de clé."""
+
+
+@dataclass
+class Reply:
+    text: str        # le JSON du plan
+    content: object  # contenu complet à renvoyer tel quel dans l'historique
+
+
+# ----------------------------------------------------------------------
+# Accès à l'IA
+# ----------------------------------------------------------------------
+def load_sdk():
+    """Importe la bibliothèque ``anthropic`` (seulement quand on en a besoin)."""
+    try:
+        import anthropic
+    except ImportError:
+        raise AssistantUnavailable(tr(
+            "Kpanlingan a besoin de la bibliothèque « anthropic ». Installez-la une fois, "
+            "dans le shell OSGeo4W (Windows) ou un terminal : {0}").format(INSTALL_HINT)) from None
+    return anthropic
+
+
+def no_key_message() -> str:
+    return tr("Aucune clé d'accès pour Kpanlingan. Enregistrez votre clé API dans "
+              "Kpanlingan → Réglages, ou définissez la variable ANTHROPIC_API_KEY.")
+
+
+class AnthropicTransport:
+    """Envoie la conversation à Claude et renvoie la réponse (JSON imposé)."""
+
+    def __init__(self, api_key: str = None, model: str = MODEL, client=None):
+        self.model = model
+        if client is None:
+            anthropic = load_sdk()
+            # Sans clé, le client cherche ANTHROPIC_API_KEY ou un profil « ant auth login ».
+            options = {"timeout": TIMEOUT_SECONDS}
+            if api_key:
+                options["api_key"] = api_key
+            client = anthropic.Anthropic(**options)
+        self.client = client
+
+    def send(self, system: str, messages: list) -> Reply:
+        anthropic = load_sdk()
+        try:
+            response = self.client.beta.messages.create(
+                model=self.model,
+                max_tokens=MAX_TOKENS,
+                betas=[FALLBACK_BETA],
+                fallbacks="default",
+                # Consignes stables, mises en cache : les demandes suivantes coûtent moins.
+                system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                messages=messages,
+                output_config={
+                    "effort": EFFORT,
+                    "format": {"type": "json_schema", "schema": RESPONSE_SCHEMA},
+                },
+            )
+        except anthropic.AuthenticationError:
+            raise AssistantError(tr("Clé API refusée. Vérifiez-la dans Kpanlingan → Réglages.")) \
+                from None
+        except anthropic.PermissionDeniedError:
+            raise AssistantError(tr("Cette clé API n'a pas accès au modèle de Kpanlingan.")) \
+                from None
+        except anthropic.RateLimitError:
+            raise AssistantError(tr("Trop de demandes pour le moment : réessayez dans "
+                                    "quelques instants.")) from None
+        except anthropic.APIStatusError as error:
+            if error.status_code >= 500:
+                raise AssistantError(tr("Le service de Kpanlingan est momentanément "
+                                        "indisponible ({0}). Réessayez plus tard.")
+                                     .format(error.status_code)) from None
+            raise AssistantError(tr("Demande refusée par le service ({0}) : {1}")
+                                 .format(error.status_code, error.message)) from None
+        except anthropic.APIConnectionError:
+            raise AssistantError(tr(
+                "Kpanlingan n'est pas joignable : vérifiez la connexion Internet. "
+                "Le reste de Cafoui fonctionne hors ligne.")) from None
+        except TypeError as error:
+            if "authentication" in str(error).lower():
+                raise AssistantUnavailable(no_key_message()) from None
+            raise
+        if response.stop_reason == "refusal":
+            raise AssistantError(tr("Kpanlingan ne peut pas traiter cette demande. "
+                                    "Reformulez-la autrement."))
+        if response.stop_reason == "max_tokens":
+            raise AssistantError(tr("La réponse de Kpanlingan a été coupée : simplifiez la "
+                                    "demande ou découpez-la en plusieurs."))
+        text = "".join(block.text for block in response.content if block.type == "text")
+        return Reply(text, response.content)
+
+
+# ----------------------------------------------------------------------
+# Conversation
+# ----------------------------------------------------------------------
+def user_message(request: str, project_description: dict) -> str:
+    return (
+        "Description du projet (JSON) :\n"
+        + json.dumps(project_description, ensure_ascii=False, indent=1)
+        + "\n\nDemande de l'utilisateur :\n" + request.strip()
+    )
+
+
+def repair_message(errors: list) -> str:
+    lines = "\n".join(f"- étape {number} : {message}" for number, message in errors)
+    return ("Cafoui a vérifié ton plan et a trouvé ces erreurs :\n" + lines
+            + "\nCorrige le plan (ou pose une question si une information manque) "
+              "et renvoie-le en entier.")
+
+
+class Conversation:
+    """Discussion avec Kpanlingan : historique et plans vérifiés."""
+
+    def __init__(self, transport_factory, max_repairs: int = MAX_REPAIRS):
+        # La fabrique crée le transport au premier usage (lecture de la clé).
+        self._transport_factory = transport_factory
+        self._transport = None
+        self.max_repairs = max_repairs
+        self.history = []
+        self._repairs_left = 0
+
+    def reset(self) -> None:
+        self.history = []
+
+    @property
+    def transport(self):
+        if self._transport is None:
+            self._transport = self._transport_factory()
+        return self._transport
+
+    # --- les trois temps d'un échange -----------------------------------
+    def start(self, request: str, project) -> None:
+        """Ajoute la demande (avec la description du projet) à l'historique."""
+        if not request.strip():
+            raise AssistantError(tr("Écrivez d'abord votre demande."))
+        self.history.append({"role": "user",
+                             "content": user_message(request, describe_project(project))})
+        self._repairs_left = self.max_repairs
+
+    def exchange(self) -> None:
+        """Appel réseau : envoie l'historique, ajoute la réponse. Ne touche pas à QGIS."""
+        try:
+            reply = self.transport.send(SYSTEM_PROMPT, self.history)
+        except Exception:
+            self._drop_unanswered()
+            raise
+        self.history.append({"role": "assistant", "content": reply.content})
+        self._last_text = reply.text
+
+    def finish(self, project):
+        """Lit et vérifie la réponse.
+
+        Retourne le ``Plan`` ; ou ``None`` si une correction a été demandée à
+        l'IA (il faut alors rappeler ``exchange`` puis ``finish``).
+        """
+        try:
+            plan = parse_plan(self._last_text)
+        except PlanFormatError as error:
+            raise AssistantError(str(error)) from None
+        errors = validate_plan(plan, project) if plan.kind == "plan" else []
+        if errors and self._repairs_left > 0:
+            self._repairs_left -= 1
+            self.history.append({"role": "user", "content": repair_message(errors)})
+            return None
+        return plan
+
+    def ask(self, request: str, project):
+        """Demande complète, synchrone (utile aux tests et aux scripts)."""
+        self.start(request, project)
+        while True:
+            self.exchange()
+            plan = self.finish(project)
+            if plan is not None:
+                return plan
+
+    def _drop_unanswered(self) -> None:
+        """Retire les messages restés sans réponse (l'historique doit alterner)."""
+        while self.history and self.history[-1]["role"] == "user":
+            self.history.pop()

@@ -1,0 +1,209 @@
+"""Exécution des étapes d'un plan de Kpanlingan.
+
+Chaque étape appelle le code déjà testé des modules précédents :
+sélection et calculatrice (module 3), géotraitements et statistiques
+(module 4), export de couche et mise en page (modules 4 et 5).
+
+Les couches produites sont ajoutées au projet comme résultats temporaires,
+et retenues dans ``outputs`` (n° d'étape → couche) pour les références ``@N``.
+"""
+
+import os
+from dataclasses import dataclass
+
+from qgis.PyQt import sip
+
+from cafoui.assistant.plan import GEOPROCESSING_OPERATIONS, Step, find_layer, step_reference
+from cafoui.core.attributes import (
+    FieldEditError,
+    add_field,
+    calculate_field,
+    select_by_expression,
+)
+from cafoui.core.geoprocessing import (
+    GeoprocessingError,
+    build_job,
+    field_statistics,
+    run_job,
+    statistics_by_category,
+)
+from cafoui.core.i18n import tr
+from cafoui.core.layers import add_layer, export_layer, layer_extent_in_crs
+from cafoui.layout.composer import (
+    LayoutExportError,
+    LayoutSettings,
+    export_pdf,
+    export_png,
+    save_layout,
+    unique_layout_name,
+)
+
+
+class StepError(Exception):
+    """Échec d'une étape, avec un message en français."""
+
+
+class StepCancelled(Exception):
+    """L'utilisateur a annulé l'étape (ex. aucun fichier choisi)."""
+
+
+@dataclass
+class StepResult:
+    message: str = ""
+    layer: object = None        # couche produite (déjà ajoutée au projet)
+    table: tuple = None         # (en-têtes, lignes) pour les statistiques
+    zoom_layer: object = None   # couche sur laquelle zoomer
+    path: str = ""              # fichier écrit
+
+
+def resolve_layer(value: str, project, outputs: dict):
+    """Couche désignée par son nom ou par ``@N`` (résultat d'une étape déjà exécutée)."""
+    number = step_reference(value)
+    if number is None:
+        try:
+            return find_layer(project, value)
+        except ValueError as error:
+            raise StepError(str(error)) from None
+    layer = outputs.get(number)
+    if layer is None:
+        raise StepError(tr("Exécutez d'abord l'étape {0}.").format(number))
+    if sip.isdeleted(layer) or project.mapLayer(layer.id()) is None:
+        raise StepError(tr("Le résultat de l'étape {0} a été retiré de la carte.").format(number))
+    return layer
+
+
+# ----------------------------------------------------------------------
+# Géotraitements
+# ----------------------------------------------------------------------
+def tool_values(step: Step, project, outputs: dict) -> dict:
+    """Valeurs du formulaire de l'outil de géotraitement correspondant à l'étape."""
+    a = step.arguments
+    values = {"input": resolve_layer(a["layer"], project, outputs)}
+    if "overlay" in a:
+        values["overlay"] = resolve_layer(a["overlay"], project, outputs)
+    if step.operation == "buffer":
+        values["distance"] = float(a["distance"])
+        values["dissolve"] = bool(a.get("merge"))
+    elif step.operation == "dissolve":
+        values["fields"] = list(a.get("fields", []))
+    elif step.operation == "reproject":
+        values["crs"] = a["crs"]
+    return values
+
+
+def step_job(step: Step, project, outputs: dict):
+    """Travail de géotraitement de l'étape (``None`` si ce n'est pas un géotraitement)."""
+    if step.operation not in GEOPROCESSING_OPERATIONS:
+        return None
+    values = tool_values(step, project, outputs)
+    try:
+        return build_job(step.operation, values, bool(step.arguments.get("only_selected")))
+    except GeoprocessingError as error:
+        raise StepError(str(error)) from None
+
+
+def finish_job(step: Step, job_result, project, outputs: dict) -> StepResult:
+    """Ajoute la couche produite au projet et la retient pour les étapes suivantes."""
+    layer = job_result.layer
+    add_layer(project, layer)
+    outputs[step.number] = layer
+    message = tr("« {0} » ajoutée à la carte ({1} entité(s)).").format(
+        layer.name(), job_result.feature_count)
+    notes = " ".join(job_result.notes)
+    return StepResult(message + (" " + notes if notes else ""), layer=layer)
+
+
+# ----------------------------------------------------------------------
+# Exécution
+# ----------------------------------------------------------------------
+def execute_step(step: Step, project, outputs: dict, ask_path=None) -> StepResult:
+    """Exécute une étape (les géotraitements de façon synchrone).
+
+    ``ask_path(kind, suggested_name)`` demande où enregistrer un fichier
+    (``kind`` : extension sans point) et retourne un chemin, ou ``""`` pour annuler.
+    """
+    try:
+        return _execute(step, project, outputs, ask_path)
+    except (GeoprocessingError, FieldEditError, LayoutExportError, ValueError) as error:
+        raise StepError(str(error)) from None
+
+
+def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
+    a = step.arguments
+    op = step.operation
+    if op in GEOPROCESSING_OPERATIONS:
+        job = step_job(step, project, outputs)
+        return finish_job(step, run_job(job, project=project), project, outputs)
+
+    layer = resolve_layer(a["layer"], project, outputs) if "layer" in a else None
+    only_selected = bool(a.get("only_selected"))
+
+    if op == "select":
+        count = select_by_expression(layer, a["expression"], a.get("selection_mode", "new"))
+        return StepResult(tr("{0} entité(s) sélectionnée(s) dans « {1} ».").format(
+            count, layer.name()))
+
+    if op == "statistics":
+        if a.get("category_field"):
+            headers, rows = statistics_by_category(layer, a["expression"], a["category_field"],
+                                                   only_selected)
+        else:
+            headers = [tr("Statistique"), tr("Valeur")]
+            rows = [list(pair) for pair in field_statistics(layer, a["expression"], only_selected)]
+        return StepResult(tr("Statistiques de « {0} » calculées.").format(layer.name()),
+                          table=(headers, rows))
+
+    if op == "calculate_field":
+        name = a["field"]
+        created = layer.fields().indexOf(name) < 0
+        if created:
+            add_field(layer, name, a.get("field_type", "decimal"))
+        result = calculate_field(layer, name, a["expression"], only_selected)
+        message = tr("{0} valeur(s) calculée(s) dans le champ « {1} » de « {2} ».").format(
+            result.updated, name, layer.name())
+        if created:
+            message += tr(" Champ créé.")
+        if result.failed:
+            message += tr(" {0} échec(s).").format(result.failed)
+        message += tr(" Les modifications ne sont pas encore enregistrées "
+                      "(onglet Édition → Enregistrer).")
+        return StepResult(message)
+
+    if op == "zoom":
+        return StepResult(tr("Carte centrée sur « {0} ».").format(layer.name()), zoom_layer=layer)
+
+    if op == "export_layer":
+        path = _ask(ask_path, a["format"], layer.name())
+        source = export_layer(layer, path, only_selected)
+        written = source.split("|")[0]
+        return StepResult(tr("« {0} » exportée : {1}").format(layer.name(), written), path=written)
+
+    if op == "layout":
+        crs = project.crs()
+        settings = LayoutSettings(name=unique_layout_name(project), title=a.get("title") or "",
+                                  crs_authid=crs.authid())
+        if layer is not None:
+            extent = layer_extent_in_crs(layer, crs, project)
+            if extent is not None:
+                extent.scale(1.05)
+                settings.extent = (extent.xMinimum(), extent.yMinimum(),
+                                   extent.xMaximum(), extent.yMaximum())
+        layout = save_layout(project, settings)
+        path = _ask(ask_path, a["format"], settings.title or settings.name)
+        written = export_pdf(layout, path) if a["format"] == "pdf" else export_png(layout, path)
+        return StepResult(tr("Mise en page « {0} » enregistrée dans le projet et exportée : {1}")
+                          .format(settings.name, written), path=written)
+
+    raise StepError(tr("Opération non prise en charge : {0}.").format(op))
+
+
+def _ask(ask_path, kind: str, suggested: str) -> str:
+    if ask_path is None:
+        raise StepError(tr("Aucun fichier de destination."))
+    safe = "".join(c if c.isalnum() or c in "-_ " else "_" for c in suggested).strip() or "export"
+    path = ask_path(kind, safe)
+    if not path:
+        raise StepCancelled()
+    if not os.path.splitext(path)[1]:
+        path += "." + kind
+    return path

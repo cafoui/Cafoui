@@ -5,10 +5,14 @@ en mode « offscreen » (sans écran).
 """
 
 import os
+import tempfile
 
 import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+# Base d'authentification de QGIS propre aux tests (clé API de Kpanlingan) :
+# on ne touche jamais à celle de l'utilisateur.
+os.environ["QGIS_AUTH_DB_DIR_PATH"] = tempfile.mkdtemp(prefix="cafoui-auth-")
 
 try:  # Choix explicite pour GDAL (évite un avertissement de GDAL 3.8+).
     from osgeo import gdal
