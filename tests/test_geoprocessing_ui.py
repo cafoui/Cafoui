@@ -63,7 +63,7 @@ def messages(window) -> list:
 def test_ribbon_opens_tool_with_current_layer(window, parcels):
     labels = [a.text() for g in window.ribbon.tab("analysis").groups() for a in g.actions_list()]
     assert labels == ["Tampon", "Intersection", "Découpe", "Union", "Fusion", "Reprojection",
-                      "Statistiques", "Boîte à outils"]
+                      "Statistiques", "Résumer par commune", "Boîte à outils"]
     window.tool_actions["buffer"].trigger()
     panel = window.geoprocessing_panel
     assert panel.isVisible()
@@ -72,7 +72,7 @@ def test_ribbon_opens_tool_with_current_layer(window, parcels):
 
     window.action_toolbox.trigger()
     assert panel.stack.currentIndex() == panel.LIST_PAGE
-    assert panel.tools_list.count() == 7
+    assert panel.tools_list.count() == 8
 
 
 def test_overlay_defaults_to_another_layer(window, parcels):

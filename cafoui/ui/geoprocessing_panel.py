@@ -139,6 +139,8 @@ class ToolForm(QWidget):
         if layer is None:
             return
         names = layer.fields().names()
+        if parameter.numeric_only:
+            names = [f.name() for f in layer.fields() if f.isNumeric()]
         if parameter.kind == "fields":
             for name in names:
                 item = QListWidgetItem(name, widget)
@@ -403,6 +405,8 @@ class GeoprocessingPanel(QDockWidget):
                 result.layer.name(), result.feature_count, format_value(round(result.duration, 1))),
             "#1b6b3a",
         )
+        if result.table is not None:
+            self._show_table(*result.table)
         self.result_ready.emit(result)
         for note in result.notes:
             self.message.emit(note, Qgis.MessageLevel.Info)

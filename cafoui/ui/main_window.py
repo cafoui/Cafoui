@@ -48,6 +48,14 @@ except ImportError:  # Qt 5 (QGIS 3) : elles sont dans QtWidgets.
     from qgis.PyQt.QtWidgets import QAction, QActionGroup
 
 from cafoui import APP_NAME
+from cafoui.core.benin import (
+    BOUNDARIES_PROPERTY,
+    COMMUNES_LAYER,
+    DEPARTMENTS_LAYER,
+    BoundariesError,
+    commune_geometry,
+    load_boundaries,
+)
 from cafoui.core.csv_xy import load_csv_xy
 from cafoui.core.formatting import format_coordinates
 from cafoui.core.layers import (
@@ -77,6 +85,7 @@ from cafoui.layout.composer import load_layout_settings, saved_layout_names
 from cafoui.ui.assistant_panel import AssistantPanel
 from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
+from cafoui.ui.commune_dialog import CommuneDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
 from cafoui.ui.editing import EditingController
 from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
@@ -397,6 +406,21 @@ class MainWindow(QMainWindow):
                     "(connexion Internet nécessaire)"),
             self.add_basemap,
         )
+        self.action_add_communes = self._make_action(
+            self.tr("Communes"), "mActionAddOgrLayer.svg",
+            self.tr("Ajouter les 77 communes du Bénin (données intégrées, sans Internet)"),
+            lambda: self.add_benin_boundaries(COMMUNES_LAYER),
+        )
+        self.action_add_departments = self._make_action(
+            self.tr("Départements"), "mActionAddOgrLayer.svg",
+            self.tr("Ajouter les 12 départements du Bénin (données intégrées, sans Internet)"),
+            lambda: self.add_benin_boundaries(DEPARTMENTS_LAYER),
+        )
+        self.action_go_to_commune = self._make_action(
+            self.tr("Aller à une commune"), "mActionZoomToArea.svg",
+            self.tr("Chercher une commune du Bénin et centrer la carte sur elle"),
+            lambda: self.go_to_commune(), shortcut="Ctrl+G",
+        )
 
     def _create_ribbon(self) -> None:
         self.ribbon = Ribbon(self)
@@ -410,7 +434,7 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Navigation"))
         for action in (self.action_pan, self.action_zoom_in, self.action_zoom_out,
                        self.action_full_extent, self.action_zoom_previous,
-                       self.action_zoom_next):
+                       self.action_zoom_next, self.action_go_to_commune):
             group.add_action(action)
         group = tab.add_group(self.tr("Interroger"))
         group.add_action(self.action_identify)
@@ -426,6 +450,9 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Données"))
         group.add_action(self.action_add_data)
         group.add_action(self.action_add_csv)
+        group = tab.add_group(self.tr("Limites du Bénin"))
+        group.add_action(self.action_add_communes)
+        group.add_action(self.action_add_departments)
         group = tab.add_group(self.tr("En ligne"))
         group.add_action(self.action_add_basemap)
 
@@ -436,6 +463,7 @@ class MainWindow(QMainWindow):
             group.add_action(self.tool_actions[key])
         group = tab.add_group(self.tr("Statistiques"))
         group.add_action(self.tool_actions["statistics"])
+        group.add_action(self.tool_actions["by_commune"])
         group = tab.add_group(self.tr("Outils"))
         group.add_action(self.action_toolbox)
 
@@ -1005,6 +1033,48 @@ class MainWindow(QMainWindow):
         if layers and was_empty and not basemap:
             self.zoom_to_layers(layers)
         return layers
+
+    def add_benin_boundaries(self, level: str):
+        """Ajoute les communes ou les départements du Bénin (une seule fois par projet)."""
+        for layer in self.project.mapLayers().values():
+            if layer.customProperty(BOUNDARIES_PROPERTY, "") == level:
+                self.layers_panel.view.setCurrentLayer(layer)
+                self.show_message(self.tr("« {0} » est déjà dans la carte.").format(layer.name()))
+                return layer
+        try:
+            layer = load_boundaries(level)
+        except BoundariesError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return None
+        was_empty = not any(not is_basemap(item) for item in self.project.mapLayers().values())
+        add_layer(self.project, layer)
+        if was_empty:
+            self.zoom_to_layers([layer])
+        return layer
+
+    def ask_commune(self) -> str:
+        """Ouvre la recherche de commune ; retourne le nom choisi (``""`` si annulé)."""
+        dialog = CommuneDialog(self)
+        return dialog.selected if dialog.exec() else ""
+
+    def go_to_commune(self, name: str = None) -> bool:
+        """Centre la carte sur une commune et la fait clignoter."""
+        if name is None:
+            name = self.ask_commune()
+            if not name:
+                return False
+        crs = self.canvas.mapSettings().destinationCrs()
+        try:
+            geometry = commune_geometry(name, crs, self.project)
+        except BoundariesError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Warning)
+            return False
+        extent = geometry.boundingBox()
+        extent.scale(1.15)
+        self.canvas.setExtent(extent)
+        self.canvas.refresh()
+        self.canvas.flashGeometries([geometry], crs)
+        return True
 
     def add_basemap(self) -> None:
         dialog = BasemapDialog(self.project.crs().authid(), self)
