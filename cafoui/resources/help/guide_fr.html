@@ -124,6 +124,12 @@ Le MNT utilisé est la couche choisie dans le panneau Contenu, sinon le premier 
 et cartouche, <b>carroyage</b> (lignes et coordonnées : mètres en UTM, degrés en EPSG:4326),
 puis export en <b>PDF</b> ou <b>PNG</b>. «&#160;Enregistrer dans le projet&#160;» permet de
 la rouvrir plus tard.</p>
+<p><b>Atlas</b> : cochez «&#160;Atlas : une page par entité&#160;» et choisissez une couche
+(les communes, les parcelles…). La même page est répétée pour chaque entité : la carte la
+centre à une échelle arrondie et le sous-titre donne son nom (champ «&#160;Nom des pages&#160;»,
+qui fixe aussi l'ordre). L'export PDF donne un seul fichier de plusieurs pages ; l'export PNG,
+une image par page (<i>nom_001.png</i>, <i>nom_002.png</i>…). Limitez-vous aux entités
+sélectionnées pour un document plus court.</p>
 
 <h2><a name="foncier"></a>9. Foncier</h2>
 <ul>
@@ -131,6 +137,10 @@ la rouvrir plus tard.</p>
 ou collez trois colonnes (nom, X, Y) depuis un tableur. Cafoui calcule la surface (ha a ca),
 le périmètre et la commune.</li>
 <li><b>Fiche parcellaire</b> : plan, tableau des bornes et des côtés (gisements en grades), en PDF.</li>
+<li><b>Registre</b> : toutes les parcelles dans un tableau Excel (.xlsx) ou CSV : numéro,
+propriétaire, commune, surface (m² et ha a ca), périmètre, nombre de bornes.</li>
+<li><b>Toutes les fiches</b> : les fiches de toutes les parcelles (ou des parcelles
+sélectionnées) dans un seul PDF, une page par parcelle.</li>
 <li><b>Chevauchements</b> : trouve les parcelles qui se superposent.</li>
 </ul>
 <p>La fiche est un document de travail : elle ne remplace pas un plan visé par un géomètre expert.</p>
@@ -155,6 +165,11 @@ champs) : jamais les géométries ni les valeurs.</p>
 <p>Un projet (<b>.qgz</b>) garde les couches, les styles, la vue et les mises en page, mais
 <b>pas les données</b> elles-mêmes : il les retrouve par des chemins relatifs. Gardez le projet
 et ses données dans le même dossier pour pouvoir le déplacer ou le copier.</p>
+<p><b>Mise en page → Paquet du projet</b> le fait pour vous : il copie le projet et toutes ses
+données (avec les fichiers compagnons d'un shapefile) dans un nouveau dossier, et enregistre
+les couches temporaires dans <i>donnees/couches_temporaires.gpkg</i>. Le paquet s'ouvre sur un
+autre PC sans Internet ; une archive ZIP peut être créée pour l'envoyer. Seuls les fonds de
+carte en ligne restent en ligne.</p>
 
 <h2><a name="raccourcis"></a>Raccourcis clavier</h2>
 <table border="0" cellspacing="2" cellpadding="3">

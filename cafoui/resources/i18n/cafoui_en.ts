@@ -2554,6 +2554,41 @@ Detail: {0}</translation>
         <translation>“{0}” is not in metres ({1}): reproject it to UTM 31N (EPSG:32631) first.</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/land.py"/>
+        <source>N°</source>
+        <translation>No.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/land.py"/>
+        <source>Propriétaire</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/land.py"/>
+        <source>Surface (ha a ca)</source>
+        <translation>Area (ha a ca)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/land.py"/>
+        <source>Observations</source>
+        <translation>Notes</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/land.py"/>
+        <source>Impossible d'écrire « {0} » : {1}</source>
+        <translation>Cannot write “{0}”: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/land.py"/>
+        <source>format XLSX indisponible</source>
+        <translation>XLSX format unavailable</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/land.py"/>
+        <source>Registre</source>
+        <translation>Register</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>Points GPS</source>
         <translation>GPS waypoints</translation>
@@ -2747,6 +2782,76 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/new_layer.py"/>
         <source>La couche a été créée mais ne peut pas être ouverte : {0}</source>
         <translation>The layer was created but cannot be opened: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Paquet créé : {0} ({1} fichier(s) de données, {2}).</source>
+        <translation>Package created: {0} ({1} data file(s), {2}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Couches temporaires enregistrées : {0}</source>
+        <translation>Temporary layers saved: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Couches en ligne (Internet nécessaire pour les voir) : {0}</source>
+        <translation>Online layers (Internet needed to see them): {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Données introuvables, non copiées : {0}</source>
+        <translation>Data not found, not copied: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Archive : {0}</source>
+        <translation>Archive: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>{0} o</source>
+        <translation>{0} B</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Ko</source>
+        <translation>KB</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Mo</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Go</source>
+        <translation>GB</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>projet</source>
+        <translation>project</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Impossible d'enregistrer la couche « {0} » : {1}</source>
+        <translation>Cannot save the layer “{0}”: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Le dossier « {0} » existe déjà et n'est pas vide : choisissez un autre nom.</source>
+        <translation>The folder “{0}” already exists and is not empty: choose another name.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Impossible de copier le projet : {0}</source>
+        <translation>Cannot copy the project: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/package.py"/>
+        <source>Impossible de lire la copie du projet.</source>
+        <translation>Cannot read the copy of the project.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
@@ -3267,6 +3372,21 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
+        <source>La couche de l'atlas n'est plus dans le projet.</source>
+        <translation>The atlas layer is no longer in the project.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/layout/composer.py"/>
+        <source>L'atlas n'a aucune page : aucune entité (sélectionnée).</source>
+        <translation>The atlas has no pages: no (selected) features.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/layout/composer.py"/>
+        <source>L'atlas aurait {0} pages (maximum {1}) : sélectionnez moins d'entités.</source>
+        <translation>The atlas would have {0} pages (maximum {1}): select fewer features.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/layout/composer.py"/>
         <source>La carte ne contient aucune couche visible.</source>
         <translation>The map contains no visible layer.</translation>
     </message>
@@ -3434,6 +3554,16 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Document établi avec Cafoui ; il ne remplace pas un plan visé par un géomètre expert.</source>
         <translation>Document produced with Cafoui; it does not replace a plan certified by a licensed surveyor.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/layout/parcel_sheet.py"/>
+        <source>Aucune parcelle à imprimer.</source>
+        <translation>No parcel to print.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/layout/parcel_sheet.py"/>
+        <source>Fiches parcellaires</source>
+        <translation>Parcel sheets</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
@@ -4517,6 +4647,31 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Atlas : une page par entité</source>
+        <translation>Atlas: one page per feature</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Couche</source>
+        <translation>Layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Nom de chaque page (sous-titre) et ordre des pages</source>
+        <translation>Name of each page (subtitle) and page order</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Nom des pages</source>
+        <translation>Page names</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Seulement les entités sélectionnées</source>
+        <translation>Only the selected features</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Éléments</source>
         <translation>Elements</translation>
     </message>
@@ -4637,6 +4792,11 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>{0} page(s)</source>
+        <translation>{0} page(s)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Mise en page existante</source>
         <translation>Existing layout</translation>
     </message>
@@ -4674,6 +4834,16 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Exporter la mise en page</source>
         <translation>Export the layout</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Atlas exporté : {0} pages dans {1}</source>
+        <translation>Atlas exported: {0} pages in {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Atlas exporté : {0} images, de {1}</source>
+        <translation>Atlas exported: {0} images, from {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
@@ -5173,6 +5343,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Paquet du projet</source>
+        <translation>Project package</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Copier le projet et toutes ses données dans un dossier, pour l'ouvrir sur un autre PC sans Internet</source>
+        <translation>Copy the project and all its data into a folder, to open it on another PC without Internet</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter des données</source>
         <translation>Add data</translation>
     </message>
@@ -5250,6 +5430,26 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Plan de la parcelle, tableau des bornes et des côtés, en PDF</source>
         <translation>Plan of the parcel, table of markers and sides, as PDF</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Registre</source>
+        <translation>Register</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Tableau de toutes les parcelles (surface, propriétaire, commune), en CSV ou Excel</source>
+        <translation>Table of all parcels (area, owner, commune), as CSV or Excel</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Toutes les fiches</source>
+        <translation>All sheets</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Les fiches de toutes les parcelles (ou des parcelles sélectionnées) dans un seul PDF</source>
+        <translation>The sheets of all parcels (or of the selected parcels) in a single PDF</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -5433,6 +5633,11 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Partager</source>
+        <translation>Share</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Foncier</source>
         <translation>Land</translation>
     </message>
@@ -5440,6 +5645,11 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Parcelles</source>
         <translation>Parcels</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Documents</source>
+        <translation>Documents</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -5854,6 +6064,41 @@ Continue anyway?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Enregistrer le registre des parcelles</source>
+        <translation>Save the parcel register</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>registre_parcelles</source>
+        <translation>parcel_register</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Classeur Excel (*.xlsx)</source>
+        <translation>Excel workbook (*.xlsx)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Tableau CSV (*.csv)</source>
+        <translation>CSV table (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Registre enregistré ({0} parcelle(s)) : {1}</source>
+        <translation>Register saved ({0} parcel(s)): {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>fiches_parcelles</source>
+        <translation>parcel_sheets</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>{0} fiche(s) enregistrée(s) : {1}</source>
+        <translation>{0} sheet(s) saved: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Choisissez une couche de parcelles (polygones) dans le panneau Contenu.</source>
         <translation>Choose a parcels layer (polygons) in the Contents panel.</translation>
     </message>
@@ -6005,6 +6250,64 @@ Continue anyway?</translation>
         <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
         <source>Le fichier doit être un GeoPackage (.gpkg).</source>
         <translation>The file must be a GeoPackage (.gpkg).</translation>
+    </message>
+</context>
+<context>
+    <name>PackageDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Paquet du projet</source>
+        <translation>Project package</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Copie le projet et toutes ses données dans un seul dossier, à emporter sur une clé USB ou à envoyer : il s'ouvre sur un autre PC, sans Internet. Les couches temporaires y sont enregistrées.</source>
+        <translation>Copies the project and all its data into a single folder, to take on a USB stick or to send: it opens on another PC, without Internet. Temporary layers are saved in it.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>projet_cafoui</source>
+        <translation>cafoui_project</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Créer aussi une archive ZIP (pour l'envoyer)</source>
+        <translation>Also create a ZIP archive (to send it)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Nom du paquet :</source>
+        <translation>Package name:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Dans le dossier :</source>
+        <translation>In the folder:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Créer le paquet</source>
+        <translation>Create the package</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Dossier du paquet</source>
+        <translation>Package folder</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/package_dialog.py"/>
+        <source>Choisissez un dossier existant.</source>
+        <translation>Choose an existing folder.</translation>
     </message>
 </context>
 <context>

@@ -160,6 +160,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 17a : jointure d'un tableau CSV, Excel ou ODS (sans souci des accents, bilan des correspondances)
   - [x] 17b : sélection par localisation (intersecte, dans, à moins de… m, hors de), aussi via Kpanlingan
   - [x] 17c : export GPX (points et traces) et KML pour le terrain
+- [x] Module 18 : imprimer et partager
+  - [x] 18a : atlas (une page par entité : PDF multipage ou une image par page, échelle arrondie)
+  - [x] 18b : paquet du projet (projet + données + couches temporaires, chemins relatifs, ZIP)
+  - [x] 18c : registre des parcelles (Excel, CSV) et toutes les fiches dans un seul PDF
 
 ### Risque d'inondation : méthode et limites
 

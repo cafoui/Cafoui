@@ -41,7 +41,7 @@ def test_layout_ribbon_is_enabled(window):
     labels = [(a.text(), a.isEnabled()) for g in window.ribbon.tab("layout").groups()
               for a in g.actions_list()]
     assert labels == [("Nouvelle mise en page", True), ("Mises en page du projet", True),
-                      ("PDF", True), ("PNG", True)]
+                      ("PDF", True), ("PNG", True), ("Paquet du projet", True)]
 
 
 def test_new_layout_opens_dialog_with_preview(window):
@@ -193,3 +193,31 @@ def test_new_project_closes_layout(window):
     window.new_layout()
     assert window.new_project()
     assert window.layout_dialog is None
+
+
+def test_atlas_in_dialog(window, tmp_path, monkeypatch):
+    from cafoui.core.benin import load_boundaries
+
+    communes = load_boundaries("communes")
+    window.project.addMapLayer(communes)
+    communes.selectByExpression("\"nom\" IN ('Parakou', 'Cotonou')")
+    dialog = window.new_layout()
+    assert not dialog.atlas_box.isChecked()
+    dialog.atlas_box.setChecked(True)
+    dialog.atlas_layer_combo.setCurrentIndex(dialog.atlas_layer_combo.findData(communes.id()))
+    assert dialog.atlas_field_combo.currentText() == "nom"
+    dialog.atlas_selected_check.setChecked(True)
+    dialog.refresh_preview()
+    assert composer.is_atlas(dialog.layout)
+    assert dialog.atlas_label.text() == "2 page(s)"
+    assert not dialog.extent_combo.isEnabled()
+    assert dialog.layout.itemById("sous_titre").currentText() == "Cotonou"
+
+    monkeypatch.setattr(dialog, "ask_save_path", lambda kind: str(tmp_path / "atlas.pdf"))
+    assert dialog.export_pdf_interactive() == str(tmp_path / "atlas.pdf")
+    assert any("2 pages" in text for text in messages(window))
+
+    # Les réglages de l'atlas reviennent avec une mise en page enregistrée.
+    settings = dialog.settings()
+    dialog.set_settings(settings)
+    assert dialog.atlas_box.isChecked() and dialog.atlas_selected_check.isChecked()

@@ -253,6 +253,14 @@ ICONS = {
                    "".join(circle(x, y, 1.4, W) for x, y in ((3, 8), (10, 3), (17, 7), (15, 16), (6, 17)))
                    + badge_plus()),
     "parcel_sheet": (document() + path("M7.5 11l4-2.5 4 2-1 6-5.5 1z", LG)),
+    # Registre : tableau des parcelles ; toutes les fiches : pages empilées
+    "parcel_register": table(O),
+    "parcel_sheets": (rect(7, 2, 14, 17, W, 1.2) + rect(4.5, 4, 14, 17, W, 1.2) +
+                      path("M8 13l4-2.5 4 2-1 6-5.5 1z", LG)),
+    # Paquet du projet : un carton fermé
+    "package": (path("M3 7.5l9-4.5 9 4.5v10l-9 4.5-9-4.5z", O) +
+                path("M3 7.5l9 4.5 9-4.5M12 12v10") +
+                path("M7.5 5.3l9 4.5", extra=f'stroke="{W}" stroke-width="1.8"')),
     "overlaps": (path("M2.5 5h11v11h-11z", LG) + path("M9 9h12.5v11H9z", LG) +
                  path("M9 9h4.5v7H9z", R)),
     # Édition des géométries

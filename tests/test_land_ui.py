@@ -35,7 +35,8 @@ def filled_dialog(window, text, number):
 def test_land_tab(window):
     tab = window.ribbon.tab("land")
     labels = [a.text() for g in tab.groups() for a in g.actions_list()]
-    assert labels == ["Nouvelle parcelle", "Fiche parcellaire", "Chevauchements"]
+    assert labels == ["Nouvelle parcelle", "Fiche parcellaire", "Registre", "Toutes les fiches",
+                      "Chevauchements"]
 
 
 def test_parcel_dialog_preview(window):
@@ -97,7 +98,33 @@ def test_new_parcel_sheet_and_overlaps(window, tmp_path, monkeypatch):
     assert window.project.layoutManager().layoutByName("Fiche parcelle P-002") is not None
 
 
+def test_register_and_all_sheets(window, tmp_path):
+    import re
+
+    assert window.new_parcel(filled_dialog(window, TEXT, "P-10"))
+    assert window.new_parcel(filled_dialog(window, SHIFTED, "P-2"))
+    register = window.export_parcel_register(str(tmp_path / "registre.csv"))
+    with open(register, encoding="utf-8-sig") as handle:
+        lines = handle.read().splitlines()
+    assert lines[0].startswith("N°;Propriétaire;Commune")
+    assert [line.split(";")[0] for line in lines[1:]] == ["P-2", "P-10"]
+    assert lines[1].split(";")[4] == "1200,0"
+    assert window.export_parcel_register(str(tmp_path / "registre.xlsx")).endswith(".xlsx")
+
+    # Toutes les fiches, puis seulement la sélection.
+    pdf = window.export_all_parcel_sheets(str(tmp_path / "fiches.pdf"))
+    with open(pdf, "rb") as handle:
+        assert len(re.findall(rb"/Type\s*/Page[^s]", handle.read())) == 2
+    parcels, _markers = window.land_layers()
+    parcels.selectByExpression("\"numero\" = 'P-10'")
+    assert window._parcel_numbers_to_print(parcels) == ["P-10"]
+    texts = [item.text() for item in window.message_bar.items()]
+    assert any("2 fiche(s)" in t for t in texts)
+
+
 def test_land_actions_without_parcels(window):
+    assert window.export_parcel_register() == ""
+    assert window.export_all_parcel_sheets() == ""
     assert window.export_parcel_sheet() == ""
     assert window.check_overlaps() == []
     texts = [item.text() for item in window.message_bar.items()]

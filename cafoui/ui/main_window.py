@@ -82,10 +82,12 @@ from cafoui.core.land import (
     PARCELS_PROPERTY,
     LandError,
     add_parcel,
+    export_register,
     find_overlaps,
     new_markers_layer,
     new_parcels_layer,
     overlaps_layer,
+    parcel_register,
     style_overlaps,
 )
 from cafoui.core.formatting import format_coordinates, format_number
@@ -120,7 +122,7 @@ from cafoui.layout.composer import (
     load_layout_settings,
     saved_layout_names,
 )
-from cafoui.layout.parcel_sheet import build_parcel_sheet
+from cafoui.layout.parcel_sheet import build_parcel_sheet, export_parcel_sheets
 from cafoui.ui.assistant_panel import AssistantPanel
 from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
@@ -141,6 +143,7 @@ from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
 from cafoui.ui.join_dialog import JoinDialog
+from cafoui.ui.package_dialog import PackageDialog
 from cafoui.ui.location_dialog import LocationDialog
 from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
@@ -591,6 +594,12 @@ class MainWindow(QMainWindow):
             self.tr("Exporter la mise en page en image PNG"),
             lambda: self.export_layout("png"),
         )
+        self.action_package = self._make_action(
+            self.tr("Paquet du projet"), "package",
+            self.tr("Copier le projet et toutes ses données dans un dossier, pour l'ouvrir "
+                    "sur un autre PC sans Internet"),
+            lambda: self.open_package_dialog(),
+        )
 
         # Insérer
         self.action_add_data = self._make_action(
@@ -637,6 +646,18 @@ class MainWindow(QMainWindow):
             self.tr("Fiche parcellaire"), "parcel_sheet",
             self.tr("Plan de la parcelle, tableau des bornes et des côtés, en PDF"),
             lambda: self.export_parcel_sheet(),
+        )
+        self.action_parcel_register = self._make_action(
+            self.tr("Registre"), "parcel_register",
+            self.tr("Tableau de toutes les parcelles (surface, propriétaire, commune), "
+                    "en CSV ou Excel"),
+            lambda: self.export_parcel_register(),
+        )
+        self.action_all_parcel_sheets = self._make_action(
+            self.tr("Toutes les fiches"), "parcel_sheets",
+            self.tr("Les fiches de toutes les parcelles (ou des parcelles sélectionnées) "
+                    "dans un seul PDF"),
+            lambda: self.export_all_parcel_sheets(),
         )
         self.action_check_overlaps = self._make_action(
             self.tr("Chevauchements"), "overlaps",
@@ -750,12 +771,17 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Exporter"))
         group.add_action(self.action_export_pdf)
         group.add_action(self.action_export_png)
+        group = tab.add_group(self.tr("Partager"))
+        group.add_action(self.action_package)
 
         # Onglet Foncier
         tab = self.ribbon.add_tab("land", self.tr("Foncier"))
         group = tab.add_group(self.tr("Parcelles"))
         group.add_action(self.action_new_parcel)
         group.add_action(self.action_parcel_sheet)
+        group = tab.add_group(self.tr("Documents"))
+        group.add_action(self.action_parcel_register)
+        group.add_action(self.action_all_parcel_sheets)
         group = tab.add_group(self.tr("Contrôle"))
         group.add_action(self.action_check_overlaps)
 
@@ -1896,6 +1922,73 @@ class MainWindow(QMainWindow):
         self.show_message(self.tr("Fiche parcellaire enregistrée : {0}").format(written),
                           Qgis.MessageLevel.Success, duration=10)
         return written
+
+    def _parcel_numbers_to_print(self, parcels) -> list:
+        """Les parcelles sélectionnées s'il y en a, sinon toutes (ordre naturel)."""
+        rows = parcel_register(parcels)
+        selected = {f["numero"] for f in parcels.getSelectedFeatures()}
+        return [row[0] for row in rows if not selected or row[0] in selected]
+
+    def ask_register_path(self) -> str:
+        path, _ = QFileDialog.getSaveFileName(
+            self, self.tr("Enregistrer le registre des parcelles"),
+            os.path.join(self._last_directory(), self.tr("registre_parcelles") + ".xlsx"),
+            self.tr("Classeur Excel (*.xlsx)") + ";;" + self.tr("Tableau CSV (*.csv)"))
+        return path
+
+    def export_parcel_register(self, path: str = None) -> str:
+        """Écrit le registre des parcelles (CSV ou XLSX). Retourne le chemin écrit."""
+        parcels, markers = self.land_layers()
+        if parcels is None or parcels.featureCount() == 0:
+            self.show_message(self.tr("Aucune parcelle : créez-en une avec « Nouvelle "
+                                      "parcelle »."))
+            return ""
+        path = path or self.ask_register_path()
+        if not path:
+            return ""
+        try:
+            written = export_register(parcel_register(parcels, markers), path)
+        except LandError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return ""
+        self._remember_directory(written)
+        self.show_message(self.tr("Registre enregistré ({0} parcelle(s)) : {1}").format(
+            parcels.featureCount(), written), Qgis.MessageLevel.Success, duration=10)
+        return written
+
+    def export_all_parcel_sheets(self, path: str = None) -> str:
+        """Fiches de toutes les parcelles (ou des sélectionnées) dans un seul PDF."""
+        parcels, markers = self.land_layers()
+        if parcels is None or markers is None or parcels.featureCount() == 0:
+            self.show_message(self.tr("Aucune parcelle : créez-en une avec « Nouvelle "
+                                      "parcelle »."))
+            return ""
+        numbers = self._parcel_numbers_to_print(parcels)
+        path = path or self.ask_sheet_path(self.tr("fiches_parcelles"))
+        if not path:
+            return ""
+        try:
+            with busy():
+                written = export_parcel_sheets(self.project, parcels, markers, numbers, path)
+        except (LandError, LayoutExportError) as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return ""
+        self._remember_directory(written)
+        self.show_message(self.tr("{0} fiche(s) enregistrée(s) : {1}").format(
+            len(numbers), written), Qgis.MessageLevel.Success, duration=10)
+        return written
+
+    # ------------------------------------------------------------------
+    # Paquet du projet
+    # ------------------------------------------------------------------
+    def open_package_dialog(self) -> PackageDialog:
+        dialog = PackageDialog(self.project, self.canvas, self)
+        dialog.created.connect(lambda report: self.show_message(
+            report.lines()[0], Qgis.MessageLevel.Success, duration=10))
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.package_dialog = dialog
+        dialog.show()
+        return dialog
 
     def check_overlaps(self, layer=None) -> list:
         """Cherche les chevauchements ; ajoute une couche des zones en conflit."""

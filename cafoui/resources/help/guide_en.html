@@ -118,6 +118,11 @@ The DEM used is the layer selected in the Contents panel, otherwise the first DE
 <p><b>Layout → New layout</b>: title, legend, scale bar, north arrow, title block and <b>grid</b>
 (lines and coordinates: metres in UTM, degrees in EPSG:4326), then export
 to <b>PDF</b> or <b>PNG</b>. “Save in the project” lets you reopen it later.</p>
+<p><b>Atlas</b>: tick “Atlas: one page per feature” and choose a layer (communes, parcels…).
+The same page is repeated for each feature: the map centres on it at a rounded scale and the
+subtitle gives its name (the “Page names” field, which also sets the order). PDF export gives a
+single multi-page file; PNG export, one image per page (<i>name_001.png</i>,
+<i>name_002.png</i>…). Restrict it to the selected features for a shorter document.</p>
 
 <h2><a name="foncier"></a>9. Land</h2>
 <ul>
@@ -125,6 +130,10 @@ to <b>PDF</b> or <b>PNG</b>. “Save in the project” lets you reopen it later.
 paste three columns (name, X, Y) from a spreadsheet. Cafoui computes the area (ha a ca), the
 perimeter and the commune.</li>
 <li><b>Parcel sheet</b>: plan, table of markers and sides (bearings in gon), as PDF.</li>
+<li><b>Register</b>: all parcels in an Excel (.xlsx) or CSV table: number, owner, commune,
+area (m² and ha a ca), perimeter, number of markers.</li>
+<li><b>All sheets</b>: the sheets of all parcels (or of the selected parcels) in a single PDF,
+one page per parcel.</li>
 <li><b>Overlaps</b>: finds parcels that overlap.</li>
 </ul>
 <p>The sheet is a working document: it does not replace a plan certified by a licensed surveyor.</p>
@@ -147,6 +156,10 @@ description is sent (layer and field names): never geometries or values.</p>
 <p>A project (<b>.qgz</b>) keeps layers, styles, the view and layouts, but <b>not the data</b>
 itself: it finds them through relative paths. Keep the project and its data in the same folder
 so you can move or copy it.</p>
+<p><b>Layout → Project package</b> does it for you: it copies the project and all its data
+(with the companion files of a shapefile) into a new folder, and saves temporary layers in
+<i>donnees/couches_temporaires.gpkg</i>. The package opens on another PC without Internet; a
+ZIP archive can be created to send it. Only online basemaps stay online.</p>
 
 <h2><a name="raccourcis"></a>Keyboard shortcuts</h2>
 <table border="0" cellspacing="2" cellpadding="3">

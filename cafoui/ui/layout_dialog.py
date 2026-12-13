@@ -12,7 +12,7 @@ principale ; avec l'emprise « Vue actuelle de la carte », l'aperçu suit.
 import os
 import re
 
-from qgis.core import Qgis, QgsSettings
+from qgis.core import Qgis, QgsSettings, QgsVectorLayer
 from qgis.gui import QgsLayoutView, QgsLayoutViewToolPan, QgsScaleWidget
 from qgis.PyQt.QtCore import Qt, QTimer, pyqtSignal
 from qgis.PyQt.QtWidgets import (
@@ -40,7 +40,9 @@ from cafoui.layout.composer import (
     DPI_CHOICES,
     LayoutExportError,
     LayoutSettings,
+    atlas_feature_count,
     build_layout,
+    is_atlas,
     export_pdf,
     export_png,
     image_size_px,
@@ -133,6 +135,25 @@ class LayoutDialog(QDialog):
         self.scale_widget.setEnabled(False)
         layout.addRow(self.fixed_scale_check, self.scale_widget)
         form_layout.addWidget(box)
+
+        # Atlas : la même page pour chaque entité d'une couche
+        self.atlas_box = QGroupBox(self.tr("Atlas : une page par entité"), form_widget)
+        self.atlas_box.setCheckable(True)
+        self.atlas_box.setChecked(False)
+        layout = QFormLayout(self.atlas_box)
+        self.atlas_layer_combo = QComboBox(self.atlas_box)
+        layout.addRow(self.tr("Couche"), self.atlas_layer_combo)
+        self.atlas_field_combo = QComboBox(self.atlas_box)
+        self.atlas_field_combo.setToolTip(self.tr(
+            "Nom de chaque page (sous-titre) et ordre des pages"))
+        layout.addRow(self.tr("Nom des pages"), self.atlas_field_combo)
+        self.atlas_selected_check = QCheckBox(
+            self.tr("Seulement les entités sélectionnées"), self.atlas_box)
+        layout.addRow(self.atlas_selected_check)
+        self.atlas_label = QLabel(self.atlas_box)
+        self.atlas_label.setStyleSheet("color: #505050;")
+        layout.addRow(self.atlas_label)
+        form_layout.addWidget(self.atlas_box)
 
         # Éléments
         box = QGroupBox(self.tr("Éléments"), form_widget)
@@ -242,8 +263,12 @@ class LayoutDialog(QDialog):
         for edit in (self.name_edit, self.title_edit, self.subtitle_edit, self.author_edit,
                      self.source_edit):
             edit.textChanged.connect(schedule)
-        for combo in (self.paper_combo, self.orientation_combo, self.extent_combo):
+        for combo in (self.paper_combo, self.orientation_combo, self.extent_combo,
+                      self.atlas_field_combo):
             combo.currentIndexChanged.connect(schedule)
+        self.atlas_layer_combo.currentIndexChanged.connect(self._fill_atlas_fields)
+        self.atlas_box.toggled.connect(schedule)
+        self.atlas_selected_check.toggled.connect(schedule)
         for check in (self.legend_check, self.scale_bar_check, self.north_arrow_check,
                       self.info_check, self.date_check, self.fixed_scale_check,
                       self.grid_check):
@@ -285,7 +310,46 @@ class LayoutDialog(QDialog):
         self.source_edit.setText(settings.source)
         self.date_check.setChecked(settings.show_date)
         self.grid_check.setChecked(settings.show_grid)
+        self._fill_atlas_layers(settings.atlas_layer)
+        self.atlas_box.setChecked(bool(settings.atlas_layer)
+                                  and self.atlas_layer_combo.currentData() == settings.atlas_layer)
+        index = self.atlas_field_combo.findText(settings.atlas_field)
+        if index >= 0:
+            self.atlas_field_combo.setCurrentIndex(index)
+        self.atlas_selected_check.setChecked(settings.atlas_only_selected)
 
+    def _fill_atlas_layers(self, current: str = "") -> None:
+        combo = self.atlas_layer_combo
+        combo.blockSignals(True)
+        combo.clear()
+        for node in self.project.layerTreeRoot().findLayers():
+            layer = node.layer()
+            if isinstance(layer, QgsVectorLayer) and layer.isValid() and layer.isSpatial():
+                combo.addItem(layer.name(), layer.id())
+        # Par défaut : la première couche de polygones (communes, parcelles…).
+        index = combo.findData(current) if current else -1
+        if index < 0:
+            index = next((i for i in range(combo.count())
+                          if self.project.mapLayer(combo.itemData(i)).geometryType()
+                          == Qgis.GeometryType.Polygon), 0)
+        combo.setCurrentIndex(max(index, 0))
+        combo.blockSignals(False)
+        self._fill_atlas_fields()
+
+    def _fill_atlas_fields(self, *args) -> None:
+        combo = self.atlas_field_combo
+        combo.blockSignals(True)
+        combo.clear()
+        layer = self.project.mapLayer(self.atlas_layer_combo.currentData() or "")
+        if layer is not None:
+            names = layer.fields().names()
+            combo.addItems(names)
+            for candidate in ("nom", "numero", "name", "commune"):
+                if candidate in names:
+                    combo.setCurrentIndex(names.index(candidate))
+                    break
+        combo.blockSignals(False)
+        self.schedule_preview()
     def _canvas_crs(self):
         return self.canvas.mapSettings().destinationCrs()
 
@@ -326,6 +390,11 @@ class LayoutDialog(QDialog):
             source=self.source_edit.text().strip(),
             show_date=self.date_check.isChecked(),
             show_grid=self.grid_check.isChecked(),
+            atlas_layer=(self.atlas_layer_combo.currentData() or ""
+                         if self.atlas_box.isChecked() else ""),
+            atlas_field=self.atlas_field_combo.currentText() if self.atlas_box.isChecked() else "",
+            atlas_only_selected=(self.atlas_box.isChecked()
+                                 and self.atlas_selected_check.isChecked()),
         )
 
     def dpi(self) -> int:
@@ -361,6 +430,14 @@ class LayoutDialog(QDialog):
         width, height = image_size_px(settings, self.dpi())
         self.size_label.setText(self.tr("Image PNG : {0} × {1} pixels").format(
             format_number(width), format_number(height)))
+        pages = atlas_feature_count(self.project, settings)
+        self.atlas_label.setText(self.tr("{0} page(s)").format(pages) if settings.atlas_layer
+                                 else "")
+        # Avec l'atlas, la carte suit chaque entité : emprise et échelle n'ont plus cours.
+        for widget in (self.extent_combo, self.fixed_scale_check):
+            widget.setEnabled(not settings.atlas_layer)
+        self.scale_widget.setEnabled(not settings.atlas_layer
+                                     and self.fixed_scale_check.isChecked())
         warnings = layout_warnings(self.project, settings, self.dpi())
         self.warning_label.setText("\n".join("⚠ " + text for text in warnings))
         self.warning_label.setVisible(bool(warnings))
@@ -441,6 +518,12 @@ class LayoutDialog(QDialog):
             return ""
         QApplication.restoreOverrideCursor()
         QgsSettings().setValue(EXPORT_DIRECTORY_KEY, os.path.dirname(written))
+        if is_atlas(self.layout):
+            pages = self.layout.atlas().count()
+            text = (self.tr("Atlas exporté : {0} pages dans {1}") if kind == "pdf" else
+                    self.tr("Atlas exporté : {0} images, de {1}"))
+            self.message.emit(text.format(pages, written), Qgis.MessageLevel.Success)
+            return written
         self.message.emit(self.tr("Carte exportée : {0}").format(written),
                           Qgis.MessageLevel.Success)
         return written
