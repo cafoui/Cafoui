@@ -472,21 +472,25 @@ class MainWindow(QMainWindow):
 
         # Onglet Carte
         tab = self.ribbon.add_tab("map", self.tr("Carte"))
+        # Grands boutons pour les commandes principales, petits boutons empilés
+        # pour les secondaires : l'onglet tient sur un écran de portable.
         group = tab.add_group(self.tr("Projet"))
         for action in (self.action_new_project, self.action_open_project,
-                       self.action_save_project, self.action_save_project_as):
+                       self.action_save_project):
             group.add_action(action)
+        group.add_small_actions([self.action_save_project_as])
         group = tab.add_group(self.tr("Navigation"))
-        for action in (self.action_pan, self.action_zoom_in, self.action_zoom_out,
-                       self.action_full_extent, self.action_zoom_previous,
-                       self.action_zoom_next, self.action_go_to_commune):
+        for action in (self.action_pan, self.action_zoom_in, self.action_zoom_out):
             group.add_action(action)
+        group.add_small_actions([self.action_full_extent, self.action_zoom_previous,
+                                 self.action_zoom_next])
+        group.add_action(self.action_go_to_commune)
         group = tab.add_group(self.tr("Interroger"))
         group.add_action(self.action_identify)
         group = tab.add_group(self.tr("Sélection"))
-        for action in (self.action_select, self.action_select_expression,
-                       self.action_clear_selection, self.action_zoom_selection):
-            group.add_action(action)
+        group.add_action(self.action_select)
+        group.add_small_actions([self.action_select_expression, self.action_clear_selection,
+                                 self.action_zoom_selection])
         group = tab.add_group(self.tr("Affichage"))
         group.add_action(self.action_show_contents)
 

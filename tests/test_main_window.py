@@ -3,6 +3,7 @@
 import pytest
 from qgis.core import QgsPointXY, QgsProject
 from qgis.PyQt import sip
+from qgis.PyQt.QtWidgets import QToolButton
 
 from cafoui.core.project import benin_extent, geographic_crs
 from cafoui.ui.main_window import MainWindow
@@ -31,7 +32,7 @@ def test_ribbon_has_expected_tabs(window):
 
 def test_every_ribbon_tab_has_groups_and_actions(window):
     for index in range(window.ribbon.count()):
-        tab = window.ribbon.widget(index)
+        tab = window.ribbon.tab_at(index)
         assert tab.groups(), window.ribbon.tabText(index)
         for group in tab.groups():
             assert group.actions_list(), group.title()
@@ -118,3 +119,20 @@ def test_contents_panel_can_be_hidden(window):
     assert not window.layers_panel.isVisible()
     window.action_show_contents.trigger()
     assert window.layers_panel.isVisible()
+
+
+def test_ribbon_labels_are_never_cut(window, qgis_app):
+    """Fenêtre étroite : les boutons gardent leur largeur et l'onglet défile."""
+    window.resize(700, 500)
+    window.ribbon.show_tab("map")
+    qgis_app.processEvents()
+    tab = window.ribbon.tab("map")
+    for group in tab.groups():
+        for button in group.findChildren(QToolButton):
+            assert button.width() >= button.sizeHint().width(), button.text()
+    scroll = window.ribbon.currentWidget()
+    assert scroll.horizontalScrollBar().maximum() > 0
+    assert window.ribbon.height() < 200
+    window.resize(tab.minimumSizeHint().width() + 40, 500)
+    qgis_app.processEvents()
+    assert scroll.horizontalScrollBar().maximum() == 0
