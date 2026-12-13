@@ -29,4 +29,4 @@ include = ["cafoui*"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-"cafoui.resources" = ["icons/*.svg", "styles/*", "data/*"]
+"cafoui.resources" = ["icons/*.svg", "styles/*", "data/*", "i18n/*.ts"]
