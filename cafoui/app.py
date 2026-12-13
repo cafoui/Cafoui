@@ -116,9 +116,20 @@ def main() -> int:
     # Import tardif : les modules d'interface ont besoin de l'application.
     from cafoui.ui.main_window import MainWindow
 
+    from cafoui import errors
+    from cafoui.ui.error_dialog import show_error
+
+    errors.setup_logging()
+    errors.log_qgis_messages()
+    errors.logger.info("Démarrage — %s", errors.environment_text())
+
     window = MainWindow()
+    # Une erreur imprévue ne ferme plus Cafoui : message, journal, et on continue.
+    reporter = errors.ErrorReporter(lambda message, report: show_error(window, message, report))
+    reporter.install()
     window.show()
     code = app.exec()
+    reporter.uninstall()
     # Le Python de QGIS exige de détruire les fenêtres avant exitQgis().
     del window
     app.exitQgis()

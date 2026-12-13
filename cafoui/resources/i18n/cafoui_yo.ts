@@ -2215,6 +2215,16 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
+        <source>{0} (pas encore créé)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/diagnostic.py"/>
+        <source>Journal des erreurs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/diagnostic.py"/>
         <source>Kpanlingan (facultatif)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2672,6 +2682,44 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Aucune entité sélectionnée.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ErrorDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Erreur inattendue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Une erreur inattendue s'est produite.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Erreur : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Cafoui continue de fonctionner, mais par prudence enregistrez votre projet. Si l'erreur se répète, copiez le rapport et joignez-le à votre demande d'aide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Journal : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Copier le rapport</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Fermer</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

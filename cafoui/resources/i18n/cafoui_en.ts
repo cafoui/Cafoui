@@ -2222,6 +2222,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
+        <source>{0} (pas encore créé)</source>
+        <translation>{0} (not created yet)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/diagnostic.py"/>
+        <source>Journal des erreurs</source>
+        <translation>Error log</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/diagnostic.py"/>
         <source>Kpanlingan (facultatif)</source>
         <translation>Kpanlingan (optional)</translation>
     </message>
@@ -2681,6 +2691,44 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Aucune entité sélectionnée.</source>
         <translation>No feature selected.</translation>
+    </message>
+</context>
+<context>
+    <name>ErrorDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Erreur inattendue</source>
+        <translation>Unexpected error</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Une erreur inattendue s'est produite.</source>
+        <translation>An unexpected error occurred.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Erreur : {0}</source>
+        <translation>Error: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Cafoui continue de fonctionner, mais par prudence enregistrez votre projet. Si l'erreur se répète, copiez le rapport et joignez-le à votre demande d'aide.</source>
+        <translation>Cafoui keeps running, but to be safe, save your project. If the error happens again, copy the report and attach it to your request for help.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Journal : {0}</source>
+        <translation>Log: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Copier le rapport</source>
+        <translation>Copy the report</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/error_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
     </message>
 </context>
 <context>

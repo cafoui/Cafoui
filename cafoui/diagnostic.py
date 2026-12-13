@@ -185,6 +185,14 @@ def _check_settings() -> Check:
     return Check(tr("Dossier des réglages"), OK, folder)
 
 
+def _check_log() -> Check:
+    from cafoui.errors import LOG_FILE, log_directory
+
+    path = os.path.join(log_directory(), LOG_FILE)
+    detail = path if os.path.exists(path) else tr("{0} (pas encore créé)").format(path)
+    return Check(tr("Journal des erreurs"), OK, detail)
+
+
 def _check_assistant() -> Check:
     try:
         import anthropic
@@ -201,7 +209,7 @@ def run_checks() -> list:
               _check_python(), _check_qgis(), _check_libraries()]
     checks += _check_providers()
     for function in (_check_processing, _check_crs, _check_data, _check_icons,
-                     _check_settings, _check_assistant):
+                     _check_settings, _check_log, _check_assistant):
         try:
             checks.append(function())
         except Exception as error:  # un diagnostic ne doit jamais planter

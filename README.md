@@ -31,6 +31,10 @@ formats de données, les géotraitements, les projections EPSG:32631 et 4326,
 les données intégrées et les icônes, et propose une correction pour chaque
 problème. Joignez son résultat à toute demande d'aide.
 
+En cas d'erreur imprévue, Cafoui ne se ferme pas : il affiche un message, avec
+un bouton « Copier le rapport », et l'écrit dans son journal `cafoui.log`
+(dossier des réglages, indiqué par le diagnostic).
+
 ## Kpanlingan (assistant IA, facultatif)
 
 Kpanlingan utilise l'IA Claude d'Anthropic et demande donc Internet ; tout le
