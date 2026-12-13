@@ -17,10 +17,17 @@ from cafoui import APP_NAME, __version__
 def _configure_prefix_path() -> None:
     """Indique à QGIS où se trouve son installation.
 
-    Sous Windows (OSGeo4W), la variable ``QGIS_PREFIX_PATH`` est définie par
-    le shell OSGeo4W. Sous Linux, la valeur par défaut (``/usr``) suffit.
+    Sous Windows, ``QGIS_PREFIX_PATH`` est définie par le shell OSGeo4W ou par
+    ``lancer_cafoui.bat`` ; à défaut, on la déduit de l'emplacement du module
+    ``qgis``. Sous Linux, la valeur par défaut (``/usr``) suffit.
     """
     prefix = os.environ.get("QGIS_PREFIX_PATH")
+    if not prefix:
+        import qgis
+
+        from cafoui.diagnostic import guess_prefix_path
+
+        prefix = guess_prefix_path(qgis.__file__, os.name == "nt")
     if prefix:
         QgsApplication.setPrefixPath(prefix, True)
 
@@ -78,7 +85,17 @@ def create_application(argv=None) -> QgsApplication:
 
 
 def main() -> int:
-    """Lance Cafoui et retourne le code de sortie."""
+    """Lance Cafoui et retourne le code de sortie.
+
+    Options : ``--diagnostic`` (vérifie l'installation), ``--version``.
+    """
+    if "--version" in sys.argv[1:]:
+        print(f"{APP_NAME} {__version__}")
+        return 0
+    if "--diagnostic" in sys.argv[1:]:
+        from cafoui.diagnostic import main as diagnostic
+
+        return diagnostic()
     app = create_application(sys.argv)
 
     # Import tardif : les modules d'interface ont besoin de l'application.
