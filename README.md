@@ -9,15 +9,27 @@ Auteur : Noël Précieux C. AMOUSSOU (Cafoui), géomaticien. Licence : GPL v3.
 ## Prérequis
 
 - QGIS 3.40 LTR ou plus récent, avec ses bibliothèques Python.
-  - Windows : installateur **OSGeo4W**. Lancez Cafoui depuis l'« OSGeo4W Shell »,
-    qui définit `QGIS_PREFIX_PATH`, `PYTHONPATH` et `PATH`.
+  - Windows : installateur **OSGeo4W** ou installateur autonome « QGIS 3.x » (qgis.org).
   - Linux (Debian/Ubuntu) : paquets `python3-qgis` et `qgis-providers`.
 
 ## Lancer
 
+- **Windows** : double-cliquez sur `lancer_cafoui.bat`. Il trouve QGIS
+  (`C:\OSGeo4W` ou `C:\Program Files\QGIS 3.x`), prépare l'environnement et
+  lance Cafoui. Si QGIS est installé ailleurs, définissez d'abord `OSGEO4W_ROOT`.
+  Depuis l'« OSGeo4W Shell », `python -m cafoui` marche aussi.
+- **Linux** : `python3 -m cafoui`
+
+### Si Cafoui ne démarre pas
+
 ```bash
-python -m cafoui
+python -m cafoui --diagnostic        # Windows : lancer_cafoui.bat --diagnostic
 ```
+
+Le diagnostic vérifie les versions (Python, QGIS, Qt, GDAL, PROJ, GEOS), les
+formats de données, les géotraitements, les projections EPSG:32631 et 4326,
+les données intégrées et les icônes, et propose une correction pour chaque
+problème. Joignez son résultat à toute demande d'aide.
 
 ## Kpanlingan (assistant IA, facultatif)
 
@@ -56,6 +68,10 @@ QT_QPA_PLATFORM=offscreen pytest
   - [x] 7a : limites communales (12 départements, 77 communes intégrés ; recherche de commune ; résumé par commune)
   - [x] 7b : foncier (parcelle par ses bornes, surface en ha a ca, gisements, fiche parcellaire PDF, chevauchements)
   - [x] 7c : risque d'inondation (zones inondables à partir d'un MNT et des cours d'eau ; éléments exposés)
+- [ ] Module 8 : finitions et diffusion
+  - [x] 8a : icônes originales et ruban adapté aux écrans de portable
+  - [x] 8b : lanceur Windows (`lancer_cafoui.bat`) et diagnostic d'installation
+  - [ ] 8c : préparation des traductions (anglais, fon, yoruba)
 
 ### Risque d'inondation : méthode et limites
 
