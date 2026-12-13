@@ -73,6 +73,7 @@ from cafoui.core.land import (
     style_overlaps,
 )
 from cafoui.core.formatting import format_coordinates, format_number
+from cafoui.core.i18n import tr
 from cafoui.core.layers import (
     LayerLoadError,
     add_layer,
@@ -1511,7 +1512,8 @@ class MainWindow(QMainWindow):
         root = self.project.layerTreeRoot()
         credits = []
         for layer in self.project.mapLayers().values():
-            credit = layer.customProperty(ATTRIBUTION_PROPERTY, "")
+            # Le crédit est enregistré en français ; tr() le traduit s'il est connu.
+            credit = tr(layer.customProperty(ATTRIBUTION_PROPERTY, ""))
             node = root.findLayer(layer.id())
             if credit and node is not None and node.isVisible() and credit not in credits:
                 credits.append(credit)

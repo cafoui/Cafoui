@@ -216,7 +216,7 @@ def attributions(project: QgsProject) -> list:
         layer = node.layer()
         if layer is None or not node.isVisible():
             continue
-        credit = layer.customProperty(ATTRIBUTION_PROPERTY, "")
+        credit = tr(layer.customProperty(ATTRIBUTION_PROPERTY, ""))
         if credit and credit not in credits:
             credits.append(credit)
     return credits

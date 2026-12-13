@@ -15,7 +15,7 @@ from qgis.core import QgsBlockingNetworkRequest, QgsDataSourceUri, QgsRasterLaye
 from qgis.PyQt.QtCore import QUrl, QUrlQuery
 from qgis.PyQt.QtNetwork import QNetworkRequest
 
-from cafoui.core.i18n import tr
+from cafoui.core.i18n import tr, tr_noop
 from cafoui.core.layers import LayerLoadError, LoadedLayer
 
 
@@ -36,7 +36,7 @@ OPENSTREETMAP = XyzSource(
     url="https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     zmin=0,
     zmax=19,
-    attribution="© contributeurs OpenStreetMap",
+    attribution=tr_noop("© contributeurs OpenStreetMap"),
 )
 
 ATTRIBUTION_PROPERTY = "cafoui/attribution"

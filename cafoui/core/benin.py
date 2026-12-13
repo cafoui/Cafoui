@@ -33,7 +33,7 @@ from qgis.core import (
 )
 from qgis.PyQt.QtGui import QColor, QFont
 
-from cafoui.core.i18n import tr
+from cafoui.core.i18n import tr, tr_noop
 from cafoui.resources import resource_path
 
 DATA_PATH = resource_path("data", "benin_limites.gpkg")
@@ -41,7 +41,8 @@ COMMUNES_LAYER = "communes"
 DEPARTMENTS_LAYER = "departements"
 LEVELS = (COMMUNES_LAYER, DEPARTMENTS_LAYER)
 BOUNDARIES_PROPERTY = "cafoui/benin_boundaries"
-SOURCE_CREDIT = "Limites administratives : geoBoundaries (domaine public)"
+# Enregistré en français sur la couche ; traduit à l'affichage (tr).
+SOURCE_CREDIT = tr_noop("Limites administratives : geoBoundaries (domaine public)")
 # Au-delà de cette échelle (1:N), les noms des 77 communes se chevaucheraient.
 COMMUNE_LABELS_MAX_SCALE = 1_500_000
 
