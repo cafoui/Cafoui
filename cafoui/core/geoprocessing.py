@@ -444,10 +444,17 @@ def step_parameters(step: Step, previous_output) -> dict:
             for key, value in step.parameters.items()}
 
 
+# QGIS traduit ses messages dans la langue de son interface : on reconnaît
+# l'anglais et le français (ex. QGIS 3.40 : « … a une géométrie non valide »).
+INVALID_GEOMETRY_MARKERS = ("invalid geometr", "geometry is invalid",
+                            "géométrie non valide", "géométries non valides",
+                            "géométrie invalide", "géométries invalides")
+
+
 def translate_error(message: str) -> GeoprocessingError:
     """Traduit en français les erreurs de QGIS les plus fréquentes."""
     lowered = message.lower()
-    if "invalid geometr" in lowered or "geometry is invalid" in lowered:
+    if any(marker in lowered for marker in INVALID_GEOMETRY_MARKERS):
         return GeoprocessingError(
             tr("Certaines entités ont une géométrie invalide (polygone qui se recoupe, "
                "par exemple). Corrigez les géométries puis relancez.\nDétail : {0}").format(message),

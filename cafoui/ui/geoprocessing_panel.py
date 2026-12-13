@@ -43,7 +43,7 @@ from cafoui.core.geoprocessing import (
 )
 from cafoui.ui.geoprocessing_runner import JobRunner
 from cafoui.ui.icons import icon
-from cafoui.ui.widgets import CrsComboBox
+from cafoui.ui.widgets import CrsComboBox, LayerComboBox
 
 
 class ToolForm(QWidget):
@@ -90,18 +90,15 @@ class ToolForm(QWidget):
     def _create_widget(self, parameter, default_layer):
         kind = parameter.kind
         if kind == "vector":
-            combo = QComboBox(self)
-            for layer in self._layers(parameter.geometry):
-                combo.addItem(layer.name(), layer)
+            combo = LayerComboBox(self.project, self)
+            combo.set_layers(self._layers(parameter.geometry))
             if parameter.name == "input" and default_layer is not None:
-                index = combo.findData(default_layer)
-                if index >= 0:
-                    combo.setCurrentIndex(index)
+                combo.set_layer(default_layer)
             if parameter.name == "overlay" and "input" in self.widgets:
                 # Par défaut, une couche de superposition différente de la couche d'entrée.
-                input_layer = self.widgets["input"].currentData()
+                input_id = self.widgets["input"].currentData()
                 other = next((i for i in range(combo.count())
-                              if combo.itemData(i) is not input_layer), 0)
+                              if combo.itemData(i) != input_id), 0)
                 combo.setCurrentIndex(other)
             return combo
         if kind == "distance":
@@ -133,7 +130,7 @@ class ToolForm(QWidget):
         raise GeoprocessingError(f"Type de paramètre inconnu : {kind}")
 
     def _fill_fields(self, parameter) -> None:
-        layer = self.widgets[parameter.parent].currentData()
+        layer = self.widgets[parameter.parent].layer()
         widget = self.widgets[parameter.name]
         widget.clear()
         if layer is None:
@@ -175,7 +172,7 @@ class ToolForm(QWidget):
     # ------------------------------------------------------------------
     def input_layer(self):
         combo = self.widgets.get("input")
-        return combo.currentData() if combo is not None else None
+        return combo.layer() if combo is not None else None
 
     def values(self) -> dict:
         """Valeurs saisies, au format attendu par ``build_job``."""
@@ -183,7 +180,9 @@ class ToolForm(QWidget):
         for parameter in self.tool.parameters:
             widget = self.widgets[parameter.name]
             kind = parameter.kind
-            if kind in ("vector", "field"):
+            if kind == "vector":
+                values[parameter.name] = widget.layer()
+            elif kind == "field":
                 values[parameter.name] = widget.currentData()
             elif kind in ("distance", "integer"):
                 values[parameter.name] = widget.value()
@@ -213,7 +212,9 @@ class ToolForm(QWidget):
             value = values[parameter.name]
             widget = self.widgets[parameter.name]
             kind = parameter.kind
-            if kind in ("vector", "field"):
+            if kind == "vector":
+                widget.set_layer(value)
+            elif kind == "field":
                 index = widget.findData(value)
                 if index >= 0:
                     widget.setCurrentIndex(index)

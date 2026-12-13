@@ -25,10 +25,13 @@ from qgis.core import (
     QgsVectorLayer,
     QgsVectorLayerSimpleLabeling,
 )
-from qgis.PyQt.QtCore import QVariant
 from qgis.PyQt.QtGui import QColor, QFont
 
+from cafoui.core.attributes import qt_field_types
 from cafoui.core.i18n import tr
+
+# Types de champ sous la forme attendue par cette version de QGIS (QMetaType ou QVariant).
+_T = qt_field_types()
 
 LAND_CRS = "EPSG:32631"
 # Emprise du Bénin en UTM 31N, élargie de 20 km (contrôle des saisies).
@@ -226,12 +229,12 @@ def locate(geometry: QgsGeometry) -> tuple:
 # ----------------------------------------------------------------------
 # Couches « Parcelles » et « Bornes »
 # ----------------------------------------------------------------------
-PARCEL_FIELDS = [("numero", QVariant.String), ("proprietaire", QVariant.String),
-                 ("commune", QVariant.String), ("departement", QVariant.String),
-                 ("surface_m2", QVariant.Double), ("surface", QVariant.String),
-                 ("perimetre_m", QVariant.Double), ("observations", QVariant.String)]
-MARKER_FIELDS = [("parcelle", QVariant.String), ("borne", QVariant.String),
-                 ("x", QVariant.Double), ("y", QVariant.Double)]
+PARCEL_FIELDS = [("numero", _T["text"]), ("proprietaire", _T["text"]),
+                 ("commune", _T["text"]), ("departement", _T["text"]),
+                 ("surface_m2", _T["decimal"]), ("surface", _T["text"]),
+                 ("perimetre_m", _T["decimal"]), ("observations", _T["text"])]
+MARKER_FIELDS = [("parcelle", _T["text"]), ("borne", _T["text"]),
+                 ("x", _T["decimal"]), ("y", _T["decimal"])]
 
 
 def _memory_layer(geometry: str, name: str, fields: list) -> QgsVectorLayer:
@@ -386,9 +389,9 @@ def style_overlaps(layer: QgsVectorLayer) -> None:
 def overlaps_layer(overlaps: list, crs_authid: str, name: str) -> QgsVectorLayer:
     """Couche des zones de chevauchement (pour les voir sur la carte)."""
     layer = QgsVectorLayer(f"MultiPolygon?crs={crs_authid}", name, "memory")
-    layer.dataProvider().addAttributes([QgsField("parcelle_a", QVariant.String),
-                                        QgsField("parcelle_b", QVariant.String),
-                                        QgsField("surface_m2", QVariant.Double)])
+    layer.dataProvider().addAttributes([QgsField("parcelle_a", _T["text"]),
+                                        QgsField("parcelle_b", _T["text"]),
+                                        QgsField("surface_m2", _T["decimal"])])
     layer.updateFields()
     features = []
     for overlap in overlaps:

@@ -14,6 +14,7 @@ from cafoui.core.geoprocessing import (
     run_tool,
     statistics_by_category,
     tools,
+    translate_error,
 )
 from tests import data_factory as factory
 from tests.data_factory import square
@@ -254,3 +255,17 @@ def test_statistics_by_category(qgis_app):
     assert rows[0][2] == 40
     with pytest.raises(GeoprocessingError, match="numérique"):
         statistics_by_category(layer, "commune", "pop")
+
+
+@pytest.mark.parametrize("message", [
+    "Feature (1) from “x” has invalid geometry. Please fix the geometry.",
+    "L'entité (1) de “x” a une géométrie non valide. Veuillez réparer la géométrie.",
+    "Des géométries invalides ont été trouvées.",
+])
+def test_invalid_geometry_recognized_in_english_and_french(message):
+    """QGIS écrit ce message dans la langue de son interface."""
+    assert translate_error(message).invalid_geometry
+
+
+def test_other_errors_are_not_invalid_geometry():
+    assert not translate_error("Could not load source layer").invalid_geometry

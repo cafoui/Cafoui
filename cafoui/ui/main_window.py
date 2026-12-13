@@ -131,6 +131,11 @@ class MainWindow(QMainWindow):
     def __init__(self, project: QgsProject = None, parent=None):
         super().__init__(parent)
         self.project = project if project is not None else QgsProject.instance()
+        if self.project is not QgsProject.instance() and self.project.parent() is None:
+            # Projet propre à cette fenêtre (tests) : il vit et meurt avec elle.
+            # Sinon il peut disparaître avant la fenêtre et lui envoyer des signaux
+            # pendant sa destruction, ce qui fait planter Python (vu sous QGIS 3.40).
+            self.project.setParent(self)
         self.layout_dialog = None
         configure_project(self.project)
 

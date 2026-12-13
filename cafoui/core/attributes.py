@@ -8,6 +8,7 @@ supprimés) vont d'abord dans un « tampon » de la couche. Rien n'est écrit
 dans le fichier avant ``save_edits`` ; ``discard_edits`` abandonne tout.
 """
 
+import functools
 import re
 from dataclasses import dataclass, field
 
@@ -35,8 +36,9 @@ class FieldEditError(Exception):
 # ----------------------------------------------------------------------
 # Types de champs
 # ----------------------------------------------------------------------
-def _qt_types():
-    """Types Qt des champs, selon la version de QGIS.
+@functools.lru_cache(maxsize=None)
+def qt_field_types() -> dict:
+    """Types Qt des champs ("text", "integer", "decimal", "date"), selon la version de QGIS.
 
     QGIS 3.38+ attend des ``QMetaType.Type`` ; les versions précédentes,
     des ``QVariant.Type``.
@@ -81,7 +83,7 @@ def make_field(name: str, type_key: str, length: int = None, precision: int = No
         raise FieldEditError(tr("Type de champ inconnu : {0}").format(type_key))
     length = DEFAULT_LENGTH[type_key] if length is None else length
     precision = DEFAULT_PRECISION[type_key] if precision is None else precision
-    return QgsField(name, _qt_types()[type_key], "", length, precision)
+    return QgsField(name, qt_field_types()[type_key], "", length, precision)
 
 
 # ----------------------------------------------------------------------

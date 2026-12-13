@@ -6,7 +6,6 @@ from qgis.core import Qgis, QgsRasterLayer, QgsSettings, QgsVectorLayer
 from qgis.PyQt.QtCore import Qt, QThread, pyqtSignal
 from qgis.PyQt.QtWidgets import (
     QApplication,
-    QComboBox,
     QDialog,
     QDoubleSpinBox,
     QFileDialog,
@@ -39,6 +38,7 @@ from cafoui.core.flood import (
 from cafoui.core.formatting import format_value
 from cafoui.core.i18n import tr
 from cafoui.core.layers import is_basemap
+from cafoui.ui.widgets import LayerComboBox
 
 LAST_DIRECTORY_KEY = "cafoui/lastDataDirectory"
 
@@ -107,8 +107,8 @@ class FloodDialog(QDialog):
         intro.setWordWrap(True)
         layout.addWidget(intro)
         form = QFormLayout()
-        self.dem_combo = QComboBox(page)
-        self.water_combo = QComboBox(page)
+        self.dem_combo = LayerComboBox(self.project, page)
+        self.water_combo = LayerComboBox(self.project, page)
         form.addRow(self.tr("Modèle numérique de terrain"), self.dem_combo)
         form.addRow(self.tr("Cours d'eau / plans d'eau"), self.water_combo)
         self.threshold_spins = []
@@ -158,8 +158,8 @@ class FloodDialog(QDialog):
         intro.setWordWrap(True)
         layout.addWidget(intro)
         form = QFormLayout()
-        self.elements_combo = QComboBox(page)
-        self.flood_combo = QComboBox(page)
+        self.elements_combo = LayerComboBox(self.project, page)
+        self.flood_combo = LayerComboBox(self.project, page)
         form.addRow(self.tr("Éléments"), self.elements_combo)
         form.addRow(self.tr("Zones inondables"), self.flood_combo)
         layout.addLayout(form)
@@ -180,13 +180,7 @@ class FloodDialog(QDialog):
         for combo, items in ((self.dem_combo, [l for l in rasters if not is_flood_layer(l)]),
                              (self.water_combo, water), (self.elements_combo, vectors),
                              (self.flood_combo, [l for l in rasters if is_flood_layer(l)])):
-            current = combo.currentData()
-            combo.clear()
-            for layer in items:
-                combo.addItem(layer.name(), layer)
-            index = combo.findData(current)
-            if index >= 0:
-                combo.setCurrentIndex(index)
+            combo.set_layers(items)
         if not self.output_edit.text():
             directory = os.path.dirname(self.project.fileName()) or \
                 QgsSettings().value(LAST_DIRECTORY_KEY, os.path.expanduser("~"))
@@ -237,7 +231,7 @@ class FloodDialog(QDialog):
         if self.is_running():
             return False
         try:
-            flood_input = prepare(self.dem_combo.currentData(), self.water_combo.currentData(),
+            flood_input = prepare(self.dem_combo.layer(), self.water_combo.layer(),
                                   self.output_edit.text().strip(), self.settings(), self.project)
         except FloodError as error:
             self._set_status("✖ " + str(error), "#b00020")
@@ -278,15 +272,13 @@ class FloodDialog(QDialog):
         QgsSettings().setValue(LAST_DIRECTORY_KEY, os.path.dirname(thread.result.path))
         self.layer_ready.emit(layer, message.lstrip("✔ "))
         self.refresh_layers()
-        index = self.flood_combo.findData(layer)
-        if index >= 0:
-            self.flood_combo.setCurrentIndex(index)
+        self.flood_combo.set_layer(layer)
 
     def run_exposure(self) -> bool:
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
-            layer, table = exposure(self.elements_combo.currentData(),
-                                    self.flood_combo.currentData(), self.project)
+            layer, table = exposure(self.elements_combo.layer(),
+                                    self.flood_combo.layer(), self.project)
         except FloodError as error:
             self._set_status("✖ " + str(error), "#b00020")
             return False

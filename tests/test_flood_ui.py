@@ -55,7 +55,7 @@ def test_compute_then_exposure(window, qgis_app, tmp_path):
     assert "Zones inondables enregistrées" in dialog.status_label.text()
     layers = [l for l in window.project.mapLayers().values() if is_flood_layer(l)]
     assert len(layers) == 1 and layers[0].name() == "Zones inondables — mnt"
-    assert dialog.flood_combo.currentData() is layers[0]
+    assert dialog.flood_combo.layer() is layers[0]
     assert dialog.table.rowCount() == 5
     assert dialog.table_text().splitlines()[1].startswith("Très élevé\t36")
 

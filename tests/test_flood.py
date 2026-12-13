@@ -224,10 +224,13 @@ def test_exposure_lines_and_polygons(zones):
     # terres traversées (le lit lui-même n'est pas une classe de risque).
     assert [f["risque"] for f in exposed.getFeatures()] == ["Faible", "Très élevé"]
 
-    park = vector("Polygon", ["POLYGON((431040 709000, 431200 709000, 431200 709100, "
-                              "431040 709100, 431040 709000))"], "parc")
-    exposed, _ = exposure(park, zones)
-    assert [f["risque"] for f in exposed.getFeatures()] == ["Élevé"]
+    # 1er parc : déborde sur la bande « Très élevé » (x < 431100) ; 2e : tout en « Élevé ».
+    parks = vector("Polygon", ["POLYGON((431040 709000, 431200 709000, 431200 709100, "
+                               "431040 709100, 431040 709000))",
+                               "POLYGON((431120 709000, 431200 709000, 431200 709100, "
+                               "431120 709100, 431120 709000))"], "parcs")
+    exposed, _ = exposure(parks, zones)
+    assert [f["risque"] for f in exposed.getFeatures()] == ["Très élevé", "Élevé"]
 
 
 def test_exposure_other_crs(zones):

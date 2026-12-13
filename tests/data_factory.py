@@ -17,7 +17,10 @@ from qgis.core import (
     QgsVectorFileWriter,
     QgsVectorLayer,
 )
-from qgis.PyQt.QtCore import QVariant
+
+from cafoui.core.attributes import qt_field_types
+
+_T = qt_field_types()
 
 # Quelques villes du Bénin (longitude, latitude).
 CITIES = [
@@ -31,7 +34,7 @@ def memory_points(crs_authid: str = "EPSG:4326", name: str = "villes") -> QgsVec
     """Couche mémoire de points (les villes ci-dessus)."""
     layer = QgsVectorLayer(f"Point?crs={crs_authid}", name, "memory")
     provider = layer.dataProvider()
-    provider.addAttributes([QgsField("nom", QVariant.String), QgsField("rang", QVariant.Int)])
+    provider.addAttributes([QgsField("nom", _T["text"]), QgsField("rang", _T["integer"])])
     layer.updateFields()
     features = []
     for rank, (city, lon, lat) in enumerate(CITIES, start=1):
@@ -131,8 +134,8 @@ def memory_parcels(name: str = "parcelles") -> QgsVectorLayer:
     """Couche mémoire de polygones (EPSG:32631) avec les champs nom, code, valeur."""
     layer = QgsVectorLayer("Polygon?crs=EPSG:32631", name, "memory")
     provider = layer.dataProvider()
-    provider.addAttributes([QgsField("nom", QVariant.String), QgsField("code", QVariant.Int),
-                            QgsField("valeur", QVariant.Double)])
+    provider.addAttributes([QgsField("nom", _T["text"]), QgsField("code", _T["integer"]),
+                            QgsField("valeur", _T["decimal"])])
     layer.updateFields()
     features = []
     for nom, code, x0, y0, side in PARCELS:
@@ -162,7 +165,7 @@ def memory_polygons(wkts_and_attributes, crs_authid: str = "EPSG:32631", name: s
                     fields=(("nom", "text"),)) -> QgsVectorLayer:
     """Couche mémoire de polygones à partir de ``[(wkt, [valeurs…]), …]``."""
     layer = QgsVectorLayer(f"Polygon?crs={crs_authid}", name, "memory")
-    types = {"text": QVariant.String, "integer": QVariant.Int, "decimal": QVariant.Double}
+    types = qt_field_types()
     layer.dataProvider().addAttributes([QgsField(n, types[t]) for n, t in fields])
     layer.updateFields()
     features = []

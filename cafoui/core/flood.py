@@ -35,17 +35,21 @@ from qgis.core import (
     QgsLineSymbol,
     QgsMarkerSymbol,
     QgsPalettedRasterRenderer,
+    QgsPoint,
     QgsPointXY,
     QgsProject,
     QgsRasterLayer,
     QgsRendererCategory,
     QgsVectorLayer,
 )
-from qgis.PyQt.QtCore import QVariant
 from qgis.PyQt.QtGui import QColor
 
+from cafoui.core.attributes import qt_field_types
 from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr, tr_noop
+
+# Types de champ sous la forme attendue par cette version de QGIS (QMetaType ou QVariant).
+_T = qt_field_types()
 
 if TYPE_CHECKING:  # pour les annotations seulement : numpy reste chargé à la demande
     import numpy
@@ -353,7 +357,7 @@ def exposure(layer: QgsVectorLayer, flood: QgsRasterLayer, project: QgsProject =
     result = layer.materialize(QgsFeatureRequest())
     result.setName(tr("{0} — exposition aux inondations").format(layer.name()))
     result.startEditing()
-    result.addAttribute(QgsField("risque", QVariant.String))
+    result.addAttribute(QgsField("risque", _T["text"]))
     result.commitChanges()
     index = result.fields().indexOf("risque")
     geometry_type = layer.geometryType()
@@ -413,7 +417,9 @@ def _polygon_worst(provider, geometry) -> int:
             if worst and int(value) >= worst:
                 continue
             x = extent.xMinimum() + (column + 0.5) * extent.width() / columns
-            if engine.contains(QgsGeometry.fromPointXY(QgsPointXY(x, y)).constGet()):
+            # Un QgsPoint (et non QgsGeometry(...).constGet()) : le pointeur d'une géométrie
+            # temporaire peut être libéré avant l'appel et faire planter Cafoui.
+            if engine.contains(QgsPoint(x, y)):
                 worst = int(value)
     if worst == NODATA:
         # Polygone plus petit qu'une cellule : classe sous son centre.

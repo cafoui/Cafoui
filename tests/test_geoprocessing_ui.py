@@ -81,7 +81,7 @@ def test_overlay_defaults_to_another_layer(window, parcels):
     window.layers_panel.view.setCurrentLayer(parcels)
     form = window.open_tool("clip")
     assert form.input_layer() is parcels
-    assert form.widgets["overlay"].currentData() is zone
+    assert form.widgets["overlay"].layer() is zone
 
 
 def test_clip_overlay_lists_only_polygons(window, parcels):
@@ -97,9 +97,9 @@ def test_dissolve_fields_follow_input(window, parcels):
     points = add(window, factory.memory_points())
     form = window.open_tool("dissolve")
     fields_widget = form.widgets["fields"]
-    form.widgets["input"].setCurrentIndex(form.widgets["input"].findData(parcels))
+    form.widgets["input"].set_layer(parcels)
     assert [fields_widget.item(i).text() for i in range(fields_widget.count())] == ["nom", "code", "valeur"]
-    form.widgets["input"].setCurrentIndex(form.widgets["input"].findData(points))
+    form.widgets["input"].set_layer(points)
     assert [fields_widget.item(i).text() for i in range(fields_widget.count())] == ["nom", "rang"]
 
 
