@@ -15,6 +15,8 @@ from dataclasses import dataclass, field
 from qgis.core import QgsCoordinateReferenceSystem, QgsMapLayer, Qgis
 
 from cafoui.core.attributes import FIELD_TYPES, SELECT_MODES, FieldEditError, check_expression
+from cafoui.core.benin import LEVELS as BOUNDARY_LEVELS
+from cafoui.core.benin import BoundariesError, resolve_commune
 from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr
 
@@ -55,6 +57,10 @@ OPERATIONS = {
         Operation("calculate_field",
                   ("layer", "field", "field_type", "expression", "only_selected"),
                   ("layer", "field", "expression")),
+        Operation("by_commune", ("layer", "field", "only_selected"), ("layer",),
+                  produces_layer=True),
+        Operation("boundaries", ("level",), ("level",), produces_layer=True),
+        Operation("commune", ("commune",), ("commune",), produces_layer=True),
         Operation("zoom", ("layer",), ("layer",), accepts_raster=True),
         Operation("export_layer", ("layer", "format", "only_selected"), ("layer", "format"),
                   formats=LAYER_FORMATS),
@@ -64,7 +70,8 @@ OPERATIONS = {
 }
 
 # Opérations qui passent par les outils de géotraitement (module 4).
-GEOPROCESSING_OPERATIONS = ("buffer", "intersection", "clip", "union", "dissolve", "reproject")
+GEOPROCESSING_OPERATIONS = ("buffer", "intersection", "clip", "union", "dissolve", "reproject",
+                            "by_commune")
 
 
 # ----------------------------------------------------------------------
@@ -91,6 +98,8 @@ _STEP_PROPERTIES = {
     "title": _nullable("string"),
     "format": _nullable("string"),
     "only_selected": {"type": "boolean"},
+    "commune": _nullable("string"),
+    "level": _nullable("string"),
 }
 
 RESPONSE_SCHEMA = {
@@ -267,6 +276,16 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
     if operation == "dissolve":
         for name in args.get("fields", []):
             _check_field(vector, name)
+    if operation == "by_commune" and "field" in args:
+        _check_field(vector, args["field"])
+    if operation == "boundaries" and args["level"] not in BOUNDARY_LEVELS:
+        raise ValueError(tr("Niveau inconnu : {0} (possibles : communes, departements).")
+                         .format(args["level"]))
+    if operation == "commune":
+        try:
+            args["commune"] = resolve_commune(args["commune"]).name
+        except BoundariesError as error:
+            raise ValueError(str(error)) from None
     if operation == "reproject":
         if not QgsCoordinateReferenceSystem(args["crs"]).isValid():
             raise ValueError(tr("Système de coordonnées inconnu : {0}.").format(args["crs"]))
@@ -365,6 +384,15 @@ def describe_step(step: Step) -> str:
     elif op == "calculate_field":
         text = tr("Calculer le champ « {0} » de {1} : {2}").format(
             a.get("field"), layer, a.get("expression"))
+    elif op == "by_commune":
+        text = tr("Résumer {0} par commune").format(layer)
+        if a.get("field"):
+            text += tr(" (somme de « {0} »)").format(a["field"])
+    elif op == "boundaries":
+        text = (tr("Ajouter les communes du Bénin") if a.get("level") == "communes"
+                else tr("Ajouter les départements du Bénin"))
+    elif op == "commune":
+        text = tr("Extraire la commune de {0}").format(a.get("commune"))
     elif op == "zoom":
         text = tr("Zoomer sur {0}").format(layer)
     elif op == "export_layer":

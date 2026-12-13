@@ -432,3 +432,44 @@ def test_api_key_storage(qgis_app):
     assert credentials.load_api_key() == "sk-ant-test-2"
     credentials.forget_api_key()
     assert not credentials.has_saved_key()
+
+
+# ----------------------------------------------------------------------
+# Limites du Bénin (module 7a)
+# ----------------------------------------------------------------------
+def test_benin_operations(project):
+    plan = plan_of(
+        project,
+        step("commune", commune="seme kpodji"),
+        step("clip", layer="parcelles", overlay="@1"),
+        step("boundaries", level="communes"),
+        step("by_commune", layer="villes", field="rang"),
+    )
+    assert plan.errors() == []
+    assert plan.steps[0].arguments["commune"] == "Sèmè-Podji"   # nom officiel retenu
+    assert describe_step(plan.steps[0]) == "Extraire la commune de Sèmè-Podji"
+    assert describe_step(plan.steps[2]) == "Ajouter les communes du Bénin"
+    assert describe_step(plan.steps[3]) == "Résumer « villes » par commune (somme de « rang »)"
+    outputs = {}
+    results = [execute_step(s, project, outputs) for s in plan.steps]
+    assert results[0].layer.name() == "Commune de Sèmè-Podji"
+    assert project.mapLayer(outputs[1].id()) is not None
+    assert results[2].layer.name() == "Communes du Bénin"
+    # Une seconde demande réutilise la couche déjà présente.
+    again = execute_step(plan.steps[2], project, outputs)
+    assert again.layer is results[2].layer and "déjà dans la carte" in again.message
+    headers, rows = results[3].table
+    assert headers[-1] == "Somme de rang" and len(rows) == 77
+
+
+def test_benin_operation_errors(project):
+    plan = plan_of(
+        project,
+        step("commune", commune="Djugou"),
+        step("boundaries", level="arrondissements"),
+        step("by_commune", layer="villes", field="population"),
+    )
+    errors = dict(plan.errors())
+    assert "Vouliez-vous dire : Djougou" in errors[1]
+    assert "Niveau inconnu" in errors[2]
+    assert "Champ inconnu" in errors[3]

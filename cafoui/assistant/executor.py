@@ -20,6 +20,12 @@ from cafoui.core.attributes import (
     calculate_field,
     select_by_expression,
 )
+from cafoui.core.benin import (
+    BOUNDARIES_PROPERTY,
+    BoundariesError,
+    commune_layer,
+    load_boundaries,
+)
 from cafoui.core.geoprocessing import (
     GeoprocessingError,
     build_job,
@@ -88,6 +94,8 @@ def tool_values(step: Step, project, outputs: dict) -> dict:
         values["fields"] = list(a.get("fields", []))
     elif step.operation == "reproject":
         values["crs"] = a["crs"]
+    elif step.operation == "by_commune":
+        values["field"] = a.get("field", "")
     return values
 
 
@@ -110,7 +118,8 @@ def finish_job(step: Step, job_result, project, outputs: dict) -> StepResult:
     message = tr("« {0} » ajoutée à la carte ({1} entité(s)).").format(
         layer.name(), job_result.feature_count)
     notes = " ".join(job_result.notes)
-    return StepResult(message + (" " + notes if notes else ""), layer=layer)
+    return StepResult(message + (" " + notes if notes else ""), layer=layer,
+                      table=job_result.table)
 
 
 # ----------------------------------------------------------------------
@@ -169,6 +178,18 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
                       "(onglet Édition → Enregistrer).")
         return StepResult(message)
 
+    if op == "boundaries":
+        return _boundaries(step, project, outputs)
+
+    if op == "commune":
+        try:
+            layer = commune_layer(a["commune"])
+        except BoundariesError as error:
+            raise StepError(str(error)) from None
+        add_layer(project, layer)
+        outputs[step.number] = layer
+        return StepResult(tr("« {0} » ajoutée à la carte.").format(layer.name()), layer=layer)
+
     if op == "zoom":
         return StepResult(tr("Carte centrée sur « {0} ».").format(layer.name()), zoom_layer=layer)
 
@@ -195,6 +216,23 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
                           .format(settings.name, written), path=written)
 
     raise StepError(tr("Opération non prise en charge : {0}.").format(op))
+
+
+def _boundaries(step: Step, project, outputs: dict) -> StepResult:
+    """Limites du Bénin : réutilise la couche si elle est déjà dans le projet."""
+    level = step.arguments["level"]
+    for layer in project.mapLayers().values():
+        if layer.customProperty(BOUNDARIES_PROPERTY, "") == level:
+            outputs[step.number] = layer
+            return StepResult(tr("« {0} » est déjà dans la carte.").format(layer.name()),
+                              layer=layer)
+    try:
+        layer = load_boundaries(level)
+    except BoundariesError as error:
+        raise StepError(str(error)) from None
+    add_layer(project, layer)
+    outputs[step.number] = layer
+    return StepResult(tr("« {0} » ajoutée à la carte.").format(layer.name()), layer=layer)
 
 
 def _ask(ask_path, kind: str, suggested: str) -> str:

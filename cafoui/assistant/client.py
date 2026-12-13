@@ -53,6 +53,14 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   layer ; category_field pour regrouper (ex. superficie par commune).
 - calculate_field : calculer le champ field de layer avec expression ; s'il
   n'existe pas, il est créé avec field_type ("decimal", "integer", "text", "date").
+- by_commune : résumer layer pour chacune des 77 communes du Bénin (nombre de
+  points et somme du champ numérique field ; longueur des lignes en km ;
+  surface des polygones en ha). Produit une couche des communes et un tableau.
+- boundaries : ajouter les limites intégrées à Cafoui, level "communes" (77
+  communes, champs "nom" et "departement") ou "departements" (12 départements,
+  champs "nom" et "code_iso"). Utilisable sans Internet.
+- commune : extraire une commune du Bénin (commune = son nom, les accents sont
+  facultatifs) dans une couche, par exemple pour découper ou zoomer dessus.
 - zoom : centrer la carte sur layer.
 - export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp" ou
   "geojson". Cafoui demandera l'emplacement à l'utilisateur.
@@ -83,7 +91,9 @@ Règles :
    chaque étape a une explication courte (explanation) en français.
 8. Fais le plan le plus court possible. Mets null, [] ou false dans les
    paramètres qui ne servent pas à l'opération.
-9. Les nouveaux messages de l'utilisateur peuvent corriger ou compléter le plan
+9. Pour une commune ou un département du Bénin, utilise les limites intégrées
+   (commune, boundaries) même si le projet ne contient pas de couche de limites.
+10. Les nouveaux messages de l'utilisateur peuvent corriger ou compléter le plan
    précédent (« plutôt 300 m ») : renvoie alors le plan complet corrigé. Une
    description du projet à jour accompagne chaque message.
 """
