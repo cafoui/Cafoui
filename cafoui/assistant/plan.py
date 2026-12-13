@@ -61,6 +61,7 @@ OPERATIONS = {
                   produces_layer=True),
         Operation("boundaries", ("level",), ("level",), produces_layer=True),
         Operation("commune", ("commune",), ("commune",), produces_layer=True),
+        Operation("overlaps", ("layer",), ("layer",)),
         Operation("zoom", ("layer",), ("layer",), accepts_raster=True),
         Operation("export_layer", ("layer", "format", "only_selected"), ("layer", "format"),
                   formats=LAYER_FORMATS),
@@ -276,6 +277,9 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
     if operation == "dissolve":
         for name in args.get("fields", []):
             _check_field(vector, name)
+    if operation == "overlaps" and vector is not None \
+            and vector.geometryType() != Qgis.GeometryType.Polygon:
+        raise ValueError(tr("« {0} » ne contient pas de polygones.").format(vector.name()))
     if operation == "by_commune" and "field" in args:
         _check_field(vector, args["field"])
     if operation == "boundaries" and args["level"] not in BOUNDARY_LEVELS:
@@ -393,6 +397,8 @@ def describe_step(step: Step) -> str:
                 else tr("Ajouter les départements du Bénin"))
     elif op == "commune":
         text = tr("Extraire la commune de {0}").format(a.get("commune"))
+    elif op == "overlaps":
+        text = tr("Chercher les chevauchements entre les polygones de {0}").format(layer)
     elif op == "zoom":
         text = tr("Zoomer sur {0}").format(layer)
     elif op == "export_layer":

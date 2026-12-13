@@ -61,6 +61,8 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   champs "nom" et "code_iso"). Utilisable sans Internet.
 - commune : extraire une commune du Bénin (commune = son nom, les accents sont
   facultatifs) dans une couche, par exemple pour découper ou zoomer dessus.
+- overlaps : trouver les polygones de layer qui se superposent (ex. parcelles
+  en conflit) ; ajoute une couche des zones de chevauchement et un tableau.
 - zoom : centrer la carte sur layer.
 - export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp" ou
   "geojson". Cafoui demandera l'emplacement à l'utilisateur.

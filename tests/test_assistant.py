@@ -473,3 +473,21 @@ def test_benin_operation_errors(project):
     assert "Vouliez-vous dire : Djougou" in errors[1]
     assert "Niveau inconnu" in errors[2]
     assert "Champ inconnu" in errors[3]
+
+
+def test_overlaps_operation(project):
+    from cafoui.core import land
+
+    parcels, markers = land.new_parcels_layer(), land.new_markers_layer()
+    square_markers = [land.Marker("B1", 431250, 705120), land.Marker("B2", 431280, 705120),
+                      land.Marker("B3", 431280, 705160), land.Marker("B4", 431250, 705160)]
+    land.add_parcel(parcels, markers, square_markers, "P-1")
+    land.add_parcel(parcels, markers, [land.Marker(m.name, m.x + 10, m.y)
+                                       for m in square_markers], "P-2")
+    add_layer(project, parcels)
+    plan = plan_of(project, step("overlaps", layer="Parcelles"), step("overlaps", layer="villes"))
+    assert plan.steps[0].error == "" and "pas de polygones" in plan.steps[1].error
+    result = execute_step(plan.steps[0], project, {})
+    assert result.message == "1 chevauchement(s) dans « Parcelles »."
+    assert result.table[1] == [["P-1", "P-2", 800.0]]
+    assert project.mapLayersByName("Chevauchements — Parcelles")

@@ -34,6 +34,7 @@ from cafoui.core.geoprocessing import (
     statistics_by_category,
 )
 from cafoui.core.i18n import tr
+from cafoui.core.land import LandError, find_overlaps, overlaps_layer, style_overlaps
 from cafoui.core.layers import add_layer, export_layer, layer_extent_in_crs
 from cafoui.layout.composer import (
     LayoutExportError,
@@ -189,6 +190,24 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
         add_layer(project, layer)
         outputs[step.number] = layer
         return StepResult(tr("« {0} » ajoutée à la carte.").format(layer.name()), layer=layer)
+
+    if op == "overlaps":
+        label = "numero" if layer.fields().indexOf("numero") >= 0 else ""
+        try:
+            overlaps = find_overlaps(layer, label)
+        except LandError as error:
+            raise StepError(str(error)) from None
+        if not overlaps:
+            return StepResult(tr("Aucun chevauchement dans « {0} ».").format(layer.name()))
+        result = overlaps_layer(overlaps, layer.crs().authid(),
+                                tr("Chevauchements — {0}").format(layer.name()))
+        style_overlaps(result)
+        add_layer(project, result)
+        headers = [tr("Parcelle A"), tr("Parcelle B"), tr("Surface (m²)")]
+        rows = [[o.first, o.second, round(o.area, 2)] for o in overlaps]
+        return StepResult(tr("{0} chevauchement(s) dans « {1} ».").format(
+            len(overlaps), layer.name()), layer=result, table=(headers, rows),
+            zoom_layer=result)
 
     if op == "zoom":
         return StepResult(tr("Carte centrée sur « {0} ».").format(layer.name()), zoom_layer=layer)
