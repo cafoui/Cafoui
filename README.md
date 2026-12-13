@@ -82,6 +82,30 @@ un environnement conda-forge suffit, par exemple :
 `micromamba create -p ./qgis44 -c conda-forge qgis=4.4 pytest`, puis
 `micromamba run -p ./qgis44 python -m pytest`.
 
+## Performances
+
+`tools/benchmark.py` crée des bâtiments fictifs autour de Cotonou et mesure les
+opérations courantes dans la vraie fenêtre de Cafoui :
+
+```bash
+QT_QPA_PLATFORM=offscreen python tools/benchmark.py 10000 50000 200000
+```
+
+Mesures sur un poste de développement (QGIS 3.34). Comptez 3 à 5 fois plus sur un PC modeste :
+
+| Opération | 50 000 entités | 200 000 entités |
+|---|---|---|
+| Ouvrir la couche | 0,02 s | 0,02 s |
+| Dessiner la carte | 0,4 s | 1,5 s |
+| Ouvrir / trier la table | 0,2 / 0,3 s | 0,8 / 0,9 s |
+| Calculatrice (`$area`) | 0,9 s | 4,3 s |
+| Défaire le calcul, abandonner les modifications | < 0,1 s | < 0,2 s |
+| Tampon / intersection | 0,5 / 1,1 s | 2,0 / 4,8 s |
+| Résumé par commune | 1,8 s | 7,9 s |
+| Mise en page + PNG | 0,3 s | 0,9 s |
+
+Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
+
 ## Avancement
 
 - [x] Module 1 : fenêtre principale (ruban, canevas, panneau Contenu, barre d'état)
@@ -107,6 +131,10 @@ un environnement conda-forge suffit, par exemple :
   - [x] 10a : analyse statique (ruff)
   - [x] 10b : QGIS 3.40 LTR et QGIS 4 (Qt 6) vérifiés
   - [x] 10c : intégration continue (GitHub Actions : ruff, puis tests sous QGIS 3.40 et 4.4)
+- [x] Module 11 : gros volumes sur PC modestes
+  - [x] 11a : banc d'essai (`tools/benchmark.py`, jusqu'à 200 000 entités)
+  - [x] 11b : goulots corrigés (abandon et Ctrl+Z instantanés, intersection et résumé par commune accélérés)
+  - [x] 11c : garde-fous dans les tests
 
 ### Risque d'inondation : méthode et limites
 
