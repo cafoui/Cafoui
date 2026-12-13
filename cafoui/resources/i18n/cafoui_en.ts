@@ -3920,6 +3920,31 @@ Detail: {0}</translation>
         <translation>I did not understand “{0}”.</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/voice/greeting.py"/>
+        <source>Bonjour</source>
+        <translation>Good morning</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/greeting.py"/>
+        <source>Bon après-midi</source>
+        <translation>Good afternoon</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/greeting.py"/>
+        <source>Bonsoir</source>
+        <translation>Good evening</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/greeting.py"/>
+        <source>{0} {1}</source>
+        <translation>{0} {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/voice/greeting.py"/>
+        <source>{0}, bonne arrivée sur {1}. Que veux-tu cartographier aujourd'hui ?</source>
+        <translation>{0}, welcome to {1}. What would you like to map today?</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/voice/stt.py"/>
         <source>La reconnaissance vocale (Vosk) n'est pas installée. Installe-la avec : python -m pip install vosk</source>
         <translation>Speech recognition (Vosk) is not installed. Install it with: python -m pip install vosk</translation>
@@ -5363,6 +5388,28 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Donner un ordre à voix haute à Kpanlingan (F2). L'écoute s'arrête seule après une pause ; tout reste sur ce PC, sans Internet.</source>
         <translation>Give Kpanlingan a spoken command (F2). Listening stops by itself after a pause; everything stays on this PC, without Internet.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Préférences</source>
+        <translation>Preferences</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Ton prénom, la voix de Kpanlingan, l'accueil au démarrage, le volume et la vitesse</source>
+        <translation>Your first name, Kpanlingan's voice, the startup welcome, volume and speed</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Bienvenue sur CGIS</source>
+        <translation>Welcome to CGIS</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Comment t'appelles-tu ? Kpanlingan t'accueillera par ton prénom.
+(Modifiable plus tard : Kpanlingan → Préférences.)</source>
+        <translation>What is your first name? Kpanlingan will greet you by name.
+(You can change it later: Kpanlingan → Preferences.)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -6942,6 +6989,144 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>La parcelle n° {0} existe déjà.</source>
         <translation>Parcel no. {0} already exists.</translation>
+    </message>
+</context>
+<context>
+    <name>PreferencesDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Préférences</source>
+        <translation>Preferences</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>ex. Noël</source>
+        <translation>e.g. Noël</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Ton prénom :</source>
+        <translation>Your first name:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Accueil au démarrage</source>
+        <translation>Startup welcome</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Souhaiter la bienvenue à l'ouverture</source>
+        <translation>Welcome me when CGIS opens</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Dire la bienvenue à voix haute</source>
+        <translation>Say the welcome out loud</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Voix de Kpanlingan</source>
+        <translation>Kpanlingan's voice</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Kpanlingan répond à voix haute</source>
+        <translation>Kpanlingan answers out loud</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Automatique (meilleure voix installée)</source>
+        <translation>Automatic (best installed voice)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>{0} (absente)</source>
+        <translation>{0} (missing)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Voix :</source>
+        <translation>Voice:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Volume :</source>
+        <translation>Volume:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Vitesse :</source>
+        <translation>Speed:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Essayer la voix</source>
+        <translation>Try the voice</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Reconnaissance vocale (F2)</source>
+        <translation>Speech recognition (F2)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Vosk : rapide et léger (recommandé)</source>
+        <translation>Vosk: fast and light (recommended)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Whisper : plus précis, plus lourd</source>
+        <translation>Whisper: more accurate, heavier</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Moteur :</source>
+        <translation>Engine:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Modèles : {0}</source>
+        <translation>Models: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Vosk : {0}</source>
+        <translation>Vosk: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>installé</source>
+        <translation>installed</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>absent</source>
+        <translation>missing</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Voix Piper : {0}</source>
+        <translation>Piper voices: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>aucune</source>
+        <translation>none</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Pour les installer : python scripts/download_models.py</source>
+        <translation>To install them: python scripts/download_models.py</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Bonjour {0}, je suis Kpanlingan.</source>
+        <translation>Hello {0}, I am Kpanlingan.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/preferences_dialog.py"/>
+        <source>Bonjour, je suis Kpanlingan.</source>
+        <translation>Hello, I am Kpanlingan.</translation>
     </message>
 </context>
 <context>

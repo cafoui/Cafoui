@@ -157,6 +157,10 @@ from cafoui.ui.relief_dialog import ReliefDialog
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
 from cafoui.ui.voice_controller import VoiceController
+from cafoui.ui.preferences_dialog import PreferencesDialog
+from cafoui.voice.greeting import greeting_message
+from cafoui.voice.settings import VoiceSettings
+from cafoui.voice.tts import speakable
 
 LAST_DIRECTORY_KEY = "cafoui/lastDataDirectory"
 # Échelle de la vue rapprochée de « Aller à des coordonnées » (1:5 000).
@@ -306,6 +310,51 @@ class MainWindow(QMainWindow):
                     "après une pause ; tout reste sur ce PC, sans Internet."),
             self.toggle_voice, checkable=True, shortcut="F2")
         self.voice.listening_changed.connect(self.action_talk.setChecked)
+        self.action_preferences = self._make_action(
+            self.tr("Préférences"), "settings",
+            self.tr("Ton prénom, la voix de Kpanlingan, l'accueil au démarrage, le volume et "
+                    "la vitesse"), self.open_preferences)
+
+    def open_preferences(self) -> bool:
+        """Préférences : prénom, voix, accueil, volume, vitesse (tâche C)."""
+        dialog = PreferencesDialog(VoiceSettings.load(), try_voice=self._try_voice, parent=self)
+        accepted = dialog.exec() == PreferencesDialog.DialogCode.Accepted
+        if accepted:
+            self.voice.reload_settings()
+        return accepted
+
+    def _try_voice(self, text: str, settings) -> None:
+        self.voice.speech.interrupt()
+        self.voice.speech.say(speakable(text), settings)
+
+    def ask_first_name(self) -> str:
+        """Premier lancement : demande le prénom (chaîne vide si refusé)."""
+        name, accepted = QInputDialog.getText(
+            self, self.tr("Bienvenue sur CGIS"),
+            self.tr("Comment t'appelles-tu ? Kpanlingan t'accueillera par ton prénom.\n"
+                    "(Modifiable plus tard : Kpanlingan → Préférences.)"))
+        return " ".join(name.split()) if accepted else ""
+
+    def welcome(self, hour: int = None) -> str:
+        """Accueil après l'écran de démarrage : écrit et, si voulu, dit à voix haute.
+
+        Au premier lancement, le prénom est demandé une fois puis enregistré.
+        Retourne le message (vide si l'accueil est désactivé).
+        """
+        settings = VoiceSettings.load()
+        if not settings.first_name_asked:
+            settings.first_name = self.ask_first_name()
+            settings.first_name_asked = True
+            settings.save()
+            self.voice.reload_settings()
+        if not settings.greeting_enabled:
+            return ""
+        message = greeting_message(hour, settings.first_name)
+        self.show_message(message, Qgis.MessageLevel.Info)
+        self.assistant_panel.show_voice_answer(message)
+        if settings.speech_enabled and settings.spoken_greeting:
+            self.voice.speech.say(speakable(message), settings)
+        return message
 
     def toggle_voice(self) -> None:
         """F2 : commence ou arrête l'écoute du micro."""
@@ -839,6 +888,7 @@ class MainWindow(QMainWindow):
             self.assistant_panel.open_settings))
         group = tab.add_group(self.tr("Voix"))
         group.add_action(self.action_talk)
+        group.add_action(self.action_preferences)
 
         # Onglet Aide
         tab = self.ribbon.add_tab("help", self.tr("Aide"))

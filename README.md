@@ -75,6 +75,10 @@ python scripts/download_models.py          # Vosk (≈ 40 Mo) + voix Siwis (≈ 
 python scripts/download_models.py --whisper  # facultatif : faster-whisper, plus précis
 ```
 
+Au démarrage, Kpanlingan souhaite la bienvenue selon l'heure (« Bonjour »,
+« Bon après-midi », « Bonsoir »), avec le prénom demandé au premier lancement.
+Kpanlingan → *Préférences* : voix, accueil vocal, volume, vitesse, choix de la voix.
+
 Les modèles vont dans `models/` (ignoré par Git) ou dans `CGIS_MODELS_DIR`.
 Sans micro, bibliothèque ou modèle, CGIS fonctionne normalement et l'explique
 d'un message.
@@ -195,6 +199,7 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 19c : dialogue « Vérifier la couche » (zoom sur chaque anomalie) et Kpanlingan (check_layer, repair)
 - [x] Tâche A : nom CGIS, logo et écran de démarrage
 - [x] Tâche B : Kpanlingan à la voix, hors ligne (F2, Vosk / faster-whisper, Piper / pyttsx3)
+- [x] Tâche C : accueil selon l'heure, prénom, Préférences de la voix
 
 ### Risque d'inondation : méthode et limites
 

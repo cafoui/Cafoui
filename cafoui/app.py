@@ -9,7 +9,7 @@ import os
 import sys
 
 from qgis.core import QgsApplication
-from qgis.PyQt.QtCore import QLocale, QTranslator
+from qgis.PyQt.QtCore import QLocale, QTimer, QTranslator
 
 from cafoui import APP_NAME, DISPLAY_NAME, __version__
 
@@ -147,6 +147,8 @@ def main() -> int:
     window.show()
     splash.finish(window)
     del splash
+    # Accueil (tâche C) juste après l'écran de démarrage, une fois la fenêtre affichée.
+    QTimer.singleShot(300, window.welcome)
     code = app.exec()
     reporter.uninstall()
     # Le Python de QGIS exige de détruire les fenêtres avant exitQgis() ;
