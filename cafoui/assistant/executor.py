@@ -35,9 +35,19 @@ from cafoui.core.geoprocessing import (
     run_job,
     statistics_by_category,
 )
+from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr
 from cafoui.core.land import LandError, find_overlaps, overlaps_layer, style_overlaps
 from cafoui.core.layers import add_layer, export_layer, layer_extent_in_crs
+from cafoui.core.symbology import (
+    StyleError,
+    apply_categories,
+    apply_classes,
+    apply_labels,
+    apply_raster_ramp,
+    apply_single,
+    current_style,
+)
 from cafoui.layout.composer import (
     LayoutExportError,
     LayoutSettings,
@@ -238,6 +248,19 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
             len(overlaps), layer.name()), layer=result, table=(headers, rows),
             zoom_layer=result)
 
+    if op == "style":
+        return _style(step, layer)
+
+    if op == "labels":
+        try:
+            apply_labels(layer, a.get("field"))
+        except StyleError as error:
+            raise StepError(str(error)) from None
+        if a.get("field"):
+            return StepResult(tr("Étiquettes « {0} » affichées sur « {1} ».")
+                              .format(a["field"], layer.name()))
+        return StepResult(tr("Étiquettes retirées de « {0} ».").format(layer.name()))
+
     if op == "zoom":
         return StepResult(tr("Carte centrée sur « {0} ».").format(layer.name()), zoom_layer=layer)
 
@@ -264,6 +287,33 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
                           .format(settings.name, written), path=written)
 
     raise StepError(tr("Opération non prise en charge : {0}.").format(op))
+
+
+def _style(step: Step, layer) -> StepResult:
+    """Symbologie demandée à Kpanlingan (module 13)."""
+    a = step.arguments
+    mode = a["style_mode"]
+    try:
+        if mode == "raster":
+            low, high = apply_raster_ramp(layer, a.get("ramp", "relief"))
+            return StepResult(tr("Dégradé appliqué à « {0} » ({1} à {2}).").format(
+                layer.name(), format_number(low, 1), format_number(high, 1)))
+        style = current_style(layer)
+        if a.get("color"):
+            style.color = a["color"]
+        if mode == "categories":
+            count = apply_categories(layer, a["field"], style)
+            return StepResult(tr("« {0} » colorée en {1} catégorie(s) de « {2} ».")
+                              .format(layer.name(), count, a["field"]))
+        if mode == "classes":
+            bounds = apply_classes(layer, a["field"], a.get("method", "jenks"),
+                                   int(a.get("classes", 5)), a.get("ramp", "oranges"), style)
+            return StepResult(tr("« {0} » colorée en {1} classe(s) de « {2} ».")
+                              .format(layer.name(), len(bounds), a["field"]))
+        apply_single(layer, style)
+        return StepResult(tr("« {0} » dessinée d'une seule couleur.").format(layer.name()))
+    except StyleError as error:
+        raise StepError(str(error)) from None
 
 
 def _boundaries(step: Step, project, outputs: dict) -> StepResult:

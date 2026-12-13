@@ -523,3 +523,68 @@ def test_flood_operations(project, tmp_path):
     result = execute_step(plan.steps[1], project, outputs)
     assert [f["risque"] for f in result.layer.getFeatures()] == ["Très élevé"]
     assert project.mapLayersByName("ecoles — exposition aux inondations")
+
+
+# ----------------------------------------------------------------------
+# Symbologie et étiquettes (module 14a)
+# ----------------------------------------------------------------------
+def test_style_operations(project, tmp_path):
+    from qgis.core import QgsRasterLayer
+
+    from cafoui.core.symbology import label_settings, legend_items, style_kind
+
+    dem = QgsRasterLayer(factory.make_geotiff(str(tmp_path)), "mnt")
+    add_layer(project, dem)
+    plan = plan_of(
+        project,
+        step("style", layer="parcelles", style_mode="classes", field="valeur", classes=3,
+             ramp="verts"),
+        step("style", layer="communes", style_mode="categories", field="nom"),
+        step("style", layer="villes", style_mode="single", color="#aa3300"),
+        step("style", layer="mnt", style_mode="raster"),
+        step("labels", layer="villes", field="nom"),
+        step("labels", layer="villes"),
+    )
+    assert plan.errors() == []
+    assert plan.steps[0].arguments["method"] == "jenks"            # valeur par défaut
+    assert [describe_step(s) for s in plan.steps] == [
+        "Colorer « parcelles » en 3 classes de « valeur » (seuils naturels (jenks), "
+        "dégradé verts)",
+        "Colorer « communes » par catégories de « nom »",
+        "Dessiner « villes » d'une seule couleur (#aa3300)",
+        "Dégradé relief (vert → brun → blanc) pour le raster « mnt »",
+        "Étiqueter « villes » avec « nom »",
+        "Retirer les étiquettes de « villes »",
+    ]
+    layers = {name: project.mapLayersByName(name)[0]
+              for name in ("parcelles", "communes", "villes", "mnt")}
+    results = [execute_step(s, project, {}) for s in plan.steps[:5]]
+    assert style_kind(layers["parcelles"]) == "classes"
+    assert legend_items(layers["parcelles"])[-1][1] == "#1d5b28"
+    assert results[1].message == "« communes » colorée en 2 catégorie(s) de « nom »."
+    assert layers["villes"].renderer().symbol().color().name() == "#aa3300"
+    assert style_kind(layers["mnt"]) == "raster" and "0,0 à 9,0" in results[3].message
+    assert label_settings(layers["villes"])["field"] == "nom"
+    execute_step(plan.steps[5], project, {})
+    assert not layers["villes"].labelsEnabled()
+
+
+@pytest.mark.parametrize("bad_step, expected", [
+    (step("style", layer="parcelles", style_mode="heatmap"), "Représentation inconnue"),
+    (step("style", layer="parcelles", style_mode="classes", field="nom"),
+     "pas un champ numérique"),
+    (step("style", layer="parcelles", style_mode="categories"), "Paramètre manquant : field"),
+    (step("style", layer="parcelles", style_mode="classes", field="code", classes=30),
+     "entre 2 et 12"),
+    (step("style", layer="parcelles", style_mode="classes", field="code", ramp="arc-en-ciel"),
+     "Dégradé inconnu"),
+    (step("style", layer="parcelles", style_mode="classes", field="code", method="kmeans"),
+     "Méthode de classement inconnue"),
+    (step("style", layer="parcelles", style_mode="single", color="rougeâtre"),
+     "Couleur invalide"),
+    (step("style", layer="parcelles", style_mode="raster"), "seulement pour lui"),
+    (step("labels", layer="parcelles", field="surface"), "Champ inconnu"),
+])
+def test_invalid_style_steps(project, bad_step, expected):
+    plan = plan_of(project, bad_step)
+    assert expected in plan.steps[0].error

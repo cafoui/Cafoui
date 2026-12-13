@@ -68,6 +68,15 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   Cafoui demandera où enregistrer le résultat (GeoTIFF).
 - exposure : classe de risque d'inondation de chaque élément de layer (écoles,
   parcelles, routes…) ; overlay = couche de zones inondables (ou "@N").
+- style : apparence de layer, style_mode :
+  "single" (une seule couleur, color en hexadécimal facultatif, ex. "#2f7fc1"),
+  "categories" (une couleur par valeur du champ field),
+  "classes" (dégradé sur le champ numérique field ; method "jenks" (seuils
+  naturels, par défaut), "quantile" ou "equal" ; classes de 2 à 12, 5 par
+  défaut ; ramp parmi "oranges", "bleus", "verts", "rouges", "vert_rouge"),
+  "raster" (dégradé pour un raster, ex. un MNT ; ramp, "relief" par défaut).
+- labels : écrire le champ field de layer sur la carte (field null pour
+  retirer les étiquettes).
 - zoom : centrer la carte sur layer.
 - export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp" ou
   "geojson". Cafoui demandera l'emplacement à l'utilisateur.

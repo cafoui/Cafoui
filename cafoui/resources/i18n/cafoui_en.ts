@@ -846,6 +846,16 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Étiquettes « {0} » affichées sur « {1} ».</source>
+        <translation>“{0}” labels shown on “{1}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Étiquettes retirées de « {0} ».</source>
+        <translation>Labels removed from “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Carte centrée sur « {0} ».</source>
         <translation>Map centred on “{0}”.</translation>
     </message>
@@ -863,6 +873,26 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Opération non prise en charge : {0}.</source>
         <translation>Unsupported operation: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Dégradé appliqué à « {0} » ({1} à {2}).</source>
+        <translation>Colour ramp applied to “{0}” ({1} to {2}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » colorée en {1} catégorie(s) de « {2} ».</source>
+        <translation>“{0}” coloured in {1} category(ies) of “{2}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » colorée en {1} classe(s) de « {2} ».</source>
+        <translation>“{0}” coloured in {1} class(es) of “{2}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » dessinée d'une seule couleur.</source>
+        <translation>“{0}” drawn in a single colour.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
@@ -988,6 +1018,46 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Format non pris en charge : {0} (possibles : {1}).</source>
         <translation>Unsupported format: {0} (possible: {1}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Représentation inconnue : {0} (possibles : {1}).</source>
+        <translation>Unknown rendering: {0} (possible: {1}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« raster » s'emploie pour un raster, et seulement pour lui (« {0} »).</source>
+        <translation>“raster” is used for a raster, and only for a raster (“{0}”).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » n'est pas un champ numérique : utilisez plutôt les catégories.</source>
+        <translation>“{0}” is not a numeric field: use categories instead.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Méthode de classement inconnue : {0}.</source>
+        <translation>Unknown classification method: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Nombre de classes invalide : {0}.</source>
+        <translation>Invalid number of classes: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Choisissez entre {0} et {1} classes.</source>
+        <translation>Choose between {0} and {1} classes.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Dégradé inconnu : {0} (possibles : {1}).</source>
+        <translation>Unknown colour ramp: {0} (possible: {1}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Couleur invalide : {0} (ex. « #2f7fc1 »).</source>
+        <translation>Invalid colour: {0} (e.g. “#2f7fc1”).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -1123,6 +1193,36 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Chercher les chevauchements entre les polygones de {0}</source>
         <translation>Find overlaps between the polygons of {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Colorer {0} par catégories de « {1} »</source>
+        <translation>Colour {0} by categories of “{1}”</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Colorer {0} en {1} classes de « {2} » ({3}, dégradé {4})</source>
+        <translation>Colour {0} in {1} classes of “{2}” ({3}, {4} ramp)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Dégradé {0} pour le raster {1}</source>
+        <translation>{0} colour ramp for the raster {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Dessiner {0} d'une seule couleur</source>
+        <translation>Draw {0} in a single colour</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Étiqueter {0} avec « {1} »</source>
+        <translation>Label {0} with “{1}”</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Retirer les étiquettes de {0}</source>
+        <translation>Remove the labels of {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -2400,18 +2500,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/symbology.py"/>
-        <source>« {0} » n'est pas un champ numérique : utilisez plutôt les catégories.</source>
-        <translation>“{0}” is not a numeric field: use categories instead.</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/symbology.py"/>
         <source>Méthode de classement inconnue : {0}</source>
         <translation>Unknown classification method: {0}</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/symbology.py"/>
-        <source>Choisissez entre {0} et {1} classes.</source>
-        <translation>Choose between {0} and {1} classes.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/symbology.py"/>

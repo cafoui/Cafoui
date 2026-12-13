@@ -12,7 +12,8 @@ résultat de l'étape N » (ex. ``@1``).
 import json
 from dataclasses import dataclass, field
 
-from qgis.core import QgsCoordinateReferenceSystem, QgsMapLayer, Qgis
+from qgis.core import Qgis, QgsCoordinateReferenceSystem, QgsMapLayer
+from qgis.PyQt.QtGui import QColor
 
 from cafoui.core.attributes import FIELD_TYPES, SELECT_MODES, FieldEditError, check_expression
 from cafoui.core.benin import LEVELS as BOUNDARY_LEVELS
@@ -20,6 +21,7 @@ from cafoui.core.benin import BoundariesError, resolve_commune
 from cafoui.core.flood import is_flood_layer
 from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr
+from cafoui.core.symbology import CLASS_METHODS, COLOR_RAMPS, MAX_CLASSES, MIN_CLASSES
 
 
 @dataclass(frozen=True)
@@ -67,6 +69,9 @@ OPERATIONS = {
                   produces_layer=True, accepts_raster=True),
         Operation("exposure", ("layer", "overlay"), ("layer", "overlay"),
                   produces_layer=True, accepts_raster=True),
+        Operation("style", ("layer", "style_mode", "field", "method", "classes", "ramp", "color"),
+                  ("layer", "style_mode"), accepts_raster=True),
+        Operation("labels", ("layer", "field"), ("layer",)),
         Operation("zoom", ("layer",), ("layer",), accepts_raster=True),
         Operation("export_layer", ("layer", "format", "only_selected"), ("layer", "format"),
                   formats=LAYER_FORMATS),
@@ -106,7 +111,15 @@ _STEP_PROPERTIES = {
     "only_selected": {"type": "boolean"},
     "commune": _nullable("string"),
     "level": _nullable("string"),
+    "style_mode": _nullable("string"),
+    "method": _nullable("string"),
+    "classes": _nullable("integer"),
+    "ramp": _nullable("string"),
+    "color": _nullable("string"),
 }
+
+# Représentations possibles pour l'opération « style ».
+STYLE_MODES = ("single", "categories", "classes", "raster")
 
 RESPONSE_SCHEMA = {
     "type": "object",
@@ -324,12 +337,60 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
         if vector is not None:
             # Le nouveau champ n'existe pas encore : on vérifie l'expression seule.
             _check_expression(vector, args["expression"])
+    if operation == "style":
+        _validate_style(step, layer)
+    if operation == "labels" and "field" in args:
+        _check_field(vector, args["field"])
     if step.spec.formats:
         fmt = str(args.get("format", "")).lower().lstrip(".")
         if fmt not in step.spec.formats:
             raise ValueError(tr("Format non pris en charge : {0} (possibles : {1}).")
                              .format(args.get("format"), ", ".join(step.spec.formats)))
         args["format"] = fmt
+
+
+def _validate_style(step: Step, layer) -> None:
+    """Vérifie et complète les paramètres de l'opération « style »."""
+    args = step.arguments
+    mode = args["style_mode"]
+    if mode not in STYLE_MODES:
+        raise ValueError(tr("Représentation inconnue : {0} (possibles : {1}).")
+                         .format(mode, ", ".join(STYLE_MODES)))
+    if layer is not None:
+        is_raster = layer.type() == QgsMapLayer.LayerType.RasterLayer
+        if is_raster != (mode == "raster"):
+            raise ValueError(tr("« raster » s'emploie pour un raster, et seulement pour lui "
+                                "(« {0} »).").format(layer.name()))
+    if mode in ("categories", "classes"):
+        if not args.get("field"):
+            raise ValueError(tr("Paramètre manquant : {0}.").format("field"))
+        vector = layer if layer is not None and layer.type() == \
+            QgsMapLayer.LayerType.VectorLayer else None
+        _check_field(vector, args["field"])
+        if mode == "classes" and vector is not None \
+                and not vector.fields().field(args["field"]).isNumeric():
+            raise ValueError(tr("« {0} » n'est pas un champ numérique : utilisez plutôt les "
+                                "catégories.").format(args["field"]))
+    if mode == "classes":
+        method = args.setdefault("method", "jenks")
+        if method not in CLASS_METHODS:
+            raise ValueError(tr("Méthode de classement inconnue : {0}.").format(method))
+        try:
+            classes = int(args.setdefault("classes", 5))
+        except (TypeError, ValueError):
+            raise ValueError(tr("Nombre de classes invalide : {0}.")
+                             .format(args["classes"])) from None
+        if not MIN_CLASSES <= classes <= MAX_CLASSES:
+            raise ValueError(tr("Choisissez entre {0} et {1} classes.")
+                             .format(MIN_CLASSES, MAX_CLASSES))
+        args["classes"] = classes
+    if mode in ("classes", "raster"):
+        ramp = args.setdefault("ramp", "relief" if mode == "raster" else "oranges")
+        if ramp not in COLOR_RAMPS:
+            raise ValueError(tr("Dégradé inconnu : {0} (possibles : {1}).")
+                             .format(ramp, ", ".join(COLOR_RAMPS)))
+    if "color" in args and not QColor(args["color"]).isValid():
+        raise ValueError(tr("Couleur invalide : {0} (ex. « #2f7fc1 »).").format(args["color"]))
 
 
 def _check_expression(layer, expression: str) -> None:
@@ -426,6 +487,25 @@ def describe_step(step: Step) -> str:
         text = tr("Exposition de {0} aux inondations ({1})").format(layer, overlay)
     elif op == "overlaps":
         text = tr("Chercher les chevauchements entre les polygones de {0}").format(layer)
+    elif op == "style":
+        mode = a.get("style_mode")
+        if mode == "categories":
+            text = tr("Colorer {0} par catégories de « {1} »").format(layer, a.get("field"))
+        elif mode == "classes":
+            text = tr("Colorer {0} en {1} classes de « {2} » ({3}, dégradé {4})").format(
+                layer, a.get("classes"), a.get("field"),
+                tr(CLASS_METHODS.get(a.get("method"), ("?",))[0]).lower(),
+                tr(COLOR_RAMPS.get(a.get("ramp"), ("?",))[0]).lower())
+        elif mode == "raster":
+            text = tr("Dégradé {0} pour le raster {1}").format(
+                tr(COLOR_RAMPS.get(a.get("ramp"), ("?",))[0]).lower(), layer)
+        else:
+            text = tr("Dessiner {0} d'une seule couleur").format(layer)
+            if a.get("color"):
+                text += f" ({a['color']})"
+    elif op == "labels":
+        text = (tr("Étiqueter {0} avec « {1} »").format(layer, a["field"]) if a.get("field")
+                else tr("Retirer les étiquettes de {0}").format(layer))
     elif op == "zoom":
         text = tr("Zoomer sur {0}").format(layer)
     elif op == "export_layer":
