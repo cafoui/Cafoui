@@ -1,0 +1,58 @@
+# Intégration continue de Cafoui : à chaque envoi (push) et à chaque demande
+# de fusion (pull request), GitHub vérifie le code puis lance tous les tests
+# avec deux versions de QGIS installées depuis conda-forge.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:        # bouton « Run workflow » dans l'onglet Actions
+
+concurrency:                # un nouvel envoi annule les vérifications en cours
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyse:
+    name: Analyse statique (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check cafoui tests tools
+
+  tests:
+    name: Tests — QGIS ${{ matrix.qgis }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false      # une version en échec n'arrête pas l'autre
+      matrix:
+        qgis: ["3.40", "4.4"]   # minimum (Qt 5) et version récente (Qt 6)
+    defaults:
+      run:
+        shell: bash -el {0}  # active l'environnement conda à chaque étape
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: cafoui
+          create-args: >-
+            -c conda-forge
+            qgis=${{ matrix.qgis }}
+            pytest
+            anthropic
+          cache-environment: true
+      - name: Versions
+        run: python -c "from qgis.core import Qgis; from qgis.PyQt.QtCore import QT_VERSION_STR; print('QGIS', Qgis.QGIS_VERSION, '— Qt', QT_VERSION_STR)"
+      - name: Diagnostic
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m cafoui --diagnostic
+      - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q -rs

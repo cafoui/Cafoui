@@ -74,6 +74,9 @@ QT_QPA_PLATFORM=offscreen pytest
 ruff check cafoui tests tools      # analyse statique (pip install ruff)
 ```
 
+À chaque envoi sur GitHub, l'onglet **Actions** refait ces vérifications
+avec QGIS 3.40 et 4.4 (fichier `.github/workflows/tests.yml`).
+
 Pour essayer une autre version de QGIS sans toucher à celle du système,
 un environnement conda-forge suffit, par exemple :
 `micromamba create -p ./qgis44 -c conda-forge qgis=4.4 pytest`, puis
@@ -100,10 +103,10 @@ un environnement conda-forge suffit, par exemple :
   - [x] 9a : démarrage plus léger (numpy et GDAL chargés à l'usage)
   - [x] 9b : une erreur imprévue ne ferme plus Cafoui (message, rapport, journal)
   - [x] 9c : onglet Aide (guide hors ligne F1, diagnostic, À propos)
-- [ ] Module 10 : compatibilité et contrôle qualité
+- [x] Module 10 : compatibilité et contrôle qualité
   - [x] 10a : analyse statique (ruff)
   - [x] 10b : QGIS 3.40 LTR et QGIS 4 (Qt 6) vérifiés
-  - [ ] 10c : intégration continue (GitHub Actions)
+  - [x] 10c : intégration continue (GitHub Actions : ruff, puis tests sous QGIS 3.40 et 4.4)
 
 ### Risque d'inondation : méthode et limites
 
