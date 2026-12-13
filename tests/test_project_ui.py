@@ -50,7 +50,7 @@ def messages(window) -> list:
 def test_project_group_in_ribbon(window):
     group = window.ribbon.tab("map").groups()[0]
     assert [a.text() for a in group.actions_list()] == [
-        "Nouveau", "Ouvrir", "Enregistrer", "Enregistrer sous"]
+        "Ouvrir", "Nouveau", "Enregistrer", "Enregistrer sous"]
     assert window.action_save_project.shortcut().toString() == "Ctrl+S"
     assert window.action_open_project.shortcut().toString() == "Ctrl+O"
 

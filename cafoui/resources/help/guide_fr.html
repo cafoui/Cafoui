@@ -30,6 +30,11 @@ l'ordre, double-clic pour la symbologie, clic droit pour la table, le zoom, l'ex
 <li>Onglet <b>Carte</b> : Déplacer, Zoom avant, Zoom arrière, Étendue totale, Précédente, Suivante.
 La molette de la souris zoome aussi.</li>
 <li><b>Aller à une commune</b> (Ctrl+G) : tapez un nom, même sans accents («&#160;Seme&#160;», «&#160;Djougou&#160;»).</li>
+<li><b>Aller à des coordonnées</b> (Ctrl+Maj+G) : tapez un point en UTM 31N (mètres), en degrés décimaux
+(«&#160;6,3654&#160;») ou en degrés, minutes, secondes («&#160;6°21'55" N&#160;»). Le dialogue l'affiche
+aussitôt dans les trois notations : changer de notation le convertit, «&#160;Copier&#160;» le garde
+pour un rapport. «&#160;Aller&#160;» centre la carte sur le point et y pose une croix rouge.
+Si le point tombe hors du Bénin, Cafoui vous demande si X et Y ne sont pas inversés.</li>
 <li>La barre d'état montre les coordonnées du curseur, l'échelle (modifiable) et le système de
 coordonnées (cliquez dessus pour en changer).</li>
 </ul>
@@ -39,6 +44,11 @@ coordonnées (cliquez dessus pour en changer).</li>
 <li><b>Identifier</b> (Ctrl+Maj+I) : cliquez sur une entité pour voir ses attributs.</li>
 <li><b>Sélectionner</b> : clic ou rectangle sur la couche courante (Maj : ajouter, Ctrl : retirer).</li>
 <li><b>Par expression</b> : par exemple <code>"population" &gt; 10000</code>.</li>
+<li><b>Mesurer → Distance / Surface</b> : cliquez chaque point, clic droit pour terminer
+(Retour arrière retire le dernier point, Échap efface). Le résultat s'affiche en haut à gauche
+de la carte ; aucune couche n'est créée. La mesure est donnée <b>sur le terrain</b> (ellipsoïde WGS 84)
+et <b>sur le plan UTM 31N</b>, comme les fiches parcellaires : près de Cotonou, le plan compte
+environ 7&#160;m² de moins par hectare.</li>
 </ul>
 
 <h2><a name="table"></a>4. Table attributaire</h2>
@@ -132,6 +142,7 @@ et ses données dans le même dossier pour pouvoir le déplacer ou le copier.</p
 <tr><td><b>Ctrl+Maj+A</b></td><td>Ajouter des données</td></tr>
 <tr><td><b>Ctrl+Maj+I</b></td><td>Identifier</td></tr>
 <tr><td><b>Ctrl+G</b></td><td>Aller à une commune</td></tr>
+<tr><td><b>Ctrl+Maj+G</b></td><td>Aller à des coordonnées</td></tr>
 <tr><td><b>F6</b></td><td>Table attributaire</td></tr>
 <tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Défaire / refaire (sur la carte ou dans la table)</td></tr>
 <tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>

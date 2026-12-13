@@ -148,10 +148,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 14a : Kpanlingan applique symbologie et étiquettes (opérations style et labels)
   - [x] 14b : carroyage dans la mise en page (mètres en UTM, degrés et minutes en EPSG:4326)
   - [x] 14c : styles réutilisables (fichiers .qml : enregistrer, charger, vérifier)
-- [ ] Module 15 : données de terrain et mesures
+- [x] Module 15 : données de terrain et mesures
   - [x] 15a : import GPS (GPX : points et traces) et Google Earth (KML, KMZ)
-  - [ ] 15b : saisie et conversion de coordonnées (aller à un point, UTM 31N ↔ degrés)
-  - [ ] 15c : mesures de distance et de surface sur la carte
+  - [x] 15b : aller à des coordonnées ; conversion UTM 31N ↔ degrés décimaux ↔ degrés-minutes-secondes
+  - [x] 15c : mesures de distance et de surface sur la carte (terrain et plan UTM 31N, sans créer de couche)
 
 ### Risque d'inondation : méthode et limites
 

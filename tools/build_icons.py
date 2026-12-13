@@ -149,6 +149,14 @@ ICONS = {
                             path("M6.5 11l3.5 2 3.5-2")),
     "zoom_selection": magnifier(rect(7.5, 7.5, 5, 5, O)),
     "go_to_commune": region() + pin(14, 16),
+    # Coordonnées : un réticule ; mesures : une règle et une surface jalonnée
+    "go_to_xy": (circle(12, 12, 6.5, W) + path("M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6") +
+                 circle(12, 12, 1.8, R, f'stroke="{R}"')),
+    "measure_distance": (path("M2.5 15.5l13-13 6 6-13 13z", O) +
+                         path("M5 13l2 2M8 10l3 3M11 7l2 2M14 4l3 3")),
+    "measure_area": (path("M4 6.5l9-3 7 5.5-2.5 10.5-11 1.5z", LG, 'stroke-dasharray="2.5 2"') +
+                     "".join(circle(x, y, 1.7, O) for x, y in
+                             ((4, 6.5), (13, 3.5), (20, 9), (17.5, 19.5), (6.5, 21)))),
     "contents": layers(),
     "identify": (circle(12, 12, 9.5, B) +
                  f'<path d="M12 10.5v6.5" stroke="{W}" stroke-width="2.4" stroke-linecap="round"/>'

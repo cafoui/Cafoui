@@ -28,6 +28,11 @@ the table, zoom, export or removal.</p>
 <ul>
 <li><b>Map</b> tab: Pan, Zoom in, Zoom out, Full extent, Previous, Next. The mouse wheel zooms too.</li>
 <li><b>Go to a commune</b> (Ctrl+G): type a name, even without accents (“Seme”, “Djougou”).</li>
+<li><b>Go to coordinates</b> (Ctrl+Shift+G): type a point in UTM 31N (metres), in decimal degrees
+(“6.3654”) or in degrees, minutes, seconds (“6°21'55" N”). The dialog shows it at once in all three
+notations: changing the notation converts it, and “Copy” keeps it for a report. “Go” centres the
+map on the point and marks it with a red cross. If the point falls outside Benin, Cafoui asks
+whether X and Y are swapped.</li>
 <li>The status bar shows the cursor coordinates, the scale (editable) and the coordinate system
 (click it to change).</li>
 </ul>
@@ -37,6 +42,10 @@ the table, zoom, export or removal.</p>
 <li><b>Identify</b> (Ctrl+Shift+I): click a feature to see its attributes.</li>
 <li><b>Select</b>: click or rectangle on the current layer (Shift: add, Ctrl: remove).</li>
 <li><b>By expression</b>: for example <code>"population" &gt; 10000</code>.</li>
+<li><b>Measure → Distance / Area</b>: click each point, right-click to finish (Backspace removes
+the last point, Esc clears). The result appears at the top left of the map; no layer is created.
+The measurement is given <b>on the ground</b> (WGS 84 ellipsoid) and <b>on the UTM 31N plane</b>,
+like parcel sheets: near Cotonou, the plane gives about 7&#160;m² less per hectare.</li>
 </ul>
 
 <h2><a name="table"></a>4. Attribute table</h2>
@@ -126,6 +135,7 @@ so you can move or copy it.</p>
 <tr><td><b>Ctrl+Shift+A</b></td><td>Add data</td></tr>
 <tr><td><b>Ctrl+Shift+I</b></td><td>Identify</td></tr>
 <tr><td><b>Ctrl+G</b></td><td>Go to a commune</td></tr>
+<tr><td><b>Ctrl+Shift+G</b></td><td>Go to coordinates</td></tr>
 <tr><td><b>F6</b></td><td>Attribute table</td></tr>
 <tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Undo / redo (on the map or in the table)</td></tr>
 <tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>

@@ -140,3 +140,32 @@ def test_ribbon_labels_are_never_cut(window, qgis_app):
     window.resize(tab.minimumSizeHint().width() + 40, 500)
     qgis_app.processEvents()
     assert scroll.horizontalScrollBar().maximum() == 0
+
+
+def test_every_tab_fits_a_laptop_screen(qgis_app):
+    """Avec la police de Windows (9 points), chaque onglet tient sur 1366 pixels."""
+    from cafoui import translations
+
+    font = qgis_app.font()
+    small = qgis_app.font()
+    small.setPointSize(9)
+    qgis_app.setFont(small)
+    try:
+        for language in ("fr", "en"):
+            translator = translations.install(qgis_app, language)
+            try:
+                win = MainWindow(QgsProject())
+                win.resize(1366, 700)
+                win.show()
+                qgis_app.processEvents()
+                for index in range(win.ribbon.count()):
+                    width = win.ribbon.tab_at(index).minimumSizeHint().width()
+                    assert width <= 1360, (language, win.ribbon.tabText(index), width)
+                win.close()
+                sip.delete(win)
+                qgis_app.processEvents()
+            finally:
+                if translator is not None:
+                    qgis_app.removeTranslator(translator)
+    finally:
+        qgis_app.setFont(font)

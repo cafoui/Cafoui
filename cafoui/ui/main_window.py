@@ -32,6 +32,7 @@ from qgis.gui import (
     QgsMessageBar,
     QgsProjectionSelectionDialog,
     QgsScaleComboBox,
+    QgsVertexMarker,
 )
 from qgis.PyQt import sip
 from qgis.PyQt.QtCore import Qt, QTimer
@@ -63,6 +64,7 @@ from cafoui.core.benin import (
     commune_geometry,
     load_boundaries,
 )
+from cafoui.core.coordinates import CoordinateError, transform_point
 from cafoui.core.csv_xy import load_csv_xy
 from cafoui.core.digitizing import (
     DigitizingError,
@@ -121,6 +123,7 @@ from cafoui.ui.assistant_panel import AssistantPanel
 from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
 from cafoui.ui.commune_dialog import CommuneDialog
+from cafoui.ui.coordinates_dialog import CoordinatesDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
 from cafoui.ui.digitizing import (
     AttributeFormDialog,
@@ -137,6 +140,7 @@ from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
 from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
+from cafoui.ui.measure import MeasureOverlay, MeasureTool
 from cafoui.ui.new_layer_dialog import NewLayerDialog
 from cafoui.ui.style_dialog import StyleDialog
 from cafoui.ui.parcel_dialog import ParcelDialog
@@ -144,6 +148,8 @@ from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
 
 LAST_DIRECTORY_KEY = "cafoui/lastDataDirectory"
+# Échelle de la vue rapprochée de « Aller à des coordonnées » (1:5 000).
+GO_TO_POINT_SCALE = 5000
 
 
 class MainWindow(QMainWindow):
@@ -222,6 +228,9 @@ class MainWindow(QMainWindow):
         self.tool_draw = self.draw_tools["polygon"]   # outil de dessin en cours
         self.tool_vertex = VertexTool(self.canvas)
         self.tool_move_feature = MoveFeatureTool(self.canvas)
+        self.tool_measure_distance = MeasureTool(self.canvas, "distance")
+        self.tool_measure_area = MeasureTool(self.canvas, "area")
+        self.measure_overlay = MeasureOverlay(self.canvas)
         # Couleur des entités sélectionnées (sur la carte comme dans la table).
         self.canvas.setSelectionColor(QColor(0, 160, 230, 200))
 
@@ -384,6 +393,19 @@ class MainWindow(QMainWindow):
             self.tr("Déplacer une entité entière : appuyer dessus et la faire glisser"),
             lambda: self.start_editing_tool("move"), checkable=True,
         )
+        self.action_measure_distance = self._make_action(
+            self.tr("Distance"), "measure_distance",
+            self.tr("Mesurer une distance sur la carte : clic pour chaque point, clic droit "
+                    "pour terminer, Retour arrière pour retirer le dernier point, Échap pour "
+                    "effacer"),
+            lambda: self.canvas.setMapTool(self.tool_measure_distance), checkable=True,
+        )
+        self.action_measure_area = self._make_action(
+            self.tr("Surface"), "measure_area",
+            self.tr("Mesurer une surface et son périmètre : clic pour chaque sommet, clic "
+                    "droit pour terminer, Échap pour effacer"),
+            lambda: self.canvas.setMapTool(self.tool_measure_area), checkable=True,
+        )
         self.map_tools_group = QActionGroup(self)
         for action, tool in ((self.action_draw, self.tool_draw),
                              (self.action_vertex, self.tool_vertex),
@@ -392,7 +414,9 @@ class MainWindow(QMainWindow):
                              (self.action_zoom_in, self.tool_zoom_in),
                              (self.action_zoom_out, self.tool_zoom_out),
                              (self.action_identify, self.tool_identify),
-                             (self.action_select, self.tool_select)):
+                             (self.action_select, self.tool_select),
+                             (self.action_measure_distance, self.tool_measure_distance),
+                             (self.action_measure_area, self.tool_measure_area)):
             self.map_tools_group.addAction(action)
             tool.setAction(action)
         for tool in self.draw_tools.values():
@@ -599,6 +623,11 @@ class MainWindow(QMainWindow):
             self.tr("Chercher une commune du Bénin et centrer la carte sur elle"),
             lambda: self.go_to_commune(), shortcut="Ctrl+G",
         )
+        self.action_go_to_xy = self._make_action(
+            self.tr("Aller à des coordonnées"), "go_to_xy",
+            self.tr("Saisir un point (UTM 31N ou degrés), le convertir et centrer la carte sur lui"),
+            lambda: self.open_coordinates_dialog(), shortcut="Ctrl+Shift+G",
+        )
 
     def _create_ribbon(self) -> None:
         self.ribbon = Ribbon(self)
@@ -608,18 +637,19 @@ class MainWindow(QMainWindow):
         # Grands boutons pour les commandes principales, petits boutons empilés
         # pour les secondaires : l'onglet tient sur un écran de portable.
         group = tab.add_group(self.tr("Projet"))
-        for action in (self.action_new_project, self.action_open_project,
-                       self.action_save_project):
-            group.add_action(action)
-        group.add_small_actions([self.action_save_project_as])
+        group.add_action(self.action_open_project)
+        group.add_small_actions([self.action_new_project, self.action_save_project,
+                                 self.action_save_project_as])
         group = tab.add_group(self.tr("Navigation"))
-        for action in (self.action_pan, self.action_zoom_in, self.action_zoom_out):
-            group.add_action(action)
-        group.add_small_actions([self.action_full_extent, self.action_zoom_previous,
-                                 self.action_zoom_next])
-        group.add_action(self.action_go_to_commune)
+        group.add_action(self.action_pan)
+        group.add_small_actions([self.action_zoom_in, self.action_zoom_out,
+                                 self.action_full_extent])
+        group.add_small_actions([self.action_zoom_previous, self.action_zoom_next])
+        group.add_small_actions([self.action_go_to_commune, self.action_go_to_xy])
         group = tab.add_group(self.tr("Interroger"))
         group.add_action(self.action_identify)
+        group = tab.add_group(self.tr("Mesurer"))
+        group.add_small_actions([self.action_measure_distance, self.action_measure_area])
         group = tab.add_group(self.tr("Sélection"))
         group.add_action(self.action_select)
         group.add_small_actions([self.action_select_expression, self.action_clear_selection,
@@ -817,6 +847,8 @@ class MainWindow(QMainWindow):
         self.layers_panel.style_requested.connect(self.open_style_dialog)
         self.tool_identify.results_ready.connect(self.identify_panel.show_results)
         self.tool_select.message.connect(self.show_message)
+        for tool in (self.tool_measure_distance, self.tool_measure_area):
+            tool.measured.connect(self.measure_overlay.show_measurement)
         for tool in self.draw_tools.values():
             tool.digitizingCompleted.connect(self._on_feature_drawn)
         for tool in (self.tool_vertex, self.tool_move_feature):
@@ -1542,6 +1574,50 @@ class MainWindow(QMainWindow):
         return True
 
     # ------------------------------------------------------------------
+    # Coordonnées
+    # ------------------------------------------------------------------
+    def open_coordinates_dialog(self) -> CoordinatesDialog:
+        """Ouvre le dialogue (non bloquant), prérempli avec le centre de la carte."""
+        if getattr(self, "coordinates_dialog", None) is None:
+            self.coordinates_dialog = CoordinatesDialog(self)
+            self.coordinates_dialog.go_requested.connect(self.go_to_point)
+            self.coordinates_dialog.finished.connect(lambda _result: self.clear_position_marker())
+            self.coordinates_dialog.set_point(self.canvas.center(),
+                                              self.canvas.mapSettings().destinationCrs())
+        self.coordinates_dialog.show()
+        self.coordinates_dialog.raise_()
+        return self.coordinates_dialog
+
+    def go_to_point(self, point: QgsPointXY, crs: QgsCoordinateReferenceSystem) -> bool:
+        """Centre la carte sur ``point`` (exprimé dans ``crs``) et y pose un repère."""
+        map_crs = self.canvas.mapSettings().destinationCrs()
+        try:
+            target = transform_point(point, crs, map_crs)
+        except CoordinateError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Warning)
+            return False
+        # Vue rapprochée (1:5 000) si l'on regarde de trop loin.
+        if self.canvas.scale() > GO_TO_POINT_SCALE * 4:
+            self.canvas.zoomScale(GO_TO_POINT_SCALE)
+        self.canvas.setCenter(target)
+        self.canvas.refresh()
+        self.clear_position_marker()
+        marker = QgsVertexMarker(self.canvas)
+        marker.setIconType(QgsVertexMarker.IconType.ICON_CROSS)
+        marker.setIconSize(22)
+        marker.setPenWidth(3)
+        marker.setColor(QColor("#c0392b"))
+        marker.setCenter(target)
+        self.position_marker = marker
+        return True
+
+    def clear_position_marker(self) -> None:
+        marker = getattr(self, "position_marker", None)
+        if marker is not None:
+            self.canvas.scene().removeItem(marker)
+            self.position_marker = None
+
+    # ------------------------------------------------------------------
     # Inondation
     # ------------------------------------------------------------------
     def open_flood_dialog(self) -> FloodDialog:
@@ -1781,6 +1857,7 @@ class MainWindow(QMainWindow):
         self.close_layout_dialog()
         self.close_flood_dialog()
         self.assistant_panel.clear_plan()
+        self.clear_position_marker()
 
     def zoom_to_benin(self) -> None:
         self.canvas.setExtent(benin_extent(self.canvas.mapSettings().destinationCrs()))

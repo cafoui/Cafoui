@@ -1577,6 +1577,101 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <translation>{0} — summary by commune</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>La valeur est vide.</source>
+        <translation>The value is empty.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>La latitude</source>
+        <translation>The latitude</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>La longitude</source>
+        <translation>The longitude</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>{0} est vide.</source>
+        <translation>{0} is empty.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>{0} ne peut pas porter la lettre {1}.</source>
+        <translation>{0} cannot have the letter {1}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>« {0} » n'est pas un angle lisible.</source>
+        <translation>“{0}” is not a readable angle.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>« {0} » : seule la dernière partie peut avoir des décimales.</source>
+        <translation>“{0}”: only the last part may have decimals.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>« {0} » : les minutes et les secondes vont de 0 à 59.</source>
+        <translation>“{0}”: minutes and seconds range from 0 to 59.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>{0} doit être comprise entre -{1}° et {1}°.</source>
+        <translation>{0} must be between -{1}° and {1}°.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>O</source>
+        <translation>W</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>X : {0}</source>
+        <translation>X: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>Y : {0}</source>
+        <translation>Y: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>Coordonnées invalides.</source>
+        <translation>Invalid coordinates.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>Ce point ne peut pas être converti.</source>
+        <translation>This point cannot be converted.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>UTM 31N</source>
+        <translation>UTM 31N</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>X : {0} m   Y : {1} m</source>
+        <translation>X: {0} m   Y: {1} m</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>Degrés décimaux</source>
+        <translation>Decimal degrees</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>Lon : {0}   Lat : {1}</source>
+        <translation>Lon: {0}   Lat: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/coordinates.py"/>
+        <source>Degrés, minutes, secondes</source>
+        <translation>Degrees, minutes, seconds</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/csv_xy.py"/>
         <source>Fichier introuvable : {0}</source>
         <translation>File not found: {0}</translation>
@@ -1845,11 +1940,6 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/core/formatting.py"/>
         <source>Lon : {0}°   Lat : {1}°</source>
         <translation>Lon: {0}°   Lat: {1}°</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/formatting.py"/>
-        <source>X : {0} m   Y : {1} m</source>
-        <translation>X: {0} m   Y: {1} m</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/formatting.py"/>
@@ -2362,6 +2452,36 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>L'export de « {0} » a échoué : {1}</source>
         <translation>Exporting “{0}” failed: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/measure.py"/>
+        <source>Distance : {0}</source>
+        <translation>Distance: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/measure.py"/>
+        <source>Dernier segment : {0}</source>
+        <translation>Last segment: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/measure.py"/>
+        <source>Sur le plan UTM 31N : {0}</source>
+        <translation>On the UTM 31N plane: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/measure.py"/>
+        <source>Surface : {0}</source>
+        <translation>Area: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/measure.py"/>
+        <source>soit {0}</source>
+        <translation>i.e. {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/measure.py"/>
+        <source>Périmètre : {0}</source>
+        <translation>Perimeter: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/new_layer.py"/>
@@ -3032,6 +3152,104 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/commune_dialog.py"/>
         <source>Annuler</source>
         <translation>Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>CoordinatesDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Aller à des coordonnées</source>
+        <translation>Go to coordinates</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>UTM 31N, en mètres (EPSG:32631)</source>
+        <translation>UTM 31N, in metres (EPSG:32631)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Degrés décimaux (WGS 84)</source>
+        <translation>Decimal degrees (WGS 84)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Degrés, minutes, secondes (WGS 84)</source>
+        <translation>Degrees, minutes, seconds (WGS 84)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Notation :</source>
+        <translation>Notation:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Aller</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Copier</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Copier le point dans les trois notations</source>
+        <translation>Copy the point in all three notations</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>X (est) :</source>
+        <translation>X (east):</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Y (nord) :</source>
+        <translation>Y (north):</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>ex. 431 250,50</source>
+        <translation>e.g. 431 250.50</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>ex. 705 120,30</source>
+        <translation>e.g. 705 120.30</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Longitude :</source>
+        <translation>Longitude:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Latitude :</source>
+        <translation>Latitude:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>ex. 2,4183 ou 2°25'05" E</source>
+        <translation>e.g. 2.4183 or 2°25'05" E</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>ex. 6,3654 ou 6°21'55" N</source>
+        <translation>e.g. 6.3654 or 6°21'55" N</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Saisissez un point pour le voir converti.</source>
+        <translation>Enter a point to see it converted.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/coordinates_dialog.py"/>
+        <source>Ce point est hors du Bénin : X et Y sont-ils inversés ?</source>
+        <translation>This point is outside Benin: are X and Y swapped?</translation>
     </message>
 </context>
 <context>
@@ -4200,6 +4418,26 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Distance</source>
+        <translation>Distance</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Mesurer une distance sur la carte : clic pour chaque point, clic droit pour terminer, Retour arrière pour retirer le dernier point, Échap pour effacer</source>
+        <translation>Measure a distance on the map: click for each point, right-click to finish, Backspace to remove the last point, Esc to clear</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Surface</source>
+        <translation>Area</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Mesurer une surface et son périmètre : clic pour chaque sommet, clic droit pour terminer, Échap pour effacer</source>
+        <translation>Measure an area and its perimeter: click for each vertex, right-click to finish, Esc to clear</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Étendue totale</source>
         <translation>Full extent</translation>
     </message>
@@ -4525,6 +4763,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Aller à des coordonnées</source>
+        <translation>Go to coordinates</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Saisir un point (UTM 31N ou degrés), le convertir et centrer la carte sur lui</source>
+        <translation>Enter a point (UTM 31N or degrees), convert it and centre the map on it</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Carte</source>
         <translation>Map</translation>
     </message>
@@ -4542,6 +4790,11 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Interroger</source>
         <translation>Query</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Mesurer</source>
+        <translation>Measure</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
