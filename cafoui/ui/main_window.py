@@ -26,12 +26,14 @@ from qgis.core import (
 from qgis.gui import (
     QgsLayerTreeMapCanvasBridge,
     QgsMapCanvas,
+    QgsMapCanvasSnappingUtils,
     QgsMapToolPan,
     QgsMapToolZoom,
     QgsMessageBar,
     QgsProjectionSelectionDialog,
     QgsScaleComboBox,
 )
+from qgis.PyQt import sip
 from qgis.PyQt.QtCore import Qt, QTimer
 from qgis.PyQt.QtGui import QColor, QKeySequence
 from qgis.PyQt.QtWidgets import (
@@ -52,7 +54,7 @@ except ImportError:  # Qt 5 (QGIS 3) : elles sont dans QtWidgets.
     from qgis.PyQt.QtWidgets import QAction, QActionGroup
 
 from cafoui import APP_NAME, translations
-from cafoui.core.attributes import set_before_editing
+from cafoui.core.attributes import set_before_editing, start_editing, undo_last
 from cafoui.core.benin import (
     BOUNDARIES_PROPERTY,
     COMMUNES_LAYER,
@@ -62,6 +64,16 @@ from cafoui.core.benin import (
     load_boundaries,
 )
 from cafoui.core.csv_xy import load_csv_xy
+from cafoui.core.digitizing import (
+    DigitizingError,
+    add_drawn_feature,
+    check_drawable,
+    delete_selected,
+    geometry_kind,
+    set_snapping,
+    snapping_enabled,
+)
+from cafoui.core.new_layer import NewLayerError, create_layer
 from cafoui.core.land import (
     MARKERS_PROPERTY,
     PARCELS_PROPERTY,
@@ -110,7 +122,13 @@ from cafoui.ui.attribute_table import AttributeTablePanel
 from cafoui.ui.basemap_dialog import BasemapDialog
 from cafoui.ui.commune_dialog import CommuneDialog
 from cafoui.ui.csv_dialog import CsvXyDialog
-from cafoui.ui.editing import EditingController
+from cafoui.ui.digitizing import (
+    AttributeFormDialog,
+    MoveFeatureTool,
+    VertexTool,
+    make_draw_tools,
+)
+from cafoui.ui.editing import EditingController, busy
 from cafoui.ui.flood_dialog import FloodDialog
 from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
 from cafoui.ui.help_dialogs import AboutDialog, DiagnosticDialog, HelpDialog, open_log_folder
@@ -119,6 +137,7 @@ from cafoui.ui.identify import IdentifyPanel, IdentifyTool
 from cafoui.ui.layers_panel import LayersPanel
 from cafoui.ui.layout_dialog import LayoutDialog
 from cafoui.ui.map_tools import SelectTool
+from cafoui.ui.new_layer_dialog import NewLayerDialog
 from cafoui.ui.parcel_dialog import ParcelDialog
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
@@ -176,6 +195,11 @@ class MainWindow(QMainWindow):
         # Avant d'ouvrir une session de modification, on laisse la carte finir son
         # dessin : sinon QGIS 4.4 peut échouer à rouvrir un GeoPackage en écriture.
         set_before_editing(self.canvas.waitWhileRendering)
+        # Accrochage : les outils d'édition collent les clics aux sommets voisins.
+        self.snapping_utils = QgsMapCanvasSnappingUtils(self.canvas, self.canvas)
+        sip.transferto(self.snapping_utils, self.canvas)   # détruit avec le canevas
+        self.snapping_utils.setConfig(self.project.snappingConfig())
+        self.canvas.setSnappingUtils(self.snapping_utils)
 
         # Barre de messages non bloquante, au-dessus de la carte.
         self.message_bar = QgsMessageBar(self)
@@ -193,6 +217,10 @@ class MainWindow(QMainWindow):
         self.tool_zoom_out = QgsMapToolZoom(self.canvas, True)
         self.tool_identify = IdentifyTool(self.canvas)
         self.tool_select = SelectTool(self.canvas, self.current_layer)
+        self.draw_tools = make_draw_tools(self.canvas, self)
+        self.tool_draw = self.draw_tools["polygon"]   # outil de dessin en cours
+        self.tool_vertex = VertexTool(self.canvas)
+        self.tool_move_feature = MoveFeatureTool(self.canvas)
         # Couleur des entités sélectionnées (sur la carte comme dans la table).
         self.canvas.setSelectionColor(QColor(0, 160, 230, 200))
 
@@ -337,14 +365,37 @@ class MainWindow(QMainWindow):
                     "(Maj : ajouter, Ctrl : retirer)"),
             lambda: self.canvas.setMapTool(self.tool_select), checkable=True,
         )
+        self.action_draw = self._make_action(
+            self.tr("Dessiner"), "draw",
+            self.tr("Dessiner une entité dans la couche courante : clic pour chaque sommet, "
+                    "clic droit pour terminer, Retour arrière pour effacer le dernier "
+                    "sommet, Échap pour abandonner"),
+            lambda: self.start_editing_tool("draw"), checkable=True,
+        )
+        self.action_vertex = self._make_action(
+            self.tr("Sommets"), "vertex_edit",
+            self.tr("Modifier une géométrie : appuyer sur un sommet et le faire glisser "
+                    "(Échap pour annuler le geste)"),
+            lambda: self.start_editing_tool("vertex"), checkable=True,
+        )
+        self.action_move_feature = self._make_action(
+            self.tr("Déplacer l'entité"), "move_feature",
+            self.tr("Déplacer une entité entière : appuyer dessus et la faire glisser"),
+            lambda: self.start_editing_tool("move"), checkable=True,
+        )
         self.map_tools_group = QActionGroup(self)
-        for action, tool in ((self.action_pan, self.tool_pan),
+        for action, tool in ((self.action_draw, self.tool_draw),
+                             (self.action_vertex, self.tool_vertex),
+                             (self.action_move_feature, self.tool_move_feature),
+                             (self.action_pan, self.tool_pan),
                              (self.action_zoom_in, self.tool_zoom_in),
                              (self.action_zoom_out, self.tool_zoom_out),
                              (self.action_identify, self.tool_identify),
                              (self.action_select, self.tool_select)):
             self.map_tools_group.addAction(action)
             tool.setAction(action)
+        for tool in self.draw_tools.values():
+            tool.setAction(self.action_draw)
 
         self.action_full_extent = self._make_action(
             self.tr("Étendue totale"), "zoom_full",
@@ -421,7 +472,33 @@ class MainWindow(QMainWindow):
             self.tr("Abandonner les modifications non enregistrées"),
             on_layer(ctrl.discard),
         )
+        self.action_new_layer = self._make_action(
+            self.tr("Nouvelle couche"), "layer_new",
+            self.tr("Créer une couche vide (points, lignes ou polygones) pour la dessiner"),
+            lambda _checked=False: self.new_layer(),
+        )
+        # Défaire / refaire sur la couche courante. Le raccourci ne vaut que sur la
+        # carte : dans la table attributaire, Ctrl+Z est celui de la table.
+        self.action_undo = self._make_action(
+            self.tr("Défaire"), "undo",
+            self.tr("Défaire la dernière modification de la couche courante (Ctrl+Z sur la carte)"),
+            lambda _checked=False: self.undo_edit(), shortcut="Ctrl+Z",
+        )
+        self.action_redo = self._make_action(
+            self.tr("Refaire"), "redo",
+            self.tr("Refaire la modification défaite (Ctrl+Y sur la carte)"),
+            lambda _checked=False: self.redo_edit(), shortcut="Ctrl+Y",
+        )
+        for action in (self.action_undo, self.action_redo):
+            action.setShortcutContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+            self.canvas.addAction(action)
+        self.action_delete_features = self._make_action(
+            self.tr("Supprimer"), "delete_feature",
+            self.tr("Supprimer les entités sélectionnées de la couche courante"),
+            lambda _checked=False: self.delete_selected_features(),
+        )
         self.layer_actions = [
+            self.action_delete_features,
             self.action_select_expression, self.action_clear_selection,
             self.action_zoom_selection, self.action_open_table, self.action_calculator,
             self.action_add_field, self.action_delete_fields, self.action_toggle_editing,
@@ -570,16 +647,19 @@ class MainWindow(QMainWindow):
 
         # Onglet Édition
         tab = self.ribbon.add_tab("edit", self.tr("Édition"))
+        group = tab.add_group(self.tr("Géométries"))
+        group.add_action(self.action_new_layer)
+        group.add_action(self.action_draw)
+        group.add_small_actions([self.action_vertex, self.action_move_feature,
+                                 self.action_delete_features])
         group = tab.add_group(self.tr("Données attributaires"))
-        group.add_action(self.action_open_table)
-        group.add_action(self.action_calculator)
+        group.add_small_actions([self.action_open_table, self.action_calculator])
         group = tab.add_group(self.tr("Champs"))
-        group.add_action(self.action_add_field)
-        group.add_action(self.action_delete_fields)
+        group.add_small_actions([self.action_add_field, self.action_delete_fields])
         group = tab.add_group(self.tr("Session de modification"))
-        for action in (self.action_toggle_editing, self.action_save_edits,
-                       self.action_discard_edits):
-            group.add_action(action)
+        group.add_action(self.action_toggle_editing)
+        group.add_small_actions([self.action_save_edits, self.action_discard_edits])
+        group.add_small_actions([self.action_undo, self.action_redo])
 
         # Onglet Mise en page
         tab = self.ribbon.add_tab("layout", self.tr("Mise en page"))
@@ -651,6 +731,20 @@ class MainWindow(QMainWindow):
         self.crs_button.clicked.connect(self.choose_crs)
         status.addPermanentWidget(self.crs_button)
 
+        # Accrochage aux sommets et aux bords (enregistré avec le projet).
+        self.snapping_button = QToolButton(self)
+        self.snapping_button.setObjectName("SnappingButton")
+        self.snapping_button.setAutoRaise(True)
+        self.snapping_button.setCheckable(True)
+        self.snapping_button.setIcon(icon("snapping"))
+        self.snapping_button.setText(self.tr("Accrochage"))
+        self.snapping_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.snapping_button.setToolTip(self.tr(
+            "Accrochage : en dessinant ou en modifiant, les clics se collent aux sommets "
+            "et aux bords des entités voisines"))
+        self.snapping_button.toggled.connect(self.set_snapping)
+        status.addPermanentWidget(self.snapping_button)
+
         # Langue de l'interface (appliquée au prochain démarrage).
         self.language_button = QToolButton(self)
         self.language_button.setObjectName("LanguageButton")
@@ -716,6 +810,14 @@ class MainWindow(QMainWindow):
         self.layers_panel.zoom_to_layer_requested.connect(self.zoom_to_layer)
         self.tool_identify.results_ready.connect(self.identify_panel.show_results)
         self.tool_select.message.connect(self.show_message)
+        for tool in self.draw_tools.values():
+            tool.digitizingCompleted.connect(self._on_feature_drawn)
+        for tool in (self.tool_vertex, self.tool_move_feature):
+            tool.message.connect(self.show_message)
+            tool.edited.connect(self.update_layer_actions)
+        self.project.snappingConfigChanged.connect(self._on_snapping_changed)
+        self.project.layersWillBeRemoved.connect(self._forget_removed_layers)
+        self.layers_panel.view.currentLayerChanged.connect(self._follow_current_layer)
         self.controller.message.connect(self._on_controller_message)
         self.controller.state_changed.connect(self.update_layer_actions)
         self.layers_panel.view.currentLayerChanged.connect(self.update_layer_actions)
@@ -775,6 +877,176 @@ class MainWindow(QMainWindow):
         self.action_toggle_editing.setChecked(editable)
         self.action_save_edits.setEnabled(editable)
         self.action_discard_edits.setEnabled(editable)
+        self.action_undo.setEnabled(editable)
+        self.action_redo.setEnabled(editable)
+
+    # ------------------------------------------------------------------
+    # Nouvelle couche (module 12)
+    # ------------------------------------------------------------------
+    def ask_new_layer(self):
+        """Ouvre le dialogue « Nouvelle couche » ; retourne ses valeurs, ou ``None``."""
+        folder = self.project.homePath() or self._last_directory()
+        dialog = NewLayerDialog(folder, self)
+        return dialog.values() if dialog.exec() else None
+
+    def new_layer(self):
+        """Crée une couche vide, l'ajoute à la carte et ouvre sa session de modification."""
+        values = self.ask_new_layer()
+        if values is None:
+            return None
+        try:
+            source = create_layer(values["path"], values["geometry"], values["fields"],
+                                  values["crs_authid"], values["name"])
+        except NewLayerError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Critical)
+            return None
+        self._remember_directory(values["path"])
+        layer = QgsVectorLayer(source, values["name"], "ogr")
+        add_layer(self.project, layer)
+        self.layers_panel.view.setCurrentLayer(layer)
+        start_editing(layer)
+        self.update_layer_actions()
+        self.show_message(
+            self.tr("Couche « {0} » créée dans {1}. Elle est prête à être dessinée.")
+            .format(layer.name(), values["path"]), Qgis.MessageLevel.Success)
+        return layer
+
+    # ------------------------------------------------------------------
+    # Dessin d'entités (module 12)
+    # ------------------------------------------------------------------
+    def edit_tools(self) -> dict:
+        """Outils d'édition des géométries actifs ou activables, par nom."""
+        return {"vertex": self.tool_vertex, "move": self.tool_move_feature,
+                **{"draw_" + kind: tool for kind, tool in self.draw_tools.items()}}
+
+    def start_editing_tool(self, name: str) -> bool:
+        """Active « draw », « vertex » ou « move » sur la couche courante.
+
+        Une session de modification est ouverte au besoin ; en cas d'impossibilité
+        (pas de couche, couche sans géométrie ou en lecture seule), on revient à
+        l'outil Déplacer la carte avec un message.
+        """
+        layer = self.current_vector_layer()
+        try:
+            check_drawable(layer)
+            if name == "draw":
+                self.tool_draw = self.draw_tools[geometry_kind(layer)]
+                tool = self.tool_draw
+            else:
+                tool = self.edit_tools()[name]
+            tool.set_target(layer)
+        except DigitizingError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Warning)
+            self.action_pan.trigger()
+            return False
+        self.canvas.setMapTool(tool)
+        self.update_layer_actions()
+        hints = {
+            "draw": self.tr("Dessin dans « {0} » : clic pour chaque sommet, clic droit pour "
+                            "terminer, Échap pour abandonner."),
+            "vertex": self.tr("Sommets de « {0} » : appuyez sur un sommet et faites-le "
+                              "glisser."),
+            "move": self.tr("Déplacement dans « {0} » : appuyez sur une entité et "
+                            "faites-la glisser."),
+        }
+        self.show_message(hints[name].format(layer.name()))
+        return True
+
+    def start_drawing(self) -> bool:
+        """Active l'outil « Dessiner » sur la couche courante."""
+        return self.start_editing_tool("draw")
+
+    def _follow_current_layer(self, *args) -> None:
+        """Si un outil d'édition est actif, il suit la couche choisie dans le panneau Contenu."""
+        current = self.canvas.mapTool()
+        for name, tool in self.edit_tools().items():
+            if current is tool:
+                self.start_editing_tool("draw" if name.startswith("draw") else name)
+                return
+
+    def _forget_removed_layers(self, layer_ids) -> None:
+        """Une couche va disparaître : les outils d'édition et le canevas la lâchent.
+
+        Sans cela, l'outil actif (ou le canevas) garderait un pointeur vers une
+        couche détruite, ce qui fait planter l'application au clic suivant.
+        """
+        removed = set(layer_ids)
+        current = self.canvas.currentLayer()
+        if current is not None and current.id() in removed:
+            self.canvas.setCurrentLayer(None)
+        tool = self.canvas.mapTool()
+        layer = tool.layer() if tool in self.edit_tools().values() else None
+        if layer is not None and layer.id() in removed:
+            self.action_pan.trigger()
+
+    def delete_selected_features(self) -> int:
+        """Supprime les entités sélectionnées de la couche courante (annulable)."""
+        try:
+            count = delete_selected(self.current_vector_layer())
+        except DigitizingError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Warning)
+            return 0
+        self.update_layer_actions()
+        self.show_message(self.tr("{0} entité(s) supprimée(s). Ctrl+Z pour annuler, "
+                                  "Enregistrer pour valider.").format(count),
+                          Qgis.MessageLevel.Success, duration=3)
+        return count
+
+    def undo_edit(self) -> bool:
+        """Défait la dernière modification de la couche courante."""
+        layer = self.current_vector_layer()
+        if layer is None or not layer.isEditable():
+            return False
+        with busy():
+            done = undo_last(layer)
+        if not done:
+            self.show_message(self.tr("Rien à défaire dans « {0} ».").format(layer.name()))
+        layer.triggerRepaint()
+        return done
+
+    def redo_edit(self) -> bool:
+        """Refait la modification défaite de la couche courante."""
+        layer = self.current_vector_layer()
+        if layer is None or not layer.isEditable() or not layer.undoStack().canRedo():
+            return False
+        layer.undoStack().redo()
+        layer.triggerRepaint()
+        return True
+
+    def set_snapping(self, enabled: bool) -> None:
+        """Active ou désactive l'accrochage (bouton de la barre d'état)."""
+        if enabled != snapping_enabled(self.project):
+            set_snapping(self.project, enabled)
+
+    def _on_snapping_changed(self, config) -> None:
+        """Réglage d'accrochage modifié (bouton, ouverture d'un projet…)."""
+        self.snapping_utils.setConfig(config)
+        self.snapping_button.blockSignals(True)
+        self.snapping_button.setChecked(config.enabled())
+        self.snapping_button.blockSignals(False)
+
+    def ask_feature_attributes(self, layer: QgsVectorLayer):
+        """Formulaire des attributs ; retourne les valeurs, ou ``None`` si l'on renonce."""
+        dialog = AttributeFormDialog(layer, self)
+        return dialog.values() if dialog.exec() else None
+
+    def _on_feature_drawn(self, feature) -> None:
+        layer = self.tool_draw.layer()
+        if not isinstance(layer, QgsVectorLayer):
+            return
+        values = self.ask_feature_attributes(layer)
+        if values is None:
+            self.show_message(self.tr("Entité non ajoutée."))
+            return
+        try:
+            add_drawn_feature(layer, feature.geometry(), values)
+        except DigitizingError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Warning)
+            return
+        self.update_layer_actions()
+        self.show_message(self.tr("Entité ajoutée à « {0} » ({1} au total). Pensez à "
+                                  "enregistrer.").format(layer.name(), layer.featureCount()),
+                          Qgis.MessageLevel.Success, duration=3)
 
     def open_attribute_table(self, layer: QgsVectorLayer):
         return self.table_panel.open_layer(layer)
@@ -793,6 +1065,9 @@ class MainWindow(QMainWindow):
         if self.confirm_project_close():
             self.assistant_panel.shutdown()
             self.close_flood_dialog()
+            # Outil neutre avant la destruction : l'outil de dessin QGIS, désactivé
+            # par le canevas mourant, relirait sinon une couche déjà détruite.
+            self.canvas.setMapTool(self.tool_pan)
             event.accept()
         else:
             event.ignore()

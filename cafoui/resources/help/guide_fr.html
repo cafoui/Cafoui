@@ -6,7 +6,7 @@
 Le système de coordonnées par défaut est <b>EPSG:32631 — WGS 84 / UTM zone 31N</b>,
 en mètres.</p>
 <p><a href="#donnees">Données</a> · <a href="#carte">Carte</a> · <a href="#selection">Sélection</a> ·
-<a href="#table">Table</a> · <a href="#analyse">Analyse</a> · <a href="#mise_en_page">Mise en page</a> ·
+<a href="#table">Table</a> · <a href="#dessin">Dessin</a> · <a href="#analyse">Analyse</a> · <a href="#mise_en_page">Mise en page</a> ·
 <a href="#foncier">Foncier</a> · <a href="#inondation">Inondation</a> ·
 <a href="#kpanlingan">Kpanlingan</a> · <a href="#projets">Projets</a> ·
 <a href="#raccourcis">Raccourcis</a> · <a href="#probleme">En cas de problème</a></p>
@@ -45,18 +45,34 @@ changez les cellules, puis <b>Enregistrer</b> (Ctrl+S quand le curseur est dans 
 La <b>calculatrice de champs</b> remplit un champ à partir d'une expression
 (ex. <code>$area / 10000</code> pour la surface en hectares).</p>
 
-<h2><a name="analyse"></a>5. Analyses</h2>
+<h2><a name="dessin"></a>5. Dessiner et modifier des géométries</h2>
+<ul>
+<li><b>Édition → Nouvelle couche</b> : une couche vide de points, de lignes ou de polygones,
+enregistrée dans un GeoPackage (.gpkg), avec les champs de votre choix.</li>
+<li><b>Dessiner</b> : un clic par sommet, <b>clic droit</b> pour terminer (un seul clic pour
+un point), Retour arrière pour effacer le dernier sommet, Échap pour abandonner.
+Un formulaire demande ensuite les attributs (nombres avec virgule, dates comme 13/12/2026).</li>
+<li><b>Sommets</b> : appuyez sur un sommet et faites-le glisser.
+<b>Déplacer l'entité</b> : appuyez sur une entité et faites-la glisser.
+<b>Supprimer</b> : supprime les entités sélectionnées.</li>
+<li><b>Accrochage</b> (barre d'état) : les clics se collent aux sommets et aux bords voisins,
+pour des limites communes sans trou ni chevauchement.</li>
+<li>Tout passe par la session de modification : <b>Défaire</b> / <b>Refaire</b>
+(Ctrl+Z / Ctrl+Y sur la carte), puis <b>Enregistrer</b> ou <b>Abandonner</b>.</li>
+</ul>
+
+<h2><a name="analyse"></a>6. Analyses</h2>
 <p>Onglet <b>Analyse</b> : tampon, intersection, découpe, union, fusion, reprojection,
 statistiques, résumé par commune. Les résultats sont des <b>couches temporaires</b> :
 pour les garder, clic droit → <b>Exporter…</b> (GeoPackage conseillé).
 Si les couches n'ont pas le même système de coordonnées, Cafoui les accorde lui-même.</p>
 
-<h2><a name="mise_en_page"></a>6. Mise en page</h2>
+<h2><a name="mise_en_page"></a>7. Mise en page</h2>
 <p><b>Mise en page → Nouvelle mise en page</b> : titre, légende, barre d'échelle, flèche du nord
 et cartouche, puis export en <b>PDF</b> ou <b>PNG</b>. «&#160;Enregistrer dans le projet&#160;» permet de
 la rouvrir plus tard.</p>
 
-<h2><a name="foncier"></a>7. Foncier</h2>
+<h2><a name="foncier"></a>8. Foncier</h2>
 <ul>
 <li><b>Nouvelle parcelle</b> : saisissez les bornes dans l'ordre du contour, en UTM 31N (mètres),
 ou collez trois colonnes (nom, X, Y) depuis un tableur. Cafoui calcule la surface (ha a ca),
@@ -66,20 +82,20 @@ le périmètre et la commune.</li>
 </ul>
 <p>La fiche est un document de travail : elle ne remplace pas un plan visé par un géomètre expert.</p>
 
-<h2><a name="inondation"></a>8. Risque d'inondation</h2>
+<h2><a name="inondation"></a>9. Risque d'inondation</h2>
 <p><b>Analyse → Zones inondables</b> : choisissez un modèle numérique de terrain (MNT, par exemple
 SRTM ou Copernicus) et une couche de cours d'eau. Cafoui classe chaque lieu selon sa hauteur
 au-dessus de l'eau la plus proche (très élevé, élevé, modéré, faible). L'onglet
 <b>Éléments exposés</b> donne la classe de risque de chaque école, parcelle ou route.
 Cette carte est <b>indicative</b> : elle ne remplace pas une étude hydraulique.</p>
 
-<h2><a name="kpanlingan"></a>9. Kpanlingan, l'assistant</h2>
+<h2><a name="kpanlingan"></a>10. Kpanlingan, l'assistant</h2>
 <p><b>Ctrl+K</b> ouvre Kpanlingan. Décrivez votre analyse en français ; il propose un plan
 d'étapes, que vous relisez puis exécutez. Il faut Internet et une clé API
 (Kpanlingan → Réglages). Seule la description du projet est envoyée (noms des couches et des
 champs) : jamais les géométries ni les valeurs.</p>
 
-<h2><a name="projets"></a>10. Projets</h2>
+<h2><a name="projets"></a>11. Projets</h2>
 <p>Un projet (<b>.qgz</b>) garde les couches, les styles, la vue et les mises en page, mais
 <b>pas les données</b> elles-mêmes : il les retrouve par des chemins relatifs. Gardez le projet
 et ses données dans le même dossier pour pouvoir le déplacer ou le copier.</p>
@@ -94,7 +110,7 @@ et ses données dans le même dossier pour pouvoir le déplacer ou le copier.</p
 <tr><td><b>Ctrl+Maj+I</b></td><td>Identifier</td></tr>
 <tr><td><b>Ctrl+G</b></td><td>Aller à une commune</td></tr>
 <tr><td><b>F6</b></td><td>Table attributaire</td></tr>
-<tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Défaire / refaire (dans la table)</td></tr>
+<tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Défaire / refaire (sur la carte ou dans la table)</td></tr>
 <tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>
 <tr><td><b>Ctrl+Entrée</b></td><td>Envoyer la demande à Kpanlingan</td></tr>
 <tr><td><b>F1</b></td><td>Ce guide</td></tr>

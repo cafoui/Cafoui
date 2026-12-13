@@ -352,6 +352,39 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
 </context>
 <context>
+    <name>AttributeFormDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>Nouvelle entité dans « {0} »</source>
+        <translation>New feature in “{0}”</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>ex. 13/12/2026</source>
+        <translation>e.g. 13/12/2026</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>nombre</source>
+        <translation>number</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>Ajouter</source>
+        <translation>Add</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>Ne pas ajouter</source>
+        <translation>Do not add</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>Cette couche n'a pas de champ à remplir.</source>
+        <translation>This layer has no field to fill in.</translation>
+    </message>
+</context>
+<context>
     <name>AttributeTablePanel</name>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
@@ -1459,6 +1492,101 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <translation>“{0}” cannot be read as a CSV of points. Check the separator and the X/Y columns.</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Choisissez d'abord une couche vecteur dans le panneau Contenu.</source>
+        <translation>First choose a vector layer in the Contents panel.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>« {0} » n'a pas de géométrie : on ne peut pas y dessiner.</source>
+        <translation>“{0}” has no geometry: it cannot be drawn in.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>« {0} » : « {1} » n'est pas un nombre.</source>
+        <translation>“{0}”: “{1}” is not a number.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>« {0} » attend un nombre entier.</source>
+        <translation>“{0}” expects a whole number.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>« {0} » : « {1} » n'est pas une date (ex. 13/12/2026).</source>
+        <translation>“{0}”: “{1}” is not a date (e.g. 13/12/2026).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>La géométrie dessinée est vide.</source>
+        <translation>The drawn geometry is empty.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>La géométrie dessinée ne correspond pas au type de « {0} ».</source>
+        <translation>The drawn geometry does not match the type of “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Le polygone dessiné se recoupe lui-même : redessinez-le.</source>
+        <translation>The drawn polygon crosses itself: draw it again.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Ajouter une entité</source>
+        <translation>Add a feature</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>L'entité n'a pas pu être ajoutée à « {0} ».</source>
+        <translation>The feature could not be added to “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Le polygone obtenu se recouperait lui-même : modification refusée.</source>
+        <translation>The resulting polygon would cross itself: change refused.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>La géométrie n'a pas pu être modifiée.</source>
+        <translation>The geometry could not be changed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Entité introuvable dans « {0} ».</source>
+        <translation>Feature not found in “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Ce sommet n'existe pas.</source>
+        <translation>This vertex does not exist.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Déplacer un sommet</source>
+        <translation>Move a vertex</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Déplacer une entité</source>
+        <translation>Move a feature</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Aucune entité sélectionnée dans « {0} » : sélectionnez d'abord celles à supprimer.</source>
+        <translation>No feature selected in “{0}”: first select the ones to delete.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Supprimer {0} entité(s)</source>
+        <translation>Delete {0} feature(s)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/digitizing.py"/>
+        <source>Les entités n'ont pas pu être supprimées.</source>
+        <translation>The features could not be deleted.</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Carte indicative calculée par Cafoui (hauteur au-dessus de l'eau la plus proche) : elle ne remplace ni un plan de prévention des risques, ni une étude hydraulique.</source>
         <translation>Indicative map computed by Cafoui (height above the nearest water): it replaces neither a risk prevention plan nor a hydraulic study.</translation>
@@ -2104,6 +2232,71 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>L'export de « {0} » a échoué : {1}</source>
         <translation>Exporting “{0}” failed: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Points</source>
+        <translation>Points</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Lignes</source>
+        <translation>Lines</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Polygones</source>
+        <translation>Polygons</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Un champ n'a pas de nom.</source>
+        <translation>A field has no name.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>« {0} » est un nom réservé : choisissez-en un autre.</source>
+        <translation>“{0}” is a reserved name: choose another one.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Le champ « {0} » est demandé deux fois.</source>
+        <translation>The field “{0}” is requested twice.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Une nouvelle couche s'enregistre dans un GeoPackage (.gpkg).</source>
+        <translation>A new layer is saved in a GeoPackage (.gpkg).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Type de géométrie inconnu : {0}</source>
+        <translation>Unknown geometry type: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Donnez un nom à la couche.</source>
+        <translation>Give the layer a name.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Le fichier contient déjà une couche « {0} » : choisissez un autre nom.</source>
+        <translation>The file already contains a layer “{0}”: choose another name.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Le dossier n'existe pas : {0}</source>
+        <translation>The folder does not exist: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>Impossible de créer la couche : {0}</source>
+        <translation>Unable to create the layer: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/new_layer.py"/>
+        <source>La couche a été créée mais ne peut pas être ouverte : {0}</source>
+        <translation>The layer was created but cannot be opened: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
@@ -3697,6 +3890,36 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Dessiner</source>
+        <translation>Draw</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Dessiner une entité dans la couche courante : clic pour chaque sommet, clic droit pour terminer, Retour arrière pour effacer le dernier sommet, Échap pour abandonner</source>
+        <translation>Draw a feature in the current layer: click for each vertex, right-click to finish, Backspace to remove the last vertex, Esc to cancel</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Sommets</source>
+        <translation>Vertices</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Modifier une géométrie : appuyer sur un sommet et le faire glisser (Échap pour annuler le geste)</source>
+        <translation>Edit a geometry: press on a vertex and drag it (Esc to cancel the move)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Déplacer l'entité</source>
+        <translation>Move feature</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Déplacer une entité entière : appuyer dessus et la faire glisser</source>
+        <translation>Move a whole feature: press on it and drag it</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Étendue totale</source>
         <translation>Full extent</translation>
     </message>
@@ -3819,6 +4042,46 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Abandonner les modifications non enregistrées</source>
         <translation>Discard unsaved changes</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Nouvelle couche</source>
+        <translation>New layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Créer une couche vide (points, lignes ou polygones) pour la dessiner</source>
+        <translation>Create an empty layer (points, lines or polygons) to draw in</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Défaire</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Défaire la dernière modification de la couche courante (Ctrl+Z sur la carte)</source>
+        <translation>Undo the last change to the current layer (Ctrl+Z on the map)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Refaire</source>
+        <translation>Redo</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Refaire la modification défaite (Ctrl+Y sur la carte)</source>
+        <translation>Redo the undone change (Ctrl+Y on the map)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Supprimer</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Supprimer les entités sélectionnées de la couche courante</source>
+        <translation>Delete the selected features of the current layer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -4052,6 +4315,11 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Géométries</source>
+        <translation>Geometries</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Données attributaires</source>
         <translation>Attribute data</translation>
     </message>
@@ -4152,6 +4420,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Accrochage</source>
+        <translation>Snapping</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Accrochage : en dessinant ou en modifiant, les clics se collent aux sommets et aux bords des entités voisines</source>
+        <translation>Snapping: while drawing or editing, clicks stick to the vertices and edges of nearby features</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Langue de l'interface</source>
         <translation>Interface language</translation>
     </message>
@@ -4194,6 +4472,46 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Choisissez d'abord une couche vecteur dans le panneau Contenu.</source>
         <translation>First choose a vector layer in the Contents panel.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Couche « {0} » créée dans {1}. Elle est prête à être dessinée.</source>
+        <translation>Layer “{0}” created in {1}. It is ready to be drawn.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Dessin dans « {0} » : clic pour chaque sommet, clic droit pour terminer, Échap pour abandonner.</source>
+        <translation>Drawing in “{0}”: click for each vertex, right-click to finish, Esc to cancel.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Sommets de « {0} » : appuyez sur un sommet et faites-le glisser.</source>
+        <translation>Vertices of “{0}”: press on a vertex and drag it.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Déplacement dans « {0} » : appuyez sur une entité et faites-la glisser.</source>
+        <translation>Moving in “{0}”: press on a feature and drag it.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>{0} entité(s) supprimée(s). Ctrl+Z pour annuler, Enregistrer pour valider.</source>
+        <translation>{0} feature(s) deleted. Ctrl+Z to undo, Save to confirm.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Rien à défaire dans « {0} ».</source>
+        <translation>Nothing to undo in “{0}”.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Entité non ajoutée.</source>
+        <translation>Feature not added.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Entité ajoutée à « {0} » ({1} au total). Pensez à enregistrer.</source>
+        <translation>Feature added to “{0}” ({1} in total). Remember to save.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -4462,6 +4780,112 @@ Continue anyway?</translation>
     </message>
 </context>
 <context>
+    <name>MoveFeatureTool</name>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>Aucune entité ici : appuyez sur une entité puis faites-la glisser.</source>
+        <translation>No feature here: press on a feature, then drag it.</translation>
+    </message>
+</context>
+<context>
+    <name>NewLayerDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Nouvelle couche</source>
+        <translation>New layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>ex. bornes, routes, parcelles</source>
+        <translation>e.g. markers, roads, plots</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Parcourir…</source>
+        <translation>Browse…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Nom du champ</source>
+        <translation>Field name</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Ajouter un champ</source>
+        <translation>Add a field</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Retirer</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Nom :</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Géométrie :</source>
+        <translation>Geometry:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Système de coordonnées :</source>
+        <translation>Coordinate system:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Fichier (GeoPackage) :</source>
+        <translation>File (GeoPackage):</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Créer</source>
+        <translation>Create</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Champs (facultatifs, modifiables plus tard) :</source>
+        <translation>Fields (optional, can be changed later):</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>nouvelle_couche</source>
+        <translation>new_layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Enregistrer la couche dans</source>
+        <translation>Save the layer in</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>GeoPackage</source>
+        <translation>GeoPackage</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Donnez un nom à la couche.</source>
+        <translation>Give the layer a name.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
+        <source>Le fichier doit être un GeoPackage (.gpkg).</source>
+        <translation>The file must be a GeoPackage (.gpkg).</translation>
+    </message>
+</context>
+<context>
     <name>ParcelDialog</name>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
@@ -4701,6 +5125,22 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Seulement les entités sélectionnées ({0})</source>
         <translation>Only the selected features ({0})</translation>
+    </message>
+</context>
+<context>
+    <name>VertexTool</name>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>Aucun sommet ici : appuyez sur un sommet puis faites-le glisser.</source>
+        <translation>No vertex here: press on a vertex, then drag it.</translation>
+    </message>
+</context>
+<context>
+    <name>_DragEditTool</name>
+    <message>
+        <location filename="../../../cafoui/ui/digitizing.py"/>
+        <source>La session de modification de « {0} » est fermée.</source>
+        <translation>The editing session of “{0}” is closed.</translation>
     </message>
 </context>
 </TS>

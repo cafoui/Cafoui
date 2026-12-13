@@ -135,6 +135,11 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 11a : banc d'essai (`tools/benchmark.py`, jusqu'à 200 000 entités)
   - [x] 11b : goulots corrigés (abandon et Ctrl+Z instantanés, intersection et résumé par commune accélérés)
   - [x] 11c : garde-fous dans les tests
+- [x] Module 12 : édition des géométries (numérisation)
+  - [x] 12a : nouvelle couche vide (points, lignes, polygones ; GeoPackage)
+  - [x] 12b : dessiner une entité, puis saisir ses attributs dans un formulaire
+  - [x] 12c : modifier (sommets, déplacement, suppression) ; Défaire / Refaire sur la carte
+  - [x] 12d : accrochage aux sommets et aux bords (barre d'état, enregistré avec le projet)
 
 ### Risque d'inondation : méthode et limites
 

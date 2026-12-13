@@ -5,7 +5,7 @@
 Kpanlingan assistant need it). The default coordinate system is
 <b>EPSG:32631 — WGS 84 / UTM zone 31N</b>, in metres.</p>
 <p><a href="#donnees">Data</a> · <a href="#carte">Map</a> · <a href="#selection">Selection</a> ·
-<a href="#table">Table</a> · <a href="#analyse">Analysis</a> · <a href="#mise_en_page">Layout</a> ·
+<a href="#table">Table</a> · <a href="#dessin">Drawing</a> · <a href="#analyse">Analysis</a> · <a href="#mise_en_page">Layout</a> ·
 <a href="#foncier">Land</a> · <a href="#inondation">Flooding</a> ·
 <a href="#kpanlingan">Kpanlingan</a> · <a href="#projets">Projects</a> ·
 <a href="#raccourcis">Shortcuts</a> · <a href="#probleme">Troubleshooting</a></p>
@@ -42,17 +42,33 @@ To change values, start the <b>editing session</b> (Editing → Edit), change th
 <b>Save</b> (Ctrl+S while the cursor is in the table). The <b>field calculator</b> fills a field
 from an expression (e.g. <code>$area / 10000</code> for the area in hectares).</p>
 
-<h2><a name="analyse"></a>5. Analysis</h2>
+<h2><a name="dessin"></a>5. Drawing and editing geometries</h2>
+<ul>
+<li><b>Editing → New layer</b>: an empty layer of points, lines or polygons, saved in a
+GeoPackage (.gpkg), with the fields you choose.</li>
+<li><b>Draw</b>: one click per vertex, <b>right-click</b> to finish (a single click for a
+point), Backspace to remove the last vertex, Esc to cancel.
+A form then asks for the attributes (decimal comma accepted, dates such as 13/12/2026).</li>
+<li><b>Vertices</b>: press on a vertex and drag it.
+<b>Move feature</b>: press on a feature and drag it.
+<b>Delete</b>: deletes the selected features.</li>
+<li><b>Snapping</b> (status bar): clicks stick to nearby vertices and edges,
+for shared boundaries without gaps or overlaps.</li>
+<li>Everything goes through the editing session: <b>Undo</b> / <b>Redo</b>
+(Ctrl+Z / Ctrl+Y on the map), then <b>Save</b> or <b>Discard</b>.</li>
+</ul>
+
+<h2><a name="analyse"></a>6. Analysis</h2>
 <p><b>Analysis</b> tab: buffer, intersection, clip, union, dissolve, reprojection, statistics,
 summary by commune. Results are <b>temporary layers</b>: to keep them, right-click →
 <b>Export…</b> (GeoPackage recommended). If the layers do not share a coordinate system,
 Cafoui reconciles them itself.</p>
 
-<h2><a name="mise_en_page"></a>6. Layout</h2>
+<h2><a name="mise_en_page"></a>7. Layout</h2>
 <p><b>Layout → New layout</b>: title, legend, scale bar, north arrow and title block, then export
 to <b>PDF</b> or <b>PNG</b>. “Save in the project” lets you reopen it later.</p>
 
-<h2><a name="foncier"></a>7. Land</h2>
+<h2><a name="foncier"></a>8. Land</h2>
 <ul>
 <li><b>New parcel</b>: enter the markers in the order of the outline, in UTM 31N (metres), or
 paste three columns (name, X, Y) from a spreadsheet. Cafoui computes the area (ha a ca), the
@@ -62,18 +78,18 @@ perimeter and the commune.</li>
 </ul>
 <p>The sheet is a working document: it does not replace a plan certified by a licensed surveyor.</p>
 
-<h2><a name="inondation"></a>8. Flood risk</h2>
+<h2><a name="inondation"></a>9. Flood risk</h2>
 <p><b>Analysis → Flood zones</b>: choose a digital elevation model (DEM, e.g. SRTM or
 Copernicus) and a layer of rivers. Cafoui classes each place by its height above the nearest
 water (very high, high, moderate, low). The <b>Exposed elements</b> tab gives the risk class of
 each school, parcel or road. This map is <b>indicative</b>: it does not replace a hydraulic study.</p>
 
-<h2><a name="kpanlingan"></a>9. Kpanlingan, the assistant</h2>
+<h2><a name="kpanlingan"></a>10. Kpanlingan, the assistant</h2>
 <p><b>Ctrl+K</b> opens Kpanlingan. Describe your analysis; it proposes a plan of steps, which you
 review and then run. It needs Internet and an API key (Kpanlingan → Settings). Only the project
 description is sent (layer and field names): never geometries or values.</p>
 
-<h2><a name="projets"></a>10. Projects</h2>
+<h2><a name="projets"></a>11. Projects</h2>
 <p>A project (<b>.qgz</b>) keeps layers, styles, the view and layouts, but <b>not the data</b>
 itself: it finds them through relative paths. Keep the project and its data in the same folder
 so you can move or copy it.</p>
@@ -88,7 +104,7 @@ so you can move or copy it.</p>
 <tr><td><b>Ctrl+Shift+I</b></td><td>Identify</td></tr>
 <tr><td><b>Ctrl+G</b></td><td>Go to a commune</td></tr>
 <tr><td><b>F6</b></td><td>Attribute table</td></tr>
-<tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Undo / redo (in the table)</td></tr>
+<tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Undo / redo (on the map or in the table)</td></tr>
 <tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>
 <tr><td><b>Ctrl+Enter</b></td><td>Send the request to Kpanlingan</td></tr>
 <tr><td><b>F1</b></td><td>This guide</td></tr>
