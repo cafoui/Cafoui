@@ -6,12 +6,12 @@
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Ajouter un champ à « {0} »</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a field to “{0}”</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Ajouter</source>
-        <translation type="unfinished"></translation>
+        <translation>Add</translation>
     </message>
 </context>
 <context>
@@ -19,167 +19,167 @@
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Kpanlingan</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Décrivez en français l'analyse à faire. Kpanlingan propose un plan ; rien n'est exécuté sans votre accord.</source>
-        <translation type="unfinished"></translation>
+        <translation>Describe the analysis you need. Kpanlingan proposes a plan; nothing runs without your approval.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>ex. Fais un tampon de 500 m autour des écoles et garde seulement ce qui est dans la commune d'Abomey, puis donne la superficie totale.</source>
-        <translation type="unfinished"></translation>
+        <translation>e.g. Make a 500 m buffer around the schools, keep only what lies in the commune of Abomey, then give the total area.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Préparer le plan</source>
-        <translation type="unfinished"></translation>
+        <translation>Prepare the plan</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Envoyer la demande (Ctrl+Entrée)</source>
-        <translation type="unfinished"></translation>
+        <translation>Send the request (Ctrl+Enter)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Nouvelle conversation</source>
-        <translation type="unfinished"></translation>
+        <translation>New conversation</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Réglages…</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Tout exécuter</source>
-        <translation type="unfinished"></translation>
+        <translation>Run all</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Exécuter les étapes restantes dans l'ordre ; arrêt à la première erreur</source>
-        <translation type="unfinished"></translation>
+        <translation>Run the remaining steps in order; stop at the first error</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Copier le tableau</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy the table</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Nécessite Internet. Seule la description du projet (noms des couches et des champs, types, nombres d'entités) est envoyée : aucune donnée géographique ni valeur attributaire ne quitte cet ordinateur.</source>
-        <translation type="unfinished"></translation>
+        <translation>Requires Internet. Only the project description (layer and field names, types, feature counts) is sent: no geographic data or attribute value leaves this computer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Mot de passe principal (il protège votre clé API sur ce PC) :</source>
-        <translation type="unfinished"></translation>
+        <translation>Master password (it protects your API key on this PC):</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✖ Mot de passe principal incorrect.</source>
-        <translation type="unfinished"></translation>
+        <translation>✖ Wrong master password.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Kpanlingan prépare un plan…</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan is preparing a plan…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Erreur inattendue : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unexpected error: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Kpanlingan vérifie et corrige son plan…</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan is checking and fixing its plan…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>❓ {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>❓ {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Répondez dans la zone de texte, puis « Préparer le plan ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Answer in the text box, then click “Prepare the plan”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Kpanlingan ne peut pas faire cette analyse avec les outils de Cafoui.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan cannot do this analysis with Cafoui's tools.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>⚠ Certaines étapes sont incorrectes : reformulez la demande ou exécutez les autres.</source>
-        <translation type="unfinished"></translation>
+        <translation>⚠ Some steps are incorrect: rephrase the request or run the other steps.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Relisez le plan, puis exécutez les étapes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Review the plan, then run the steps.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Document PDF (*.pdf)</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF document (*.pdf)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Image PNG (*.png)</source>
-        <translation type="unfinished"></translation>
+        <translation>PNG image (*.png)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>GeoPackage (*.gpkg)</source>
-        <translation type="unfinished"></translation>
+        <translation>GeoPackage (*.gpkg)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Shapefile (*.shp)</source>
-        <translation type="unfinished"></translation>
+        <translation>Shapefile (*.shp)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>GeoJSON (*.geojson)</source>
-        <translation type="unfinished"></translation>
+        <translation>GeoJSON (*.geojson)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>GeoTIFF (*.tif)</source>
-        <translation type="unfinished"></translation>
+        <translation>GeoTIFF (*.tif)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Enregistrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Save</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Annulée : aucun fichier choisi.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelled: no file chosen.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✖ L'étape {0} a échoué.</source>
-        <translation type="unfinished"></translation>
+        <translation>✖ Step {0} failed.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Ouverte dans le panneau Géotraitement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Opened in the Geoprocessing panel.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Faite dans le panneau Géotraitement : « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Done in the Geoprocessing panel: “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Tableau copié : collez-le dans un tableur.</source>
-        <translation type="unfinished"></translation>
+        <translation>Table copied: paste it into a spreadsheet.</translation>
     </message>
 </context>
 <context>
@@ -187,7 +187,7 @@
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Réglages de Kpanlingan</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan settings</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
@@ -196,67 +196,71 @@
 La clé est chiffrée dans la base d'authentification de QGIS, protégée par un mot de passe principal (le même que celui de QGIS s'il est installé sur ce PC).
 
 Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant auth login », ou la variable ANTHROPIC_API_KEY.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan uses Anthropic's Claude AI, over the Internet. It needs an API key, created on console.anthropic.com (Anthropic account, paid usage: a few cents per request).
+
+The key is encrypted in the QGIS authentication database, protected by a master password (the same as QGIS's if QGIS is installed on this PC).
+
+Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login”, or the ANTHROPIC_API_KEY variable.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Clé API</source>
-        <translation type="unfinished"></translation>
+        <translation>API key</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Mot de passe principal</source>
-        <translation type="unfinished"></translation>
+        <translation>Master password</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Confirmer le mot de passe</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm the password</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>déjà saisi</source>
-        <translation type="unfinished"></translation>
+        <translation>already entered</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>à choisir (6 caractères au moins)</source>
-        <translation type="unfinished"></translation>
+        <translation>to choose (at least 6 characters)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Enregistrer la clé</source>
-        <translation type="unfinished"></translation>
+        <translation>Save the key</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Oublier la clé</source>
-        <translation type="unfinished"></translation>
+        <translation>Forget the key</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Fermer</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✔ Une clé est enregistrée (chiffrée).</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ A key is saved (encrypted).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Aucune clé enregistrée dans Cafoui.</source>
-        <translation type="unfinished"></translation>
+        <translation>No key saved in Cafoui.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✖ Le mot de passe principal doit faire au moins 6 caractères.</source>
-        <translation type="unfinished"></translation>
+        <translation>✖ The master password must be at least 6 characters long.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✖ Les deux mots de passe diffèrent.</source>
-        <translation type="unfinished"></translation>
+        <translation>✖ The two passwords differ.</translation>
     </message>
 </context>
 <context>
@@ -264,7 +268,7 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Table attributaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Attribute table</translation>
     </message>
 </context>
 <context>
@@ -272,142 +276,142 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Modifier</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Ouvrir ou fermer la session de modification</source>
-        <translation type="unfinished"></translation>
+        <translation>Start or stop the editing session</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Enregistrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Save</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Écrire les modifications dans le fichier</source>
-        <translation type="unfinished"></translation>
+        <translation>Write the changes to the file</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Abandonner</source>
-        <translation type="unfinished"></translation>
+        <translation>Discard</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Abandonner les modifications non enregistrées</source>
-        <translation type="unfinished"></translation>
+        <translation>Discard unsaved changes</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Défaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Undo</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Défaire la dernière modification (Ctrl+Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>Undo the last change (Ctrl+Z)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Refaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Redo</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Refaire la modification défaite (Ctrl+Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Redo the undone change (Ctrl+Y)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Ajouter un champ</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a field</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Supprimer des champs</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete fields</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Calculatrice</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculator</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Calculatrice de champs</source>
-        <translation type="unfinished"></translation>
+        <translation>Field calculator</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Sélectionner par expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Select by expression</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Inverser la sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Invert the selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Effacer la sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear the selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Zoomer sur la sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to the selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source> Afficher : </source>
-        <translation type="unfinished"></translation>
+        <translation> Show: </translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Toutes les entités</source>
-        <translation type="unfinished"></translation>
+        <translation>All features</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Entités sélectionnées</source>
-        <translation type="unfinished"></translation>
+        <translation>Selected features</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Résultat du filtre</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter result</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Valeur</source>
-        <translation type="unfinished"></translation>
+        <translation>Value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Filtrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>ou une expression : "code" &gt; 2 AND "nom" LIKE 'A%'</source>
-        <translation type="unfinished"></translation>
+        <translation>or an expression: "code" &gt; 2 AND "nom" LIKE 'A%'</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Tout afficher</source>
-        <translation type="unfinished"></translation>
+        <translation>Show all</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>Filtre :</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/attribute_table.py"/>
         <source>{0} sélectionnée(s) sur {1} — {2} affichée(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} selected out of {1} — {2} shown</translation>
     </message>
 </context>
 <context>
@@ -415,112 +419,112 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Ajouter un fond de carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a basemap</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Tuiles XYZ</source>
-        <translation type="unfinished"></translation>
+        <translation>XYZ tiles</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Service WMS</source>
-        <translation type="unfinished"></translation>
+        <translation>WMS service</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Les fonds de carte en ligne nécessitent une connexion Internet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Online basemaps need an Internet connection.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Ajouter</source>
-        <translation type="unfinished"></translation>
+        <translation>Add</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>OpenStreetMap</source>
-        <translation type="unfinished"></translation>
+        <translation>OpenStreetMap</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Service de tuiles personnalisé</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom tile service</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Données {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} data</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Nom du fond de carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Basemap name</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>© Source des données (facultatif)</source>
-        <translation type="unfinished"></translation>
+        <translation>© Data source (optional)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Nom :</source>
-        <translation type="unfinished"></translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Adresse :</source>
-        <translation type="unfinished"></translation>
+        <translation>Address:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Attribution :</source>
-        <translation type="unfinished"></translation>
+        <translation>Attribution:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Fond de carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Basemap</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Se connecter</source>
-        <translation type="unfinished"></translation>
+        <translation>Connect</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Format d'image :</source>
-        <translation type="unfinished"></translation>
+        <translation>Image format:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Système de coordonnées :</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinate system:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Adresse du service :</source>
-        <translation type="unfinished"></translation>
+        <translation>Service address:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Couches disponibles :</source>
-        <translation type="unfinished"></translation>
+        <translation>Available layers:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Service : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Service: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/basemap_dialog.py"/>
         <source>Connectez-vous à un service WMS puis choisissez une couche.</source>
-        <translation type="unfinished"></translation>
+        <translation>Connect to a WMS service, then choose a layer.</translation>
     </message>
 </context>
 <context>
@@ -528,1900 +532,1913 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Kpanlingan a besoin de la bibliothèque « anthropic ». Installez-la une fois, dans le shell OSGeo4W (Windows) ou un terminal : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan needs the “anthropic” library. Install it once, in the OSGeo4W shell (Windows) or a terminal: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Aucune clé d'accès pour Kpanlingan. Enregistrez votre clé API dans Kpanlingan → Réglages, ou définissez la variable ANTHROPIC_API_KEY.</source>
-        <translation type="unfinished"></translation>
+        <translation>No access key for Kpanlingan. Save your API key in Kpanlingan → Settings, or set the ANTHROPIC_API_KEY variable.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Clé API refusée. Vérifiez-la dans Kpanlingan → Réglages.</source>
-        <translation type="unfinished"></translation>
+        <translation>API key rejected. Check it in Kpanlingan → Settings.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Cette clé API n'a pas accès au modèle de Kpanlingan.</source>
-        <translation type="unfinished"></translation>
+        <translation>This API key has no access to Kpanlingan's model.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Trop de demandes pour le moment : réessayez dans quelques instants.</source>
-        <translation type="unfinished"></translation>
+        <translation>Too many requests right now: try again in a moment.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Le service de Kpanlingan est momentanément indisponible ({0}). Réessayez plus tard.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan's service is temporarily unavailable ({0}). Try again later.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Demande refusée par le service ({0}) : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Request refused by the service ({0}): {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Kpanlingan n'est pas joignable : vérifiez la connexion Internet. Le reste de Cafoui fonctionne hors ligne.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan cannot be reached: check the Internet connection. The rest of Cafoui works offline.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Kpanlingan ne peut pas traiter cette demande. Reformulez-la autrement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan cannot process this request. Phrase it differently.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>La réponse de Kpanlingan a été coupée : simplifiez la demande ou découpez-la en plusieurs.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan's answer was cut off: simplify the request or split it into several.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Écrivez d'abord votre demande.</source>
-        <translation type="unfinished"></translation>
+        <translation>Write your request first.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/credentials.py"/>
         <source>La base d'authentification de QGIS est indisponible : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>The QGIS authentication database is unavailable: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/credentials.py"/>
         <source>Saisissez la clé API.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter the API key.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/credentials.py"/>
         <source>Mot de passe principal incorrect.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wrong master password.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/credentials.py"/>
         <source>La clé n'a pas pu être enregistrée.</source>
-        <translation type="unfinished"></translation>
+        <translation>The key could not be saved.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/credentials.py"/>
         <source>Saisissez le mot de passe principal pour utiliser la clé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter the master password to use the key.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/credentials.py"/>
         <source>La clé enregistrée n'a pas pu être lue.</source>
-        <translation type="unfinished"></translation>
+        <translation>The saved key could not be read.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Exécutez d'abord l'étape {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Run step {0} first.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Le résultat de l'étape {0} a été retiré de la carte.</source>
-        <translation type="unfinished"></translation>
+        <translation>The result of step {0} was removed from the map.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>« {0} » ajoutée à la carte ({1} entité(s)).</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” added to the map ({1} feature(s)).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>{0} entité(s) sélectionnée(s) dans « {1} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} feature(s) selected in “{1}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Statistique</source>
-        <translation type="unfinished"></translation>
+        <translation>Statistic</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Valeur</source>
-        <translation type="unfinished"></translation>
+        <translation>Value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Statistiques de « {0} » calculées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Statistics of “{0}” computed.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>{0} valeur(s) calculée(s) dans le champ « {1} » de « {2} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} value(s) computed in field “{1}” of “{2}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source> Champ créé.</source>
-        <translation type="unfinished"></translation>
+        <translation> Field created.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source> {0} échec(s).</source>
-        <translation type="unfinished"></translation>
+        <translation> {0} failure(s).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source> Les modifications ne sont pas encore enregistrées (onglet Édition → Enregistrer).</source>
-        <translation type="unfinished"></translation>
+        <translation> The changes are not saved yet (Editing tab → Save).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>« {0} » ajoutée à la carte.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” added to the map.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>zones_inondables</source>
-        <translation type="unfinished"></translation>
+        <translation>flood_zones</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Zones inondables — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood zones — {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Zones inondables enregistrées : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood zones saved: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Aucun chevauchement dans « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>No overlap in “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Chevauchements — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Overlaps — {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Parcelle A</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel A</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Parcelle B</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel B</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Surface (m²)</source>
-        <translation type="unfinished"></translation>
+        <translation>Area (m²)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>{0} chevauchement(s) dans « {1} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} overlap(s) in “{1}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Carte centrée sur « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Map centred on “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>« {0} » exportée : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” exported: {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Mise en page « {0} » enregistrée dans le projet et exportée : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout “{0}” saved in the project and exported: {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Opération non prise en charge : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsupported operation: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>« {0} » est déjà dans la carte.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is already in the map.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Aucun fichier de destination.</source>
-        <translation type="unfinished"></translation>
+        <translation>No destination file.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Réponse illisible de Kpanlingan ({0}).</source>
-        <translation type="unfinished"></translation>
+        <translation>Unreadable answer from Kpanlingan ({0}).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Réponse inattendue de Kpanlingan : « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Unexpected answer from Kpanlingan: “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Opération inconnue dans la réponse : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown operation in the answer: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Couche inconnue : « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown layer: “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Plusieurs couches s'appellent « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Several layers are named “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » ne désigne pas une étape précédente.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” does not refer to a previous step.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>L'étape {0} ne produit pas de couche.</source>
-        <translation type="unfinished"></translation>
+        <translation>Step {0} does not produce a layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Les données de « {0} » sont introuvables.</source>
-        <translation type="unfinished"></translation>
+        <translation>The data of “{0}” cannot be found.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » n'est pas une couche vecteur.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not a vector layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Champ inconnu dans « {0} » : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown field in “{0}”: {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Paramètre manquant : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Missing parameter: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>La découpe demande une couche de polygones (« {0} »).</source>
-        <translation type="unfinished"></translation>
+        <translation>Clipping needs a polygon layer (“{0}”).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Distance invalide : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid distance: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>La distance du tampon ne peut pas être nulle.</source>
-        <translation type="unfinished"></translation>
+        <translation>The buffer distance cannot be zero.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Mode de sélection inconnu : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown selection mode: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » doit être un modèle numérique de terrain (raster).</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” must be a digital elevation model (raster).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » doit contenir des cours d'eau (lignes) ou des plans d'eau (polygones).</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” must contain rivers (lines) or water bodies (polygons).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » n'est pas une couche de zones inondables de Cafoui.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not a Cafoui flood zones layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » ne contient pas de polygones.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” contains no polygons.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Niveau inconnu : {0} (possibles : communes, departements).</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown level: {0} (possible: communes, departements).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Système de coordonnées inconnu : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown coordinate system: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Type de champ inconnu : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown field type: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Format non pris en charge : {0} (possibles : {1}).</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsupported format: {0} (possible: {1}).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Expression incorrecte « {0} » : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Incorrect expression “{0}”: {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Dépend de l'étape {0}, qui est incorrecte.</source>
-        <translation type="unfinished"></translation>
+        <translation>Depends on step {0}, which is incorrect.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>le résultat de l'étape {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>the result of step {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Sélectionner</source>
-        <translation type="unfinished"></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Ajouter à la sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Add to the selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Retirer de la sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove from the selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Garder dans la sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Keep in the selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>{0} les entités de {1} où {2}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} the features of {1} where {2}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Tampon de {0} m autour de {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Buffer of {0} m around {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>, tampons fusionnés</source>
-        <translation type="unfinished"></translation>
+        <translation>, buffers dissolved</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Intersection de {0} avec {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersection of {0} with {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Découper {0} par {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Clip {0} by {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Union de {0} et {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Union of {0} and {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Fusionner les entités de {0} par {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Dissolve the features of {0} by {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Fusionner toutes les entités de {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Dissolve all the features of {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Reprojeter {0} en {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Reproject {0} to {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Statistiques de {0} pour {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Statistics of {0} for {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>, par {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>, by {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Calculer le champ « {0} » de {1} : {2}</source>
-        <translation type="unfinished"></translation>
+        <translation>Compute field “{0}” of {1}: {2}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Résumer {0} par commune</source>
-        <translation type="unfinished"></translation>
+        <translation>Summarize {0} by commune</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source> (somme de « {0} »)</source>
-        <translation type="unfinished"></translation>
+        <translation> (sum of “{0}”)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Ajouter les communes du Bénin</source>
-        <translation type="unfinished"></translation>
+        <translation>Add the communes of Benin</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Ajouter les départements du Bénin</source>
-        <translation type="unfinished"></translation>
+        <translation>Add the departments of Benin</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Extraire la commune de {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Extract the commune of {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Zones inondables d'après le MNT {0} et les eaux de {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood zones from DEM {0} and the waters of {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Exposition de {0} aux inondations ({1})</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood exposure of {0} ({1})</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Chercher les chevauchements entre les polygones de {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Find overlaps between the polygons of {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Zoomer sur {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Exporter {0} en {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Export {0} as {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>sans titre</source>
-        <translation type="unfinished"></translation>
+        <translation>untitled</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Mise en page « {0} », exportée en {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout “{0}”, exported as {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>, centrée sur {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>, centred on {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source> (entités sélectionnées seulement)</source>
-        <translation type="unfinished"></translation>
+        <translation> (selected features only)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Texte</source>
-        <translation type="unfinished"></translation>
+        <translation>Text</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Nombre entier</source>
-        <translation type="unfinished"></translation>
+        <translation>Whole number</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Nombre décimal</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal number</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>Date</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Type de champ inconnu : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown field type: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>La couche « {0} » ne peut pas être modifiée (format en lecture seule, comme un CSV). Exportez-la d'abord en GeoPackage.</source>
-        <translation type="unfinished"></translation>
+        <translation>Layer “{0}” cannot be edited (read-only format, such as a CSV). Export it to GeoPackage first.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Impossible de modifier la couche « {0} » (fichier protégé ?).</source>
-        <translation type="unfinished"></translation>
+        <translation>Layer “{0}” cannot be edited (protected file?).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Les modifications de « {0} » n'ont pas pu être enregistrées :
 {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>The changes to “{0}” could not be saved:
+{1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>L'expression est vide.</source>
-        <translation type="unfinished"></translation>
+        <translation>The expression is empty.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Expression incorrecte : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Incorrect expression: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Champ inconnu : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown field: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Erreur de calcul : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculation error: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>est égal à</source>
-        <translation type="unfinished"></translation>
+        <translation>is equal to</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>est différent de</source>
-        <translation type="unfinished"></translation>
+        <translation>is different from</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>est inférieur à</source>
-        <translation type="unfinished"></translation>
+        <translation>is less than</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>est supérieur à</source>
-        <translation type="unfinished"></translation>
+        <translation>is greater than</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>est inférieur ou égal à</source>
-        <translation type="unfinished"></translation>
+        <translation>is less than or equal to</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>est supérieur ou égal à</source>
-        <translation type="unfinished"></translation>
+        <translation>is greater than or equal to</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>contient</source>
-        <translation type="unfinished"></translation>
+        <translation>contains</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>commence par</source>
-        <translation type="unfinished"></translation>
+        <translation>starts with</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>est vide</source>
-        <translation type="unfinished"></translation>
+        <translation>is empty</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>n'est pas vide</source>
-        <translation type="unfinished"></translation>
+        <translation>is not empty</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>« {0} » n'est pas un nombre.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not a number.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Opérateur inconnu : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown operator: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Nouvelle sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>New selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Restreindre la sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Narrow the selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Donnez un nom au champ.</source>
-        <translation type="unfinished"></translation>
+        <translation>Give the field a name.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Le nom « {0} » n'est pas valide : il doit commencer par une lettre et ne contenir que des lettres sans accent, des chiffres et « _ ».</source>
-        <translation type="unfinished"></translation>
+        <translation>The name “{0}” is not valid: it must start with a letter and contain only unaccented letters, digits and “_”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Dans un shapefile, un nom de champ fait au plus {0} caractères (« {1} » en fait {2}).</source>
-        <translation type="unfinished"></translation>
+        <translation>In a shapefile, a field name has at most {0} characters (“{1}” has {2}).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Le champ « {0} » existe déjà.</source>
-        <translation type="unfinished"></translation>
+        <translation>Field “{0}” already exists.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>On ne peut pas ajouter de champ à la couche « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>No field can be added to layer “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Le champ « {0} » n'a pas pu être ajouté.</source>
-        <translation type="unfinished"></translation>
+        <translation>Field “{0}” could not be added.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>On ne peut pas supprimer de champ de la couche « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>No field can be deleted from layer “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Les champs n'ont pas pu être supprimés.</source>
-        <translation type="unfinished"></translation>
+        <translation>The fields could not be deleted.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Superficie (m²)</source>
-        <translation type="unfinished"></translation>
+        <translation>Area (m²)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Superficie (ha)</source>
-        <translation type="unfinished"></translation>
+        <translation>Area (ha)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Superficie (km²)</source>
-        <translation type="unfinished"></translation>
+        <translation>Area (km²)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Périmètre (m)</source>
-        <translation type="unfinished"></translation>
+        <translation>Perimeter (m)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Longueur (m)</source>
-        <translation type="unfinished"></translation>
+        <translation>Length (m)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Longueur (km)</source>
-        <translation type="unfinished"></translation>
+        <translation>Length (km)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Coordonnée X</source>
-        <translation type="unfinished"></translation>
+        <translation>X coordinate</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Coordonnée Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Y coordinate</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Calculatrice de champs</source>
-        <translation type="unfinished"></translation>
+        <translation>Field calculator</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>valeur refusée</source>
-        <translation type="unfinished"></translation>
+        <translation>value rejected</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/attributes.py"/>
         <source>Entité n° {0} : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Feature no. {0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/benin.py"/>
+        <source>Limites administratives : geoBoundaries (domaine public)</source>
+        <translation>Administrative boundaries: geoBoundaries (public domain)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Niveau inconnu : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown level: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Les limites du Bénin sont introuvables ({0}).</source>
-        <translation type="unfinished"></translation>
+        <translation>The boundaries of Benin cannot be found ({0}).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Commune inconnue : « {0} ». Vouliez-vous dire : {1} ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown commune: “{0}”. Did you mean: {1}?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Commune inconnue : « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown commune: “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Communes du Bénin</source>
-        <translation type="unfinished"></translation>
+        <translation>Communes of Benin</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Départements du Bénin</source>
-        <translation type="unfinished"></translation>
+        <translation>Departments of Benin</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Commune de {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Commune of {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Nombre</source>
-        <translation type="unfinished"></translation>
+        <translation>Count</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>« {0} » n'est pas un champ numérique.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not a numeric field.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Somme de {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Sum of {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Le champ « {0} » n'est pas additionné : cela n'est possible que pour des points.</source>
-        <translation type="unfinished"></translation>
+        <translation>Field “{0}” is not summed: this is only possible for points.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Surface (ha)</source>
-        <translation type="unfinished"></translation>
+        <translation>Area (ha)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Nombre d'entités</source>
-        <translation type="unfinished"></translation>
+        <translation>Number of features</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>« {0} » n'a pas de géométrie.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” has no geometry.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Commune</source>
-        <translation type="unfinished"></translation>
+        <translation>Commune</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>Département</source>
-        <translation type="unfinished"></translation>
+        <translation>Department</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
         <source>{0} — résumé par commune</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — summary by commune</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/csv_xy.py"/>
         <source>Fichier introuvable : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>File not found: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/csv_xy.py"/>
         <source>Le fichier est vide : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>The file is empty: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/csv_xy.py"/>
         <source>Choisissez les colonnes X et Y.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose the X and Y columns.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/csv_xy.py"/>
         <source>Impossible de lire « {0} » comme un CSV de points. Vérifiez le séparateur et les colonnes X/Y.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” cannot be read as a CSV of points. Check the separator and the X/Y columns.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Carte indicative calculée par Cafoui (hauteur au-dessus de l'eau la plus proche) : elle ne remplace ni un plan de prévention des risques, ni une étude hydraulique.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicative map computed by Cafoui (height above the nearest water): it replaces neither a risk prevention plan nor a hydraulic study.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Très élevé</source>
-        <translation type="unfinished"></translation>
+        <translation>Very high</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Élevé</source>
-        <translation type="unfinished"></translation>
+        <translation>High</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Modéré</source>
-        <translation type="unfinished"></translation>
+        <translation>Moderate</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Faible</source>
-        <translation type="unfinished"></translation>
+        <translation>Low</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Cours d'eau / plan d'eau</source>
-        <translation type="unfinished"></translation>
+        <translation>River / water body</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Hors zone d'étude</source>
-        <translation type="unfinished"></translation>
+        <translation>Outside the study area</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Les seuils doivent être croissants et positifs (ex. 1 m, 3 m, 5 m).</source>
-        <translation type="unfinished"></translation>
+        <translation>The thresholds must be increasing and positive (e.g. 1 m, 3 m, 5 m).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>La distance maximale doit être positive.</source>
-        <translation type="unfinished"></translation>
+        <translation>The maximum distance must be positive.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Classe de risque</source>
-        <translation type="unfinished"></translation>
+        <translation>Risk class</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Part des terres (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Share of land (%)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Choisissez un modèle numérique de terrain (raster) valide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a valid digital elevation model (raster).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>« {0} » n'est pas un fichier raster (ex. GeoTIFF).</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not a raster file (e.g. GeoTIFF).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Choisissez une couche de cours d'eau ou de plans d'eau.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a layer of rivers or water bodies.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>« {0} » doit contenir des lignes (cours d'eau) ou des polygones (plans d'eau).</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” must contain lines (rivers) or polygons (water bodies).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Choisissez le fichier du résultat.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose the result file.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>« {0} » ne contient aucune entité.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” contains no features.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Impossible de lire le MNT : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot read the DEM: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>La reprojection du MNT en UTM 31N a échoué.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reprojecting the DEM to UTM 31N failed.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Le MNT n'était pas en mètres : il a été reprojeté en UTM 31N (EPSG:32631) pour le calcul.</source>
-        <translation type="unfinished"></translation>
+        <translation>The DEM was not in metres: it was reprojected to UTM 31N (EPSG:32631) for the calculation.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Le MNT est trop grand ({0} cellules) : découpez-le sur la zone d'étude (outil Découpe) ou prenez une résolution moins fine.</source>
-        <translation type="unfinished"></translation>
+        <translation>The DEM is too large ({0} cells): clip it to the study area (Clip tool) or use a coarser resolution.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Aucun cours d'eau ni plan d'eau ne recouvre le MNT : vérifiez que les deux couches se superposent.</source>
-        <translation type="unfinished"></translation>
+        <translation>No river or water body covers the DEM: check that the two layers overlap.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Impossible de remplacer « {0} » : est-il ouvert dans un autre logiciel ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot replace “{0}”: is it open in another program?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Impossible d'écrire « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot write “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Zones inondables</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood zones</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Le résultat n'a pas pu être ouvert : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>The result could not be opened: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Choisissez une couche d'éléments (points, lignes ou polygones).</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a layer of elements (points, lines or polygons).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Choisissez la couche des zones inondables.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose the flood zones layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>{0} — exposition aux inondations</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — flood exposure</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
         <source>Part (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Share (%)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/formatting.py"/>
         <source>Lon : {0}°   Lat : {1}°</source>
-        <translation type="unfinished"></translation>
+        <translation>Lon: {0}°   Lat: {1}°</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/formatting.py"/>
         <source>X : {0} m   Y : {1} m</source>
-        <translation type="unfinished"></translation>
+        <translation>X: {0} m   Y: {1} m</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/formatting.py"/>
         <source>Oui</source>
-        <translation type="unfinished"></translation>
+        <translation>Yes</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/formatting.py"/>
         <source>Non</source>
-        <translation type="unfinished"></translation>
+        <translation>No</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Algorithme introuvable : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Algorithm not found: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Tampon</source>
-        <translation type="unfinished"></translation>
+        <translation>Buffer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Crée une zone autour de chaque entité, à une distance donnée en mètres. Une distance négative rétrécit les polygones.</source>
-        <translation type="unfinished"></translation>
+        <translation>Creates a zone around each feature, at a given distance in metres. A negative distance shrinks polygons.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Couche</source>
-        <translation type="unfinished"></translation>
+        <translation>Layer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Distance (m)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance (m)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Segments par quart de cercle</source>
-        <translation type="unfinished"></translation>
+        <translation>Segments per quarter circle</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Fusionner les tampons qui se touchent</source>
-        <translation type="unfinished"></translation>
+        <translation>Dissolve touching buffers</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Intersection</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Garde les parties communes aux deux couches, avec les attributs des deux.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keeps the parts shared by both layers, with the attributes of both.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Couche de superposition</source>
-        <translation type="unfinished"></translation>
+        <translation>Overlay layer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Découpe</source>
-        <translation type="unfinished"></translation>
+        <translation>Clip</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Découpe la couche selon les polygones d'une autre couche (comme un emporte-pièce). Seuls les attributs de la première couche sont gardés.</source>
-        <translation type="unfinished"></translation>
+        <translation>Clips the layer with the polygons of another layer (like a cookie cutter). Only the attributes of the first layer are kept.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Couche à découper</source>
-        <translation type="unfinished"></translation>
+        <translation>Layer to clip</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Polygones de découpe</source>
-        <translation type="unfinished"></translation>
+        <translation>Clip polygons</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Union</source>
-        <translation type="unfinished"></translation>
+        <translation>Union</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Superpose les deux couches et garde toutes les parties, découpées là où elles se recoupent, avec les attributs des deux.</source>
-        <translation type="unfinished"></translation>
+        <translation>Overlays both layers and keeps every part, split where they cross, with the attributes of both.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Fusion</source>
-        <translation type="unfinished"></translation>
+        <translation>Dissolve</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Regroupe les entités qui ont la même valeur dans les champs choisis (toutes, si aucun champ n'est choisi).</source>
-        <translation type="unfinished"></translation>
+        <translation>Groups features that share the same value in the chosen fields (all of them, if no field is chosen).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Champs de regroupement</source>
-        <translation type="unfinished"></translation>
+        <translation>Grouping fields</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Reprojection</source>
-        <translation type="unfinished"></translation>
+        <translation>Reprojection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Crée une copie de la couche dans un autre système de coordonnées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Creates a copy of the layer in another coordinate system.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Nouveau système de coordonnées</source>
-        <translation type="unfinished"></translation>
+        <translation>New coordinate system</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Statistiques</source>
-        <translation type="unfinished"></translation>
+        <translation>Statistics</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Résume les valeurs d'un champ : effectif, somme, moyenne, minimum, maximum… Avec un champ de regroupement, donne ces résumés par catégorie (ex. superficie totale par commune).</source>
-        <translation type="unfinished"></translation>
+        <translation>Summarizes the values of a field: count, sum, mean, minimum, maximum… With a grouping field, gives these summaries by category (e.g. total area by commune).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Champ ou mesure à résumer</source>
-        <translation type="unfinished"></translation>
+        <translation>Field or measure to summarize</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Regrouper par (facultatif)</source>
-        <translation type="unfinished"></translation>
+        <translation>Group by (optional)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Résumer par commune</source>
-        <translation type="unfinished"></translation>
+        <translation>Summarize by commune</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Totalise une couche pour chacune des 77 communes du Bénin : nombre de points (et somme d'un champ), longueur des lignes en km ou surface des polygones en hectares. Donne une couche des communes et un tableau.</source>
-        <translation type="unfinished"></translation>
+        <translation>Totals a layer for each of the 77 communes of Benin: number of points (and sum of a field), length of lines in km or area of polygons in hectares. Gives a layer of the communes and a table.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Couche à résumer</source>
-        <translation type="unfinished"></translation>
+        <translation>Layer to summarize</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Champ à additionner (points, facultatif)</source>
-        <translation type="unfinished"></translation>
+        <translation>Field to add up (points, optional)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Outil inconnu : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown tool: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Choisissez une couche vecteur valide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a valid vector layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Aucune entité n'est sélectionnée dans « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>No feature is selected in “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>L'outil « {0} » ne produit pas de couche.</source>
-        <translation type="unfinished"></translation>
+        <translation>The “{0}” tool does not produce a layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Renseignez « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Fill in “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Choisissez une couche de superposition valide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a valid overlay layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>« {0} » et « {1} » n'ont pas le même SCR : la seconde a été reprojetée à la volée.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” and “{1}” do not have the same CRS: the second one was reprojected on the fly.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Les géométries invalides ont été corrigées avant le traitement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Invalid geometries were fixed before processing.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Une distance négative n'est possible que pour des polygones.</source>
-        <translation type="unfinished"></translation>
+        <translation>A negative distance is only possible for polygons.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>« {0} » n'est pas en mètres ({1}) : elle a été reprojetée en UTM 31N (EPSG:32631) pour calculer le tampon en mètres.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not in metres ({1}): it was reprojected to UTM 31N (EPSG:32631) to compute the buffer in metres.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>SCR inconnu</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown CRS</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} — tampon {1} m</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — buffer {1} m</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>La couche de découpe doit contenir des polygones.</source>
-        <translation type="unfinished"></translation>
+        <translation>The clip layer must contain polygons.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} ∩ {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} ∩ {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} découpée par {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} clipped by {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} ∪ {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} ∪ {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} — fusion par {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — dissolved by {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} — fusion</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — dissolved</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Système de coordonnées inconnu : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown coordinate system: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} — {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Seules les entités sélectionnées de « {0} » ont été traitées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Only the selected features of “{0}” were processed.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Certaines entités ont une géométrie invalide (polygone qui se recoupe, par exemple). Corrigez les géométries puis relancez.
 Détail : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Some features have an invalid geometry (a self-intersecting polygon, for example). Fix the geometries, then run again.
+Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Traitement annulé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Processing cancelled.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Le traitement a échoué : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Processing failed: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>erreur inconnue</source>
-        <translation type="unfinished"></translation>
+        <translation>unknown error</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Une étape intermédiaire n'a produit aucune couche.</source>
-        <translation type="unfinished"></translation>
+        <translation>An intermediate step produced no layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Le traitement n'a produit aucune couche.</source>
-        <translation type="unfinished"></translation>
+        <translation>Processing produced no layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Le résultat est vide : les couches ne se superposent peut-être pas.</source>
-        <translation type="unfinished"></translation>
+        <translation>The result is empty: the layers may not overlap.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Effectif</source>
-        <translation type="unfinished"></translation>
+        <translation>Count</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Somme</source>
-        <translation type="unfinished"></translation>
+        <translation>Sum</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Moyenne</source>
-        <translation type="unfinished"></translation>
+        <translation>Mean</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Médiane</source>
-        <translation type="unfinished"></translation>
+        <translation>Median</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimum</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximum</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Écart-type</source>
-        <translation type="unfinished"></translation>
+        <translation>Standard deviation</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Étendue</source>
-        <translation type="unfinished"></translation>
+        <translation>Range</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Valeurs distinctes</source>
-        <translation type="unfinished"></translation>
+        <translation>Distinct values</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Valeurs vides</source>
-        <translation type="unfinished"></translation>
+        <translation>Empty values</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Valeur la plus fréquente</source>
-        <translation type="unfinished"></translation>
+        <translation>Most frequent value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>{0} ({1} fois)</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} ({1} times)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Valeur la plus rare</source>
-        <translation type="unfinished"></translation>
+        <translation>Rarest value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>Pour un regroupement, la valeur à résumer doit être numérique.</source>
-        <translation type="unfinished"></translation>
+        <translation>For grouping, the value to summarize must be numeric.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/geoprocessing.py"/>
         <source>(vide)</source>
-        <translation type="unfinished"></translation>
+        <translation>(empty)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Ligne {0} illisible : « {1} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Line {0} unreadable: “{1}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Il faut au moins 3 bornes pour former une parcelle.</source>
-        <translation type="unfinished"></translation>
+        <translation>A parcel needs at least 3 boundary markers.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Borne en double : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate marker: {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Les bornes {0} et {1} ont les mêmes coordonnées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Markers {0} and {1} have the same coordinates.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source> X et Y semblent inversés.</source>
-        <translation type="unfinished"></translation>
+        <translation> X and Y seem to be swapped.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source> Les coordonnées doivent être en UTM 31N (EPSG:32631), en mètres.</source>
-        <translation type="unfinished"></translation>
+        <translation> Coordinates must be in UTM 31N (EPSG:32631), in metres.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>La borne {0} ({1} ; {2}) est hors du Bénin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Marker {0} ({1}; {2}) is outside Benin.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Le contour se recoupe : vérifiez l'ordre des bornes (elles doivent se suivre le long de la limite).</source>
-        <translation type="unfinished"></translation>
+        <translation>The outline crosses itself: check the order of the markers (they must follow one another along the boundary).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Parcelles</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcels</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Bornes</source>
-        <translation type="unfinished"></translation>
+        <translation>Markers</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Donnez un numéro à la parcelle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Give the parcel a number.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>La parcelle n° {0} existe déjà.</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel no. {0} already exists.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>La parcelle n'a pas pu être ajoutée.</source>
-        <translation type="unfinished"></translation>
+        <translation>The parcel could not be added.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>Choisissez une couche de parcelles valide.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a valid parcels layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/land.py"/>
         <source>« {0} » n'est pas en mètres ({1}) : reprojetez-la d'abord en UTM 31N (EPSG:32631).</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not in metres ({1}): reproject it to UTM 31N (EPSG:32631) first.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>Format non pris en charge pour un chargement direct : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsupported format for direct loading: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>Aucune couche lisible dans le fichier : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>No readable layer in the file: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>Aucune des couches demandées n'existe dans ce fichier.</source>
-        <translation type="unfinished"></translation>
+        <translation>None of the requested layers exists in this file.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>Impossible de lire la couche « {0} » (fichier endommagé ou format inattendu).</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot read layer “{0}” (damaged file or unexpected format).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>Seules les couches vecteur peuvent être exportées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Only vector layers can be exported.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>Format d'export non pris en charge : {0} (choisissez .gpkg, .shp ou .geojson)</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsupported export format: {0} (choose .gpkg, .shp or .geojson)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
         <source>L'export de « {0} » a échoué : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporting “{0}” failed: {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
         <source>Impossible d'enregistrer le projet « {0} » : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot save project “{0}”: {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
         <source>Le fichier « {0} » est introuvable.</source>
-        <translation type="unfinished"></translation>
+        <translation>File “{0}” cannot be found.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
         <source>« {0} » n'est pas un projet (.qgz ou .qgs).</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is not a project (.qgz or .qgs).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
         <source>fichier illisible</source>
-        <translation type="unfinished"></translation>
+        <translation>unreadable file</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
         <source>Impossible d'ouvrir le projet « {0} » : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot open project “{0}”: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/web_services.py"/>
+        <source>© contributeurs OpenStreetMap</source>
+        <translation>© OpenStreetMap contributors</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>L'adresse doit commencer par http:// ou https://.</source>
-        <translation type="unfinished"></translation>
+        <translation>The address must start with http:// or https://.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>L'adresse des tuiles doit contenir {{x}}, {{y}} et {{z}} (manquant : {0}).</source>
-        <translation type="unfinished"></translation>
+        <translation>The tile address must contain {{x}}, {{y}} and {{z}} (missing: {0}).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>Impossible de créer la couche de tuiles « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot create the tile layer “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>Impossible de joindre le service en ligne. Vérifiez votre connexion Internet et l'adresse saisie.
 Détail : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot reach the online service. Check your Internet connection and the address entered.
+Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>La réponse du service n'est pas un document WMS valide.</source>
-        <translation type="unfinished"></translation>
+        <translation>The service's answer is not a valid WMS document.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>L'adresse ne correspond pas à un service WMS.</source>
-        <translation type="unfinished"></translation>
+        <translation>The address does not match a WMS service.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>Le service WMS n'annonce aucune couche affichable.</source>
-        <translation type="unfinished"></translation>
+        <translation>The WMS service announces no displayable layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>Impossible d'ajouter la couche WMS « {0} ». Vérifiez votre connexion Internet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot add the WMS layer “{0}”. Check your Internet connection.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Python</source>
-        <translation type="unfinished"></translation>
+        <translation>Python</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Python 3.9 ou plus récent est nécessaire : installez QGIS 3.40 LTR.</source>
-        <translation type="unfinished"></translation>
+        <translation>Python 3.9 or newer is required: install QGIS 3.40 LTR.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>{0} — dossier : {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — folder: {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>QGIS</source>
-        <translation type="unfinished"></translation>
+        <translation>QGIS</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Installez QGIS 3.40 LTR ou plus récent.</source>
-        <translation type="unfinished"></translation>
+        <translation>Install QGIS 3.40 LTR or newer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Version ancienne : QGIS 3.40 LTR ou plus récent est recommandé.</source>
-        <translation type="unfinished"></translation>
+        <translation>Old version: QGIS 3.40 LTR or newer is recommended.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Bibliothèques</source>
-        <translation type="unfinished"></translation>
+        <translation>Libraries</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Le module Python de GDAL (osgeo) manque : réinstallez QGIS.</source>
-        <translation type="unfinished"></translation>
+        <translation>The GDAL Python module (osgeo) is missing: reinstall QGIS.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Format : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Format: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>fournisseur « {0} » absent</source>
-        <translation type="unfinished"></translation>
+        <translation>provider “{0}” missing</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>QGIS ne trouve pas ses fournisseurs de données : lancez Cafoui avec lancer_cafoui.bat, ou définissez QGIS_PREFIX_PATH.</source>
-        <translation type="unfinished"></translation>
+        <translation>QGIS cannot find its data providers: start Cafoui with lancer_cafoui.bat, or set QGIS_PREFIX_PATH.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Géotraitements</source>
-        <translation type="unfinished"></translation>
+        <translation>Geoprocessing</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Les algorithmes natifs de QGIS sont introuvables : réinstallez QGIS.</source>
-        <translation type="unfinished"></translation>
+        <translation>The native QGIS algorithms cannot be found: reinstall QGIS.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>algorithmes natifs de QGIS</source>
-        <translation type="unfinished"></translation>
+        <translation>native QGIS algorithms</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Projections</source>
-        <translation type="unfinished"></translation>
+        <translation>Projections</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>inconnues : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>unknown: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>La base de PROJ (proj.db) est introuvable : vérifiez la variable PROJ_LIB, ou lancez Cafoui avec lancer_cafoui.bat.</source>
-        <translation type="unfinished"></translation>
+        <translation>The PROJ database (proj.db) cannot be found: check the PROJ_LIB variable, or start Cafoui with lancer_cafoui.bat.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>{0} communes, {1} départements</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} communes, {1} departments</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Données du Bénin</source>
-        <translation type="unfinished"></translation>
+        <translation>Benin data</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Le fichier benin_limites.gpkg manque : réinstallez Cafoui.</source>
-        <translation type="unfinished"></translation>
+        <translation>The benin_limites.gpkg file is missing: reinstall Cafoui.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Icônes</source>
-        <translation type="unfinished"></translation>
+        <translation>Icons</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Les icônes manquent : réinstallez Cafoui.</source>
-        <translation type="unfinished"></translation>
+        <translation>The icons are missing: reinstall Cafoui.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>{0} icônes, lecteur SVG absent</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} icons, no SVG reader</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Les boutons s'afficheront sans image (module Qt « svg » manquant).</source>
-        <translation type="unfinished"></translation>
+        <translation>Buttons will be shown without images (Qt “svg” module missing).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>{0} icônes</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} icons</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Dossier des réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings folder</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Cafoui ne peut pas enregistrer ses réglages : vérifiez les droits d'écriture de ce dossier.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cafoui cannot save its settings: check the write permissions of this folder.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Kpanlingan (facultatif)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan (optional)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>bibliothèque « anthropic » absente</source>
-        <translation type="unfinished"></translation>
+        <translation>“anthropic” library missing</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Pour l'assistant IA : python -m pip install anthropic. Le reste de Cafoui fonctionne sans.</source>
-        <translation type="unfinished"></translation>
+        <translation>For the AI assistant: python -m pip install anthropic. The rest of Cafoui works without it.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Cafoui</source>
-        <translation type="unfinished"></translation>
+        <translation>Cafoui</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Diagnostic de Cafoui</source>
-        <translation type="unfinished"></translation>
+        <translation>Cafoui diagnostic</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>{0} problème(s) empêchent Cafoui de fonctionner correctement.</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} problem(s) prevent Cafoui from working properly.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>Tout est prêt.</source>
-        <translation type="unfinished"></translation>
+        <translation>Everything is ready.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
         <source>{0} remarque(s).</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} note(s).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Mise en page {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>La carte ne contient aucune couche visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>The map contains no visible layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>La carte est en degrés ({0}) : la barre d'échelle n'est exacte qu'au centre de la carte. Pour une carte mesurable, utilisez EPSG:32631.</source>
-        <translation type="unfinished"></translation>
+        <translation>The map is in degrees ({0}): the scale bar is only accurate at the centre of the map. For a measurable map, use EPSG:32631.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Image très grande ({0} × {1} pixels) : l'export PNG peut être lent ou manquer de mémoire. Choisissez une résolution plus faible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Very large image ({0} × {1} pixels): the PNG export may be slow or run out of memory. Choose a lower resolution.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Légende</source>
-        <translation type="unfinished"></translation>
+        <translation>Legend</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Auteur : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Author: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Source : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Source: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Fond de carte : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Basemap: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>SCR : {0} — {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>CRS: {0} — {1}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Échelle : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Scale: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Date : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Date: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Carte réalisée avec Cafoui</source>
-        <translation type="unfinished"></translation>
+        <translation>Map made with Cafoui</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Mise en page</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Donnez un nom à la mise en page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Give the layout a name.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Impossible d'écrire le fichier « {0} » : vérifiez le dossier, et que le fichier n'est pas ouvert dans un autre logiciel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot write the file “{0}”: check the folder, and that the file is not open in another program.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>Mémoire insuffisante pour cet export : choisissez une résolution plus faible.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not enough memory for this export: choose a lower resolution.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
         <source>L'export a échoué (code {0}).</source>
-        <translation type="unfinished"></translation>
+        <translation>The export failed (code {0}).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Fiche parcelle {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel sheet {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Parcelle introuvable : n° {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel not found: no. {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Plan parcellaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel plan</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Parcelle n° {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel no. {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source> — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation> — {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Borne</source>
-        <translation type="unfinished"></translation>
+        <translation>Marker</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>X (m)</source>
-        <translation type="unfinished"></translation>
+        <translation>X (m)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Y (m)</source>
-        <translation type="unfinished"></translation>
+        <translation>Y (m)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Côté</source>
-        <translation type="unfinished"></translation>
+        <translation>Side</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Gisement (gr)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bearing (gon)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>{0} ({1})</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} ({1})</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Surface : {0} ({1} m²) — Périmètre : {2} m</source>
-        <translation type="unfinished"></translation>
+        <translation>Area: {0} ({1} m²) — Perimeter: {2} m</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Commune : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Commune: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>hors des limites communales connues</source>
-        <translation type="unfinished"></translation>
+        <translation>outside the known commune boundaries</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Système de coordonnées : {0} — {1} ; échelle {2}</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinate system: {0} — {1}; scale {2}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Observations : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Remarks: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Document établi avec Cafoui ; il ne remplace pas un plan visé par un géomètre expert.</source>
-        <translation type="unfinished"></translation>
+        <translation>Document produced with Cafoui; it does not replace a plan certified by a licensed surveyor.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_runner.py"/>
         <source>Un traitement est déjà en cours.</source>
-        <translation type="unfinished"></translation>
+        <translation>A process is already running.</translation>
     </message>
 </context>
 <context>
@@ -2429,27 +2446,27 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/commune_dialog.py"/>
         <source>Aller à une commune</source>
-        <translation type="unfinished"></translation>
+        <translation>Go to a commune</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/commune_dialog.py"/>
         <source>Nom de la commune (les accents ne sont pas obligatoires) :</source>
-        <translation type="unfinished"></translation>
+        <translation>Name of the commune (accents are optional):</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/commune_dialog.py"/>
         <source>ex. Djougou, Seme, Abomey…</source>
-        <translation type="unfinished"></translation>
+        <translation>e.g. Djougou, Seme, Abomey…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/commune_dialog.py"/>
         <source>Aller</source>
-        <translation type="unfinished"></translation>
+        <translation>Go</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/commune_dialog.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
 </context>
 <context>
@@ -2457,22 +2474,22 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/widgets.py"/>
         <source>EPSG:32631 — WGS 84 / UTM zone 31N (mètres)</source>
-        <translation type="unfinished"></translation>
+        <translation>EPSG:32631 — WGS 84 / UTM zone 31N (metres)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/widgets.py"/>
         <source>EPSG:4326 — WGS 84 (degrés, longitude/latitude)</source>
-        <translation type="unfinished"></translation>
+        <translation>EPSG:4326 — WGS 84 (degrees, longitude/latitude)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/widgets.py"/>
         <source>Autre…</source>
-        <translation type="unfinished"></translation>
+        <translation>Other…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/widgets.py"/>
         <source>Choisir un système de coordonnées</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a coordinate system</translation>
     </message>
 </context>
 <context>
@@ -2480,92 +2497,92 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Ajouter des points XY (CSV)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add XY points (CSV)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Point-virgule ( ; )</source>
-        <translation type="unfinished"></translation>
+        <translation>Semicolon ( ; )</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Virgule ( , )</source>
-        <translation type="unfinished"></translation>
+        <translation>Comma ( , )</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Tabulation</source>
-        <translation type="unfinished"></translation>
+        <translation>Tab</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Barre verticale ( | )</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertical bar ( | )</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Virgule (2,41)</source>
-        <translation type="unfinished"></translation>
+        <translation>Comma (2,41)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Point (2.41)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point (2.41)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Fichier :</source>
-        <translation type="unfinished"></translation>
+        <translation>File:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Séparateur de colonnes :</source>
-        <translation type="unfinished"></translation>
+        <translation>Column separator:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Séparateur décimal :</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal separator:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Colonne X (longitude, est) :</source>
-        <translation type="unfinished"></translation>
+        <translation>X column (longitude, east):</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Colonne Y (latitude, nord) :</source>
-        <translation type="unfinished"></translation>
+        <translation>Y column (latitude, north):</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Système de coordonnées :</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinate system:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Ajouter</source>
-        <translation type="unfinished"></translation>
+        <translation>Add</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Aperçu des premières lignes :</source>
-        <translation type="unfinished"></translation>
+        <translation>Preview of the first lines:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Choisissez les colonnes X et Y.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose the X and Y columns.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/csv_dialog.py"/>
         <source>Les colonnes X et Y doivent être différentes.</source>
-        <translation type="unfinished"></translation>
+        <translation>The X and Y columns must be different.</translation>
     </message>
 </context>
 <context>
@@ -2573,22 +2590,22 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Supprimer des champs de « {0} »</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete fields from “{0}”</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Identifiant de la couche : ne peut pas être supprimé</source>
-        <translation type="unfinished"></translation>
+        <translation>Layer identifier: cannot be deleted</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Les valeurs de ces champs seront perdues à l'enregistrement.</source>
-        <translation type="unfinished"></translation>
+        <translation>The values of these fields will be lost when saving.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Supprimer</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete</translation>
     </message>
 </context>
 <context>
@@ -2596,73 +2613,74 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Modifications non enregistrées</source>
-        <translation type="unfinished"></translation>
+        <translation>Unsaved changes</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Des modifications de {0} ne sont pas enregistrées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Changes to {0} are not saved.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Enregistrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Save</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Abandonner</source>
-        <translation type="unfinished"></translation>
+        <translation>Discard</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Abandonner les modifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Discard the changes</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Abandonner toutes les modifications non enregistrées de « {0} » ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Discard all unsaved changes to “{0}”?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Modifications de « {0} » enregistrées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Changes to “{0}” saved.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Champ « {0} » ajouté. Pensez à enregistrer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Field “{0}” added. Remember to save.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>{0} champ(s) supprimé(s). Pensez à enregistrer.</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} field(s) deleted. Remember to save.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>{0} entité(s) calculée(s), {1} en erreur :
 {2}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} feature(s) computed, {1} with errors:
+{2}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>{0} entité(s) calculée(s) dans « {1} ». Pensez à enregistrer.</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} feature(s) computed in “{1}”. Remember to save.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>{0} entité(s) sélectionnée(s).</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} feature(s) selected.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/editing.py"/>
         <source>Aucune entité sélectionnée.</source>
-        <translation type="unfinished"></translation>
+        <translation>No feature selected.</translation>
     </message>
 </context>
 <context>
@@ -2670,147 +2688,147 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Exemple : "population" / "superficie"</source>
-        <translation type="unfinished"></translation>
+        <translation>Example: "population" / "superficie"</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Double-cliquer pour insérer le champ</source>
-        <translation type="unfinished"></translation>
+        <translation>Double-click to insert the field</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Double-cliquer pour insérer la fonction</source>
-        <translation type="unfinished"></translation>
+        <translation>Double-click to insert the function</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Éditeur avancé…</source>
-        <translation type="unfinished"></translation>
+        <translation>Advanced editor…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Ouvrir le générateur d'expressions complet de QGIS</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the full QGIS expression builder</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Champs</source>
-        <translation type="unfinished"></translation>
+        <translation>Fields</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Fonctions</source>
-        <translation type="unfinished"></translation>
+        <translation>Functions</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>round(valeur, décimales) — arrondit un nombre</source>
-        <translation type="unfinished"></translation>
+        <translation>round(value, decimals) — rounds a number</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>abs(valeur) — valeur absolue</source>
-        <translation type="unfinished"></translation>
+        <translation>abs(value) — absolute value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>to_int(valeur) — convertit en nombre entier</source>
-        <translation type="unfinished"></translation>
+        <translation>to_int(value) — converts to a whole number</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>to_real(valeur) — convertit en nombre décimal</source>
-        <translation type="unfinished"></translation>
+        <translation>to_real(value) — converts to a decimal number</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>to_string(valeur) — convertit en texte</source>
-        <translation type="unfinished"></translation>
+        <translation>to_string(value) — converts to text</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>upper(texte) — met en MAJUSCULES</source>
-        <translation type="unfinished"></translation>
+        <translation>upper(text) — converts to UPPER CASE</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>lower(texte) — met en minuscules</source>
-        <translation type="unfinished"></translation>
+        <translation>lower(text) — converts to lower case</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>title(texte) — Majuscule À Chaque Mot</source>
-        <translation type="unfinished"></translation>
+        <translation>title(text) — Capital Letter For Each Word</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>trim(texte) — retire les espaces au début et à la fin</source>
-        <translation type="unfinished"></translation>
+        <translation>trim(text) — removes spaces at the start and end</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>concat(a, b, …) — met des textes bout à bout</source>
-        <translation type="unfinished"></translation>
+        <translation>concat(a, b, …) — joins texts end to end</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>replace(texte, avant, après) — remplace un morceau de texte</source>
-        <translation type="unfinished"></translation>
+        <translation>replace(text, before, after) — replaces a piece of text</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>substr(texte, début, longueur) — extrait un morceau de texte</source>
-        <translation type="unfinished"></translation>
+        <translation>substr(text, start, length) — extracts a piece of text</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>length(texte) — nombre de caractères</source>
-        <translation type="unfinished"></translation>
+        <translation>length(text) — number of characters</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>coalesce(a, b, …) — première valeur non vide</source>
-        <translation type="unfinished"></translation>
+        <translation>coalesce(a, b, …) — first non-empty value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>if(condition, si vrai, si faux) — choisit selon une condition</source>
-        <translation type="unfinished"></translation>
+        <translation>if(condition, if true, if false) — chooses according to a condition</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>now() — date et heure actuelles</source>
-        <translation type="unfinished"></translation>
+        <translation>now() — current date and time</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>@row_number — numéro de ligne (1, 2, 3…)</source>
-        <translation type="unfinished"></translation>
+        <translation>@row_number — row number (1, 2, 3…)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Saisissez une expression.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter an expression.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>✔ Expression correcte — aperçu sur la première entité : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ Correct expression — preview on the first feature: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>(aucune entité)</source>
-        <translation type="unfinished"></translation>
+        <translation>(no feature)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>✔ Expression correcte</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ Correct expression</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/expression_widget.py"/>
         <source>Éditeur d'expressions avancé</source>
-        <translation type="unfinished"></translation>
+        <translation>Advanced expression editor</translation>
     </message>
 </context>
 <context>
@@ -2818,42 +2836,42 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Calculatrice de champs — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Field calculator — {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Créer un nouveau champ</source>
-        <translation type="unfinished"></translation>
+        <translation>Create a new field</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Mettre à jour un champ existant</source>
-        <translation type="unfinished"></translation>
+        <translation>Update an existing field</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Résultat</source>
-        <translation type="unfinished"></translation>
+        <translation>Result</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Seulement les entités sélectionnées ({0})</source>
-        <translation type="unfinished"></translation>
+        <translation>Only the selected features ({0})</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Raccourcis géométriques…</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry shortcuts…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Expression</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Calculer</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculate</translation>
     </message>
 </context>
 <context>
@@ -2861,22 +2879,22 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Nom :</source>
-        <translation type="unfinished"></translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Type :</source>
-        <translation type="unfinished"></translation>
+        <translation>Type:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Longueur :</source>
-        <translation type="unfinished"></translation>
+        <translation>Length:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Décimales :</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimals:</translation>
     </message>
 </context>
 <context>
@@ -2884,112 +2902,112 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Inondation</source>
-        <translation type="unfinished"></translation>
+        <translation>Flooding</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Zones inondables</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood zones</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Éléments exposés</source>
-        <translation type="unfinished"></translation>
+        <translation>Exposed elements</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Pour chaque lieu, Cafoui calcule de combien le terrain domine le cours d'eau ou le plan d'eau le plus proche. Plus il est bas, plus le risque est élevé.</source>
-        <translation type="unfinished"></translation>
+        <translation>For each place, Cafoui computes how high the ground stands above the nearest river or water body. The lower it is, the higher the risk.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Modèle numérique de terrain</source>
-        <translation type="unfinished"></translation>
+        <translation>Digital elevation model</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Cours d'eau / plans d'eau</source>
-        <translation type="unfinished"></translation>
+        <translation>Rivers / water bodies</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Très élevé jusqu'à</source>
-        <translation type="unfinished"></translation>
+        <translation>Very high up to</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Élevé jusqu'à</source>
-        <translation type="unfinished"></translation>
+        <translation>High up to</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Modéré jusqu'à</source>
-        <translation type="unfinished"></translation>
+        <translation>Moderate up to</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source> m au-dessus de l'eau</source>
-        <translation type="unfinished"></translation>
+        <translation> m above the water</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Distance maximale à l'eau</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximum distance to water</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>…</source>
-        <translation type="unfinished"></translation>
+        <translation>…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Fichier résultat (GeoTIFF)</source>
-        <translation type="unfinished"></translation>
+        <translation>Result file (GeoTIFF)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Calculer</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculate</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Classe de risque de chaque élément (école, parcelle, route…) : sous le point, ou la plus grave le long de la ligne ou dans le polygone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Risk class of each element (school, parcel, road…): under the point, or the most severe along the line or within the polygon.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Éléments</source>
-        <translation type="unfinished"></translation>
+        <translation>Elements</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Évaluer l'exposition</source>
-        <translation type="unfinished"></translation>
+        <translation>Assess the exposure</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Fichier résultat</source>
-        <translation type="unfinished"></translation>
+        <translation>Result file</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Calcul en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Computing…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>Zones inondables — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood zones — {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>✔ Zones inondables enregistrées dans « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ Flood zones saved in “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>« {0} » ajoutée à la carte.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” added to the map.</translation>
     </message>
 </context>
 <context>
@@ -2997,82 +3015,82 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Géotraitement</source>
-        <translation type="unfinished"></translation>
+        <translation>Geoprocessing</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Choisissez un outil :</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a tool:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>← Tous les outils</source>
-        <translation type="unfinished"></translation>
+        <translation>← All tools</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Exécuter</source>
-        <translation type="unfinished"></translation>
+        <translation>Run</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Corriger les géométries et relancer</source>
-        <translation type="unfinished"></translation>
+        <translation>Fix the geometries and run again</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Copier le tableau</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy the table</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Copier pour coller dans un tableur</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy to paste into a spreadsheet</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Calculer</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculate</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Traitement en cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>Processing…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>✔ « {0} » : {1} entité(s) en {2} s.</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ “{0}”: {1} feature(s) in {2} s.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>✖ Choisissez une couche et un champ.</source>
-        <translation type="unfinished"></translation>
+        <translation>✖ Choose a layer and a field.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Statistique</source>
-        <translation type="unfinished"></translation>
+        <translation>Statistic</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Valeur</source>
-        <translation type="unfinished"></translation>
+        <translation>Value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>✔ Statistiques de « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ Statistics of “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Tableau copié : collez-le dans un tableur.</source>
-        <translation type="unfinished"></translation>
+        <translation>Table copied: paste it into a spreadsheet.</translation>
     </message>
 </context>
 <context>
@@ -3080,32 +3098,32 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/identify.py"/>
         <source>Identification</source>
-        <translation type="unfinished"></translation>
+        <translation>Identify</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/identify.py"/>
         <source>Champ</source>
-        <translation type="unfinished"></translation>
+        <translation>Field</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/identify.py"/>
         <source>Valeur</source>
-        <translation type="unfinished"></translation>
+        <translation>Value</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/identify.py"/>
         <source>Aucune entité à cet endroit.</source>
-        <translation type="unfinished"></translation>
+        <translation>No feature at this location.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/identify.py"/>
         <source>Entité n° {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Feature no. {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/identify.py"/>
         <source>Bande {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Band {0}</translation>
     </message>
 </context>
 <context>
@@ -3113,32 +3131,32 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Contenu</source>
-        <translation type="unfinished"></translation>
+        <translation>Contents</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Ouvrir la table attributaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the attribute table</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Zoomer sur la couche</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to the layer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Exporter…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Renommer</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layers_panel.py"/>
         <source>Supprimer</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete</translation>
     </message>
 </context>
 <context>
@@ -3146,227 +3164,227 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Mise en page</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Page</source>
-        <translation type="unfinished"></translation>
+        <translation>Page</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Nom</source>
-        <translation type="unfinished"></translation>
+        <translation>Name</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Paysage</source>
-        <translation type="unfinished"></translation>
+        <translation>Landscape</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Portrait</source>
-        <translation type="unfinished"></translation>
+        <translation>Portrait</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Orientation</source>
-        <translation type="unfinished"></translation>
+        <translation>Orientation</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Titre</source>
-        <translation type="unfinished"></translation>
+        <translation>Title</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>ex. Parcelles de la commune d'Abomey</source>
-        <translation type="unfinished"></translation>
+        <translation>e.g. Parcels of the commune of Abomey</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Sous-titre</source>
-        <translation type="unfinished"></translation>
+        <translation>Subtitle</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Map</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Emprise</source>
-        <translation type="unfinished"></translation>
+        <translation>Extent</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Échelle fixe</source>
-        <translation type="unfinished"></translation>
+        <translation>Fixed scale</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Éléments</source>
-        <translation type="unfinished"></translation>
+        <translation>Elements</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Légende</source>
-        <translation type="unfinished"></translation>
+        <translation>Legend</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Barre d'échelle</source>
-        <translation type="unfinished"></translation>
+        <translation>Scale bar</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Flèche du nord</source>
-        <translation type="unfinished"></translation>
+        <translation>North arrow</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Cartouche (auteur, source, SCR, date)</source>
-        <translation type="unfinished"></translation>
+        <translation>Title block (author, source, CRS, date)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Cartouche</source>
-        <translation type="unfinished"></translation>
+        <translation>Title block</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Auteur</source>
-        <translation type="unfinished"></translation>
+        <translation>Author</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>ex. IGN Bénin, enquête de terrain 2026</source>
-        <translation type="unfinished"></translation>
+        <translation>e.g. IGN Benin, field survey 2026</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Source</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Afficher la date du jour</source>
-        <translation type="unfinished"></translation>
+        <translation>Show today's date</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Export</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>{0} ppp</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} dpi</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Résolution de l'image PNG (points par pouce) : 150 pour l'écran, 300 pour l'impression, 600 pour une impression très fine.</source>
-        <translation type="unfinished"></translation>
+        <translation>Resolution of the PNG image (dots per inch): 150 for the screen, 300 for printing, 600 for very fine printing.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Résolution</source>
-        <translation type="unfinished"></translation>
+        <translation>Resolution</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Enregistrer dans le projet</source>
-        <translation type="unfinished"></translation>
+        <translation>Save in the project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Exporter en PDF…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export to PDF…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Exporter en PNG…</source>
-        <translation type="unfinished"></translation>
+        <translation>Export to PNG…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Fermer</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Emprise enregistrée</source>
-        <translation type="unfinished"></translation>
+        <translation>Saved extent</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Vue actuelle de la carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Current map view</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Toutes les couches</source>
-        <translation type="unfinished"></translation>
+        <translation>All layers</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Couche : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Layer: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Image PNG : {0} × {1} pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>PNG image: {0} × {1} pixels</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Mise en page existante</source>
-        <translation type="unfinished"></translation>
+        <translation>Existing layout</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Une mise en page « {0} » existe déjà dans le projet. La remplacer ?</source>
-        <translation type="unfinished"></translation>
+        <translation>A layout “{0}” already exists in the project. Replace it?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Donnez un nom à la mise en page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Give the layout a name.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Mise en page « {0} » enregistrée dans le projet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout “{0}” saved in the project.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>carte</source>
-        <translation type="unfinished"></translation>
+        <translation>map</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Document PDF (*.pdf)</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF document (*.pdf)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Image PNG (*.png)</source>
-        <translation type="unfinished"></translation>
+        <translation>PNG image (*.png)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Exporter la mise en page</source>
-        <translation type="unfinished"></translation>
+        <translation>Export the layout</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Carte exportée : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Map exported: {0}</translation>
     </message>
 </context>
 <context>
@@ -3374,637 +3392,637 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Nouveau</source>
-        <translation type="unfinished"></translation>
+        <translation>New</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Nouveau projet (vide la carte)</source>
-        <translation type="unfinished"></translation>
+        <translation>New project (clears the map)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ouvrir</source>
-        <translation type="unfinished"></translation>
+        <translation>Open</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ouvrir un projet (.qgz ou .qgs)</source>
-        <translation type="unfinished"></translation>
+        <translation>Open a project (.qgz or .qgs)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Enregistrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Save</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Enregistrer le projet (couches, styles, vue, mises en page)</source>
-        <translation type="unfinished"></translation>
+        <translation>Save the project (layers, styles, view, layouts)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Enregistrer sous</source>
-        <translation type="unfinished"></translation>
+        <translation>Save as</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Enregistrer le projet sous un autre nom</source>
-        <translation type="unfinished"></translation>
+        <translation>Save the project under another name</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Déplacer</source>
-        <translation type="unfinished"></translation>
+        <translation>Pan</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Déplacer la carte (cliquer-glisser)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pan the map (click and drag)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zoom avant</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom in</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zoom avant (cliquer ou tracer un rectangle)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom in (click or draw a rectangle)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zoom arrière</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom out</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zoom arrière (cliquer ou tracer un rectangle)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom out (click or draw a rectangle)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Identifier</source>
-        <translation type="unfinished"></translation>
+        <translation>Identify</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Cliquer sur la carte pour afficher les attributs d'une entité</source>
-        <translation type="unfinished"></translation>
+        <translation>Click on the map to show the attributes of a feature</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Sélectionner</source>
-        <translation type="unfinished"></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Sélectionner des entités de la couche courante : clic ou rectangle (Maj : ajouter, Ctrl : retirer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Select features of the current layer: click or rectangle (Shift: add, Ctrl: remove)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Étendue totale</source>
-        <translation type="unfinished"></translation>
+        <translation>Full extent</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Afficher toutes les couches (ou le Bénin si la carte est vide)</source>
-        <translation type="unfinished"></translation>
+        <translation>Show all layers (or Benin if the map is empty)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Précédente</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Revenir à l'étendue précédente</source>
-        <translation type="unfinished"></translation>
+        <translation>Go back to the previous extent</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Suivante</source>
-        <translation type="unfinished"></translation>
+        <translation>Next</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Aller à l'étendue suivante</source>
-        <translation type="unfinished"></translation>
+        <translation>Go to the next extent</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Contenu</source>
-        <translation type="unfinished"></translation>
+        <translation>Contents</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Afficher ou masquer le panneau Contenu</source>
-        <translation type="unfinished"></translation>
+        <translation>Show or hide the Contents panel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Par expression</source>
-        <translation type="unfinished"></translation>
+        <translation>By expression</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Sélectionner les entités qui vérifient une expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Select the features that match an expression</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Effacer</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Effacer la sélection de la couche courante</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear the selection of the current layer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zoomer</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zoomer sur les entités sélectionnées</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to the selected features</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Table attributaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Attribute table</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ouvrir la table attributaire de la couche courante (F6)</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the attribute table of the current layer (F6)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Calculatrice de champs</source>
-        <translation type="unfinished"></translation>
+        <translation>Field calculator</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Calculer les valeurs d'un champ à partir d'une expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Compute the values of a field from an expression</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter un champ</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a field</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Supprimer des champs</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete fields</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Modifier</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ouvrir ou fermer la session de modification de la couche courante</source>
-        <translation type="unfinished"></translation>
+        <translation>Start or stop the editing session of the current layer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Écrire les modifications dans le fichier (Ctrl+S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Write the changes to the file (Ctrl+S)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Abandonner</source>
-        <translation type="unfinished"></translation>
+        <translation>Discard</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Abandonner les modifications non enregistrées</source>
-        <translation type="unfinished"></translation>
+        <translation>Discard unsaved changes</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Boîte à outils</source>
-        <translation type="unfinished"></translation>
+        <translation>Toolbox</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Afficher la liste des outils de géotraitement</source>
-        <translation type="unfinished"></translation>
+        <translation>Show the list of geoprocessing tools</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Nouvelle mise en page</source>
-        <translation type="unfinished"></translation>
+        <translation>New layout</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Préparer une carte à imprimer : titre, légende, échelle, flèche du nord</source>
-        <translation type="unfinished"></translation>
+        <translation>Prepare a map for printing: title, legend, scale, north arrow</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Mises en page du projet</source>
-        <translation type="unfinished"></translation>
+        <translation>Project layouts</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Rouvrir une mise en page enregistrée dans le projet</source>
-        <translation type="unfinished"></translation>
+        <translation>Reopen a layout saved in the project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Exporter la mise en page en PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Export the layout as PDF</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>PNG</source>
-        <translation type="unfinished"></translation>
+        <translation>PNG</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Exporter la mise en page en image PNG</source>
-        <translation type="unfinished"></translation>
+        <translation>Export the layout as a PNG image</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter des données</source>
-        <translation type="unfinished"></translation>
+        <translation>Add data</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter un shapefile, GeoPackage, GeoJSON, GeoTIFF ou CSV (on peut aussi glisser-déposer les fichiers sur la carte)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a shapefile, GeoPackage, GeoJSON, GeoTIFF or CSV (you can also drag and drop files onto the map)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Points XY (CSV)</source>
-        <translation type="unfinished"></translation>
+        <translation>XY points (CSV)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Créer une couche de points à partir d'un fichier CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>Create a point layer from a CSV file</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Fond de carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Basemap</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter OpenStreetMap, un service de tuiles XYZ ou un service WMS (connexion Internet nécessaire)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add OpenStreetMap, an XYZ tile service or a WMS service (Internet connection needed)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Communes</source>
-        <translation type="unfinished"></translation>
+        <translation>Communes</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter les 77 communes du Bénin (données intégrées, sans Internet)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add the 77 communes of Benin (built-in data, no Internet)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Départements</source>
-        <translation type="unfinished"></translation>
+        <translation>Departments</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter les 12 départements du Bénin (données intégrées, sans Internet)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add the 12 departments of Benin (built-in data, no Internet)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zones inondables</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood zones</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Zones inondables indicatives à partir d'un MNT et des cours d'eau ; éléments exposés</source>
-        <translation type="unfinished"></translation>
+        <translation>Indicative flood zones from a DEM and rivers; exposed elements</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Nouvelle parcelle</source>
-        <translation type="unfinished"></translation>
+        <translation>New parcel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Créer une parcelle à partir des coordonnées de ses bornes</source>
-        <translation type="unfinished"></translation>
+        <translation>Create a parcel from the coordinates of its markers</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Fiche parcellaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel sheet</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Plan de la parcelle, tableau des bornes et des côtés, en PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Plan of the parcel, table of markers and sides, as PDF</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Chevauchements</source>
-        <translation type="unfinished"></translation>
+        <translation>Overlaps</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Trouver les parcelles qui se superposent dans la couche choisie</source>
-        <translation type="unfinished"></translation>
+        <translation>Find parcels that overlap in the chosen layer</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Aller à une commune</source>
-        <translation type="unfinished"></translation>
+        <translation>Go to a commune</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Chercher une commune du Bénin et centrer la carte sur elle</source>
-        <translation type="unfinished"></translation>
+        <translation>Find a commune of Benin and centre the map on it</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Map</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Projet</source>
-        <translation type="unfinished"></translation>
+        <translation>Project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Navigation</source>
-        <translation type="unfinished"></translation>
+        <translation>Navigation</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Interroger</source>
-        <translation type="unfinished"></translation>
+        <translation>Query</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Sélection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Affichage</source>
-        <translation type="unfinished"></translation>
+        <translation>Display</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Insérer</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Données</source>
-        <translation type="unfinished"></translation>
+        <translation>Data</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Limites du Bénin</source>
-        <translation type="unfinished"></translation>
+        <translation>Benin boundaries</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>En ligne</source>
-        <translation type="unfinished"></translation>
+        <translation>Online</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Analyse</source>
-        <translation type="unfinished"></translation>
+        <translation>Analysis</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Géotraitement</source>
-        <translation type="unfinished"></translation>
+        <translation>Geoprocessing</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Statistiques</source>
-        <translation type="unfinished"></translation>
+        <translation>Statistics</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Inondation</source>
-        <translation type="unfinished"></translation>
+        <translation>Flooding</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Outils</source>
-        <translation type="unfinished"></translation>
+        <translation>Tools</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Édition</source>
-        <translation type="unfinished"></translation>
+        <translation>Editing</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Données attributaires</source>
-        <translation type="unfinished"></translation>
+        <translation>Attribute data</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Champs</source>
-        <translation type="unfinished"></translation>
+        <translation>Fields</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Session de modification</source>
-        <translation type="unfinished"></translation>
+        <translation>Editing session</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Mise en page</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Exporter</source>
-        <translation type="unfinished"></translation>
+        <translation>Export</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Foncier</source>
-        <translation type="unfinished"></translation>
+        <translation>Land</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Parcelles</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcels</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Contrôle</source>
-        <translation type="unfinished"></translation>
+        <translation>Control</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Kpanlingan</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Assistant</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Demander à Kpanlingan</source>
-        <translation type="unfinished"></translation>
+        <translation>Ask Kpanlingan</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Décrire une analyse en français : Kpanlingan propose un plan à valider</source>
-        <translation type="unfinished"></translation>
+        <translation>Describe an analysis: Kpanlingan proposes a plan for you to approve</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Réglages</source>
-        <translation type="unfinished"></translation>
+        <translation>Settings</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Clé API de Kpanlingan (enregistrée chiffrée)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kpanlingan API key (stored encrypted)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Coordonnées du curseur</source>
-        <translation type="unfinished"></translation>
+        <translation>Cursor coordinates</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Échelle</source>
-        <translation type="unfinished"></translation>
+        <translation>Scale</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Échelle de la carte (modifiable)</source>
-        <translation type="unfinished"></translation>
+        <translation>Map scale (editable)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Système de coordonnées de la carte (cliquer pour changer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinate system of the map (click to change)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Langue de l'interface</source>
-        <translation type="unfinished"></translation>
+        <translation>Interface language</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>{0} — traduit à {1} %</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} — {1} % translated</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Pas encore traduit : les fichiers de traduction s'ouvrent avec Qt Linguist.</source>
-        <translation type="unfinished"></translation>
+        <translation>Not translated yet: the translation files open with Qt Linguist.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>La langue choisie ({0}) s'appliquera au prochain démarrage de Cafoui.</source>
-        <translation type="unfinished"></translation>
+        <translation>The chosen language ({0}) will apply the next time Cafoui starts.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Information</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Terminé</source>
-        <translation type="unfinished"></translation>
+        <translation>Done</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Attention</source>
-        <translation type="unfinished"></translation>
+        <translation>Warning</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Erreur</source>
-        <translation type="unfinished"></translation>
+        <translation>Error</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Choisissez d'abord une couche vecteur dans le panneau Contenu.</source>
-        <translation type="unfinished"></translation>
+        <translation>First choose a vector layer in the Contents panel.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Projet modifié</source>
-        <translation type="unfinished"></translation>
+        <translation>Project modified</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Le projet « {0} » a été modifié. Enregistrer les modifications ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Project “{0}” has been modified. Save the changes?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Sans titre</source>
-        <translation type="unfinished"></translation>
+        <translation>Untitled</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ne pas enregistrer</source>
-        <translation type="unfinished"></translation>
+        <translation>Don't save</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>projet</source>
-        <translation type="unfinished"></translation>
+        <translation>project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Enregistrer le projet</source>
-        <translation type="unfinished"></translation>
+        <translation>Save the project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Projet Cafoui / QGIS</source>
-        <translation type="unfinished"></translation>
+        <translation>Cafoui / QGIS project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ouvrir un projet</source>
-        <translation type="unfinished"></translation>
+        <translation>Open a project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Projets Cafoui / QGIS</source>
-        <translation type="unfinished"></translation>
+        <translation>Cafoui / QGIS projects</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Résultats temporaires</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporary results</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -4014,42 +4032,47 @@ Détail : {0}</source>
 Pour les garder, annulez et exportez-les d'abord (clic droit → Exporter…).
 
 Enregistrer le projet quand même ?</source>
-        <translation type="unfinished"></translation>
+        <translation>These temporary results are not saved in the project: they will be empty when it is reopened.
+{0}
+
+To keep them, cancel and export them first (right-click → Export…).
+
+Save the project anyway?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Projet enregistré : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Project saved: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Données introuvables (fichier déplacé, renommé ou supprimé) : {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Data not found (file moved, renamed or deleted): {0}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ces résultats temporaires n'avaient pas été exportés : ils sont vides. {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>These temporary results had not been exported: they are empty. {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Projet ouvert : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Project opened: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Mise en page à ouvrir :</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout to open:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Aucune mise en page enregistrée dans ce projet. Créez-en une avec « Nouvelle mise en page », puis « Enregistrer dans le projet ».</source>
-        <translation type="unfinished"></translation>
+        <translation>No layout saved in this project. Create one with “New layout”, then “Save in the project”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>« {0} » ajoutée à la carte ({1} entité(s)). C'est une couche temporaire : exportez-la (clic droit → Exporter…) pour la garder.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” added to the map ({1} feature(s)). It is a temporary layer: export it (right-click → Export…) to keep it.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -4057,147 +4080,150 @@ Enregistrer le projet quand même ?</source>
 {0}
 
 Continuer quand même ?</source>
-        <translation type="unfinished"></translation>
+        <translation>These temporary results have not been exported and will be lost:
+{0}
+
+Continue anyway?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>GeoPackage</source>
-        <translation type="unfinished"></translation>
+        <translation>GeoPackage</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Shapefile</source>
-        <translation type="unfinished"></translation>
+        <translation>Shapefile</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>GeoJSON</source>
-        <translation type="unfinished"></translation>
+        <translation>GeoJSON</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Exporter « {0} »</source>
-        <translation type="unfinished"></translation>
+        <translation>Export “{0}”</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Exporter seulement les {0} entités sélectionnées ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Export only the {0} selected features?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Seules les couches vecteur peuvent être exportées.</source>
-        <translation type="unfinished"></translation>
+        <translation>Only vector layers can be exported.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>« {0} » exportée dans {1}.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” exported to {1}.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Toutes les données prises en charge</source>
-        <translation type="unfinished"></translation>
+        <translation>All supported data</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>GeoTIFF</source>
-        <translation type="unfinished"></translation>
+        <translation>GeoTIFF</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>CSV de points</source>
-        <translation type="unfinished"></translation>
+        <translation>CSV of points</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajouter des points XY (CSV)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add XY points (CSV)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>« {0} » n'a pas de SCR : EPSG:32631 lui a été attribué.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” has no CRS: EPSG:32631 was assigned to it.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>« {0} » est déjà dans la carte.</source>
-        <translation type="unfinished"></translation>
+        <translation>“{0}” is already in the map.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Parcelle n° {0} ajoutée : {1}. Les couches « Parcelles » et « Bornes » sont temporaires : exportez-les pour les garder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel no. {0} added: {1}. The “Parcels” and “Markers” layers are temporary: export them to keep them.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Parcelle :</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Enregistrer la fiche parcellaire</source>
-        <translation type="unfinished"></translation>
+        <translation>Save the parcel sheet</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Document PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF document</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Aucune parcelle : créez-en une avec « Nouvelle parcelle ».</source>
-        <translation type="unfinished"></translation>
+        <translation>No parcel: create one with “New parcel”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>fiche_parcelle_{0}</source>
-        <translation type="unfinished"></translation>
+        <translation>parcel_sheet_{0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Fiche parcellaire enregistrée : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel sheet saved: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Choisissez une couche de parcelles (polygones) dans le panneau Contenu.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose a parcels layer (polygons) in the Contents panel.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Aucun chevauchement dans « {0} ».</source>
-        <translation type="unfinished"></translation>
+        <translation>No overlap in “{0}”.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Chevauchements — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Overlaps — {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>{0} / {1} : {2} m²</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} / {1}: {2} m²</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source> …</source>
-        <translation type="unfinished"></translation>
+        <translation> …</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>{0} chevauchement(s) dans « {1} » : {2}{3}</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} overlap(s) in “{1}”: {2}{3}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Système de coordonnées de la carte</source>
-        <translation type="unfinished"></translation>
+        <translation>Coordinate system of the map</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>SCR : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>CRS: {0}</translation>
     </message>
 </context>
 <context>
@@ -4205,129 +4231,131 @@ Continuer quand même ?</source>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Nouvelle parcelle</source>
-        <translation type="unfinished"></translation>
+        <translation>New parcel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>N° de parcelle</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel no.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Propriétaire (facultatif)</source>
-        <translation type="unfinished"></translation>
+        <translation>Owner (optional)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Observations (facultatif)</source>
-        <translation type="unfinished"></translation>
+        <translation>Remarks (optional)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Bornes dans l'ordre du contour, en UTM 31N (EPSG:32631), en mètres. Vous pouvez coller trois colonnes depuis un tableur (nom, X, Y).</source>
-        <translation type="unfinished"></translation>
+        <translation>Markers in the order of the outline, in UTM 31N (EPSG:32631), in metres. You can paste three columns from a spreadsheet (name, X, Y).</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Borne</source>
-        <translation type="unfinished"></translation>
+        <translation>Marker</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>X (m)</source>
-        <translation type="unfinished"></translation>
+        <translation>X (m)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Y (m)</source>
-        <translation type="unfinished"></translation>
+        <translation>Y (m)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Ajouter une borne</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a marker</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Supprimer</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Coller</source>
-        <translation type="unfinished"></translation>
+        <translation>Paste</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Remplacer les bornes par le contenu du presse-papiers (copié d'un tableur)</source>
-        <translation type="unfinished"></translation>
+        <translation>Replace the markers with the clipboard content (copied from a spreadsheet)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Importer un fichier…</source>
-        <translation type="unfinished"></translation>
+        <translation>Import a file…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Ajouter la parcelle</source>
-        <translation type="unfinished"></translation>
+        <translation>Add the parcel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Importer des bornes</source>
-        <translation type="unfinished"></translation>
+        <translation>Import markers</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Texte ou CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>Text or CSV</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Tous les fichiers</source>
-        <translation type="unfinished"></translation>
+        <translation>All files</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Lecture impossible : {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot read: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Borne {0} : coordonnées manquantes ou illisibles.</source>
-        <translation type="unfinished"></translation>
+        <translation>Marker {0}: missing or unreadable coordinates.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Saisissez au moins 3 bornes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter at least 3 markers.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>{0} ({1})</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} ({1})</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>hors des limites communales connues</source>
-        <translation type="unfinished"></translation>
+        <translation>outside the known commune boundaries</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>Surface : {0} ({1} m²)
 Périmètre : {2} m — {3} bornes
 Commune : {4}</source>
-        <translation type="unfinished"></translation>
+        <translation>Area: {0} ({1} m²)
+Perimeter: {2} m — {3} markers
+Commune: {4}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>La parcelle n° {0} existe déjà.</source>
-        <translation type="unfinished"></translation>
+        <translation>Parcel no. {0} already exists.</translation>
     </message>
 </context>
 <context>
@@ -4335,17 +4363,17 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Sélectionner par expression — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Select by expression — {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Mode :</source>
-        <translation type="unfinished"></translation>
+        <translation>Mode:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
         <source>Sélectionner</source>
-        <translation type="unfinished"></translation>
+        <translation>Select</translation>
     </message>
 </context>
 <context>
@@ -4353,7 +4381,7 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/map_tools.py"/>
         <source>Choisissez d'abord une couche vecteur dans le panneau Contenu.</source>
-        <translation type="unfinished"></translation>
+        <translation>First choose a vector layer in the Contents panel.</translation>
     </message>
 </context>
 <context>
@@ -4361,37 +4389,37 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Exécuter</source>
-        <translation type="unfinished"></translation>
+        <translation>Run</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Modifier</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Ouvrir l'outil, déjà rempli, pour ajuster les paramètres avant d'exécuter</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the tool, already filled in, to adjust the parameters before running</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>Retirer</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>⏳ En cours…</source>
-        <translation type="unfinished"></translation>
+        <translation>⏳ Running…</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>— Retirée du plan</source>
-        <translation type="unfinished"></translation>
+        <translation>— Removed from the plan</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✎ Ouverte dans le panneau Géotraitement : son résultat sera repris ici.</source>
-        <translation type="unfinished"></translation>
+        <translation>✎ Opened in the Geoprocessing panel: its result will be picked up here.</translation>
     </message>
 </context>
 <context>
@@ -4399,32 +4427,32 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/sublayers_dialog.py"/>
         <source>Choisir les couches à ajouter</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose the layers to add</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/sublayers_dialog.py"/>
         <source>Le fichier « {0} » contient plusieurs couches :</source>
-        <translation type="unfinished"></translation>
+        <translation>File “{0}” contains several layers:</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/sublayers_dialog.py"/>
         <source>{0}  ({1} entités)</source>
-        <translation type="unfinished"></translation>
+        <translation>{0}  ({1} features)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/sublayers_dialog.py"/>
         <source>Tout cocher / décocher</source>
-        <translation type="unfinished"></translation>
+        <translation>Check / uncheck all</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/sublayers_dialog.py"/>
         <source>Ajouter</source>
-        <translation type="unfinished"></translation>
+        <translation>Add</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/sublayers_dialog.py"/>
         <source>Annuler</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
 </context>
 <context>
@@ -4432,12 +4460,12 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>(aucun)</source>
-        <translation type="unfinished"></translation>
+        <translation>(none)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/geoprocessing_panel.py"/>
         <source>Seulement les entités sélectionnées ({0})</source>
-        <translation type="unfinished"></translation>
+        <translation>Only the selected features ({0})</translation>
     </message>
 </context>
 </TS>

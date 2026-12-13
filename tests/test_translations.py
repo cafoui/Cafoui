@@ -143,3 +143,19 @@ def test_language_menu(qgis_app, no_saved_language):
 def test_completion_counts():
     done, total = completion("fon")
     assert total > 800 and 0 <= done <= total
+
+
+@pytest.mark.parametrize("language", ["en", "fon", "yo"])
+def test_translations_keep_placeholders(language):
+    """Une traduction garde les {0}, {1}… et les sauts de ligne du texte d'origine."""
+    import re
+
+    pattern = re.compile(r"\{\{?\w*\}?\}")
+    for (context, source), text in read_ts(translations.ts_path(language)).items():
+        assert sorted(pattern.findall(source)) == sorted(pattern.findall(text)), (context, source)
+        assert source.count("\n") == text.count("\n"), (context, source)
+
+
+def test_english_is_complete():
+    done, total = completion("en")
+    assert done > 0.9 * total

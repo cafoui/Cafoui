@@ -1253,6 +1253,11 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/core/benin.py"/>
+        <source>Limites administratives : geoBoundaries (domaine public)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/benin.py"/>
         <source>Niveau inconnu : {0}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2025,6 +2030,11 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/project.py"/>
         <source>Impossible d'ouvrir le projet « {0} » : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/web_services.py"/>
+        <source>© contributeurs OpenStreetMap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

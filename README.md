@@ -51,7 +51,8 @@ d'entités), jamais les géométries ni les valeurs attributaires.
 
 ## Langues
 
-L'interface est écrite en français. Les traductions sont dans
+L'interface est écrite en français. Elle est traduite en **anglais** ; le
+**fon** et le **yoruba** attendent leurs traducteurs. Les traductions sont dans
 `cafoui/resources/i18n/cafoui_<langue>.ts` (anglais `en`, fon `fon`, yoruba `yo`) ;
 elles s'ouvrent avec **Qt Linguist** (logiciel libre) ou un éditeur de texte.
 Un texte non traduit reste en français : une traduction partielle est utilisable.
@@ -80,10 +81,10 @@ QT_QPA_PLATFORM=offscreen pytest
   - [x] 7a : limites communales (12 départements, 77 communes intégrés ; recherche de commune ; résumé par commune)
   - [x] 7b : foncier (parcelle par ses bornes, surface en ha a ca, gisements, fiche parcellaire PDF, chevauchements)
   - [x] 7c : risque d'inondation (zones inondables à partir d'un MNT et des cours d'eau ; éléments exposés)
-- [ ] Module 8 : finitions et diffusion
+- [x] Module 8 : finitions et diffusion
   - [x] 8a : icônes originales et ruban adapté aux écrans de portable
   - [x] 8b : lanceur Windows (`lancer_cafoui.bat`) et diagnostic d'installation
-  - [ ] 8c : préparation des traductions (anglais, fon, yoruba)
+  - [x] 8c : traductions (anglais complet ; fichiers fon et yoruba prêts à traduire)
 
 ### Risque d'inondation : méthode et limites
 
