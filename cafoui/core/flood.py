@@ -22,8 +22,6 @@ import math
 import os
 from dataclasses import dataclass, field
 
-import numpy
-from osgeo import gdal, ogr, osr
 from qgis.core import (
     Qgis,
     QgsCategorizedSymbolRenderer,
@@ -167,6 +165,8 @@ def prepare(dem: QgsRasterLayer, water: QgsVectorLayer, output_path: str,
 # 2. Calcul (GDAL et numpy seulement)
 # ----------------------------------------------------------------------
 def _open_dem(inp: FloodInput, notes: list):
+    from osgeo import gdal, osr
+
     dataset = gdal.Open(inp.dem_path)
     if dataset is None:
         raise FloodError(tr("Impossible de lire le MNT : {0}").format(inp.dem_path))
@@ -182,8 +182,10 @@ def _open_dem(inp: FloodInput, notes: list):
     return dataset
 
 
-def _water_mask(dataset, wkts: list) -> numpy.ndarray:
+def _water_mask(dataset, wkts: list) -> "numpy.ndarray":
     """Cellules couvertes par l'eau (lignes : toute cellule touchée)."""
+    from osgeo import gdal, ogr, osr
+
     mask = gdal.GetDriverByName("MEM").Create("", dataset.RasterXSize, dataset.RasterYSize,
                                               1, gdal.GDT_Byte)
     mask.SetGeoTransform(dataset.GetGeoTransform())
@@ -201,6 +203,10 @@ def _water_mask(dataset, wkts: list) -> numpy.ndarray:
 
 def compute(inp: FloodInput, progress=None) -> FloodResult:
     """Calcule et écrit le raster des classes de risque (GeoTIFF)."""
+    # Chargés ici seulement : numpy et GDAL ralentiraient le démarrage de Cafoui.
+    import numpy
+    from osgeo import gdal
+
     def step(value):
         if progress is not None:
             progress(value)
