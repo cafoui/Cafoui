@@ -52,6 +52,7 @@ except ImportError:  # Qt 5 (QGIS 3) : elles sont dans QtWidgets.
     from qgis.PyQt.QtWidgets import QAction, QActionGroup
 
 from cafoui import APP_NAME, translations
+from cafoui.core.attributes import set_before_editing
 from cafoui.core.benin import (
     BOUNDARIES_PROPERTY,
     COMMUNES_LAYER,
@@ -172,6 +173,9 @@ class MainWindow(QMainWindow):
         self.canvas.enableAntiAliasing(True)
         # Le rendu en parallèle garde l'interface fluide pendant le dessin.
         self.canvas.setParallelRenderingEnabled(True)
+        # Avant d'ouvrir une session de modification, on laisse la carte finir son
+        # dessin : sinon QGIS 4.4 peut échouer à rouvrir un GeoPackage en écriture.
+        set_before_editing(self.canvas.waitWhileRendering)
 
         # Barre de messages non bloquante, au-dessus de la carte.
         self.message_bar = QgsMessageBar(self)

@@ -20,6 +20,7 @@ from cafoui.core.attributes import (
     save_edits,
     select_by_expression,
     select_in_rectangle,
+    set_before_editing,
     start_editing,
     validate_field_name,
 )
@@ -197,3 +198,20 @@ def test_read_only_layer(qgis_app, tmp_path):
     layer = load_csv_xy(guess_params(path)).layer
     with pytest.raises(FieldEditError, match="ne peut pas être modifiée"):
         start_editing(layer)
+
+
+def test_before_editing_hook_runs_once_per_session(parcels):
+    """La fenêtre y met « attendre la fin du dessin de la carte » (QGIS 4.4)."""
+    calls = []
+    set_before_editing(lambda: calls.append(1))
+    try:
+        start_editing(parcels)
+        start_editing(parcels)          # déjà en modification : pas de second appel
+        assert parcels.isEditable() and calls == [1]
+        set_before_editing(lambda: (_ for _ in ()).throw(RuntimeError("fenêtre détruite")))
+        parcels.rollBack()
+        start_editing(parcels)          # une fenêtre détruite n'empêche pas la modification
+        assert parcels.isEditable()
+    finally:
+        set_before_editing(None)
+        parcels.rollBack()

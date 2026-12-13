@@ -112,10 +112,28 @@ def is_shapefile(layer: QgsVectorLayer) -> bool:
 # ----------------------------------------------------------------------
 # Session de modification
 # ----------------------------------------------------------------------
+# Fonction appelée juste avant d'ouvrir une session de modification. La fenêtre
+# principale y met « attendre la fin du dessin de la carte » : avec QGIS 4.4,
+# rouvrir un GeoPackage en écriture pendant que la carte le lit échoue parfois
+# en silence (aucune entité lue).
+_before_editing = None
+
+
+def set_before_editing(function) -> None:
+    """Enregistre la fonction à appeler avant chaque ouverture de session."""
+    global _before_editing
+    _before_editing = function
+
+
 def start_editing(layer: QgsVectorLayer) -> None:
     """Ouvre la session de modification (sans effet si elle l'est déjà)."""
     if layer.isEditable():
         return
+    if _before_editing is not None:
+        try:
+            _before_editing()
+        except RuntimeError:  # fenêtre déjà détruite
+            pass
     if not can_edit_values(layer):
         raise FieldEditError(
             tr("La couche « {0} » ne peut pas être modifiée (format en lecture seule, "
