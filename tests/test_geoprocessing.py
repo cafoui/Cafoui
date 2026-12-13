@@ -34,9 +34,9 @@ def total_area(layer) -> float:
     return sum(feature.geometry().area() for feature in layer.getFeatures())
 
 
-def test_catalog_has_the_seven_tools(qgis_app):
+def test_catalog_has_the_eight_tools(qgis_app):
     assert list(tools()) == ["buffer", "intersection", "clip", "union", "dissolve",
-                             "reproject", "statistics"]
+                             "reproject", "statistics", "by_commune"]
     assert tools()["buffer"].label == "Tampon"
 
 

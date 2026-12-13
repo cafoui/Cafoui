@@ -53,7 +53,21 @@ QT_QPA_PLATFORM=offscreen pytest
 - [x] Projets : ouvrir et enregistrer (.qgz, chemins relatifs au dossier du projet)
 - [x] Module 6 : Kpanlingan (plan proposé en français, vérifié, puis exécuté étape par étape)
 - [ ] Module 7 : modules métiers
+  - [x] 7a : limites communales (12 départements, 77 communes intégrés ; recherche de commune ; résumé par commune)
+  - [ ] 7b : foncier
+  - [ ] 7c : risque d'inondation
 
 Les icônes affichées pour l'instant proviennent du thème par défaut de QGIS
 (GPL, © contributeurs QGIS). Elles seront remplacées par des icônes originales
 dans `cafoui/resources/icons/`.
+
+## Données intégrées
+
+Les limites des départements et des communes du Bénin
+(`cafoui/resources/data/benin_limites.gpkg`) proviennent de
+[geoBoundaries](https://www.geoboundaries.org) (Runfola et al., 2020,
+*PLoS ONE* 15(4): e0231866), qui les diffuse sous licence CC BY 4.0 ;
+la source des communes (Map Maker Ltd., Stanford EarthWorks) est du domaine public.
+Les noms ont été corrigés (accents, orthographe officielle) et les départements
+reconstruits par fusion des communes : voir `tools/build_benin_data.py`.
+Ces limites sont indicatives et n'ont aucune valeur juridique.

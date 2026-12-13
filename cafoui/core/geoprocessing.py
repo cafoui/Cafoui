@@ -197,6 +197,18 @@ def _tools() -> dict:
             ],
             produces_layer=False,
         ),
+        "by_commune": Tool(
+            "by_commune", tr("Résumer par commune"),
+            tr("Totalise une couche pour chacune des 77 communes du Bénin : nombre de points "
+               "(et somme d'un champ), longueur des lignes en km ou surface des polygones en "
+               "hectares. Donne une couche des communes et un tableau."),
+            [
+                ToolParameter("input", "vector", tr("Couche à résumer")),
+                ToolParameter("field", "field", tr("Champ à additionner (points, facultatif)"),
+                              "", required=False, parent="input", numeric_only=True),
+            ],
+            icon="mActionCalculateField.svg",
+        ),
     }
 
 
@@ -234,6 +246,8 @@ class Job:
     # Couches créées pour la préparation (ex. copie des entités sélectionnées) :
     # on les garde en vie jusqu'à la fin du traitement.
     keep_alive: list = field(default_factory=list)
+    # Champs à présenter en tableau à la fin (résumé par commune) : [(nom, libellé)].
+    table_fields: list = field(default_factory=list)
 
 
 @dataclass
@@ -242,6 +256,7 @@ class JobResult:
     feature_count: int
     duration: float
     notes: list
+    table: tuple = None   # (en-têtes, lignes), pour les outils qui résument
 
 
 def _source(layer: QgsVectorLayer, only_selected: bool, job: Job):
@@ -305,8 +320,12 @@ def build_job(tool_key: str, values: dict, only_selected: bool = False,
                    "à la volée.").format(layer.name(), overlay.name())
             )
 
-    # Correction des géométries : une étape par couche d'entrée.
-    if fix_geometries:
+    # Correction des géométries : une étape par couche d'entrée. Le résumé par
+    # commune réutilise la couche d'entrée à plusieurs étapes : on la corrige d'avance.
+    if fix_geometries and tool_key == "by_commune":
+        source = create_and_run_fix(source, job)
+        job.notes.append(tr("Les géométries invalides ont été corrigées avant le traitement."))
+    elif fix_geometries:
         job.steps.append(_fix_step(source))
         source = PREVIOUS_OUTPUT
         job.notes.append(tr("Les géométries invalides ont été corrigées avant le traitement."))
@@ -378,6 +397,14 @@ def build_job(tool_key: str, values: dict, only_selected: bool = False,
             "INPUT": source, "TARGET_CRS": crs, "OUTPUT": temporary,
         }))
         job.output_name = tr("{0} — {1}").format(name, crs.authid())
+
+    elif tool_key == "by_commune":
+        from cafoui.core.benin import BoundariesError, summary_steps
+
+        try:
+            summary_steps(layer, source, values.get("field") or "", job)
+        except BoundariesError as error:
+            raise GeoprocessingError(str(error)) from None
 
     if only_selected:
         job.notes.append(tr("Seules les entités sélectionnées de « {0} » ont été traitées.").format(name))
@@ -485,7 +512,13 @@ def finalize(job: Job, context: QgsProcessingContext, last_results: dict, durati
     count = layer.featureCount()
     if count == 0:
         notes.append(tr("Le résultat est vide : les couches ne se superposent peut-être pas."))
-    return JobResult(layer, count, duration, notes)
+    table = None
+    if job.table_fields:
+        from cafoui.core.benin import style_summary, summary_table
+
+        table = summary_table(layer, job.table_fields)
+        style_summary(layer, job.table_fields[2][0])
+    return JobResult(layer, count, duration, notes, table)
 
 
 def run_job(job: Job, feedback: QgsProcessingFeedback = None, project: QgsProject = None) -> JobResult:
