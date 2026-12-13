@@ -69,6 +69,11 @@ OPERATIONS = {
                   produces_layer=True, accepts_raster=True),
         Operation("exposure", ("layer", "overlay"), ("layer", "overlay"),
                   produces_layer=True, accepts_raster=True),
+        Operation("contours", ("layer", "distance"), ("layer", "distance"),
+                  produces_layer=True, accepts_raster=True),
+        Operation("slope", ("layer", "method"), ("layer",), produces_layer=True,
+                  accepts_raster=True),
+        Operation("hillshade", ("layer",), ("layer",), produces_layer=True, accepts_raster=True),
         Operation("style", ("layer", "style_mode", "field", "method", "classes", "ramp", "color"),
                   ("layer", "style_mode"), accepts_raster=True),
         Operation("labels", ("layer", "field"), ("layer",)),
@@ -306,6 +311,8 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
                                                                   Qgis.GeometryType.Polygon)):
             raise ValueError(tr("« {0} » doit contenir des cours d'eau (lignes) ou des plans "
                                 "d'eau (polygones).").format(water.name()))
+    if operation in ("contours", "slope", "hillshade"):
+        _validate_relief(step, layer)
     if operation == "exposure":
         if layer is not None and layer.type() != QgsMapLayer.LayerType.VectorLayer:
             raise ValueError(tr("« {0} » n'est pas une couche vecteur.").format(layer.name()))
@@ -431,6 +438,29 @@ def layer_label(value: str) -> str:
     return f"« {value} »"
 
 
+def _validate_relief(step: Step, layer) -> None:
+    """Courbes, pentes, ombrage : un MNT, un intervalle positif, une unité connue."""
+    from cafoui.core.relief import SLOPE_UNITS, is_dem_candidate
+
+    args = step.arguments
+    if layer is not None and not is_dem_candidate(layer):
+        raise ValueError(tr("« {0} » doit être un modèle numérique de terrain (raster).")
+                         .format(layer.name()))
+    if step.operation == "contours":
+        try:
+            interval = float(args["distance"])
+        except (TypeError, ValueError):
+            raise ValueError(tr("Intervalle invalide : {0}.").format(args["distance"])) from None
+        if interval <= 0:
+            raise ValueError(tr("L'intervalle des courbes doit être positif."))
+        args["distance"] = interval
+    if step.operation == "slope":
+        unit = args.setdefault("method", "percent")
+        if unit not in SLOPE_UNITS:
+            raise ValueError(tr("Unité de pente inconnue : {0} (possibles : {1}).")
+                             .format(unit, ", ".join(SLOPE_UNITS)))
+
+
 def describe_step(step: Step) -> str:
     """Phrase courte décrivant l'étape, pour l'utilisateur."""
     a = step.arguments
@@ -486,6 +516,17 @@ def describe_step(step: Step) -> str:
             layer, overlay)
     elif op == "exposure":
         text = tr("Exposition de {0} aux inondations ({1})").format(layer, overlay)
+    elif op == "contours":
+        try:
+            interval = format_number(float(a.get("distance")), 1).removesuffix(",0")
+        except (TypeError, ValueError):
+            interval = str(a.get("distance"))
+        text = tr("Courbes de niveau tous les {0} m d'après le MNT {1}").format(interval, layer)
+    elif op == "slope":
+        text = (tr("Carte des pentes en degrés d'après le MNT {0}") if a.get("method") == "degrees"
+                else tr("Carte des pentes en % d'après le MNT {0}")).format(layer)
+    elif op == "hillshade":
+        text = tr("Relief ombré d'après le MNT {0}").format(layer)
     elif op == "overlaps":
         text = tr("Chercher les chevauchements entre les polygones de {0}").format(layer)
     elif op == "style":

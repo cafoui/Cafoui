@@ -591,3 +591,42 @@ def test_style_operations(project, tmp_path):
 def test_invalid_style_steps(project, bad_step, expected):
     plan = plan_of(project, bad_step)
     assert expected in plan.steps[0].error
+
+
+def test_relief_operations(project, tmp_path):
+    from tests import data_factory as factory
+
+    add_layer(project, QgsRasterLayer(factory.make_dem(str(tmp_path)), "mnt"))
+    plan = plan_of(project, step("contours", layer="mnt", distance=10),
+                   step("slope", layer="mnt", method="degrees"),
+                   step("hillshade", layer="mnt"),
+                   step("contours", layer="mnt", distance=0),
+                   step("contours", layer="villes", distance=5),
+                   step("slope", layer="mnt", method="radians"),
+                   step("style", layer="@1", style_mode="single"))
+    errors = [s.error for s in plan.steps]
+    assert errors[:3] == ["", "", ""] and errors[6] == ""
+    assert "positif" in errors[3]
+    assert "modèle numérique de terrain" in errors[4]
+    assert "radians" in errors[5]
+    assert describe_step(plan.steps[0]) == "Courbes de niveau tous les 10 m d'après le MNT « mnt »"
+    assert "en degrés" in describe_step(plan.steps[1])
+    assert describe_step(plan.steps[2]) == "Relief ombré d'après le MNT « mnt »"
+
+    asked = []
+
+    def ask_path(kind, name):
+        asked.append((kind, name))
+        return str(tmp_path / name)
+
+    outputs = {}
+    results = [execute_step(s, project, outputs, ask_path) for s in plan.steps[:3]]
+    assert asked == [("gpkg", "courbes_niveau_mnt"), ("tif", "pentes_mnt"),
+                     ("tif", "ombrage_mnt")]
+    assert results[0].layer.name() == "Courbes de niveau (10 m)"
+    assert results[0].path.endswith("courbes_niveau_mnt.gpkg")
+    assert results[1].layer.name() == "Pentes (degrés)"
+    assert outputs[3].name() == "Ombrage"
+    # « Annuler » dans le choix du fichier : l'étape est abandonnée sans erreur.
+    with pytest.raises(StepCancelled):
+        execute_step(plan.steps[2], project, {}, lambda kind, name: "")

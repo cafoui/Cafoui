@@ -27,6 +27,7 @@ from cafoui.core.benin import (
     load_boundaries,
 )
 from cafoui.core.flood import FloodError, exposure, flood_zones, load_result
+from cafoui.core.relief import ReliefError, contours, hillshade, slope
 from cafoui.core.geoprocessing import (
     TEMPORARY_RESULT_PROPERTY,
     GeoprocessingError,
@@ -218,6 +219,9 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
                           + (" " + notes if notes else ""), layer=flood_layer,
                           table=result.table(), path=result.path)
 
+    if op in ("contours", "slope", "hillshade"):
+        return _relief(step, layer, project, outputs, ask_path)
+
     if op == "exposure":
         zones = resolve_layer(a["overlay"], project, outputs)
         try:
@@ -331,6 +335,29 @@ def _boundaries(step: Step, project, outputs: dict) -> StepResult:
     add_layer(project, layer)
     outputs[step.number] = layer
     return StepResult(tr("« {0} » ajoutée à la carte.").format(layer.name()), layer=layer)
+
+
+def _relief(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
+    """Courbes de niveau (GeoPackage), pentes ou ombrage (GeoTIFF)."""
+    a = step.arguments
+    op = step.operation
+    names = {"contours": tr("courbes_niveau"), "slope": tr("pentes"), "hillshade": tr("ombrage")}
+    path = _ask(ask_path, "gpkg" if op == "contours" else "tif",
+                f"{names[op]}_{dem.name()}")
+    try:
+        if op == "contours":
+            layer = contours(dem, path, float(a["distance"]))
+        elif op == "slope":
+            layer = slope(dem, path, a.get("method", "percent"))
+        else:
+            layer = hillshade(dem, path)
+    except ReliefError as error:
+        raise StepError(str(error)) from None
+    add_layer(project, layer)
+    outputs[step.number] = layer
+    return StepResult(tr("« {0} » ajoutée à la carte ({1}).").format(
+        layer.name(), layer.source().split("|")[0]), layer=layer,
+        path=layer.source().split("|")[0])
 
 
 def _ask(ask_path, kind: str, suggested: str) -> str:

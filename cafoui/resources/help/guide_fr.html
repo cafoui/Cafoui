@@ -95,6 +95,17 @@ Le style est enregistré dans le projet et repris par la légende de la mise en 
 statistiques, résumé par commune. Les résultats sont des <b>couches temporaires</b> :
 pour les garder, clic droit → <b>Exporter…</b> (GeoPackage conseillé).
 Si les couches n'ont pas le même système de coordonnées, Cafoui les accorde lui-même.</p>
+<p><b>Relief</b>, à partir d'un modèle numérique de terrain (MNT, par exemple un GeoTIFF SRTM) :</p>
+<ul>
+<li><b>Courbes de niveau</b> : intervalle au choix ; une courbe sur cinq est maîtresse
+(plus épaisse et cotée). Résultat : un GeoPackage avec le champ <code>altitude</code>.</li>
+<li><b>Pentes</b> (en % ou en degrés, du vert au rouge) et <b>Ombrage</b> (relief éclairé du
+nord-ouest, en transparence sur les autres couches). Résultat : un GeoTIFF.</li>
+<li><b>Profil</b> : tracez une ligne sur la carte (clic droit pour terminer). Une fenêtre montre
+les altitudes, le dénivelé et la pente moyenne ; en survolant la courbe, un rond rouge suit le
+point sur la carte. Le profil s'exporte en image (PNG) ou en tableau (CSV).
+Le MNT utilisé est la couche choisie dans le panneau Contenu, sinon le premier MNT de la liste.</li>
+</ul>
 
 <h2><a name="mise_en_page"></a>8. Mise en page</h2>
 <p><b>Mise en page → Nouvelle mise en page</b> : titre, légende, barre d'échelle, flèche du nord

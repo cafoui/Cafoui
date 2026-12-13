@@ -901,6 +901,26 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>courbes_niveau</source>
+        <translation>contours</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>pentes</source>
+        <translation>slope</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>ombrage</source>
+        <translation>hillshade</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>« {0} » ajoutée à la carte ({1}).</source>
+        <translation>“{0}” added to the map ({1}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Aucun fichier de destination.</source>
         <translation>No destination file.</translation>
     </message>
@@ -1076,6 +1096,21 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Intervalle invalide : {0}.</source>
+        <translation>Invalid interval: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>L'intervalle des courbes doit être positif.</source>
+        <translation>The contour interval must be positive.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Unité de pente inconnue : {0} (possibles : {1}).</source>
+        <translation>Unknown slope unit: {0} (possible: {1}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Sélectionner</source>
         <translation>Select</translation>
     </message>
@@ -1188,6 +1223,26 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Exposition de {0} aux inondations ({1})</source>
         <translation>Flood exposure of {0} ({1})</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Courbes de niveau tous les {0} m d'après le MNT {1}</source>
+        <translation>Contour lines every {0} m from the DEM {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Carte des pentes en degrés d'après le MNT {0}</source>
+        <translation>Slope map in degrees from the DEM {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Carte des pentes en % d'après le MNT {0}</source>
+        <translation>Slope map in % from the DEM {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Relief ombré d'après le MNT {0}</source>
+        <translation>Hillshade from the DEM {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -2572,6 +2627,126 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/project.py"/>
         <source>Impossible d'ouvrir le projet « {0} » : {1}</source>
         <translation>Cannot open project “{0}”: {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>« {0} » est trop grand pour ce calcul ({1} cellules) : découpez-le d'abord sur votre zone.</source>
+        <translation>“{0}” is too large for this calculation ({1} cells): clip it to your area first.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Le dossier « {0} » n'existe pas.</source>
+        <translation>The folder “{0}” does not exist.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>L'intervalle doit être positif.</source>
+        <translation>The interval must be positive.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Intervalle trop petit : {0} courbes. Pour ce MNT, choisissez au moins {1} m.</source>
+        <translation>Interval too small: {0} contours. For this DEM, choose at least {1} m.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>GDAL n'a pas pu tracer les courbes : {0}</source>
+        <translation>GDAL could not draw the contours: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Aucune courbe : le MNT varie moins que l'intervalle choisi.</source>
+        <translation>No contours: the DEM varies less than the chosen interval.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Courbes de niveau ({0} m)</source>
+        <translation>Contour lines ({0} m)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Le fichier « {0} » n'a pas pu être ouvert.</source>
+        <translation>The file “{0}” could not be opened.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Courbes maîtresses</source>
+        <translation>Index contours</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Courbes intermédiaires</source>
+        <translation>Intermediate contours</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Unité de pente inconnue : {0}</source>
+        <translation>Unknown slope unit: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>GDAL n'a pas pu calculer les pentes.</source>
+        <translation>GDAL could not compute the slope.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Pentes (%)</source>
+        <translation>Slope (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Pentes (degrés)</source>
+        <translation>Slope (degrees)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Réglages d'éclairage incorrects.</source>
+        <translation>Incorrect lighting settings.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>GDAL n'a pas pu calculer l'ombrage.</source>
+        <translation>GDAL could not compute the hillshade.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Ombrage</source>
+        <translation>Hillshade</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Aucune altitude : la ligne est hors du MNT.</source>
+        <translation>No elevation: the line is outside the DEM.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Longueur : {0}</source>
+        <translation>Length: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Altitude : de {0} m à {1} m (min. {2} m, max. {3} m)</source>
+        <translation>Elevation: from {0} m to {1} m (min. {2} m, max. {3} m)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Dénivelé : +{0} m / −{1} m</source>
+        <translation>Elevation gain: +{0} m / −{1} m</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Pente moyenne : {0} %</source>
+        <translation>Average slope: {0} %</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>distance_m;altitude_m</source>
+        <translation>distance_m;elevation_m</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/relief.py"/>
+        <source>Tracez une ligne d'au moins deux points.</source>
+        <translation>Draw a line of at least two points.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/symbology.py"/>
@@ -4438,6 +4613,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Profil</source>
+        <translation>Profile</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Profil en long : tracer une ligne sur le MNT (clic pour chaque point, clic droit pour terminer) et voir les altitudes</source>
+        <translation>Elevation profile: draw a line on the DEM (click for each point, right-click to finish) and see the elevations</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Étendue totale</source>
         <translation>Full extent</translation>
     </message>
@@ -4763,6 +4948,36 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Courbes de niveau</source>
+        <translation>Contour lines</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Tracer les courbes de niveau d'un MNT (intervalle au choix)</source>
+        <translation>Draw the contour lines of a DEM (interval of your choice)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Pentes</source>
+        <translation>Slope</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Carte des pentes d'un MNT, en pourcentage ou en degrés</source>
+        <translation>Slope map of a DEM, in percent or degrees</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Ombrage</source>
+        <translation>Hillshade</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Relief ombré d'un MNT, pour mieux lire le terrain</source>
+        <translation>Hillshade of a DEM, to read the terrain more easily</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Aller à des coordonnées</source>
         <translation>Go to coordinates</translation>
     </message>
@@ -4840,6 +5055,11 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Statistiques</source>
         <translation>Statistics</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Relief</source>
+        <translation>Terrain</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -5259,6 +5479,11 @@ Continue anyway?</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Ajoutez d'abord un MNT (raster des altitudes) à la carte.</source>
+        <translation>First add a DEM (elevation raster) to the map.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Parcelle n° {0} ajoutée : {1}. Les couches « Parcelles » et « Bornes » sont temporaires : exportez-les pour les garder.</source>
         <translation>Parcel no. {0} added: {1}. The “Parcels” and “Markers” layers are temporary: export them to keep them.</translation>
     </message>
@@ -5573,6 +5798,190 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/parcel_dialog.py"/>
         <source>La parcelle n° {0} existe déjà.</source>
         <translation>Parcel no. {0} already exists.</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileChart</name>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>hors MNT</source>
+        <translation>outside DEM</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Altitude (m)</source>
+        <translation>Elevation (m)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Distance</source>
+        <translation>Distance</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Profil en long — {0}</source>
+        <translation>Elevation profile — {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Exporter l'image…</source>
+        <translation>Export image…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Exporter le tableau…</source>
+        <translation>Export table…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Exporter l'image</source>
+        <translation>Export image</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/profile_dialog.py"/>
+        <source>Exporter le tableau</source>
+        <translation>Export table</translation>
+    </message>
+</context>
+<context>
+    <name>ReliefDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Relief</source>
+        <translation>Terrain</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>À partir d'un modèle numérique de terrain (MNT) : altitudes en mètres, par exemple un GeoTIFF SRTM.</source>
+        <translation>From a digital elevation model (DEM): elevations in metres, for example an SRTM GeoTIFF.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Courbes de niveau</source>
+        <translation>Contour lines</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Pentes</source>
+        <translation>Slope</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Ombrage</source>
+        <translation>Hillshade</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Calcul :</source>
+        <translation>Calculation:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>MNT :</source>
+        <translation>DEM:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Fichier résultat :</source>
+        <translation>Result file:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Calculer</source>
+        <translation>Calculate</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source> m</source>
+        <translation> m</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Intervalle :</source>
+        <translation>Interval:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Altitude de départ :</source>
+        <translation>Base elevation:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Une courbe sur cinq est maîtresse : plus épaisse et cotée.</source>
+        <translation>One contour in five is an index contour: thicker and labelled.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Pourcentage (%)</source>
+        <translation>Percent (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Degrés (°)</source>
+        <translation>Degrees (°)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Unité :</source>
+        <translation>Unit:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Direction du soleil : 315° = nord-ouest</source>
+        <translation>Sun direction: 315° = north-west</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Exagère le relief : utile pour un terrain plat</source>
+        <translation>Exaggerates the relief: useful for flat terrain</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Soleil, direction :</source>
+        <translation>Sun, direction:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Soleil, hauteur :</source>
+        <translation>Sun, altitude:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Exagération du relief :</source>
+        <translation>Relief exaggeration:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Fichier résultat</source>
+        <translation>Result file</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Ajoutez d'abord un MNT (raster des altitudes) à la carte.</source>
+        <translation>First add a DEM (elevation raster) to the map.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>« {0} » ajoutée à la carte ({1}).</source>
+        <translation>“{0}” added to the map ({1}).</translation>
     </message>
 </context>
 <context>

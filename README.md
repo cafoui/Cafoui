@@ -152,6 +152,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 15a : import GPS (GPX : points et traces) et Google Earth (KML, KMZ)
   - [x] 15b : aller à des coordonnées ; conversion UTM 31N ↔ degrés décimaux ↔ degrés-minutes-secondes
   - [x] 15c : mesures de distance et de surface sur la carte (terrain et plan UTM 31N, sans créer de couche)
+- [x] Module 16 : relief et MNT
+  - [x] 16a : courbes de niveau (maîtresses cotées), pentes (% ou degrés), ombrage
+  - [x] 16b : profil en long (ligne tracée, dénivelés, survol relié à la carte, export PNG et CSV)
+  - [x] 16c : Kpanlingan trace courbes, pentes et ombrage (« courbes de niveau tous les 5 m »)
 
 ### Risque d'inondation : méthode et limites
 

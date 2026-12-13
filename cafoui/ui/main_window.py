@@ -100,6 +100,7 @@ from cafoui.core.layers import (
     list_sublayers,
     load_file,
 )
+from cafoui.core.relief import ReliefError, dem_candidates, elevation_profile, is_dem_candidate
 from cafoui.core.project import (
     ProjectError,
     benin_extent,
@@ -144,6 +145,8 @@ from cafoui.ui.measure import MeasureOverlay, MeasureTool
 from cafoui.ui.new_layer_dialog import NewLayerDialog
 from cafoui.ui.style_dialog import StyleDialog
 from cafoui.ui.parcel_dialog import ParcelDialog
+from cafoui.ui.profile_dialog import ProfileDialog
+from cafoui.ui.relief_dialog import ReliefDialog
 from cafoui.ui.ribbon import Ribbon
 from cafoui.ui.sublayers_dialog import SublayersDialog
 
@@ -230,6 +233,7 @@ class MainWindow(QMainWindow):
         self.tool_move_feature = MoveFeatureTool(self.canvas)
         self.tool_measure_distance = MeasureTool(self.canvas, "distance")
         self.tool_measure_area = MeasureTool(self.canvas, "area")
+        self.tool_profile = MeasureTool(self.canvas, "distance")
         self.measure_overlay = MeasureOverlay(self.canvas)
         # Couleur des entités sélectionnées (sur la carte comme dans la table).
         self.canvas.setSelectionColor(QColor(0, 160, 230, 200))
@@ -406,6 +410,12 @@ class MainWindow(QMainWindow):
                     "droit pour terminer, Échap pour effacer"),
             lambda: self.canvas.setMapTool(self.tool_measure_area), checkable=True,
         )
+        self.action_profile = self._make_action(
+            self.tr("Profil"), "profile",
+            self.tr("Profil en long : tracer une ligne sur le MNT (clic pour chaque point, "
+                    "clic droit pour terminer) et voir les altitudes"),
+            lambda: self.canvas.setMapTool(self.tool_profile), checkable=True,
+        )
         self.map_tools_group = QActionGroup(self)
         for action, tool in ((self.action_draw, self.tool_draw),
                              (self.action_vertex, self.tool_vertex),
@@ -416,7 +426,8 @@ class MainWindow(QMainWindow):
                              (self.action_identify, self.tool_identify),
                              (self.action_select, self.tool_select),
                              (self.action_measure_distance, self.tool_measure_distance),
-                             (self.action_measure_area, self.tool_measure_area)):
+                             (self.action_measure_area, self.tool_measure_area),
+                             (self.action_profile, self.tool_profile)):
             self.map_tools_group.addAction(action)
             tool.setAction(action)
         for tool in self.draw_tools.values():
@@ -623,6 +634,21 @@ class MainWindow(QMainWindow):
             self.tr("Chercher une commune du Bénin et centrer la carte sur elle"),
             lambda: self.go_to_commune(), shortcut="Ctrl+G",
         )
+        self.action_contours = self._make_action(
+            self.tr("Courbes de niveau"), "contours",
+            self.tr("Tracer les courbes de niveau d'un MNT (intervalle au choix)"),
+            lambda: self.open_relief_dialog("contours"),
+        )
+        self.action_slope = self._make_action(
+            self.tr("Pentes"), "slope",
+            self.tr("Carte des pentes d'un MNT, en pourcentage ou en degrés"),
+            lambda: self.open_relief_dialog("slope"),
+        )
+        self.action_hillshade = self._make_action(
+            self.tr("Ombrage"), "hillshade",
+            self.tr("Relief ombré d'un MNT, pour mieux lire le terrain"),
+            lambda: self.open_relief_dialog("hillshade"),
+        )
         self.action_go_to_xy = self._make_action(
             self.tr("Aller à des coordonnées"), "go_to_xy",
             self.tr("Saisir un point (UTM 31N ou degrés), le convertir et centrer la carte sur lui"),
@@ -676,6 +702,9 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Statistiques"))
         group.add_action(self.tool_actions["statistics"])
         group.add_action(self.tool_actions["by_commune"])
+        group = tab.add_group(self.tr("Relief"))
+        group.add_small_actions([self.action_contours, self.action_slope, self.action_hillshade])
+        group.add_action(self.action_profile)
         group = tab.add_group(self.tr("Inondation"))
         group.add_action(self.action_flood)
         group = tab.add_group(self.tr("Outils"))
@@ -847,8 +876,9 @@ class MainWindow(QMainWindow):
         self.layers_panel.style_requested.connect(self.open_style_dialog)
         self.tool_identify.results_ready.connect(self.identify_panel.show_results)
         self.tool_select.message.connect(self.show_message)
-        for tool in (self.tool_measure_distance, self.tool_measure_area):
+        for tool in (self.tool_measure_distance, self.tool_measure_area, self.tool_profile):
             tool.measured.connect(self.measure_overlay.show_measurement)
+        self.tool_profile.line_finished.connect(self.show_profile)
         for tool in self.draw_tools.values():
             tool.digitizingCompleted.connect(self._on_feature_drawn)
         for tool in (self.tool_vertex, self.tool_move_feature):
@@ -1115,6 +1145,7 @@ class MainWindow(QMainWindow):
         if self.confirm_project_close():
             self.assistant_panel.shutdown()
             self.close_flood_dialog()
+            self.close_profile_dialog()
             # Outil neutre avant la destruction : l'outil de dessin QGIS, désactivé
             # par le canevas mourant, relirait sinon une couche déjà détruite.
             self.canvas.setMapTool(self.tool_pan)
@@ -1618,6 +1649,75 @@ class MainWindow(QMainWindow):
             self.position_marker = None
 
     # ------------------------------------------------------------------
+    # Relief
+    # ------------------------------------------------------------------
+    def open_relief_dialog(self, kind: str = "contours") -> ReliefDialog:
+        dialog = ReliefDialog(self.project, self)
+        dialog.set_kind(kind)
+        dialog.layer_ready.connect(self._on_relief_layer)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.relief_dialog = dialog
+        dialog.show()
+        return dialog
+
+    def _on_relief_layer(self, layer, message: str) -> None:
+        """Résultat enregistré dans un fichier : ce n'est pas une couche temporaire."""
+        add_layer(self.project, layer)
+        self.show_message(message, Qgis.MessageLevel.Success, duration=10)
+
+    def profile_dem(self):
+        """MNT du profil : la couche courante si c'en est un, sinon le plus haut."""
+        layer = self.current_layer()
+        if is_dem_candidate(layer):
+            return layer
+        candidates = dem_candidates(self.project)
+        return candidates[0] if candidates else None
+
+    def show_profile(self, points: list):
+        """Calcule le profil le long de ``points`` et l'affiche (remplace le précédent)."""
+        dem = self.profile_dem()
+        if dem is None:
+            self.show_message(self.tr("Ajoutez d'abord un MNT (raster des altitudes) à la "
+                                      "carte."), Qgis.MessageLevel.Warning)
+            return None
+        try:
+            profile = elevation_profile(dem, points, self.canvas.mapSettings().destinationCrs(),
+                                        self.project)
+        except ReliefError as error:
+            self.show_message(str(error), Qgis.MessageLevel.Warning)
+            return None
+        self.close_profile_dialog()
+        dialog = ProfileDialog(profile, self)
+        dialog.hovered_point.connect(self._show_profile_point)
+        dialog.finished.connect(lambda _result: self._show_profile_point(None))
+        self.profile_dialog = dialog
+        dialog.show()
+        return dialog
+
+    def close_profile_dialog(self) -> None:
+        dialog = getattr(self, "profile_dialog", None)
+        if dialog is not None:
+            dialog.close()
+            self.profile_dialog = None
+
+    def _show_profile_point(self, point) -> None:
+        """Rond rouge sur la carte au point survolé du profil."""
+        marker = getattr(self, "profile_marker", None)
+        if point is None:
+            if marker is not None:
+                self.canvas.scene().removeItem(marker)
+                self.profile_marker = None
+            return
+        if marker is None:
+            marker = QgsVertexMarker(self.canvas)
+            marker.setIconType(QgsVertexMarker.IconType.ICON_CIRCLE)
+            marker.setIconSize(12)
+            marker.setPenWidth(3)
+            marker.setColor(QColor("#c0392b"))
+            self.profile_marker = marker
+        marker.setCenter(point)
+
+    # ------------------------------------------------------------------
     # Inondation
     # ------------------------------------------------------------------
     def open_flood_dialog(self) -> FloodDialog:
@@ -1858,6 +1958,7 @@ class MainWindow(QMainWindow):
         self.close_flood_dialog()
         self.assistant_panel.clear_plan()
         self.clear_position_marker()
+        self.close_profile_dialog()
 
     def zoom_to_benin(self) -> None:
         self.canvas.setExtent(benin_extent(self.canvas.mapSettings().destinationCrs()))

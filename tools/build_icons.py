@@ -149,6 +149,17 @@ ICONS = {
                             path("M6.5 11l3.5 2 3.5-2")),
     "zoom_selection": magnifier(rect(7.5, 7.5, 5, 5, O)),
     "go_to_commune": region() + pin(14, 16),
+    # Relief : courbes emboîtées, flanc incliné, colline ombrée, profil
+    "contours": (path("M3 19c2-6 5-9 9-9s7 3 9 9", LG) + path("M7 19c1.5-3.5 3-5 5-5s3.5 1.5 5 5") +
+                 path("M3 21.5h18", extra=f'stroke="{G}"')),
+    "slope": (path("M3 20.5h18V5z", "#f3e27a") + path("M3 20.5L21 5", extra=f'stroke="{R}"') +
+              path("M15 20.5a6 6 0 0 0-1.4-4", extra='stroke-width="1.2"')),
+    "hillshade": (path("M2.5 20l7-11 4 5 3-3.5 5 9.5z", "#c8c8c8") +
+                  path("M9.5 9l-3 11h-4z", "#7a7a7a", 'stroke="none"') +
+                  path("M2.5 20l7-11 4 5 3-3.5 5 9.5z") + circle(19, 5, 2.4, O)),
+    "profile": (path("M3 18l4-6 3 3 5-9 6 8v4H3z", "#e9d3b5") +
+                path("M3 18l4-6 3 3 5-9 6 8", extra='stroke="#8a5a2b" stroke-width="1.8"') +
+                path("M3 21h18M3 21V3", extra='stroke="#606060"')),
     # Coordonnées : un réticule ; mesures : une règle et une surface jalonnée
     "go_to_xy": (circle(12, 12, 6.5, W) + path("M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6") +
                  circle(12, 12, 1.8, R, f'stroke="{R}"')),

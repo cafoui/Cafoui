@@ -91,6 +91,17 @@ layer of the same type (points, lines or polygons), even in another project.</p>
 summary by commune. Results are <b>temporary layers</b>: to keep them, right-click →
 <b>Export…</b> (GeoPackage recommended). If the layers do not share a coordinate system,
 Cafoui reconciles them itself.</p>
+<p><b>Terrain</b>, from a digital elevation model (DEM, for example an SRTM GeoTIFF):</p>
+<ul>
+<li><b>Contour lines</b>: interval of your choice; one contour in five is an index contour
+(thicker and labelled). Result: a GeoPackage with an <code>altitude</code> field.</li>
+<li><b>Slope</b> (in % or degrees, green to red) and <b>Hillshade</b> (relief lit from the
+north-west, semi-transparent over the other layers). Result: a GeoTIFF.</li>
+<li><b>Profile</b>: draw a line on the map (right-click to finish). A window shows the
+elevations, the elevation gain and the average slope; hovering over the curve moves a red
+dot along the line on the map. The profile can be exported as an image (PNG) or a table (CSV).
+The DEM used is the layer selected in the Contents panel, otherwise the first DEM in the list.</li>
+</ul>
 
 <h2><a name="mise_en_page"></a>8. Layout</h2>
 <p><b>Layout → New layout</b>: title, legend, scale bar, north arrow, title block and <b>grid</b>

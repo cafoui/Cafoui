@@ -25,6 +25,8 @@ class MeasureTool(QgsMapTool):
 
     # Mesure en cours (``Measurement``) ou ``None`` quand elle est effacée.
     measured = pyqtSignal(object)
+    # Ligne terminée par un clic droit (liste de QgsPointXY, SCR de la carte).
+    line_finished = pyqtSignal(list)
 
     def __init__(self, canvas, kind: str):
         super().__init__(canvas)
@@ -72,6 +74,8 @@ class MeasureTool(QgsMapTool):
             if self.points:
                 self.finished = True
                 self._update()
+                if len(self.points) >= 2:
+                    self.line_finished.emit([QgsPointXY(p) for p in self.points])
             return
         if event.button() != Qt.MouseButton.LeftButton:
             return
