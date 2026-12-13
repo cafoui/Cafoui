@@ -26,7 +26,9 @@ from cafoui.core.benin import (
     commune_layer,
     load_boundaries,
 )
+from cafoui.core.flood import FloodError, exposure, flood_zones, load_result
 from cafoui.core.geoprocessing import (
+    TEMPORARY_RESULT_PROPERTY,
     GeoprocessingError,
     build_job,
     field_statistics,
@@ -190,6 +192,33 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
         add_layer(project, layer)
         outputs[step.number] = layer
         return StepResult(tr("« {0} » ajoutée à la carte.").format(layer.name()), layer=layer)
+
+    if op == "flood_zones":
+        water = resolve_layer(a["overlay"], project, outputs)
+        path = _ask(ask_path, "tif", tr("zones_inondables"))
+        try:
+            result = flood_zones(layer, water, path, project=project)
+            flood_layer = load_result(result, tr("Zones inondables — {0}").format(layer.name()))
+        except FloodError as error:
+            raise StepError(str(error)) from None
+        add_layer(project, flood_layer)
+        outputs[step.number] = flood_layer
+        notes = " ".join(result.notes)
+        return StepResult(tr("Zones inondables enregistrées : {0}").format(result.path)
+                          + (" " + notes if notes else ""), layer=flood_layer,
+                          table=result.table(), path=result.path)
+
+    if op == "exposure":
+        zones = resolve_layer(a["overlay"], project, outputs)
+        try:
+            exposed, table = exposure(layer, zones, project)
+        except FloodError as error:
+            raise StepError(str(error)) from None
+        exposed.setCustomProperty(TEMPORARY_RESULT_PROPERTY, True)
+        add_layer(project, exposed)
+        outputs[step.number] = exposed
+        return StepResult(tr("« {0} » ajoutée à la carte.").format(exposed.name()),
+                          layer=exposed, table=table)
 
     if op == "overlaps":
         label = "numero" if layer.fields().indexOf("numero") >= 0 else ""

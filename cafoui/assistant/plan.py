@@ -17,6 +17,7 @@ from qgis.core import QgsCoordinateReferenceSystem, QgsMapLayer, Qgis
 from cafoui.core.attributes import FIELD_TYPES, SELECT_MODES, FieldEditError, check_expression
 from cafoui.core.benin import LEVELS as BOUNDARY_LEVELS
 from cafoui.core.benin import BoundariesError, resolve_commune
+from cafoui.core.flood import is_flood_layer
 from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr
 
@@ -62,6 +63,10 @@ OPERATIONS = {
         Operation("boundaries", ("level",), ("level",), produces_layer=True),
         Operation("commune", ("commune",), ("commune",), produces_layer=True),
         Operation("overlaps", ("layer",), ("layer",)),
+        Operation("flood_zones", ("layer", "overlay"), ("layer", "overlay"),
+                  produces_layer=True, accepts_raster=True),
+        Operation("exposure", ("layer", "overlay"), ("layer", "overlay"),
+                  produces_layer=True, accepts_raster=True),
         Operation("zoom", ("layer",), ("layer",), accepts_raster=True),
         Operation("export_layer", ("layer", "format", "only_selected"), ("layer", "format"),
                   formats=LAYER_FORMATS),
@@ -277,6 +282,23 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
     if operation == "dissolve":
         for name in args.get("fields", []):
             _check_field(vector, name)
+    if operation == "flood_zones":
+        if layer is not None and layer.type() != QgsMapLayer.LayerType.RasterLayer:
+            raise ValueError(tr("« {0} » doit être un modèle numérique de terrain (raster).")
+                             .format(layer.name()))
+        water = _check_reference(plan, step, args["overlay"], project)
+        if water is not None and (water.type() != QgsMapLayer.LayerType.VectorLayer
+                                  or water.geometryType() not in (Qgis.GeometryType.Line,
+                                                                  Qgis.GeometryType.Polygon)):
+            raise ValueError(tr("« {0} » doit contenir des cours d'eau (lignes) ou des plans "
+                                "d'eau (polygones).").format(water.name()))
+    if operation == "exposure":
+        if layer is not None and layer.type() != QgsMapLayer.LayerType.VectorLayer:
+            raise ValueError(tr("« {0} » n'est pas une couche vecteur.").format(layer.name()))
+        zones = _check_reference(plan, step, args["overlay"], project)
+        if zones is not None and not is_flood_layer(zones):
+            raise ValueError(tr("« {0} » n'est pas une couche de zones inondables de Cafoui.")
+                             .format(zones.name()))
     if operation == "overlaps" and vector is not None \
             and vector.geometryType() != Qgis.GeometryType.Polygon:
         raise ValueError(tr("« {0} » ne contient pas de polygones.").format(vector.name()))
@@ -397,6 +419,11 @@ def describe_step(step: Step) -> str:
                 else tr("Ajouter les départements du Bénin"))
     elif op == "commune":
         text = tr("Extraire la commune de {0}").format(a.get("commune"))
+    elif op == "flood_zones":
+        text = tr("Zones inondables d'après le MNT {0} et les eaux de {1}").format(
+            layer, overlay)
+    elif op == "exposure":
+        text = tr("Exposition de {0} aux inondations ({1})").format(layer, overlay)
     elif op == "overlaps":
         text = tr("Chercher les chevauchements entre les polygones de {0}").format(layer)
     elif op == "zoom":

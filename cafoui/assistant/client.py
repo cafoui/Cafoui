@@ -63,6 +63,11 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   facultatifs) dans une couche, par exemple pour découper ou zoomer dessus.
 - overlaps : trouver les polygones de layer qui se superposent (ex. parcelles
   en conflit) ; ajoute une couche des zones de chevauchement et un tableau.
+- flood_zones : zones inondables indicatives ; layer = modèle numérique de
+  terrain (raster), overlay = cours d'eau (lignes) ou plans d'eau (polygones).
+  Cafoui demandera où enregistrer le résultat (GeoTIFF).
+- exposure : classe de risque d'inondation de chaque élément de layer (écoles,
+  parcelles, routes…) ; overlay = couche de zones inondables (ou "@N").
 - zoom : centrer la carte sur layer.
 - export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp" ou
   "geojson". Cafoui demandera l'emplacement à l'utilisateur.

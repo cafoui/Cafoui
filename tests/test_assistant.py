@@ -5,7 +5,7 @@ import os
 import sys
 
 import pytest
-from qgis.core import QgsProject
+from qgis.core import QgsProject, QgsRasterLayer
 from qgis.PyQt import sip
 
 from cafoui.assistant import client as client_module
@@ -491,3 +491,33 @@ def test_overlaps_operation(project):
     assert result.message == "1 chevauchement(s) dans « Parcelles »."
     assert result.table[1] == [["P-1", "P-2", 800.0]]
     assert project.mapLayersByName("Chevauchements — Parcelles")
+
+
+def test_flood_operations(project, tmp_path):
+    from tests.test_flood import vector, write_dem
+
+    add_layer(project, QgsRasterLayer(write_dem(str(tmp_path / "mnt.tif")), "mnt"))
+    add_layer(project, vector("LineString", ["LINESTRING(431005 710000, 431005 708000)"],
+                              "riviere"))
+    add_layer(project, vector("Point", ["POINT(431010 709000)"], "ecoles"))
+    plan = plan_of(project, step("flood_zones", layer="mnt", overlay="riviere"),
+                   step("exposure", layer="ecoles", overlay="@1"),
+                   step("flood_zones", layer="communes", overlay="riviere"),
+                   step("flood_zones", layer="mnt", overlay="villes"),
+                   step("exposure", layer="ecoles", overlay="mnt"))
+    errors = [s.error for s in plan.steps]
+    assert errors[:2] == ["", ""]
+    assert "modèle numérique de terrain" in errors[2]
+    assert "cours d'eau" in errors[3]
+    assert "zones inondables" in errors[4]
+    assert "MNT « mnt »" in describe_step(plan.steps[0])
+
+    asked = []
+    result = execute_step(plan.steps[0], project, {}, ask_path=lambda kind, name: asked.append(
+        kind) or str(tmp_path / name))
+    assert asked == ["tif"] and result.path.endswith(".tif")
+    assert result.table[1][0][0] == "Très élevé"
+    outputs = {1: result.layer}
+    result = execute_step(plan.steps[1], project, outputs)
+    assert [f["risque"] for f in result.layer.getFeatures()] == ["Très élevé"]
+    assert project.mapLayersByName("ecoles — exposition aux inondations")
