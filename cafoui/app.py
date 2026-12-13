@@ -33,17 +33,24 @@ def _configure_prefix_path() -> None:
 
 
 def _install_translations(app: QgsApplication) -> None:
-    """Passe l'application en français (Bénin).
+    """Installe la langue de l'interface (français par défaut).
 
-    La locale sert au formatage des nombres dans les widgets Qt. On charge
-    aussi, s'il est installé, le fichier de traduction française de QGIS,
-    utilisé par les boîtes de dialogue de QGIS (ex. choix du SCR).
-    L'absence de ce fichier n'est pas une erreur.
+    La locale reste française (Bénin) : elle sert au formatage des nombres.
+    On charge aussi, s'il est installé, le fichier de traduction de QGIS,
+    utilisé par ses boîtes de dialogue (ex. choix du SCR) ; son absence n'est
+    pas une erreur. Les traductions de Cafoui : voir ``cafoui/translations.py``.
     """
+    from cafoui import translations
+
     QLocale.setDefault(QLocale(QLocale.Language.French, QLocale.Country.Benin))
-    translator = QTranslator(app)
-    if translator.load("qgis_fr", QgsApplication.i18nPath()):
-        app.installTranslator(translator)
+    language = translations.current_language()
+    # Dialogues de QGIS : en français, sauf si l'interface est en anglais
+    # (langue d'origine de QGIS). Le fon et le yoruba n'y existent pas encore.
+    if language != "en":
+        translator = QTranslator(app)
+        if translator.load("qgis_fr", QgsApplication.i18nPath()):
+            app.installTranslator(translator)
+    translations.install(app, language)
 
 
 def _init_editor_widgets() -> None:
@@ -87,8 +94,16 @@ def create_application(argv=None) -> QgsApplication:
 def main() -> int:
     """Lance Cafoui et retourne le code de sortie.
 
-    Options : ``--diagnostic`` (vérifie l'installation), ``--version``.
+    Options : ``--diagnostic`` (vérifie l'installation), ``--version``,
+    ``--langue <code>`` (ex. ``--langue en`` ; pour cette fois seulement).
     """
+    arguments = sys.argv[1:]
+    if "--langue" in arguments:
+        from cafoui.translations import ENVIRONMENT_VARIABLE
+
+        index = arguments.index("--langue")
+        if index + 1 < len(arguments):
+            os.environ[ENVIRONMENT_VARIABLE] = arguments[index + 1]
     if "--version" in sys.argv[1:]:
         print(f"{APP_NAME} {__version__}")
         return 0

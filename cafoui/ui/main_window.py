@@ -39,6 +39,7 @@ from qgis.PyQt.QtWidgets import (
     QInputDialog,
     QLabel,
     QMainWindow,
+    QMenu,
     QMessageBox,
     QToolButton,
     QVBoxLayout,
@@ -50,7 +51,7 @@ try:  # Qt 6 (QGIS 4) : les actions sont dans QtGui.
 except ImportError:  # Qt 5 (QGIS 3) : elles sont dans QtWidgets.
     from qgis.PyQt.QtWidgets import QAction, QActionGroup
 
-from cafoui import APP_NAME
+from cafoui import APP_NAME, translations
 from cafoui.core.benin import (
     BOUNDARIES_PROPERTY,
     COMMUNES_LAYER,
@@ -591,6 +592,47 @@ class MainWindow(QMainWindow):
         self.crs_button.setToolTip(self.tr("Système de coordonnées de la carte (cliquer pour changer)"))
         self.crs_button.clicked.connect(self.choose_crs)
         status.addPermanentWidget(self.crs_button)
+
+        # Langue de l'interface (appliquée au prochain démarrage).
+        self.language_button = QToolButton(self)
+        self.language_button.setObjectName("LanguageButton")
+        self.language_button.setAutoRaise(True)
+        self.language_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.language_button.setText(translations.current_language().upper())
+        self.language_button.setToolTip(self.tr("Langue de l'interface"))
+        self.language_menu = QMenu(self.language_button)
+        self.language_menu.aboutToShow.connect(self._fill_language_menu)
+        self.language_button.setMenu(self.language_menu)
+        status.addPermanentWidget(self.language_button)
+
+    def _fill_language_menu(self) -> None:
+        """Une entrée par langue, avec l'avancement de sa traduction."""
+        self.language_menu.clear()
+        current = translations.current_language()
+        for code, name in translations.LANGUAGES.items():
+            if code == translations.SOURCE_LANGUAGE:
+                text = name
+                available = True
+            else:
+                done, total = translations.completion(code)
+                percent = int(100 * done / total) if total else 0
+                text = self.tr("{0} — traduit à {1} %").format(name, percent)
+                available = done > 0
+            action = self.language_menu.addAction(text)
+            action.setCheckable(True)
+            action.setChecked(code == current)
+            action.setEnabled(available)
+            if not available:
+                action.setToolTip(self.tr("Pas encore traduit : les fichiers de traduction "
+                                          "s'ouvrent avec Qt Linguist."))
+            action.triggered.connect(lambda _checked=False, c=code: self.choose_language(c))
+
+    def choose_language(self, language: str) -> None:
+        """Enregistre la langue ; elle s'applique au prochain démarrage."""
+        translations.set_language(language)
+        self.show_message(self.tr("La langue choisie ({0}) s'appliquera au prochain démarrage "
+                                  "de Cafoui.").format(translations.LANGUAGES[language]),
+                          Qgis.MessageLevel.Info, duration=10)
 
     def _connect_signals(self) -> None:
         self.canvas.xyCoordinates.connect(self._on_cursor_moved)

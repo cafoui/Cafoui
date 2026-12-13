@@ -49,6 +49,18 @@ Kpanlingan propose un plan d'étapes et n'exécute rien sans votre clic. Seule l
 description du projet est envoyée (noms des couches et des champs, types, nombres
 d'entités), jamais les géométries ni les valeurs attributaires.
 
+## Langues
+
+L'interface est écrite en français. Les traductions sont dans
+`cafoui/resources/i18n/cafoui_<langue>.ts` (anglais `en`, fon `fon`, yoruba `yo`) ;
+elles s'ouvrent avec **Qt Linguist** (logiciel libre) ou un éditeur de texte.
+Un texte non traduit reste en français : une traduction partielle est utilisable.
+
+- Choisir la langue : bouton « FR » de la barre d'état (appliquée au prochain
+  démarrage), ou `python -m cafoui --langue en` pour une seule fois.
+- Après une modification de l'interface : `python tools/update_translations.py`
+  ajoute les nouveaux textes aux fichiers, sans perdre les traductions faites.
+
 ## Tests
 
 ```bash
