@@ -1413,10 +1413,12 @@ class MainWindow(QMainWindow):
         """Filtres de la boîte d'ouverture de fichiers."""
         return ";;".join([
             self.tr("Toutes les données prises en charge")
-            + " (*.shp *.gpkg *.geojson *.json *.tif *.tiff *.csv *.txt)",
+            + " (*.shp *.gpkg *.geojson *.json *.gpx *.kml *.kmz *.tif *.tiff *.csv *.txt)",
             self.tr("Shapefile") + " (*.shp)",
             self.tr("GeoPackage") + " (*.gpkg)",
             self.tr("GeoJSON") + " (*.geojson *.json)",
+            self.tr("GPS (GPX)") + " (*.gpx)",
+            self.tr("Google Earth (KML, KMZ)") + " (*.kml *.kmz)",
             self.tr("GeoTIFF") + " (*.tif *.tiff)",
             self.tr("CSV de points") + " (*.csv *.txt)",
         ])

@@ -1,7 +1,8 @@
 """Chargement des fichiers de données (vecteur et raster) et ajout au projet.
 
-Formats pris en charge : shapefile, GeoPackage, GeoJSON (via OGR) et
-GeoTIFF (via GDAL). Les CSV XY sont traités dans ``csv_xy.py``.
+Formats pris en charge : shapefile, GeoPackage, GeoJSON, données de terrain
+GPS (GPX) et Google Earth (KML, KMZ) via OGR, et GeoTIFF via GDAL.
+Les CSV XY sont traités dans ``csv_xy.py``.
 
 Principe : on demande à QGIS la liste des « sous-couches » d'un fichier
 (``querySublayers``). Un shapefile en contient une ; un GeoPackage peut en
@@ -13,6 +14,7 @@ import os
 from dataclasses import dataclass
 
 from qgis.core import (
+    Qgis,
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransform,
     QgsMapLayer,
@@ -22,10 +24,24 @@ from qgis.core import (
     QgsRectangle,
 )
 
-from cafoui.core.i18n import tr
+from cafoui.core.i18n import tr, tr_noop
 from cafoui.core.project import default_crs
 
-VECTOR_EXTENSIONS = {".shp", ".gpkg", ".geojson", ".json"}
+# Fichiers de terrain : GPS (GPX) et Google Earth (KML, KMZ). Ils sont petits ;
+# on y compte les entités pour écarter les couches vides.
+FIELD_EXTENSIONS = {".gpx", ".kml", ".kmz"}
+VECTOR_EXTENSIONS = {".shp", ".gpkg", ".geojson", ".json"} | FIELD_EXTENSIONS
+
+# Couches d'un fichier GPX : nom OGR → libellé français.
+GPX_LAYERS = {
+    "waypoints": tr_noop("Points GPS"),
+    "tracks": tr_noop("Traces"),
+    "routes": tr_noop("Itinéraires"),
+    "track_points": tr_noop("Points des traces"),
+    "route_points": tr_noop("Points des itinéraires"),
+}
+# Couches GPX proposées mais non cochées par défaut (redondantes avec les traces).
+GPX_OPTIONAL_LAYERS = {"track_points", "route_points"}
 RASTER_EXTENSIONS = {".tif", ".tiff"}
 CSV_EXTENSIONS = {".csv", ".txt"}
 SUPPORTED_EXTENSIONS = VECTOR_EXTENSIONS | RASTER_EXTENSIONS | CSV_EXTENSIONS
@@ -80,7 +96,15 @@ def list_sublayers(path: str) -> list:
     tables non spatiales et les styles enregistrés.
     """
     _check_file(path)
-    details = QgsProviderRegistry.instance().querySublayers(path)
+    if _is_field_file(path):
+        # Compter les entités (couches vides écartées) et séparer les types de
+        # géométrie d'un dossier KML : rapide sur ces petits fichiers.
+        flags = Qgis.SublayerQueryFlags(Qgis.SublayerQueryFlag.CountFeatures
+                                        | Qgis.SublayerQueryFlag.ResolveGeometryType)
+        details = QgsProviderRegistry.instance().querySublayers(path, flags)
+        details = [d for d in details if d.featureCount() != 0]
+    else:
+        details = QgsProviderRegistry.instance().querySublayers(path)
     # Les GeoPackages contiennent parfois une table « layer_styles » : on l'écarte.
     details = [d for d in details if d.name() != "layer_styles"]
     if not details:
@@ -88,6 +112,26 @@ def list_sublayers(path: str) -> list:
             tr("Aucune couche lisible dans le fichier : {0}").format(os.path.basename(path))
         )
     return details
+
+
+def _is_field_file(path: str) -> bool:
+    return os.path.splitext(path)[1].lower() in FIELD_EXTENSIONS
+
+
+def _is_gpx(path: str) -> bool:
+    return os.path.splitext(path)[1].lower() == ".gpx"
+
+
+def sublayer_label(details: QgsProviderSublayerDetails, path: str) -> str:
+    """Nom à montrer pour une sous-couche (couches GPX traduites en français)."""
+    if _is_gpx(path) and details.name() in GPX_LAYERS:
+        return tr(GPX_LAYERS[details.name()])
+    return details.name()
+
+
+def checked_by_default(details: QgsProviderSublayerDetails, path: str) -> bool:
+    """Faut-il cocher cette sous-couche dans la liste proposée à l'utilisateur ?"""
+    return not (_is_gpx(path) and details.name() in GPX_OPTIONAL_LAYERS)
 
 
 def ensure_crs(layer: QgsMapLayer) -> bool:
@@ -102,6 +146,8 @@ def _layer_name(details: QgsProviderSublayerDetails, path: str, single: bool) ->
     base = os.path.splitext(os.path.basename(path))[0]
     if single or not details.name():
         return base
+    if _is_gpx(path):
+        return f"{base} — {sublayer_label(details, path)}"
     return details.name()
 
 

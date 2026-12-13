@@ -2295,6 +2295,31 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/core/layers.py"/>
+        <source>Points GPS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/layers.py"/>
+        <source>Traces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/layers.py"/>
+        <source>Itinéraires</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/layers.py"/>
+        <source>Points des traces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/layers.py"/>
+        <source>Points des itinéraires</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/layers.py"/>
         <source>Format non pris en charge pour un chargement direct : {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4922,6 +4947,16 @@ Continuer quand même ?</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Toutes les données prises en charge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>GPS (GPX)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Google Earth (KML, KMZ)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -207,6 +207,15 @@ def test_sublayers_dialog(qgis_app, tmp_path):
     assert dialog.selected_names() == []
 
 
+def test_sublayers_dialog_gpx(qgis_app, tmp_path):
+    """Fichier GPS : libellés en français, points des traces décochés."""
+    path = factory.make_gpx(str(tmp_path))
+    dialog = SublayersDialog(path, list_sublayers(path))
+    texts = [item.text() for item in dialog._items()]
+    assert any(text.startswith("Points GPS") for text in texts)
+    assert dialog.selected_names() == ["waypoints", "tracks"]
+
+
 # ----------------------------------------------------------------------
 # Identification et panneau Contenu
 # ----------------------------------------------------------------------

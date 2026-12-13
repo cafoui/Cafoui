@@ -1,7 +1,7 @@
 """Tests du chargement des fichiers (shapefile, GeoPackage, GeoJSON, GeoTIFF)."""
 
 import pytest
-from qgis.core import QgsProject, QgsRasterLayer, QgsVectorLayer
+from qgis.core import Qgis, QgsProject, QgsRasterLayer, QgsVectorLayer
 
 from cafoui.core.layers import (
     LayerLoadError,
@@ -133,3 +133,40 @@ def test_export_selected_and_errors(qgis_app, tmp_path):
     assert QgsVectorLayer(source, "c", "ogr").featureCount() == 1
     with pytest.raises(LayerLoadError, match="non pris en charge"):
         export_layer(parcels, str(tmp_path / "a.kml"))
+
+
+# ----------------------------------------------------------------------
+# Données de terrain : GPX, KML, KMZ (module 15a)
+# ----------------------------------------------------------------------
+def test_gpx_sublayers(qgis_app, tmp_path):
+    from cafoui.core.layers import checked_by_default, sublayer_label
+
+    path = factory.make_gpx(str(tmp_path))
+    assert file_kind(path) == "vector"
+    details = list_sublayers(path)
+    # Les couches vides (itinéraires) sont écartées.
+    assert [d.name() for d in details] == ["waypoints", "tracks", "track_points"]
+    assert [sublayer_label(d, path) for d in details] == ["Points GPS", "Traces",
+                                                          "Points des traces"]
+    assert [checked_by_default(d, path) for d in details] == [True, True, False]
+    loaded = load_file(path, ["waypoints", "tracks"])
+    names = [item.layer.name() for item in loaded]
+    assert names == ["releve — Points GPS", "releve — Traces"]
+    waypoints, tracks = (item.layer for item in loaded)
+    assert waypoints.featureCount() == 2 and tracks.featureCount() == 1
+    assert waypoints.crs().authid() == "EPSG:4326"
+    assert sorted(f["name"] for f in waypoints.getFeatures()) == ["Borne B1", "Borne B2"]
+    assert tracks.geometryType() == Qgis.GeometryType.Line
+
+
+@pytest.mark.parametrize("zipped", [False, True])
+def test_kml_and_kmz(qgis_app, tmp_path, zipped):
+    path = factory.make_kml(str(tmp_path), zipped)
+    details = list_sublayers(path)
+    assert [d.name() for d in details] == ["Puits", "Zones"]
+    loaded = {item.layer.name(): item.layer for item in load_file(path)}
+    assert set(loaded) == {"Puits", "Zones"}
+    assert loaded["Puits"].featureCount() == 2
+    assert loaded["Puits"].geometryType() == Qgis.GeometryType.Point
+    assert loaded["Zones"].geometryType() == Qgis.GeometryType.Polygon
+    assert "Puits 1" in [f["Name"] for f in loaded["Puits"].getFeatures()]

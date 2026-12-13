@@ -182,3 +182,55 @@ def memory_polygons(wkts_and_attributes, crs_authid: str = "EPSG:32631", name: s
 def square(x0: float, y0: float, side: float) -> str:
     return (f"POLYGON(({x0} {y0}, {x0 + side} {y0}, {x0 + side} {y0 + side}, "
             f"{x0} {y0 + side}, {x0} {y0}))")
+
+
+# ----------------------------------------------------------------------
+# Fichiers de terrain : GPS (GPX) et Google Earth (KML, KMZ)
+# ----------------------------------------------------------------------
+GPX_TEXT = """<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Cafoui tests" xmlns="http://www.topografix.com/GPX/1/1">
+  <wpt lat="6.3654" lon="2.4183"><ele>12</ele><name>Borne B1</name></wpt>
+  <wpt lat="6.3660" lon="2.4190"><ele>13</ele><name>Borne B2</name></wpt>
+  <trk><name>Relevé du matin</name><trkseg>
+    <trkpt lat="6.3654" lon="2.4183"><ele>12</ele><time>2026-12-01T08:00:00Z</time></trkpt>
+    <trkpt lat="6.3660" lon="2.4190"><ele>13</ele><time>2026-12-01T08:05:00Z</time></trkpt>
+    <trkpt lat="6.3670" lon="2.4195"><ele>14</ele><time>2026-12-01T08:10:00Z</time></trkpt>
+  </trkseg></trk>
+</gpx>
+"""
+
+KML_TEXT = """<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Terrain</name>
+<Folder><name>Puits</name>
+<Placemark><name>Puits 1</name><description>Eau potable</description>
+<Point><coordinates>2.42,6.37,0</coordinates></Point></Placemark>
+<Placemark><name>Puits 2</name><Point><coordinates>2.43,6.38,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Zones</name>
+<Placemark><name>Zone A</name><Polygon><outerBoundaryIs><LinearRing>
+<coordinates>2.41,6.36 2.42,6.36 2.42,6.37 2.41,6.36</coordinates>
+</LinearRing></outerBoundaryIs></Polygon></Placemark>
+</Folder></Document></kml>
+"""
+
+
+def make_gpx(folder) -> str:
+    path = os.path.join(folder, "releve.gpx")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(GPX_TEXT)
+    return path
+
+
+def make_kml(folder, zipped: bool = False) -> str:
+    """Fichier KML (ou KMZ : le même KML compressé, sous le nom doc.kml)."""
+    if not zipped:
+        path = os.path.join(folder, "terrain.kml")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(KML_TEXT)
+        return path
+    import zipfile
+
+    path = os.path.join(folder, "terrain.kmz")
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("doc.kml", KML_TEXT)
+    return path
