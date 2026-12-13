@@ -112,3 +112,25 @@ def test_style_from_ribbon_menu_and_double_click(window, zones, monkeypatch):
     index = window.layers_panel.view.currentIndex()
     window.layers_panel.view.doubleClicked.emit(index)
     assert opened == ["zones", "zones", "zones"]
+
+
+def test_save_and_load_style_from_dialog(zones, tmp_path):
+    dialog = StyleDialog(zones)
+    dialog.kind_combo.setCurrentIndex(1)
+    dialog.category_field.setCurrentText("sol")
+    dialog.ask_save_path = lambda: str(tmp_path / "sols")
+    written = dialog.save_style_file()
+    assert written.endswith("sols.qml") and "Style enregistré" in dialog.error_label.text()
+
+    other = factory.memory_polygons(
+        [(factory.square(0, 0, 10), ["a", "argile", 1])],
+        fields=(("nom", "text"), ("sol", "text"), ("population", "integer")))
+    second = StyleDialog(other)
+    assert second.kind_combo.currentData() == "single"
+    second.ask_open_path = lambda: written
+    assert second.load_style_file()
+    assert second.kind_combo.currentData() == "categories"
+    assert second.category_field.currentText() == "sol" and second.items_list.count() == 2
+    assert second.error_label.text() == "Style chargé."
+    second.ask_open_path = lambda: ""                     # annulé : rien ne change
+    assert not second.load_style_file()

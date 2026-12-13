@@ -176,3 +176,41 @@ def test_few_values_give_no_empty_class(qgis_app):
     assert all(low < high for low, high in bounds) and bounds[0][0] == 0
     colors = [color for _, color in legend_items(layer)]
     assert colors[0] == "#fdeee0" and colors[-1] == "#a4410a"    # dégradé complet
+
+
+# ----------------------------------------------------------------------
+# Fichiers de style .qml (module 14c)
+# ----------------------------------------------------------------------
+def test_save_and_load_style_file(zones, tmp_path):
+    from cafoui.core.symbology import load_style, save_style
+
+    apply_classes(zones, "population", "quantile", 3, "rouges")
+    apply_labels(zones, "nom", size=13)
+    path = save_style(zones, str(tmp_path / "population"))
+    assert path.endswith("population.qml")
+    other = factory.memory_polygons(
+        [(factory.square(0, 0, 10), ["a", "x", 5]), (factory.square(20, 0, 10), ["b", "y", 50])],
+        fields=(("nom", "text"), ("sol", "text"), ("population", "integer")))
+    assert load_style(other, path) == []
+    assert style_kind(other) == "classes" and len(legend_items(other)) == 3
+    assert label_settings(other)["size"] == 13
+    # Les champs de la couche ne sont pas touchés par le style.
+    assert other.fields().names() == ["nom", "sol", "population"]
+
+
+def test_load_style_checks(zones, tmp_path):
+    from cafoui.core.symbology import load_style, save_style
+
+    apply_categories(zones, "sol")
+    path = save_style(zones, str(tmp_path / "sols.qml"))
+    with pytest.raises(StyleError, match="autre type de géométrie"):
+        load_style(factory.memory_points(), path)
+    without_field = factory.memory_polygons([(factory.square(0, 0, 10), ["a"])])
+    warnings = load_style(without_field, path)
+    assert len(warnings) == 1 and "« sol », absent" in warnings[0]
+    with pytest.raises(StyleError, match="introuvable"):
+        load_style(zones, str(tmp_path / "absent.qml"))
+    bad = tmp_path / "faux.qml"
+    bad.write_text("pas du XML", encoding="utf-8")
+    with pytest.raises(StyleError, match="pas un style lisible"):
+        load_style(zones, str(bad))

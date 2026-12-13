@@ -18,11 +18,14 @@ from qgis.PyQt.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QDoubleSpinBox,
+    QFileDialog,
     QFormLayout,
     QGroupBox,
+    QHBoxLayout,
     QLabel,
     QListWidget,
     QListWidgetItem,
+    QPushButton,
     QSpinBox,
     QStackedWidget,
     QVBoxLayout,
@@ -45,7 +48,9 @@ from cafoui.core.symbology import (
     current_style,
     label_settings,
     legend_items,
+    load_style,
     raster_range,
+    save_style,
     set_item,
     style_kind,
 )
@@ -97,6 +102,18 @@ class StyleDialog(QDialog):
         else:
             layout.addWidget(self._vector_page())
             layout.addWidget(self._labels_group())
+        files = QHBoxLayout()
+        self.save_style_button = QPushButton(self.tr("Enregistrer le style…"), self)
+        self.save_style_button.setToolTip(self.tr("Écrire ce style dans un fichier .qml, "
+                                                  "pour le réutiliser sur une autre couche"))
+        self.save_style_button.clicked.connect(self.save_style_file)
+        self.load_style_button = QPushButton(self.tr("Charger un style…"), self)
+        self.load_style_button.setToolTip(self.tr("Appliquer le style d'un fichier .qml"))
+        self.load_style_button.clicked.connect(self.load_style_file)
+        files.addWidget(self.save_style_button)
+        files.addWidget(self.load_style_button)
+        files.addStretch(1)
+        layout.addLayout(files)
         self.error_label = QLabel(self)
         self.error_label.setStyleSheet("color: #b00020;")
         self.error_label.setWordWrap(True)
@@ -318,11 +335,82 @@ class StyleDialog(QDialog):
         return box
 
     # ------------------------------------------------------------------
+    # Fichiers de style (.qml)
+    # ------------------------------------------------------------------
+    def ask_save_path(self) -> str:
+        path, _filter = QFileDialog.getSaveFileName(
+            self, self.tr("Enregistrer le style"), self.layer.name() + ".qml",
+            self.tr("Style QGIS (*.qml)"))
+        return path
+
+    def ask_open_path(self) -> str:
+        path, _filter = QFileDialog.getOpenFileName(
+            self, self.tr("Charger un style"), "", self.tr("Style QGIS (*.qml)"))
+        return path
+
+    def save_style_file(self) -> str:
+        """Applique les réglages, puis les écrit dans un fichier .qml choisi."""
+        if not self.apply():
+            return ""
+        path = self.ask_save_path()
+        if not path:
+            return ""
+        try:
+            written = save_style(self.layer, path)
+        except StyleError as error:
+            self.error_label.setText(str(error))
+            return ""
+        self._show_info(self.tr("Style enregistré : {0}").format(written))
+        return written
+
+    def load_style_file(self) -> bool:
+        """Applique le style d'un fichier .qml et met le dialogue à jour."""
+        path = self.ask_open_path()
+        if not path:
+            return False
+        try:
+            warnings = load_style(self.layer, path)
+        except StyleError as error:
+            self.error_label.setText(str(error))
+            return False
+        self._refresh_from_layer()
+        self._show_info(" ".join(warnings) or self.tr("Style chargé."), warning=bool(warnings))
+        return True
+
+    def _show_info(self, text: str, warning: bool = False) -> None:
+        self.error_label.setStyleSheet("color: #b00020;" if warning else "color: #1d5b28;")
+        self.error_label.setText(text)
+
+    def _refresh_from_layer(self) -> None:
+        """Remet les contrôles d'accord avec le style actuel de la couche."""
+        if isinstance(self.layer, QgsRasterLayer):
+            renderer = self.layer.renderer()
+            if hasattr(renderer, "classificationMin"):
+                self.min_spin.setValue(renderer.classificationMin())
+                self.max_spin.setValue(renderer.classificationMax())
+            return
+        style = current_style(self.layer)
+        self.color_button.setColor(QColor(style.color))
+        self.outline_button.setColor(QColor(style.outline_color))
+        self.outline_width.setValue(style.outline_width)
+        self.size_spin.setValue(style.size)
+        self.opacity_spin.setValue(round(style.opacity * 100))
+        self._select_current_kind()
+        labels = label_settings(self.layer)
+        self.labels_box.setChecked(bool(labels["field"]))
+        if labels["field"]:
+            self.label_field.setCurrentText(labels["field"])
+        self.label_size.setValue(labels["size"])
+        self.label_color.setColor(QColor(labels["color"]))
+        self.label_halo.setChecked(labels["halo"])
+
+    # ------------------------------------------------------------------
     # Appliquer, valider, annuler
     # ------------------------------------------------------------------
     def apply(self) -> bool:
         """Applique les réglages à la couche ; ``False`` (avec un message) en cas d'erreur."""
         self.error_label.clear()
+        self.error_label.setStyleSheet("color: #b00020;")
         try:
             if isinstance(self.layer, QgsRasterLayer):
                 apply_raster_ramp(self.layer, self.raster_ramp.currentData(),

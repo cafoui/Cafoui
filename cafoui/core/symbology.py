@@ -7,12 +7,16 @@ Quatre façons de dessiner une couche vecteur :
   découpé en intervalles égaux, quantiles ou seuils naturels (Jenks) ;
 - **étiquettes** : le texte d'un champ écrit sur la carte.
 Pour un raster (ex. un MNT) : **dégradé de couleurs** entre deux valeurs.
+Un style peut être enregistré dans un fichier .qml et réappliqué à une
+autre couche (même d'un autre projet).
 
 Tout passe par les « renderers » de QGIS ; le style est donc enregistré dans
 le projet (.qgz) et repris par la légende de la mise en page.
 Les palettes ci-dessous sont des choix originaux de Cafoui.
 """
 
+import os
+import re
 from dataclasses import dataclass
 
 from qgis.core import (
@@ -27,6 +31,7 @@ from qgis.core import (
     QgsGradientStop,
     QgsGraduatedSymbolRenderer,
     QgsLineSymbol,
+    QgsMapLayer,
     QgsMarkerSymbol,
     QgsPalLayerSettings,
     QgsRasterLayer,
@@ -392,3 +397,66 @@ def apply_raster_ramp(layer: QgsRasterLayer, ramp_key: str = "relief", band: int
     layer.triggerRepaint()
     layer.emitStyleChanged()
     return minimum, maximum
+
+
+# ----------------------------------------------------------------------
+# Fichiers de style (.qml)
+# ----------------------------------------------------------------------
+def _style_categories():
+    """Symbologie, étiquettes et rendu seulement : ni les champs ni les formulaires."""
+    category = QgsMapLayer.StyleCategory
+    return category.Symbology | category.Labeling | category.Rendering
+
+
+def _geometry_code(layer: QgsVectorLayer) -> int:
+    """Code du type de géométrie écrit dans un .qml (0 point, 1 ligne, 2 polygone)."""
+    kind = layer.geometryType()
+    return int(getattr(kind, "value", kind))
+
+
+def _style_geometry(path: str):
+    """Type de géométrie noté dans un fichier .qml, ou ``None`` s'il n'y en a pas."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            match = re.search(r"<layerGeometryType>(\d+)</layerGeometryType>", handle.read())
+    except OSError:
+        return None
+    return int(match.group(1)) if match else None
+
+
+def save_style(layer, path: str) -> str:
+    """Enregistre le style de ``layer`` dans un fichier .qml ; retourne le chemin écrit."""
+    if not path.lower().endswith(".qml"):
+        path += ".qml"
+    _message, ok = layer.saveNamedStyle(path, _style_categories())
+    if not ok:
+        raise StyleError(tr("Impossible d'enregistrer le style dans {0}.").format(path))
+    return path
+
+
+def load_style(layer, path: str) -> list:
+    """Applique le style d'un fichier .qml ; retourne des avertissements (en français)."""
+    if not os.path.isfile(path):
+        raise StyleError(tr("Fichier introuvable : {0}").format(path))
+    expected = _style_geometry(path)
+    if isinstance(layer, QgsVectorLayer) and expected not in (None, _geometry_code(layer)):
+        raise StyleError(tr("Ce style a été fait pour un autre type de géométrie "
+                            "(points, lignes ou polygones)."))
+    _message, ok = layer.loadNamedStyle(path, _style_categories())
+    if not ok:
+        raise StyleError(tr("Ce fichier n'est pas un style lisible : {0}").format(path))
+    layer.triggerRepaint()
+    layer.emitStyleChanged()
+    warnings = []
+    renderer = layer.renderer() if isinstance(layer, QgsVectorLayer) else None
+    if isinstance(renderer, (QgsCategorizedSymbolRenderer, QgsGraduatedSymbolRenderer)):
+        field_name = renderer.classAttribute()
+        if field_name not in layer.fields().names():
+            warnings.append(tr("Le style colore selon le champ « {0} », absent de « {1} » : "
+                               "les entités risquent de ne pas s'afficher.")
+                            .format(field_name, layer.name()))
+    labels = label_settings(layer) if isinstance(layer, QgsVectorLayer) else {}
+    if labels.get("field") and labels["field"] not in layer.fields().names():
+        warnings.append(tr("Les étiquettes utilisent le champ « {0} », absent de « {1} ».")
+                        .format(labels["field"], layer.name()))
+    return warnings

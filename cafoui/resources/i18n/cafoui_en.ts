@@ -2539,6 +2539,31 @@ Detail: {0}</translation>
         <translation>The minimum must be lower than the maximum.</translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Impossible d'enregistrer le style dans {0}.</source>
+        <translation>Unable to save the style in {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Ce style a été fait pour un autre type de géométrie (points, lignes ou polygones).</source>
+        <translation>This style was made for another geometry type (points, lines or polygons).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Ce fichier n'est pas un style lisible : {0}</source>
+        <translation>This file is not a readable style: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le style colore selon le champ « {0} », absent de « {1} » : les entités risquent de ne pas s'afficher.</source>
+        <translation>The style colours by the field “{0}”, which is missing from “{1}”: features may not be displayed.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Les étiquettes utilisent le champ « {0} », absent de « {1} ».</source>
+        <translation>The labels use the field “{0}”, which is missing from “{1}”.</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>© contributeurs OpenStreetMap</source>
         <translation>© OpenStreetMap contributors</translation>
@@ -5335,6 +5360,26 @@ Commune: {4}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Enregistrer le style…</source>
+        <translation>Save the style…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Écrire ce style dans un fichier .qml, pour le réutiliser sur une autre couche</source>
+        <translation>Write this style to a .qml file, to reuse it on another layer</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Charger un style…</source>
+        <translation>Load a style…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Appliquer le style d'un fichier .qml</source>
+        <translation>Apply the style of a .qml file</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5487,6 +5532,31 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/style_dialog.py"/>
         <source>Paliers :</source>
         <translation>Steps:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Enregistrer le style</source>
+        <translation>Save the style</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Style QGIS (*.qml)</source>
+        <translation>QGIS style (*.qml)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Charger un style</source>
+        <translation>Load a style</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Style enregistré : {0}</source>
+        <translation>Style saved: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Style chargé.</source>
+        <translation>Style loaded.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/style_dialog.py"/>

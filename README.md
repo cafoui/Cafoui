@@ -144,9 +144,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 13a : symbole unique, catégories, classes (Jenks, quantiles, intervalles égaux), étiquettes, dégradé raster
   - [x] 13b : dialogue « Symbologie » (double-clic sur une couche ; Appliquer / Annuler)
   - [x] 13c : styles enregistrés dans le projet et repris par la légende
-- [ ] Module 14 : Kpanlingan plus complet, carroyage, styles réutilisables
+- [x] Module 14 : Kpanlingan plus complet, carroyage, styles réutilisables
   - [x] 14a : Kpanlingan applique symbologie et étiquettes (opérations style et labels)
   - [x] 14b : carroyage dans la mise en page (mètres en UTM, degrés et minutes en EPSG:4326)
+  - [x] 14c : styles réutilisables (fichiers .qml : enregistrer, charger, vérifier)
 
 ### Risque d'inondation : méthode et limites
 

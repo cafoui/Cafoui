@@ -2529,6 +2529,31 @@ Détail : {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Impossible d'enregistrer le style dans {0}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Ce style a été fait pour un autre type de géométrie (points, lignes ou polygones).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Ce fichier n'est pas un style lisible : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Le style colore selon le champ « {0} », absent de « {1} » : les entités risquent de ne pas s'afficher.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/symbology.py"/>
+        <source>Les étiquettes utilisent le champ « {0} », absent de « {1} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/web_services.py"/>
         <source>© contributeurs OpenStreetMap</source>
         <translation type="unfinished"></translation>
@@ -5309,6 +5334,26 @@ Commune : {4}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Enregistrer le style…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Écrire ce style dans un fichier .qml, pour le réutiliser sur une autre couche</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Charger un style…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Appliquer le style d'un fichier .qml</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5460,6 +5505,31 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/style_dialog.py"/>
         <source>Paliers :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Enregistrer le style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Style QGIS (*.qml)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Charger un style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Style enregistré : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/style_dialog.py"/>
+        <source>Style chargé.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
