@@ -231,6 +231,25 @@ ICONS = {
     "parcel_sheet": (document() + path("M7.5 11l4-2.5 4 2-1 6-5.5 1z", LG)),
     "overlaps": (path("M2.5 5h11v11h-11z", LG) + path("M9 9h12.5v11H9z", LG) +
                  path("M9 9h4.5v7H9z", R)),
+    # Édition des géométries
+    "layer_new": (rect(2.5, 3.5, 16, 16, W, 1.5) +
+                  path("M5.5 15.5l3.5-6 4 2.5 3-5", G) +
+                  "".join(circle(x, y, 1.2, W) for x, y in ((5.5, 15.5), (9, 9.5), (13, 12), (16, 7)))
+                  + badge_plus()),
+    "draw": (path("M3 17l3-11 9 1.5 2 8z", LG, 'stroke-dasharray="2.5 1.8"') +
+             "".join(circle(x, y, 1.3, W) for x, y in ((3, 17), (6, 6), (15, 7.5))) +
+             path("M14 21.5l.8-3.2 6-6 2.4 2.4-6 6z", O)),
+    "vertex_edit": (path("M3 18l5-11 7 4 6-7", "none") +
+                    "".join(circle(x, y, 1.3, W) for x, y in ((3, 18), (8, 7), (21, 4))) +
+                    circle(15, 11, 2.2, O) +
+                    path("M15 15.5v6M12.5 19l2.5 2.5 2.5-2.5", extra=f'stroke="{G}"')),
+    "move_feature": (path("M7 8.5l6-2 4.5 4-2 6.5-7.5-1z", LG) +
+                     path("M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M10.5 3l1.5-1.5L13.5 3M10.5 21l1.5 "
+                          "1.5 1.5-1.5M3 10.5L1.5 12 3 13.5M21 10.5l1.5 1.5-1.5 1.5",
+                          extra=f'stroke="{G}"')),
+    "delete_feature": (path("M3 15l3-10 9 2 1.5 8z", LG) + badge_cross()),
+    "snapping": (path("M6 3v9a6 6 0 0 0 12 0V3h-4v9a2 2 0 0 1-4 0V3z", R) +
+                 rect(6, 3, 4, 3, W) + rect(14, 3, 4, 3, W)),
     # Kpanlingan et réglages
     "assistant": (path("M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-9l-5 4.5V17H4a1.5 "
                        "1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4z", G) +
