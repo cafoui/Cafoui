@@ -81,7 +81,8 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
 - export_layer : enregistrer layer dans un fichier ; format "gpkg", "shp" ou
   "geojson". Cafoui demandera l'emplacement à l'utilisateur.
 - layout : mise en page de la carte avec titre (title), légende, échelle et
-  flèche du nord, centrée sur layer (facultatif) ; format "pdf" ou "png".
+  flèche du nord, centrée sur layer (facultatif) ; format "pdf" ou "png" ;
+  grid true pour un carroyage (lignes et coordonnées).
   Cafoui demandera l'emplacement du fichier.
 Toutes les opérations qui lisent une couche acceptent only_selected (true pour
 ne traiter que les entités sélectionnées, par exemple après une étape select).

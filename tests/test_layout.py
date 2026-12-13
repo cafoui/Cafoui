@@ -274,3 +274,48 @@ def test_export_to_missing_folder(project, tmp_path):
     blocker.write_text("ceci n'est pas un dossier")
     with pytest.raises(composer.LayoutExportError, match="Impossible d'écrire"):
         composer.export_pdf(layout, str(blocker / "carte.pdf"))
+
+
+# ----------------------------------------------------------------------
+# Carroyage (module 14b)
+# ----------------------------------------------------------------------
+def test_grid_is_optional_and_round(project):
+    layout = composer.build_layout(project, LayoutSettings())
+    assert composer.layout_map(layout).grids().size() == 0
+    layout = composer.build_layout(project, LayoutSettings(show_grid=True))
+    map_item = composer.layout_map(layout)
+    grid = map_item.grids().grid(0)
+    interval = grid.intervalX()
+    assert interval == composer.nice_length(interval) and interval == grid.intervalY()
+    lines = map_item.extent().width() / interval
+    assert 3 <= lines <= 8
+    assert grid.annotationFormat() == grid.AnnotationFormat.Decimal
+    assert LayoutSettings.from_dict(LayoutSettings(show_grid=True).to_dict()).show_grid
+
+
+def test_grid_in_degrees_for_geographic_map(qgis_app):
+    project = QgsProject()
+    configure_project(project)
+    add_layer(project, factory.memory_points())
+    layout = composer.build_layout(project, LayoutSettings(crs_authid="EPSG:4326",
+                                                          show_grid=True))
+    grid = composer.layout_map(layout).grids().grid(0)
+    assert grid.annotationFormat() == grid.AnnotationFormat.DegreeMinute
+    assert grid.intervalX() < 5                       # en degrés, pas en mètres
+    sip.delete(project)
+
+
+def test_grid_is_drawn(project, tmp_path):
+    """Le carroyage ajoute des lignes et des coordonnées sur la carte exportée."""
+    def render(settings, name):
+        layout = composer.build_layout(project, settings)
+        return QImage(composer.export_png(layout, str(tmp_path / name), dpi=72))
+
+    plain = LayoutSettings(show_legend=False, show_info=False, show_scale_bar=False,
+                           show_north_arrow=False)
+    without = render(plain, "sans.png")
+    with_grid = render(LayoutSettings(**{**plain.to_dict(), "show_grid": True,
+                                         "extent": None}), "avec.png")
+    changed = sum(1 for x in range(without.width()) for y in range(without.height())
+                  if without.pixel(x, y) != with_grid.pixel(x, y))
+    assert changed > 500

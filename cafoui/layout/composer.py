@@ -27,6 +27,7 @@ from qgis.core import (
     QgsLayoutItemLabel,
     QgsLayoutItemLegend,
     QgsLayoutItemMap,
+    QgsLayoutItemMapGrid,
     QgsLayoutItemPicture,
     QgsLayoutItemScaleBar,
     QgsLayoutPoint,
@@ -34,6 +35,7 @@ from qgis.core import (
     QgsPrintLayout,
     QgsProject,
     QgsRectangle,
+    QgsTextBufferSettings,
     QgsTextFormat,
 )
 from qgis.PyQt.QtCore import Qt
@@ -101,6 +103,7 @@ class LayoutSettings:
     author: str = ""
     source: str = ""
     show_date: bool = True
+    show_grid: bool = False   # carroyage : lignes et coordonnées sur la carte
 
     def to_dict(self) -> dict:
         data = asdict(self)
@@ -377,6 +380,49 @@ def _add_map(layout, project, settings, rect) -> QgsLayoutItemMap:
     return map_item
 
 
+def grid_interval(map_item) -> float:
+    """Pas du carroyage : une valeur « propre » donnant 3 à 6 lignes sur la largeur."""
+    return nice_length(map_item.extent().width() / 4)
+
+
+def _add_grid(map_item) -> QgsLayoutItemMapGrid:
+    """Carroyage : lignes fines et coordonnées écrites à l'intérieur du cadre.
+
+    Coordonnées en mètres (ex. UTM 31N) ou en degrés et minutes (EPSG:4326),
+    seulement à gauche et en bas : elles ne chevauchent rien hors du cadre.
+    """
+    grid = QgsLayoutItemMapGrid(tr("Carroyage"), map_item)
+    interval = grid_interval(map_item)
+    grid.setIntervalX(interval)
+    grid.setIntervalY(interval)
+    grid.setStyle(QgsLayoutItemMapGrid.GridStyle.Solid)
+    grid.setGridLineColor(QColor(90, 90, 90, 140))
+    grid.setGridLineWidth(0.15)
+    grid.setAnnotationEnabled(True)
+    geographic = map_item.crs().isGeographic()
+    grid.setAnnotationFormat(QgsLayoutItemMapGrid.AnnotationFormat.DegreeMinute if geographic
+                             else QgsLayoutItemMapGrid.AnnotationFormat.Decimal)
+    grid.setAnnotationPrecision(0)
+    text_format = _text_format(6)
+    buffer = QgsTextBufferSettings()
+    buffer.setEnabled(True)
+    buffer.setSize(0.6)
+    buffer.setColor(QColor("white"))
+    text_format.setBuffer(buffer)
+    grid.setAnnotationTextFormat(text_format)
+    sides = QgsLayoutItemMapGrid.BorderSide
+    for side in (sides.Left, sides.Right, sides.Top, sides.Bottom):
+        grid.setAnnotationPosition(QgsLayoutItemMapGrid.AnnotationPosition.InsideMapFrame, side)
+        vertical = side in (sides.Left, sides.Right)
+        grid.setAnnotationDirection(QgsLayoutItemMapGrid.AnnotationDirection.Vertical if vertical
+                                    else QgsLayoutItemMapGrid.AnnotationDirection.Horizontal,
+                                    side)
+    for side in (sides.Right, sides.Top):
+        grid.setAnnotationDisplay(QgsLayoutItemMapGrid.DisplayMode.HideAll, side)
+    map_item.grids().addGrid(grid)
+    return grid
+
+
 def _add_legend(layout, project, map_item, rect) -> QgsLayoutItemLegend:
     layers = legend_layers(project)
     if not layers:
@@ -481,6 +527,8 @@ def build_layout(project: QgsProject, settings: LayoutSettings,
         _add_label(layout, settings.subtitle, areas["subtitle"], 12,
                    align=Qt.AlignmentFlag.AlignHCenter, item_id="sous_titre")
     map_item = _add_map(layout, project, settings, areas["map"])
+    if settings.show_grid:
+        _add_grid(map_item)
     if "legend" in areas:
         _add_legend(layout, project, map_item, areas["legend"])
     if "tools" in areas:

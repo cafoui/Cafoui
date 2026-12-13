@@ -1251,6 +1251,11 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>, avec carroyage</source>
+        <translation>, with a grid</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source> (entités sélectionnées seulement)</source>
         <translation> (selected features only)</translation>
     </message>
@@ -2787,6 +2792,11 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
+        <source>Carroyage</source>
+        <translation>Grid</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/layout/composer.py"/>
         <source>Légende</source>
         <translation>Legend</translation>
     </message>
@@ -3834,6 +3844,11 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Cartouche (auteur, source, SCR, date)</source>
         <translation>Title block (author, source, CRS, date)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Carroyage (lignes et coordonnées)</source>
+        <translation>Grid (lines and coordinates)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>

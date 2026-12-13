@@ -273,7 +273,7 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
     if op == "layout":
         crs = project.crs()
         settings = LayoutSettings(name=unique_layout_name(project), title=a.get("title") or "",
-                                  crs_authid=crs.authid())
+                                  crs_authid=crs.authid(), show_grid=bool(a.get("grid")))
         if layer is not None:
             extent = layer_extent_in_crs(layer, crs, project)
             if extent is not None:

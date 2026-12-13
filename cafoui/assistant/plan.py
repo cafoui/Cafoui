@@ -75,7 +75,7 @@ OPERATIONS = {
         Operation("zoom", ("layer",), ("layer",), accepts_raster=True),
         Operation("export_layer", ("layer", "format", "only_selected"), ("layer", "format"),
                   formats=LAYER_FORMATS),
-        Operation("layout", ("title", "layer", "format"), ("format",), accepts_raster=True,
+        Operation("layout", ("title", "layer", "format", "grid"), ("format",), accepts_raster=True,
                   formats=LAYOUT_FORMATS),
     ]
 }
@@ -116,6 +116,7 @@ _STEP_PROPERTIES = {
     "classes": _nullable("integer"),
     "ramp": _nullable("string"),
     "color": _nullable("string"),
+    "grid": {"type": "boolean"},
 }
 
 # Représentations possibles pour l'opération « style ».
@@ -516,6 +517,8 @@ def describe_step(step: Step) -> str:
             title, str(a.get("format", "")).upper())
         if layer:
             text += tr(", centrée sur {0}").format(layer)
+        if a.get("grid"):
+            text += tr(", avec carroyage")
     else:
         text = op
     if a.get("only_selected"):

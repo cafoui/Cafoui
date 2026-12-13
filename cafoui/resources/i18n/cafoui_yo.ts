@@ -1243,6 +1243,11 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>, avec carroyage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source> (entités sélectionnées seulement)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2776,6 +2781,11 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
+        <source>Carroyage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/layout/composer.py"/>
         <source>Légende</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3821,6 +3831,11 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/layout_dialog.py"/>
         <source>Cartouche (auteur, source, SCR, date)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/layout_dialog.py"/>
+        <source>Carroyage (lignes et coordonnées)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

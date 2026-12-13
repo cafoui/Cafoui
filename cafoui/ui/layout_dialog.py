@@ -141,8 +141,9 @@ class LayoutDialog(QDialog):
         self.scale_bar_check = QCheckBox(self.tr("Barre d'échelle"), box)
         self.north_arrow_check = QCheckBox(self.tr("Flèche du nord"), box)
         self.info_check = QCheckBox(self.tr("Cartouche (auteur, source, SCR, date)"), box)
+        self.grid_check = QCheckBox(self.tr("Carroyage (lignes et coordonnées)"), box)
         for check in (self.legend_check, self.scale_bar_check, self.north_arrow_check,
-                      self.info_check):
+                      self.info_check, self.grid_check):
             layout.addWidget(check)
         form_layout.addWidget(box)
 
@@ -244,7 +245,8 @@ class LayoutDialog(QDialog):
         for combo in (self.paper_combo, self.orientation_combo, self.extent_combo):
             combo.currentIndexChanged.connect(schedule)
         for check in (self.legend_check, self.scale_bar_check, self.north_arrow_check,
-                      self.info_check, self.date_check, self.fixed_scale_check):
+                      self.info_check, self.date_check, self.fixed_scale_check,
+                      self.grid_check):
             check.toggled.connect(schedule)
         self.fixed_scale_check.toggled.connect(self.scale_widget.setEnabled)
         self.info_check.toggled.connect(self.info_box.setEnabled)
@@ -282,6 +284,7 @@ class LayoutDialog(QDialog):
         self.author_edit.setText(settings.author)
         self.source_edit.setText(settings.source)
         self.date_check.setChecked(settings.show_date)
+        self.grid_check.setChecked(settings.show_grid)
 
     def _canvas_crs(self):
         return self.canvas.mapSettings().destinationCrs()
@@ -322,6 +325,7 @@ class LayoutDialog(QDialog):
             author=self.author_edit.text().strip(),
             source=self.source_edit.text().strip(),
             show_date=self.date_check.isChecked(),
+            show_grid=self.grid_check.isChecked(),
         )
 
     def dpi(self) -> int:

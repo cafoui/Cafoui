@@ -56,7 +56,7 @@ def step(operation, **values):
     """Étape au format JSON de l'IA (tous les champs présents, comme l'impose le schéma)."""
     data = {name: None for name in RESPONSE_SCHEMA["properties"]["steps"]["items"]["properties"]}
     data.update({"operation": operation, "explanation": "", "merge": False, "fields": [],
-                 "only_selected": False})
+                 "only_selected": False, "grid": False})
     data.update(values)
     return data
 
@@ -226,9 +226,10 @@ def test_execute_full_plan(project, tmp_path):
         step("calculate_field", layer="parcelles", field="surf_ha", expression="$area / 10000"),
         step("zoom", layer="@2"),
         step("export_layer", layer="@2", format="gpkg"),
-        step("layout", title="Parcelles tamponnées", layer="@2", format="pdf"),
+        step("layout", title="Parcelles tamponnées", layer="@2", format="pdf", grid=True),
     )
     assert plan.errors() == []
+    assert describe_step(plan.steps[6]).endswith(", avec carroyage")
     outputs = {}
     asked = []
 
@@ -252,6 +253,8 @@ def test_execute_full_plan(project, tmp_path):
     assert os.path.exists(results[5].path) and results[5].path.endswith(".gpkg")
     assert os.path.exists(results[6].path) and results[6].path.endswith(".pdf")
     assert saved_layout_names(project) == ["Mise en page 1"]
+    from cafoui.layout.composer import load_layout_settings
+    assert load_layout_settings(project, "Mise en page 1").show_grid
     assert asked[0][0] == "gpkg" and asked[1] == ("pdf", "Parcelles tamponnées")
     parcels.rollBack()
 
