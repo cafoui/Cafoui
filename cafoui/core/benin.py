@@ -92,6 +92,12 @@ def communes() -> tuple:
 
 
 @lru_cache(maxsize=1)
+def communes_layer_cached() -> QgsVectorLayer:
+    """Couche des communes ouverte une fois (pour localiser des parcelles)."""
+    return _open(COMMUNES_LAYER)
+
+
+@lru_cache(maxsize=1)
 def departments() -> tuple:
     layer = _open(DEPARTMENTS_LAYER)
     request = QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry)

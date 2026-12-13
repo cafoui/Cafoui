@@ -54,7 +54,7 @@ QT_QPA_PLATFORM=offscreen pytest
 - [x] Module 6 : Kpanlingan (plan proposé en français, vérifié, puis exécuté étape par étape)
 - [ ] Module 7 : modules métiers
   - [x] 7a : limites communales (12 départements, 77 communes intégrés ; recherche de commune ; résumé par commune)
-  - [ ] 7b : foncier
+  - [x] 7b : foncier (parcelle par ses bornes, surface en ha a ca, gisements, fiche parcellaire PDF, chevauchements)
   - [ ] 7c : risque d'inondation
 
 Les icônes affichées pour l'instant proviennent du thème par défaut de QGIS
