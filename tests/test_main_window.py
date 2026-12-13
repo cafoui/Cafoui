@@ -52,7 +52,7 @@ def test_window_layout(window):
     assert window.menuWidget() is window.ribbon
     assert window.layers_panel.windowTitle() == "Contenu"
     assert window.layers_panel.isVisible()
-    assert window.windowTitle() == "Sans titre — Cafoui"
+    assert window.windowTitle() == "Sans titre — CGIS"
 
 
 def test_canvas_starts_on_benin_in_default_crs(window):

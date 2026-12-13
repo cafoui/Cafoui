@@ -61,7 +61,7 @@ def test_first_save_asks_path_then_saves_in_place(window, data_folder, tmp_path,
     monkeypatch.setattr(window, "ask_project_save_path", lambda: str(tmp_path / "zou"))
     assert window.save_project()
     assert os.path.exists(tmp_path / "zou.qgz")
-    assert window.windowTitle() == "zou — Cafoui"
+    assert window.windowTitle() == "zou — CGIS"
     assert any("Projet enregistré" in text for text in messages(window))
 
     # Ensuite, « Enregistrer » écrit au même endroit sans rien demander.
@@ -93,7 +93,7 @@ def test_open_restores_layers_and_view(window, data_folder, tmp_path, monkeypatc
     assert [layer.name() for layer in window.project.mapLayers().values()] == ["villes"]
     assert window.canvas.extent().center().x() == pytest.approx(435_000, abs=1)
     assert window.canvas.extent().center().y() == pytest.approx(705_000, abs=1)
-    assert window.windowTitle() == "projet — Cafoui"
+    assert window.windowTitle() == "projet — CGIS"
     assert not window.project.isDirty()
     assert any("Projet ouvert" in text for text in messages(window))
 
@@ -164,7 +164,7 @@ def test_open_broken_file(window, tmp_path):
     assert not window.open_project(str(broken))
     assert any("Impossible d'ouvrir" in text for text in messages(window))
     assert window.project.crs().authid() == "EPSG:32631"
-    assert window.windowTitle() == "Sans titre — Cafoui"
+    assert window.windowTitle() == "Sans titre — CGIS"
 
 
 def test_drop_project_file(window, data_folder, tmp_path, monkeypatch):

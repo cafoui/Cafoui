@@ -55,7 +55,7 @@ try:  # Qt 6 (QGIS 4) : les actions sont dans QtGui.
 except ImportError:  # Qt 5 (QGIS 3) : elles sont dans QtWidgets.
     from qgis.PyQt.QtWidgets import QAction, QActionGroup
 
-from cafoui import APP_NAME, translations
+from cafoui import DISPLAY_NAME, translations
 from cafoui.core.attributes import set_before_editing, start_editing, undo_last
 from cafoui.core.benin import (
     BOUNDARIES_PROPERTY,
@@ -304,7 +304,7 @@ class MainWindow(QMainWindow):
     def _create_help_actions(self) -> None:
         self.action_help = self._make_action(
             self.tr("Guide de démarrage"), "help",
-            self.tr("Guide de Cafoui, consultable sans Internet (F1)"), self.show_help,
+            self.tr("Guide de CGIS, consultable sans Internet (F1)"), self.show_help,
             shortcut="F1")
         self.action_diagnostic = self._make_action(
             self.tr("Diagnostic"), "diagnostic",
@@ -315,7 +315,7 @@ class MainWindow(QMainWindow):
             self.tr("Ouvrir le dossier du journal des erreurs (cafoui.log)"), open_log_folder)
         self.action_about = self._make_action(
             self.tr("À propos"), "cafoui",
-            self.tr("Version, licence et crédits de Cafoui"), self.show_about)
+            self.tr("Version, licence et crédits de CGIS"), self.show_about)
 
     def show_help(self) -> HelpDialog:
         if getattr(self, "help_dialog", None) is None:
@@ -812,7 +812,7 @@ class MainWindow(QMainWindow):
         group.add_action(self.action_help)
         group.add_action(self.action_diagnostic)
         group.add_small_actions([self.action_log_folder])
-        group = tab.add_group(self.tr("Cafoui"))
+        group = tab.add_group(self.tr("CGIS"))
         group.add_action(self.action_about)
 
         # Le « menu widget » de QMainWindow est placé tout en haut : idéal pour un ruban.
@@ -899,7 +899,7 @@ class MainWindow(QMainWindow):
         """Enregistre la langue ; elle s'applique au prochain démarrage."""
         translations.set_language(language)
         self.show_message(self.tr("La langue choisie ({0}) s'appliquera au prochain démarrage "
-                                  "de Cafoui.").format(translations.LANGUAGES[language]),
+                                  "de CGIS.").format(translations.LANGUAGES[language]),
                           Qgis.MessageLevel.Info, duration=10)
 
     def _connect_signals(self) -> None:
@@ -1259,14 +1259,14 @@ class MainWindow(QMainWindow):
             suggested = os.path.join(self._last_directory(), self.tr("projet") + ".qgz")
         path, _ = QFileDialog.getSaveFileName(
             self, self.tr("Enregistrer le projet"), suggested,
-            self.tr("Projet Cafoui / QGIS") + " (*.qgz)")
+            self.tr("Projet CGIS / QGIS") + " (*.qgz)")
         return path
 
     def ask_project_open_path(self) -> str:
         """Demande quel projet ouvrir ; chaîne vide si annulé."""
         path, _ = QFileDialog.getOpenFileName(
             self, self.tr("Ouvrir un projet"), self._last_directory(),
-            self.tr("Projets Cafoui / QGIS") + " (*.qgz *.qgs)")
+            self.tr("Projets CGIS / QGIS") + " (*.qgz *.qgs)")
         return path
 
     def ask_save_with_temporary(self, layers: list) -> bool:
@@ -2232,4 +2232,4 @@ class MainWindow(QMainWindow):
     def _update_title(self, *args) -> None:
         name = self.project.baseName() or self.tr("Sans titre")
         dirty = "*" if self.project.isDirty() else ""
-        self.setWindowTitle(f"{name}{dirty} — {APP_NAME}")
+        self.setWindowTitle(f"{name}{dirty} — {DISPLAY_NAME}")

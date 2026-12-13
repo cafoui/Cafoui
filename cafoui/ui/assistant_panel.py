@@ -425,7 +425,7 @@ class AssistantPanel(QDockWidget):
         elif plan.kind == "impossible":
             self.message_label.setText(plan.message)
             self._set_status(self.tr("Kpanlingan ne peut pas faire cette analyse avec les "
-                                     "outils de Cafoui."), "#8a5300")
+                                     "outils de CGIS."), "#8a5300")
         else:
             self.message_label.setText(plan.message)
             if plan.errors():
@@ -714,7 +714,7 @@ class AssistantSettingsDialog(QDialog):
         if saved:
             self.status_label.setText(self.tr("✔ Une clé est enregistrée (chiffrée)."))
         else:
-            self.status_label.setText(self.tr("Aucune clé enregistrée dans Cafoui."))
+            self.status_label.setText(self.tr("Aucune clé enregistrée dans CGIS."))
 
     def save(self) -> bool:
         password = self.password_edit.text()

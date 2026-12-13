@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cafoui"
 version = "0.1.0"
-description = "Cafoui — le SIG intelligent, made in Bénin"
+description = "CGIS — Cafoui Système d'Information Géographique. Le SIG intelligent, made in Bénin"
 readme = "README.md"
 license = { text = "GPL-3.0-or-later" }
 authors = [{ name = "Noël Précieux C. AMOUSSOU" }]
@@ -29,7 +29,8 @@ include = ["cafoui*"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-"cafoui.resources" = ["icons/*.svg", "styles/*", "data/*", "i18n/*.ts", "help/*.html"]
+"cafoui.resources" = ["icons/*.svg", "styles/*", "data/*", "i18n/*.ts", "help/*.html",
+                      "branding/*"]
 
 # Analyse statique : `ruff check cafoui tests tools`
 # F = erreurs Python (noms non définis, imports inutiles), E9 = erreurs de syntaxe,

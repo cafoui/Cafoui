@@ -115,7 +115,7 @@ def _check_providers() -> list:
         else:
             checks.append(Check(
                 tr("Format : {0}").format(formats), ERROR, tr("fournisseur « {0} » absent").format(key),
-                tr("QGIS ne trouve pas ses fournisseurs de données : lancez Cafoui avec "
+                tr("QGIS ne trouve pas ses fournisseurs de données : lancez CGIS avec "
                    "lancer_cafoui.bat, ou définissez QGIS_PREFIX_PATH.")))
     return checks
 
@@ -139,7 +139,7 @@ def _check_crs() -> Check:
     if missing:
         return Check(tr("Projections"), ERROR, tr("inconnues : {0}").format(", ".join(missing)),
                      tr("La base de PROJ (proj.db) est introuvable : vérifiez la variable "
-                        "PROJ_LIB, ou lancez Cafoui avec lancer_cafoui.bat."))
+                        "PROJ_LIB, ou lancez CGIS avec lancer_cafoui.bat."))
     return Check(tr("Projections"), OK, "EPSG:32631, EPSG:4326")
 
 
@@ -150,7 +150,7 @@ def _check_data() -> Check:
         detail = tr("{0} communes, {1} départements").format(len(communes()), len(departments()))
     except BoundariesError as error:
         return Check(tr("Données du Bénin"), ERROR, str(error),
-                     tr("Le fichier benin_limites.gpkg manque : réinstallez Cafoui."))
+                     tr("Le fichier benin_limites.gpkg manque : réinstallez CGIS."))
     return Check(tr("Données du Bénin"), OK, detail)
 
 
@@ -163,7 +163,7 @@ def _check_icons() -> Check:
         if os.path.isdir(ICONS_DIR) else 0
     formats = {bytes(item).decode() for item in QImageReader.supportedImageFormats()}
     if count == 0:
-        return Check(tr("Icônes"), ERROR, ICONS_DIR, tr("Les icônes manquent : réinstallez Cafoui."))
+        return Check(tr("Icônes"), ERROR, ICONS_DIR, tr("Les icônes manquent : réinstallez CGIS."))
     if "svg" not in formats:
         return Check(tr("Icônes"), WARNING, tr("{0} icônes, lecteur SVG absent").format(count),
                      tr("Les boutons s'afficheront sans image (module Qt « svg » manquant)."))
@@ -180,7 +180,7 @@ def _check_settings() -> Check:
             pass
     except OSError as error:
         return Check(tr("Dossier des réglages"), ERROR, f"{folder} ({error})",
-                     tr("Cafoui ne peut pas enregistrer ses réglages : vérifiez les droits "
+                     tr("CGIS ne peut pas enregistrer ses réglages : vérifiez les droits "
                         "d'écriture de ce dossier."))
     return Check(tr("Dossier des réglages"), OK, folder)
 
@@ -199,13 +199,13 @@ def _check_assistant() -> Check:
     except ImportError:
         return Check(tr("Kpanlingan (facultatif)"), WARNING, tr("bibliothèque « anthropic » absente"),
                      tr("Pour l'assistant IA : python -m pip install anthropic. Le reste de "
-                        "Cafoui fonctionne sans."))
+                        "CGIS fonctionne sans."))
     return Check(tr("Kpanlingan (facultatif)"), OK, f"anthropic {anthropic.__version__}")
 
 
 def run_checks() -> list:
     """Toutes les vérifications ; ``QgsApplication`` doit déjà exister."""
-    checks = [Check(tr("Cafoui"), OK, f"{__version__} — {platform.platform()}"),
+    checks = [Check(tr("CGIS"), OK, f"{__version__} — {platform.platform()}"),
               _check_python(), _check_qgis(), _check_libraries()]
     checks += _check_providers()
     for function in (_check_processing, _check_crs, _check_data, _check_icons,
@@ -222,7 +222,7 @@ MARKS = {OK: "[ OK ]", WARNING: "[ ! ]", ERROR: "[ X ]"}
 
 def report(checks: list) -> str:
     """Texte lisible du diagnostic."""
-    lines = [tr("Diagnostic de Cafoui"), "=" * 20]
+    lines = [tr("Diagnostic de CGIS"), "=" * 20]
     for check in checks:
         line = f"{MARKS[check.status]} {check.label}"
         if check.detail:
@@ -234,7 +234,7 @@ def report(checks: list) -> str:
     warnings = sum(check.status == WARNING for check in checks)
     lines.append("")
     if errors:
-        lines.append(tr("{0} problème(s) empêchent Cafoui de fonctionner correctement.")
+        lines.append(tr("{0} problème(s) empêchent CGIS de fonctionner correctement.")
                      .format(errors))
     else:
         lines.append(tr("Tout est prêt.") + (" " + tr("{0} remarque(s).").format(warnings)

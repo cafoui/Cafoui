@@ -102,7 +102,7 @@ class FloodDialog(QDialog):
         page = QWidget(self)
         layout = QVBoxLayout(page)
         intro = QLabel(self.tr(
-            "Pour chaque lieu, Cafoui calcule de combien le terrain domine le cours d'eau ou "
+            "Pour chaque lieu, CGIS calcule de combien le terrain domine le cours d'eau ou "
             "le plan d'eau le plus proche. Plus il est bas, plus le risque est élevé."), page)
         intro.setWordWrap(True)
         layout.addWidget(intro)

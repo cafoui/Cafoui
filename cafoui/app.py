@@ -11,7 +11,7 @@ import sys
 from qgis.core import QgsApplication
 from qgis.PyQt.QtCore import QLocale, QTranslator
 
-from cafoui import APP_NAME, __version__
+from cafoui import APP_NAME, DISPLAY_NAME, __version__
 
 
 def _configure_prefix_path() -> None:
@@ -84,7 +84,8 @@ def create_application(argv=None) -> QgsApplication:
     except TypeError:
         # Qt 5 : les arguments doivent être des octets (bytes).
         app = QgsApplication([arg.encode() for arg in args], True)
-    app.setApplicationName(APP_NAME)
+    app.setApplicationName(APP_NAME)          # clé des réglages : ne pas changer
+    app.setApplicationDisplayName(DISPLAY_NAME)
     app.setApplicationVersion(__version__)
     app.setOrganizationName(APP_NAME)
     app.initQgis()
@@ -109,7 +110,7 @@ def main() -> int:
         if index + 1 < len(arguments):
             os.environ[ENVIRONMENT_VARIABLE] = arguments[index + 1]
     if "--version" in sys.argv[1:]:
-        print(f"{APP_NAME} {__version__}")
+        print(f"{DISPLAY_NAME} {__version__}")
         return 0
     if "--diagnostic" in sys.argv[1:]:
         from cafoui.diagnostic import main as diagnostic
@@ -117,7 +118,16 @@ def main() -> int:
         return diagnostic()
     app = create_application(sys.argv)
 
+    # Écran de démarrage : logo, version, barre de chargement.
+    from cafoui.core.i18n import tr
+    from cafoui.ui.splash import SplashScreen
+
+    splash = SplashScreen()
+    splash.show()
+    splash.step(15, tr("Moteur SIG prêt"))
+
     # Import tardif : les modules d'interface ont besoin de l'application.
+    splash.step(35, tr("Chargement de l'interface…"))
     from cafoui.ui.main_window import MainWindow
 
     from cafoui import errors
@@ -127,12 +137,16 @@ def main() -> int:
     errors.log_qgis_messages()
     errors.logger.info("Démarrage — %s", errors.environment_text())
 
+    splash.step(70, tr("Préparation de la carte…"))
     window = MainWindow()
+    splash.step(100, tr("Prêt"))
     # Une erreur imprévue ne ferme plus Cafoui : message, journal, et on continue.
     reporter = errors.ErrorReporter(
         lambda message, report, parent=window: show_error(parent, message, report))
     reporter.install()
     window.show()
+    splash.finish(window)
+    del splash
     code = app.exec()
     reporter.uninstall()
     # Le Python de QGIS exige de détruire les fenêtres avant exitQgis() ;

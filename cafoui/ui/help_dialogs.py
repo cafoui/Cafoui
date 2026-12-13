@@ -19,7 +19,7 @@ from qgis.PyQt.QtWidgets import (
 from cafoui import __version__, translations
 from cafoui.errors import environment_text, log_directory
 from cafoui.resources import resource_path
-from cafoui.ui.icons import app_icon
+from cafoui.ui.icons import app_icon, full_logo
 
 
 def guide_path(language: str = None) -> str:
@@ -96,18 +96,30 @@ class AboutDialog(QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(self.tr("À propos de Cafoui"))
+        self.setWindowTitle(self.tr("À propos de CGIS"))
         self.resize(560, 560)
         layout = QVBoxLayout(self)
         header = QHBoxLayout()
         logo = QLabel(self)
-        logo.setPixmap(app_icon().pixmap(64, 64))
-        header.addWidget(logo, 0, Qt.AlignmentFlag.AlignTop)
-        title = QLabel(self.tr("<h2>Cafoui {0}</h2><p>Le SIG intelligent, made in Bénin</p>"
-                               "<p>Noël Précieux C. AMOUSSOU (Cafoui), géomaticien</p>")
-                       .format(__version__), self)
-        header.addWidget(title, 1)
-        layout.addLayout(header)
+        logo.setObjectName("logo")
+        banner = full_logo(380)
+        if banner is not None:
+            # Logo complet : symbole, « CGIS », nom complet et slogan.
+            logo.setPixmap(banner)
+            layout.addWidget(logo, 0, Qt.AlignmentFlag.AlignHCenter)
+            title = QLabel(self.tr("<p align=\"center\"><b>Version {0}</b><br>"
+                                   "Noël Précieux C. AMOUSSOU (Cafoui), géomaticien</p>")
+                           .format(__version__), self)
+            layout.addWidget(title)
+        else:
+            logo.setPixmap(app_icon().pixmap(64, 64))
+            header.addWidget(logo, 0, Qt.AlignmentFlag.AlignTop)
+            title = QLabel(self.tr("<h2>CGIS {0}</h2><p>Cafoui Système d'Information "
+                                   "Géographique</p><p>Le SIG intelligent, made in Bénin</p>"
+                                   "<p>Noël Précieux C. AMOUSSOU (Cafoui), géomaticien</p>")
+                           .format(__version__), self)
+            header.addWidget(title, 1)
+            layout.addLayout(header)
 
         self.browser = QTextBrowser(self)
         self.browser.setOpenExternalLinks(True)
@@ -122,7 +134,7 @@ class AboutDialog(QDialog):
         parts = [
             "<h3>" + self.tr("Licence") + "</h3>",
             "<p>" + self.tr(
-                "Cafoui est un logiciel libre : vous pouvez le redistribuer et le modifier "
+                "CGIS est un logiciel libre : vous pouvez le redistribuer et le modifier "
                 "selon les termes de la Licence publique générale GNU, version 3 ou (à votre "
                 "choix) toute version ultérieure. Il est distribué dans l'espoir qu'il sera "
                 "utile, mais SANS AUCUNE GARANTIE, sans même la garantie implicite de qualité "
@@ -144,7 +156,7 @@ class AboutDialog(QDialog):
             "<p>" + self.tr("L'assistant facultatif utilise l'IA Claude d'Anthropic, par "
                             "Internet. Seule la description du projet est envoyée.") + "</p>",
             "<h3>" + self.tr("Icônes") + "</h3>",
-            "<p>" + self.tr("Dessins originaux de Cafoui, GPL v3.") + "</p>",
+            "<p>" + self.tr("Dessins originaux de CGIS, GPL v3.") + "</p>",
             "<h3>" + self.tr("Versions") + "</h3>",
             f"<p><small>{environment_text()}</small></p>",
         ]

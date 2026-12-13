@@ -2,9 +2,9 @@
 
 import sys
 
-MISSING_QGIS = """Cafoui ne trouve pas les bibliothèques Python de QGIS ({error}).
+MISSING_QGIS = """CGIS ne trouve pas les bibliothèques Python de QGIS ({error}).
 
-- Windows : lancez Cafoui avec « lancer_cafoui.bat » (double-clic), ou depuis
+- Windows : lancez CGIS avec « lancer_cafoui.bat » (double-clic), ou depuis
   l'« OSGeo4W Shell ».
 - Linux : installez les paquets python3-qgis et qgis-providers.
 

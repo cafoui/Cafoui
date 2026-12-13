@@ -53,11 +53,11 @@ def test_command_line_version_and_diagnostic():
     env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
     result = subprocess.run([sys.executable, "-m", "cafoui", "--version"], cwd=ROOT, env=env,
                             capture_output=True, text=True, timeout=60)
-    assert result.returncode == 0 and result.stdout.startswith("Cafoui ")
+    assert result.returncode == 0 and result.stdout.startswith("CGIS ")
     result = subprocess.run([sys.executable, "-m", "cafoui", "--diagnostic"], cwd=ROOT, env=env,
                             capture_output=True, text=True, timeout=120)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "Diagnostic de Cafoui" in result.stdout and "Tout est prêt" in result.stdout
+    assert "Diagnostic de CGIS" in result.stdout and "Tout est prêt" in result.stdout
 
 
 def test_windows_launcher():

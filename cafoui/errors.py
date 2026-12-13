@@ -71,7 +71,7 @@ def log_path() -> str:
 
 def environment_text() -> str:
     """Versions utiles pour comprendre une erreur (aucune donnée personnelle)."""
-    parts = [f"Cafoui {__version__}", f"Python {platform.python_version()}",
+    parts = [f"CGIS {__version__}", f"Python {platform.python_version()}",
              platform.platform()]
     try:
         from qgis.core import Qgis

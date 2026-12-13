@@ -1,7 +1,7 @@
-<!-- Cafoui getting started guide (English). Original text, GPL v3. -->
+<!-- CGIS getting started guide (English). Original text, GPL v3. -->
 <html><head><meta charset="utf-8"><title>Getting started</title></head><body>
-<h1>Welcome to Cafoui</h1>
-<p>Cafoui is a desktop GIS that works <b>without Internet</b> (only online basemaps and the
+<h1>Welcome to CGIS</h1>
+<p>CGIS is a desktop GIS that works <b>without Internet</b> (only online basemaps and the
 Kpanlingan assistant need it). The default coordinate system is
 <b>EPSG:32631 — WGS 84 / UTM zone 31N</b>, in metres.</p>
 <p><a href="#donnees">Data</a> · <a href="#carte">Map</a> · <a href="#selection">Selection</a> ·
@@ -15,10 +15,10 @@ Kpanlingan assistant need it). The default coordinate system is
 <li><b>Insert → Add data</b> (Ctrl+Shift+A): shapefile, GeoPackage, GeoJSON, GeoTIFF, CSV.
 You can also <b>drag and drop</b> files onto the map.</li>
 <li><b>Field data</b>: files from a GPS unit or a phone (GPX) and from Google Earth (KML, KMZ)
-open the same way. For a GPX file, Cafoui offers the waypoints and tracks;
+open the same way. For a GPX file, CGIS offers the waypoints and tracks;
 the track points (often very many) are left unchecked.</li>
 <li><b>Insert → XY points (CSV)</b>: a table with X and Y columns becomes a point layer.</li>
-<li><b>Insert → Communes / Departments</b>: the boundaries of Benin are built into Cafoui.</li>
+<li><b>Insert → Communes / Departments</b>: the boundaries of Benin are built into CGIS.</li>
 <li><b>Insert → Basemap</b>: OpenStreetMap, XYZ tiles or a WMS service (Internet needed).</li>
 </ul>
 <p>The <b>Contents</b> panel lists the layers: tick to show, drag to reorder, double-click for the symbology, right-click for
@@ -34,7 +34,7 @@ names; GPX does not accept polygons.</p>
 <li><b>Go to coordinates</b> (Ctrl+Shift+G): type a point in UTM 31N (metres), in decimal degrees
 (“6.3654”) or in degrees, minutes, seconds (“6°21'55" N”). The dialog shows it at once in all three
 notations: changing the notation converts it, and “Copy” keeps it for a report. “Go” centres the
-map on the point and marks it with a red cross. If the point falls outside Benin, Cafoui asks
+map on the point and marks it with a red cross. If the point falls outside Benin, CGIS asks
 whether X and Y are swapped.</li>
 <li>The status bar shows the cursor coordinates, the scale (editable) and the coordinate system
 (click it to change).</li>
@@ -109,7 +109,7 @@ layer of the same type (points, lines or polygons), even in another project.</p>
 <p><b>Analysis</b> tab: buffer, intersection, clip, union, dissolve, reprojection, statistics,
 summary by commune. Results are <b>temporary layers</b>: to keep them, right-click →
 <b>Export…</b> (GeoPackage recommended). If the layers do not share a coordinate system,
-Cafoui reconciles them itself.</p>
+CGIS reconciles them itself.</p>
 <p><b>Terrain</b>, from a digital elevation model (DEM, for example an SRTM GeoTIFF):</p>
 <ul>
 <li><b>Contour lines</b>: interval of your choice; one contour in five is an index contour
@@ -135,7 +135,7 @@ single multi-page file; PNG export, one image per page (<i>name_001.png</i>,
 <h2><a name="foncier"></a>9. Land</h2>
 <ul>
 <li><b>New parcel</b>: enter the markers in the order of the outline, in UTM 31N (metres), or
-paste three columns (name, X, Y) from a spreadsheet. Cafoui computes the area (ha a ca), the
+paste three columns (name, X, Y) from a spreadsheet. CGIS computes the area (ha a ca), the
 perimeter and the commune.</li>
 <li><b>Parcel sheet</b>: plan, table of markers and sides (bearings in gon), as PDF.</li>
 <li><b>Register</b>: all parcels in an Excel (.xlsx) or CSV table: number, owner, commune,
@@ -148,7 +148,7 @@ one page per parcel.</li>
 
 <h2><a name="inondation"></a>10. Flood risk</h2>
 <p><b>Analysis → Flood zones</b>: choose a digital elevation model (DEM, e.g. SRTM or
-Copernicus) and a layer of rivers. Cafoui classes each place by its height above the nearest
+Copernicus) and a layer of rivers. CGIS classes each place by its height above the nearest
 water (very high, high, moderate, low). The <b>Exposed elements</b> tab gives the risk class of
 each school, parcel or road. This map is <b>indicative</b>: it does not replace a hydraulic study.</p>
 
@@ -189,7 +189,7 @@ ZIP archive can be created to send it. Only online basemaps stay online.</p>
 <h2><a name="probleme"></a>Troubleshooting</h2>
 <ul>
 <li><b>Help → Diagnostic</b> checks the installation and suggests a fix for each problem.</li>
-<li>If an unexpected error occurs, Cafoui does not close: a message appears, with a
+<li>If an unexpected error occurs, CGIS does not close: a message appears, with a
 “Copy the report” button. The error is also written to the <code>cafoui.log</code> log.</li>
 <li>When asking for help, attach the diagnostic and the error report.</li>
 </ul>

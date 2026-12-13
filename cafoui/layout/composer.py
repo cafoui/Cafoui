@@ -552,7 +552,7 @@ def _info_lines(project, settings, map_item, today) -> list:
     lines.append(tr("Échelle : {0}").format(format_scale(map_item.scale())))
     if settings.show_date:
         lines.append(tr("Date : {0}").format((today or datetime.date.today()).strftime("%d/%m/%Y")))
-    lines.append(tr("Carte réalisée avec Cafoui"))
+    lines.append(tr("Carte réalisée avec CGIS"))
     return lines
 
 

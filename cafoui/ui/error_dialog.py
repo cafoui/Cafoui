@@ -15,7 +15,7 @@ class ErrorDialog(QMessageBox):
         self.setWindowTitle(self.tr("Erreur inattendue"))
         self.setText(self.tr("Une erreur inattendue s'est produite."))
         lines = [self.tr("Erreur : {0}").format(message), "",
-                 self.tr("Cafoui continue de fonctionner, mais par prudence enregistrez "
+                 self.tr("CGIS continue de fonctionner, mais par prudence enregistrez "
                          "votre projet. Si l'erreur se répète, copiez le rapport et "
                          "joignez-le à votre demande d'aide.")]
         path = log_path()

@@ -128,7 +128,7 @@ def build_parcel_sheet(project: QgsProject, parcels, markers_layer, number: str,
     ]
     if feature["observations"]:
         lines.append(tr("Observations : {0}").format(feature["observations"]))
-    lines.append(tr("Document établi avec Cafoui ; il ne remplace pas un plan visé par un "
+    lines.append(tr("Document établi avec CGIS ; il ne remplace pas un plan visé par un "
                     "géomètre expert."))
     _add_label(layout, "\n".join(lines), INFO_RECT, 8, item_id="cartouche")
     return layout
@@ -157,7 +157,7 @@ def export_parcel_sheets(project: QgsProject, parcels, markers_layer, numbers: l
     writer.setPageLayout(QPageLayout(QPageSize(QPageSize.PageSizeId.A4),
                                      QPageLayout.Orientation.Portrait, QMarginsF(0, 0, 0, 0)))
     writer.setTitle(tr("Fiches parcellaires"))
-    writer.setCreator("Cafoui")
+    writer.setCreator("CGIS")
     painter = QPainter()
     if not painter.begin(writer):
         raise LayoutExportError(tr(

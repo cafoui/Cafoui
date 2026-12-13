@@ -5,13 +5,18 @@
     <name>AboutDialog</name>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
-        <source>À propos de Cafoui</source>
-        <translation>About Cafoui</translation>
+        <source>À propos de CGIS</source>
+        <translation>About CGIS</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
-        <source>&lt;h2&gt;Cafoui {0}&lt;/h2&gt;&lt;p&gt;Le SIG intelligent, made in Bénin&lt;/p&gt;&lt;p&gt;Noël Précieux C. AMOUSSOU (Cafoui), géomaticien&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Cafoui {0}&lt;/h2&gt;&lt;p&gt;The smart GIS, made in Benin&lt;/p&gt;&lt;p&gt;Noël Précieux C. AMOUSSOU (Cafoui), geomatics specialist&lt;/p&gt;</translation>
+        <source>&lt;p align="center"&gt;&lt;b&gt;Version {0}&lt;/b&gt;&lt;br&gt;Noël Précieux C. AMOUSSOU (Cafoui), géomaticien&lt;/p&gt;</source>
+        <translation>&lt;p align="center"&gt;&lt;b&gt;Version {0}&lt;/b&gt;&lt;br&gt;Noël Précieux C. AMOUSSOU (Cafoui), geomatics specialist&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/help_dialogs.py"/>
+        <source>&lt;h2&gt;CGIS {0}&lt;/h2&gt;&lt;p&gt;Cafoui Système d'Information Géographique&lt;/p&gt;&lt;p&gt;Le SIG intelligent, made in Bénin&lt;/p&gt;&lt;p&gt;Noël Précieux C. AMOUSSOU (Cafoui), géomaticien&lt;/p&gt;</source>
+        <translation>&lt;h2&gt;CGIS {0}&lt;/h2&gt;&lt;p&gt;Cafoui Geographic Information System&lt;/p&gt;&lt;p&gt;The smart GIS, made in Benin&lt;/p&gt;&lt;p&gt;Noël Précieux C. AMOUSSOU (Cafoui), geomatics specialist&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
@@ -25,8 +30,8 @@
     </message>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
-        <source>Cafoui est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la Licence publique générale GNU, version 3 ou (à votre choix) toute version ultérieure. Il est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie implicite de qualité marchande ou d'adéquation à un usage particulier. Texte de la licence : &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses&lt;/a&gt;.</source>
-        <translation>Cafoui is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Licence text: &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses&lt;/a&gt;.</translation>
+        <source>CGIS est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la Licence publique générale GNU, version 3 ou (à votre choix) toute version ultérieure. Il est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie implicite de qualité marchande ou d'adéquation à un usage particulier. Texte de la licence : &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses&lt;/a&gt;.</source>
+        <translation>CGIS is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Licence text: &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
@@ -80,13 +85,29 @@
     </message>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
-        <source>Dessins originaux de Cafoui, GPL v3.</source>
-        <translation>Original Cafoui drawings, GPL v3.</translation>
+        <source>Dessins originaux de CGIS, GPL v3.</source>
+        <translation>Original CGIS drawings, GPL v3.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
         <source>Versions</source>
         <translation>Versions</translation>
+    </message>
+    <message>
+        <source>À propos de Cafoui</source>
+        <translation type="vanished">About Cafoui</translation>
+    </message>
+    <message>
+        <source>&lt;h2&gt;Cafoui {0}&lt;/h2&gt;&lt;p&gt;Le SIG intelligent, made in Bénin&lt;/p&gt;&lt;p&gt;Noël Précieux C. AMOUSSOU (Cafoui), géomaticien&lt;/p&gt;</source>
+        <translation type="vanished">&lt;h2&gt;Cafoui {0}&lt;/h2&gt;&lt;p&gt;The smart GIS, made in Benin&lt;/p&gt;&lt;p&gt;Noël Précieux C. AMOUSSOU (Cafoui), geomatics specialist&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Cafoui est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la Licence publique générale GNU, version 3 ou (à votre choix) toute version ultérieure. Il est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE, sans même la garantie implicite de qualité marchande ou d'adéquation à un usage particulier. Texte de la licence : &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses&lt;/a&gt;.</source>
+        <translation type="vanished">Cafoui is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Licence text: &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <source>Dessins originaux de Cafoui, GPL v3.</source>
+        <translation type="vanished">Original Cafoui drawings, GPL v3.</translation>
     </message>
 </context>
 <context>
@@ -196,8 +217,8 @@
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
-        <source>Kpanlingan ne peut pas faire cette analyse avec les outils de Cafoui.</source>
-        <translation>Kpanlingan cannot do this analysis with Cafoui's tools.</translation>
+        <source>Kpanlingan ne peut pas faire cette analyse avec les outils de CGIS.</source>
+        <translation>Kpanlingan cannot do this analysis with CGIS's tools.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
@@ -279,6 +300,10 @@
         <source>Tableau copié : collez-le dans un tableur.</source>
         <translation>Table copied: paste it into a spreadsheet.</translation>
     </message>
+    <message>
+        <source>Kpanlingan ne peut pas faire cette analyse avec les outils de Cafoui.</source>
+        <translation type="vanished">Kpanlingan cannot do this analysis with Cafoui's tools.</translation>
+    </message>
 </context>
 <context>
     <name>AssistantSettingsDialog</name>
@@ -347,8 +372,8 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
-        <source>Aucune clé enregistrée dans Cafoui.</source>
-        <translation>No key saved in Cafoui.</translation>
+        <source>Aucune clé enregistrée dans CGIS.</source>
+        <translation>No key saved in CGIS.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
@@ -359,6 +384,10 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/ui/assistant_panel.py"/>
         <source>✖ Les deux mots de passe diffèrent.</source>
         <translation>✖ The two passwords differ.</translation>
+    </message>
+    <message>
+        <source>Aucune clé enregistrée dans Cafoui.</source>
+        <translation type="vanished">No key saved in Cafoui.</translation>
     </message>
 </context>
 <context>
@@ -665,6 +694,26 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
 <context>
     <name>Cafoui</name>
     <message>
+        <location filename="../../../cafoui/app.py"/>
+        <source>Moteur SIG prêt</source>
+        <translation>GIS engine ready</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/app.py"/>
+        <source>Chargement de l'interface…</source>
+        <translation>Loading the interface…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/app.py"/>
+        <source>Préparation de la carte…</source>
+        <translation>Preparing the map…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/app.py"/>
+        <source>Prêt</source>
+        <translation>Ready</translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/assistant/client.py"/>
         <source>Kpanlingan a besoin de la bibliothèque « anthropic ». Installez-la une fois, dans le shell OSGeo4W (Windows) ou un terminal : {0}</source>
         <translation>Kpanlingan needs the “anthropic” library. Install it once, in the OSGeo4W shell (Windows) or a terminal: {0}</translation>
@@ -701,8 +750,8 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
-        <source>Kpanlingan n'est pas joignable : vérifiez la connexion Internet. Le reste de Cafoui fonctionne hors ligne.</source>
-        <translation>Kpanlingan cannot be reached: check the Internet connection. The rest of Cafoui works offline.</translation>
+        <source>Kpanlingan n'est pas joignable : vérifiez la connexion Internet. Le reste de CGIS fonctionne hors ligne.</source>
+        <translation>Kpanlingan cannot be reached: check the Internet connection. The rest of CGIS works offline.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/client.py"/>
@@ -1051,8 +1100,8 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
-        <source>« {0} » n'est pas une couche de zones inondables de Cafoui.</source>
-        <translation>“{0}” is not a Cafoui flood zones layer.</translation>
+        <source>« {0} » n'est pas une couche de zones inondables de CGIS.</source>
+        <translation>“{0}” is not a CGIS flood zones layer.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -1923,8 +1972,8 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
-        <source>Carte indicative calculée par Cafoui (hauteur au-dessus de l'eau la plus proche) : elle ne remplace ni un plan de prévention des risques, ni une étude hydraulique.</source>
-        <translation>Indicative map computed by Cafoui (height above the nearest water): it replaces neither a risk prevention plan nor a hydraulic study.</translation>
+        <source>Carte indicative calculée par CGIS (hauteur au-dessus de l'eau la plus proche) : elle ne remplace ni un plan de prévention des risques, ni une étude hydraulique.</source>
+        <translation>Indicative map computed by CGIS (height above the nearest water): it replaces neither a risk prevention plan nor a hydraulic study.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/flood.py"/>
@@ -3402,8 +3451,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>QGIS ne trouve pas ses fournisseurs de données : lancez Cafoui avec lancer_cafoui.bat, ou définissez QGIS_PREFIX_PATH.</source>
-        <translation>QGIS cannot find its data providers: start Cafoui with lancer_cafoui.bat, or set QGIS_PREFIX_PATH.</translation>
+        <source>QGIS ne trouve pas ses fournisseurs de données : lancez CGIS avec lancer_cafoui.bat, ou définissez QGIS_PREFIX_PATH.</source>
+        <translation>QGIS cannot find its data providers: start CGIS with lancer_cafoui.bat, or set QGIS_PREFIX_PATH.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
@@ -3432,8 +3481,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>La base de PROJ (proj.db) est introuvable : vérifiez la variable PROJ_LIB, ou lancez Cafoui avec lancer_cafoui.bat.</source>
-        <translation>The PROJ database (proj.db) cannot be found: check the PROJ_LIB variable, or start Cafoui with lancer_cafoui.bat.</translation>
+        <source>La base de PROJ (proj.db) est introuvable : vérifiez la variable PROJ_LIB, ou lancez CGIS avec lancer_cafoui.bat.</source>
+        <translation>The PROJ database (proj.db) cannot be found: check the PROJ_LIB variable, or start CGIS with lancer_cafoui.bat.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
@@ -3447,8 +3496,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>Le fichier benin_limites.gpkg manque : réinstallez Cafoui.</source>
-        <translation>The benin_limites.gpkg file is missing: reinstall Cafoui.</translation>
+        <source>Le fichier benin_limites.gpkg manque : réinstallez CGIS.</source>
+        <translation>The benin_limites.gpkg file is missing: reinstall CGIS.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
@@ -3457,8 +3506,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>Les icônes manquent : réinstallez Cafoui.</source>
-        <translation>The icons are missing: reinstall Cafoui.</translation>
+        <source>Les icônes manquent : réinstallez CGIS.</source>
+        <translation>The icons are missing: reinstall CGIS.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
@@ -3482,8 +3531,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>Cafoui ne peut pas enregistrer ses réglages : vérifiez les droits d'écriture de ce dossier.</source>
-        <translation>Cafoui cannot save its settings: check the write permissions of this folder.</translation>
+        <source>CGIS ne peut pas enregistrer ses réglages : vérifiez les droits d'écriture de ce dossier.</source>
+        <translation>CGIS cannot save its settings: check the write permissions of this folder.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
@@ -3507,23 +3556,23 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>Pour l'assistant IA : python -m pip install anthropic. Le reste de Cafoui fonctionne sans.</source>
-        <translation>For the AI assistant: python -m pip install anthropic. The rest of Cafoui works without it.</translation>
+        <source>Pour l'assistant IA : python -m pip install anthropic. Le reste de CGIS fonctionne sans.</source>
+        <translation>For the AI assistant: python -m pip install anthropic. The rest of CGIS works without it.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>Cafoui</source>
-        <translation>Cafoui</translation>
+        <source>CGIS</source>
+        <translation>CGIS</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>Diagnostic de Cafoui</source>
-        <translation>Cafoui diagnostic</translation>
+        <source>Diagnostic de CGIS</source>
+        <translation>CGIS diagnostic</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
-        <source>{0} problème(s) empêchent Cafoui de fonctionner correctement.</source>
-        <translation>{0} problem(s) prevent Cafoui from working properly.</translation>
+        <source>{0} problème(s) empêchent CGIS de fonctionner correctement.</source>
+        <translation>{0} problem(s) prevent CGIS from working properly.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/diagnostic.py"/>
@@ -3612,8 +3661,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
-        <source>Carte réalisée avec Cafoui</source>
-        <translation>Map made with Cafoui</translation>
+        <source>Carte réalisée avec CGIS</source>
+        <translation>Map made with CGIS</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/composer.py"/>
@@ -3722,8 +3771,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
-        <source>Document établi avec Cafoui ; il ne remplace pas un plan visé par un géomètre expert.</source>
-        <translation>Document produced with Cafoui; it does not replace a plan certified by a licensed surveyor.</translation>
+        <source>Document établi avec CGIS ; il ne remplace pas un plan visé par un géomètre expert.</source>
+        <translation>Document produced with CGIS; it does not replace a plan certified by a licensed surveyor.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
@@ -3759,6 +3808,62 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/join_dialog.py"/>
         <source>texte</source>
         <translation>text</translation>
+    </message>
+    <message>
+        <source>Kpanlingan n'est pas joignable : vérifiez la connexion Internet. Le reste de Cafoui fonctionne hors ligne.</source>
+        <translation type="vanished">Kpanlingan cannot be reached: check the Internet connection. The rest of Cafoui works offline.</translation>
+    </message>
+    <message>
+        <source>« {0} » n'est pas une couche de zones inondables de Cafoui.</source>
+        <translation type="vanished">“{0}” is not a Cafoui flood zones layer.</translation>
+    </message>
+    <message>
+        <source>Carte indicative calculée par Cafoui (hauteur au-dessus de l'eau la plus proche) : elle ne remplace ni un plan de prévention des risques, ni une étude hydraulique.</source>
+        <translation type="vanished">Indicative map computed by Cafoui (height above the nearest water): it replaces neither a risk prevention plan nor a hydraulic study.</translation>
+    </message>
+    <message>
+        <source>QGIS ne trouve pas ses fournisseurs de données : lancez Cafoui avec lancer_cafoui.bat, ou définissez QGIS_PREFIX_PATH.</source>
+        <translation type="vanished">QGIS cannot find its data providers: start Cafoui with lancer_cafoui.bat, or set QGIS_PREFIX_PATH.</translation>
+    </message>
+    <message>
+        <source>La base de PROJ (proj.db) est introuvable : vérifiez la variable PROJ_LIB, ou lancez Cafoui avec lancer_cafoui.bat.</source>
+        <translation type="vanished">The PROJ database (proj.db) cannot be found: check the PROJ_LIB variable, or start Cafoui with lancer_cafoui.bat.</translation>
+    </message>
+    <message>
+        <source>Le fichier benin_limites.gpkg manque : réinstallez Cafoui.</source>
+        <translation type="vanished">The benin_limites.gpkg file is missing: reinstall Cafoui.</translation>
+    </message>
+    <message>
+        <source>Les icônes manquent : réinstallez Cafoui.</source>
+        <translation type="vanished">The icons are missing: reinstall Cafoui.</translation>
+    </message>
+    <message>
+        <source>Cafoui ne peut pas enregistrer ses réglages : vérifiez les droits d'écriture de ce dossier.</source>
+        <translation type="vanished">Cafoui cannot save its settings: check the write permissions of this folder.</translation>
+    </message>
+    <message>
+        <source>Pour l'assistant IA : python -m pip install anthropic. Le reste de Cafoui fonctionne sans.</source>
+        <translation type="vanished">For the AI assistant: python -m pip install anthropic. The rest of Cafoui works without it.</translation>
+    </message>
+    <message>
+        <source>Cafoui</source>
+        <translation type="vanished">Cafoui</translation>
+    </message>
+    <message>
+        <source>Diagnostic de Cafoui</source>
+        <translation type="vanished">Cafoui diagnostic</translation>
+    </message>
+    <message>
+        <source>{0} problème(s) empêchent Cafoui de fonctionner correctement.</source>
+        <translation type="vanished">{0} problem(s) prevent Cafoui from working properly.</translation>
+    </message>
+    <message>
+        <source>Carte réalisée avec Cafoui</source>
+        <translation type="vanished">Map made with Cafoui</translation>
+    </message>
+    <message>
+        <source>Document établi avec Cafoui ; il ne remplace pas un plan visé par un géomètre expert.</source>
+        <translation type="vanished">Document produced with Cafoui; it does not replace a plan certified by a licensed surveyor.</translation>
     </message>
     <message>
         <source>Format d'export non pris en charge : {0} (choisissez .gpkg, .shp ou .geojson)</source>
@@ -4147,8 +4252,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/error_dialog.py"/>
-        <source>Cafoui continue de fonctionner, mais par prudence enregistrez votre projet. Si l'erreur se répète, copiez le rapport et joignez-le à votre demande d'aide.</source>
-        <translation>Cafoui keeps running, but to be safe, save your project. If the error happens again, copy the report and attach it to your request for help.</translation>
+        <source>CGIS continue de fonctionner, mais par prudence enregistrez votre projet. Si l'erreur se répète, copiez le rapport et joignez-le à votre demande d'aide.</source>
+        <translation>CGIS keeps running, but to be safe, save your project. If the error happens again, copy the report and attach it to your request for help.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/error_dialog.py"/>
@@ -4164,6 +4269,10 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/error_dialog.py"/>
         <source>Fermer</source>
         <translation>Close</translation>
+    </message>
+    <message>
+        <source>Cafoui continue de fonctionner, mais par prudence enregistrez votre projet. Si l'erreur se répète, copiez le rapport et joignez-le à votre demande d'aide.</source>
+        <translation type="vanished">Cafoui keeps running, but to be safe, save your project. If the error happens again, copy the report and attach it to your request for help.</translation>
     </message>
 </context>
 <context>
@@ -4399,8 +4508,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
-        <source>Pour chaque lieu, Cafoui calcule de combien le terrain domine le cours d'eau ou le plan d'eau le plus proche. Plus il est bas, plus le risque est élevé.</source>
-        <translation>For each place, Cafoui computes how high the ground stands above the nearest river or water body. The lower it is, the higher the risk.</translation>
+        <source>Pour chaque lieu, CGIS calcule de combien le terrain domine le cours d'eau ou le plan d'eau le plus proche. Plus il est bas, plus le risque est élevé.</source>
+        <translation>For each place, CGIS computes how high the ground stands above the nearest river or water body. The lower it is, the higher the risk.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
@@ -4491,6 +4600,10 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>« {0} » ajoutée à la carte.</source>
         <translation>“{0}” added to the map.</translation>
+    </message>
+    <message>
+        <source>Pour chaque lieu, Cafoui calcule de combien le terrain domine le cours d'eau ou le plan d'eau le plus proche. Plus il est bas, plus le risque est élevé.</source>
+        <translation type="vanished">For each place, Cafoui computes how high the ground stands above the nearest river or water body. The lower it is, the higher the risk.</translation>
     </message>
 </context>
 <context>
@@ -5083,8 +5196,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Guide de Cafoui, consultable sans Internet (F1)</source>
-        <translation>Cafoui guide, available without Internet (F1)</translation>
+        <source>Guide de CGIS, consultable sans Internet (F1)</source>
+        <translation>CGIS guide, available without Internet (F1)</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -5113,8 +5226,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Version, licence et crédits de Cafoui</source>
-        <translation>Cafoui version, licence and credits</translation>
+        <source>Version, licence et crédits de CGIS</source>
+        <translation>CGIS version, licence and credits</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -5873,8 +5986,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Cafoui</source>
-        <translation>Cafoui</translation>
+        <source>CGIS</source>
+        <translation>CGIS</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -5923,8 +6036,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>La langue choisie ({0}) s'appliquera au prochain démarrage de Cafoui.</source>
-        <translation>The chosen language ({0}) will apply the next time Cafoui starts.</translation>
+        <source>La langue choisie ({0}) s'appliquera au prochain démarrage de CGIS.</source>
+        <translation>The chosen language ({0}) will apply the next time CGIS starts.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -6033,8 +6146,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Projet Cafoui / QGIS</source>
-        <translation>Cafoui / QGIS project</translation>
+        <source>Projet CGIS / QGIS</source>
+        <translation>CGIS / QGIS project</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -6043,8 +6156,8 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Projets Cafoui / QGIS</source>
-        <translation>Cafoui / QGIS projects</translation>
+        <source>Projets CGIS / QGIS</source>
+        <translation>CGIS / QGIS projects</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
@@ -6321,6 +6434,30 @@ Continue anyway?</translation>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>SCR : {0}</source>
         <translation>CRS: {0}</translation>
+    </message>
+    <message>
+        <source>Guide de Cafoui, consultable sans Internet (F1)</source>
+        <translation type="vanished">Cafoui guide, available without Internet (F1)</translation>
+    </message>
+    <message>
+        <source>Version, licence et crédits de Cafoui</source>
+        <translation type="vanished">Cafoui version, licence and credits</translation>
+    </message>
+    <message>
+        <source>Cafoui</source>
+        <translation type="vanished">Cafoui</translation>
+    </message>
+    <message>
+        <source>La langue choisie ({0}) s'appliquera au prochain démarrage de Cafoui.</source>
+        <translation type="vanished">The chosen language ({0}) will apply the next time Cafoui starts.</translation>
+    </message>
+    <message>
+        <source>Projet Cafoui / QGIS</source>
+        <translation type="vanished">Cafoui / QGIS project</translation>
+    </message>
+    <message>
+        <source>Projets Cafoui / QGIS</source>
+        <translation type="vanished">Cafoui / QGIS projects</translation>
     </message>
     <message>
         <source>Zoomer</source>
@@ -6913,6 +7050,19 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/map_tools.py"/>
         <source>Choisissez d'abord une couche vecteur dans le panneau Contenu.</source>
         <translation>First choose a vector layer in the Contents panel.</translation>
+    </message>
+</context>
+<context>
+    <name>SplashScreen</name>
+    <message>
+        <location filename="../../../cafoui/ui/splash.py"/>
+        <source>Version {0}</source>
+        <translation>Version {0}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/splash.py"/>
+        <source>Fonctionne sans Internet — {0}</source>
+        <translation>Works without Internet — {0}</translation>
     </message>
 </context>
 <context>

@@ -1,7 +1,9 @@
-# Cafoui — Le SIG intelligent, made in Bénin
+# CGIS — Cafoui Système d'Information Géographique
+
+Le SIG intelligent, made in Bénin. (Nom affiché : CGIS ; le paquet Python reste `cafoui`.)
 
 ## Vision
-Cafoui est un logiciel SIG de bureau, autonome, en français, conçu au Bénin.
+CGIS (Cafoui Système d'Information Géographique) est un logiciel SIG de bureau, autonome, en français, conçu au Bénin.
 Objectif : offrir l'ergonomie d'un SIG professionnel (type ArcGIS Pro) et y ajouter
 un assistant IA, **Kpanlingan**, qui exécute des analyses à partir de demandes en langage naturel.
 Auteur : Noël Précieux C. AMOUSSOU (Cafoui), géomaticien.

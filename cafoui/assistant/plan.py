@@ -324,7 +324,7 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
             raise ValueError(tr("« {0} » n'est pas une couche vecteur.").format(layer.name()))
         zones = _check_reference(plan, step, args["overlay"], project)
         if zones is not None and not is_flood_layer(zones):
-            raise ValueError(tr("« {0} » n'est pas une couche de zones inondables de Cafoui.")
+            raise ValueError(tr("« {0} » n'est pas une couche de zones inondables de CGIS.")
                              .format(zones.name()))
     if operation == "overlaps" and vector is not None \
             and vector.geometryType() != Qgis.GeometryType.Polygon:

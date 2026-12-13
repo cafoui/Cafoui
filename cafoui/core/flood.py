@@ -61,7 +61,7 @@ MAX_CELLS = 40_000_000       # au-delà, trop lourd pour un PC modeste
 WATER = 9                    # valeur des cellules d'eau dans le résultat
 NODATA = 0
 FLOOD_PROPERTY = "cafoui/flood_zones"
-WARNING_TEXT = tr_noop("Carte indicative calculée par Cafoui (hauteur au-dessus de l'eau la "
+WARNING_TEXT = tr_noop("Carte indicative calculée par CGIS (hauteur au-dessus de l'eau la "
                        "plus proche) : elle ne remplace ni un plan de prévention des risques, "
                        "ni une étude hydraulique.")
 

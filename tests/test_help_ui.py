@@ -33,7 +33,7 @@ def test_help_tab(window):
 def test_guide_opens_offline(window):
     dialog = window.show_help()
     text = dialog.browser.toPlainText()
-    assert "Bienvenue dans Cafoui" in text and "Raccourcis clavier" in text
+    assert "Bienvenue dans CGIS" in text and "Raccourcis clavier" in text
     assert dialog.browser.source().isLocalFile()
     assert window.show_help() is dialog          # une seule fenêtre de guide
 
@@ -58,7 +58,7 @@ def test_guide_links_and_shortcuts(window, language):
 def test_diagnostic_dialog(window):
     dialog = window.show_diagnostic()
     text = dialog.text.toPlainText()
-    assert "Diagnostic de Cafoui" in text and "Projections" in text
+    assert "Diagnostic de CGIS" in text and "Projections" in text
     dialog.copy()
     assert QApplication.clipboard().text() == text
     dialog.close()

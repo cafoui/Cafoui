@@ -34,6 +34,38 @@ def icon(name: str) -> QIcon:
     return QIcon(path)
 
 
+BRANDING_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "resources", "branding")
+
+
+def branding_path(name: str) -> str:
+    """Chemin d'un fichier du logo de CGIS (``logo.svg``, ``cgis_logo_complet.png``…)."""
+    return os.path.join(BRANDING_DIR, name)
+
+
+@lru_cache(maxsize=None)
 def app_icon() -> QIcon:
-    """Logo de Cafoui (fenêtres, barre des tâches)."""
-    return icon("cafoui")
+    """Logo de CGIS (fenêtres, barre des tâches).
+
+    Repli sur l'ancienne icône de Cafoui si le logo manque (voir
+    ``tools/import_branding.py``).
+    """
+    path = branding_path("logo.svg")
+    return QIcon(path) if os.path.exists(path) else icon("cafoui")
+
+
+def full_logo(width: int):
+    """Logo complet (symbole + « CGIS » + slogan) en ``QPixmap`` large de ``width`` px.
+
+    Retourne ``None`` si le fichier manque.
+    """
+    from qgis.PyQt.QtCore import Qt
+    from qgis.PyQt.QtGui import QPixmap
+
+    path = branding_path("cgis_logo_complet.png")
+    if not os.path.exists(path):
+        return None
+    pixmap = QPixmap(path)
+    if pixmap.isNull():
+        return None
+    return pixmap.scaledToWidth(width, Qt.TransformationMode.SmoothTransformation)

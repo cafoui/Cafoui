@@ -1,6 +1,10 @@
-# Cafoui — Le SIG intelligent, made in Bénin
+# CGIS — Cafoui Système d'Information Géographique
 
-Cafoui est un logiciel SIG de bureau, autonome et en français, construit sur le
+<p align="center"><img src="cafoui/resources/branding/cgis_logo_complet.png" alt="CGIS" width="480"></p>
+
+**Le SIG intelligent, made in Bénin.**
+
+CGIS (Cafoui Système d'Information Géographique) est un logiciel SIG de bureau, autonome et en français, construit sur le
 moteur de QGIS (PyQGIS). Il est accompagné de **Kpanlingan**, un assistant IA
 qui prépare des analyses à partir de demandes en langage naturel.
 
@@ -17,11 +21,11 @@ Auteur : Noël Précieux C. AMOUSSOU (Cafoui), géomaticien. Licence : GPL v3.
 
 - **Windows** : double-cliquez sur `lancer_cafoui.bat`. Il trouve QGIS
   (`C:\OSGeo4W` ou `C:\Program Files\QGIS 3.x`), prépare l'environnement et
-  lance Cafoui. Si QGIS est installé ailleurs, définissez d'abord `OSGEO4W_ROOT`.
+  lance CGIS. Si QGIS est installé ailleurs, définissez d'abord `OSGEO4W_ROOT`.
   Depuis l'« OSGeo4W Shell », `python -m cafoui` marche aussi.
 - **Linux** : `python3 -m cafoui`
 
-### Si Cafoui ne démarre pas
+### Si CGIS ne démarre pas
 
 ```bash
 python -m cafoui --diagnostic        # Windows : lancer_cafoui.bat --diagnostic
@@ -32,14 +36,14 @@ formats de données, les géotraitements, les projections EPSG:32631 et 4326,
 les données intégrées et les icônes, et propose une correction pour chaque
 problème. Joignez son résultat à toute demande d'aide.
 
-En cas d'erreur imprévue, Cafoui ne se ferme pas : il affiche un message, avec
+En cas d'erreur imprévue, CGIS ne se ferme pas : il affiche un message, avec
 un bouton « Copier le rapport », et l'écrit dans son journal `cafoui.log`
 (dossier des réglages, indiqué par le diagnostic).
 
 ## Kpanlingan (assistant IA, facultatif)
 
 Kpanlingan utilise l'IA Claude d'Anthropic et demande donc Internet ; tout le
-reste de Cafoui fonctionne hors ligne.
+reste de CGIS fonctionne hors ligne.
 
 1. Installez la bibliothèque : `python -m pip install anthropic`
    (sous Windows, depuis l'« OSGeo4W Shell »).
@@ -85,7 +89,7 @@ un environnement conda-forge suffit, par exemple :
 ## Performances
 
 `tools/benchmark.py` crée des bâtiments fictifs autour de Cotonou et mesure les
-opérations courantes dans la vraie fenêtre de Cafoui :
+opérations courantes dans la vraie fenêtre de CGIS :
 
 ```bash
 QT_QPA_PLATFORM=offscreen python tools/benchmark.py 10000 50000 200000
@@ -125,7 +129,7 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 8c : traductions (anglais complet ; fichiers fon et yoruba prêts à traduire)
 - [x] Module 9 : fiabilité et légèreté
   - [x] 9a : démarrage plus léger (numpy et GDAL chargés à l'usage)
-  - [x] 9b : une erreur imprévue ne ferme plus Cafoui (message, rapport, journal)
+  - [x] 9b : une erreur imprévue ne ferme plus CGIS (message, rapport, journal)
   - [x] 9c : onglet Aide (guide hors ligne F1, diagnostic, À propos)
 - [x] Module 10 : compatibilité et contrôle qualité
   - [x] 10a : analyse statique (ruff)
@@ -172,7 +176,7 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
 ### Risque d'inondation : méthode et limites
 
 Analyse → Zones inondables. Pour chaque cellule du modèle numérique de terrain
-(MNT), Cafoui calcule sa **hauteur au-dessus de l'eau la plus proche** (cours
+(MNT), CGIS calcule sa **hauteur au-dessus de l'eau la plus proche** (cours
 d'eau ou plan d'eau, jusqu'à 5 km par défaut), puis la classe : moins de 1 m
 « Très élevé », 1 à 3 m « Élevé », 3 à 5 m « Modéré », au-delà « Faible »
 (seuils réglables). C'est une version simplifiée de la méthode HAND
@@ -184,7 +188,7 @@ ouvrages et le sens réel de l'écoulement. Elle aide à repérer les secteurs �
 étudier ; elle ne remplace ni un plan de prévention des risques ni une étude
 hydraulique. Pour un MNT libre du Bénin : SRTM 30 m ou Copernicus GLO-30.
 
-Les icônes (`cafoui/resources/icons/`) sont des dessins originaux de Cafoui,
+Les icônes (`cafoui/resources/icons/`) sont des dessins originaux de CGIS,
 sous GPL v3, générés par `tools/build_icons.py` : pour changer une couleur ou
 un dessin, modifier ce script puis le relancer.
 
