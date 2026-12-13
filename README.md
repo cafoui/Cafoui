@@ -52,10 +52,25 @@ QT_QPA_PLATFORM=offscreen pytest
 - [x] Module 5 : mise en page guidée (titre, légende, échelle, flèche du nord, cartouche ; export PDF et PNG)
 - [x] Projets : ouvrir et enregistrer (.qgz, chemins relatifs au dossier du projet)
 - [x] Module 6 : Kpanlingan (plan proposé en français, vérifié, puis exécuté étape par étape)
-- [ ] Module 7 : modules métiers
+- [x] Module 7 : modules métiers
   - [x] 7a : limites communales (12 départements, 77 communes intégrés ; recherche de commune ; résumé par commune)
   - [x] 7b : foncier (parcelle par ses bornes, surface en ha a ca, gisements, fiche parcellaire PDF, chevauchements)
-  - [ ] 7c : risque d'inondation
+  - [x] 7c : risque d'inondation (zones inondables à partir d'un MNT et des cours d'eau ; éléments exposés)
+
+### Risque d'inondation : méthode et limites
+
+Analyse → Zones inondables. Pour chaque cellule du modèle numérique de terrain
+(MNT), Cafoui calcule sa **hauteur au-dessus de l'eau la plus proche** (cours
+d'eau ou plan d'eau, jusqu'à 5 km par défaut), puis la classe : moins de 1 m
+« Très élevé », 1 à 3 m « Élevé », 3 à 5 m « Modéré », au-delà « Faible »
+(seuils réglables). C'est une version simplifiée de la méthode HAND
+(*Height Above Nearest Drainage*). L'onglet « Éléments exposés » donne la classe
+de risque de chaque école, parcelle ou route.
+
+Cette carte est **indicative** : elle ignore les débits, les digues, les
+ouvrages et le sens réel de l'écoulement. Elle aide à repérer les secteurs à
+étudier ; elle ne remplace ni un plan de prévention des risques ni une étude
+hydraulique. Pour un MNT libre du Bénin : SRTM 30 m ou Copernicus GLO-30.
 
 Les icônes affichées pour l'instant proviennent du thème par défaut de QGIS
 (GPL, © contributeurs QGIS). Elles seront remplacées par des icônes originales
