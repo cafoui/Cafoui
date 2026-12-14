@@ -1,0 +1,305 @@
+<!-- Guide de démarrage de CGIS (français). Texte original, GPL v3. -->
+<html><head><meta charset="utf-8"><title>Guide de démarrage</title></head><body>
+<h1>Bienvenue dans CGIS</h1>
+<p>CGIS est un SIG de bureau, en français, qui fonctionne <b>sans Internet</b>
+(seuls les fonds de carte en ligne et l'assistant Kpanlingan en ont besoin).
+Le système de coordonnées par défaut est <b>EPSG:32631 — WGS 84 / UTM zone 31N</b>,
+en mètres.</p>
+<p><a href="#donnees">Données</a> · <a href="#carte">Carte</a> · <a href="#selection">Sélection</a> ·
+<a href="#table">Table</a> · <a href="#dessin">Dessin</a> · <a href="#symbologie">Symbologie</a> · <a href="#analyse">Analyse</a> · <a href="#mise_en_page">Mise en page</a> ·
+<a href="#foncier">Foncier</a> · <a href="#inondation">Inondation</a> ·
+<a href="#kpanlingan">Kpanlingan</a> · <a href="#projets">Projets</a> ·
+<a href="#raccourcis">Raccourcis</a> · <a href="#probleme">En cas de problème</a></p>
+
+<h2><a name="donnees"></a>1. Ajouter des données</h2>
+<ul>
+<li><b>Insérer → Ajouter des données</b> (Ctrl+Maj+A) : shapefile, GeoPackage, GeoJSON,
+GeoTIFF, CSV. Vous pouvez aussi <b>glisser-déposer</b> les fichiers sur la carte.</li>
+<li><b>Données de terrain</b> : les fichiers d'un GPS ou d'un téléphone (GPX) et de Google Earth
+(KML, KMZ) s'ouvrent de la même façon. Pour un GPX, CGIS propose les points GPS et les traces ;
+les points des traces (souvent très nombreux) restent décochés.</li>
+<li><b>Insérer → Points XY (CSV)</b> : un tableau avec des colonnes X et Y devient une couche de points.</li>
+<li><b>Insérer → Communes / Départements</b> : les limites du Bénin sont intégrées à CGIS.</li>
+<li><b>Insérer → Fond de carte</b> : OpenStreetMap, tuiles XYZ ou service WMS (Internet nécessaire).</li>
+</ul>
+<p><b>Insérer → OpenStreetMap</b> : des couches tirées d'un extrait OpenStreetMap téléchargé une fois
+(par exemple <code>benin-latest.osm.pbf</code> sur download.geofabrik.de), <b>sans Internet</b> ensuite.
+Choisissez les thèmes (routes, bâtiments, écoles, santé, marchés, localités, cours d'eau, plans
+d'eau) et la zone (une commune, l'emprise de la carte ou des polygones). CGIS écrit un GeoPackage en
+UTM 31N, une couche par thème. Les routes portent leur type (<code>highway</code>) et une
+<code>vitesse</code> en km/h, prêtes pour Analyse → Accès. Un objet qui touche la zone est gardé
+entier. Citez «&#160;© les contributeurs d'OpenStreetMap&#160;» sur vos cartes (licence ODbL).</p>
+<p>Le panneau <b>Contenu</b> liste les couches : cochez pour afficher, glissez pour changer
+l'ordre, double-clic pour la symbologie, clic droit pour la table, le zoom, l'export ou la suppression.</p>
+<p><b>Exporter…</b> propose aussi le <b>GPX</b> (points et traces, pour un GPS de terrain) et le
+<b>KML</b> (Google Earth, téléphone). Les deux sont écrits en degrés WGS 84, avec le champ
+«&#160;nom&#160;» comme nom des points ; le GPX n'accepte pas les polygones.</p>
+
+<h2><a name="carte"></a>2. Se déplacer sur la carte</h2>
+<ul>
+<li>Onglet <b>Carte</b> : Déplacer, Zoom avant, Zoom arrière, Étendue totale, Précédente, Suivante.
+La molette de la souris zoome aussi.</li>
+<li><b>Aller à une commune</b> (Ctrl+G) : tapez un nom, même sans accents («&#160;Seme&#160;», «&#160;Djougou&#160;»).</li>
+<li><b>Aller à des coordonnées</b> (Ctrl+Maj+G) : tapez un point en UTM 31N (mètres), en degrés décimaux
+(«&#160;6,3654&#160;») ou en degrés, minutes, secondes («&#160;6°21'55" N&#160;»). Le dialogue l'affiche
+aussitôt dans les trois notations : changer de notation le convertit, «&#160;Copier&#160;» le garde
+pour un rapport. «&#160;Aller&#160;» centre la carte sur le point et y pose une croix rouge.
+Si le point tombe hors du Bénin, CGIS vous demande si X et Y ne sont pas inversés.</li>
+<li>La barre d'état montre les coordonnées du curseur, l'échelle (modifiable) et le système de
+coordonnées (cliquez dessus pour en changer).</li>
+</ul>
+
+<h2><a name="selection"></a>3. Interroger et sélectionner</h2>
+<ul>
+<li><b>Identifier</b> (Ctrl+Maj+I) : cliquez sur une entité pour voir ses attributs.</li>
+<li><b>Sélectionner</b> : clic ou rectangle sur la couche courante (Maj : ajouter, Ctrl : retirer).</li>
+<li><b>Par expression</b> : par exemple <code>"population" &gt; 10000</code>.</li>
+<li><b>Par localisation</b> : sélectionne les entités d'une couche d'après une autre couche :
+<i>touchent ou recoupent</i>, <i>sont entièrement dans</i>, <i>sont à moins de</i> une distance en
+mètres (ex. les forages à moins de 500&#160;m d'une rivière) ou <i>ne touchent pas</i>.
+«&#160;Seulement les entités sélectionnées de la référence&#160;» limite la référence à sa sélection.</li>
+<li><b>Mesurer → Distance / Surface</b> : cliquez chaque point, clic droit pour terminer
+(Retour arrière retire le dernier point, Échap efface). Le résultat s'affiche en haut à gauche
+de la carte ; aucune couche n'est créée. La mesure est donnée <b>sur le terrain</b> (ellipsoïde WGS 84)
+et <b>sur le plan UTM 31N</b>, comme les fiches parcellaires : près de Cotonou, le plan compte
+environ 7&#160;m² de moins par hectare.</li>
+</ul>
+
+<h2><a name="table"></a>4. Table attributaire</h2>
+<p><b>F6</b> ouvre la table de la couche courante : tri par clic sur un en-tête, filtre, sélection.
+Pour modifier des valeurs, ouvrez la <b>session de modification</b> (Édition → Modifier),
+changez les cellules, puis <b>Enregistrer</b> (Ctrl+S quand le curseur est dans la table).
+La <b>calculatrice de champs</b> remplit un champ à partir d'une expression
+(ex. <code>$area / 10000</code> pour la surface en hectares).</p>
+<p><b>Joindre une table</b> (Édition) rattache un tableau CSV, Excel ou ODS à une couche par un
+champ commun, par exemple le recensement par commune. La comparaison ignore les accents et les
+majuscules («&#160;SEME-PODJI&#160;» = «&#160;Sèmè-Podji&#160;») et «&#160;012&#160;» = «&#160;12&#160;».
+Le bilan indique les entités sans ligne et les lignes inutilisées. Le résultat est une couche
+temporaire : exportez-la pour la garder.</p>
+
+<h3>Vérifier une couche</h3>
+<p><b>Édition → Vérifier la couche</b> cherche les <b>géométries invalides</b> (contour qui se
+croise, anneau mal fermé…, avec le lieu exact), <b>vides</b> et <b>en double</b> ; pour des
+polygones, les <b>chevauchements</b> et les petits <b>trous entre voisins</b> (jusqu'au seuil
+choisi : les grands trous, comme un lac, sont supposés voulus). Double-cliquez sur une anomalie
+pour la voir sur la carte. «&#160;Couche des anomalies&#160;» les place sur la carte ;
+«&#160;Réparer (copie)&#160;» crée une copie corrigée, sans toucher à l'original. Les
+chevauchements et les trous se corrigent à la main (session de modification).</p>
+
+<h2><a name="dessin"></a>5. Dessiner et modifier des géométries</h2>
+<ul>
+<li><b>Édition → Nouvelle couche</b> : une couche vide de points, de lignes ou de polygones,
+enregistrée dans un GeoPackage (.gpkg), avec les champs de votre choix.</li>
+<li><b>Dessiner</b> : un clic par sommet, <b>clic droit</b> pour terminer (un seul clic pour
+un point), Retour arrière pour effacer le dernier sommet, Échap pour abandonner.
+Un formulaire demande ensuite les attributs (nombres avec virgule, dates comme 13/12/2026).</li>
+<li><b>Sommets</b> : appuyez sur un sommet et faites-le glisser.
+<b>Déplacer l'entité</b> : appuyez sur une entité et faites-la glisser.
+<b>Supprimer</b> : supprime les entités sélectionnées.</li>
+<li><b>Accrochage</b> (barre d'état) : les clics se collent aux sommets et aux bords voisins,
+pour des limites communes sans trou ni chevauchement.</li>
+<li>Tout passe par la session de modification : <b>Défaire</b> / <b>Refaire</b>
+(Ctrl+Z / Ctrl+Y sur la carte), puis <b>Enregistrer</b> ou <b>Abandonner</b>.</li>
+</ul>
+
+<h2><a name="symbologie"></a>6. Symbologie et étiquettes</h2>
+<p><b>Double-cliquez</b> sur une couche du panneau Contenu (ou <b>Carte → Symbologie</b>) :</p>
+<ul>
+<li><b>Symbole unique</b> : couleur, contour, taille des points, opacité.</li>
+<li><b>Catégories</b> : une couleur par valeur d'un champ (ex. type de sol). Double-cliquez
+une catégorie pour changer sa couleur ; son libellé, repris par la légende, se modifie aussi.</li>
+<li><b>Classes</b> : un dégradé selon un champ numérique, découpé en seuils naturels (Jenks),
+quantiles ou intervalles égaux.</li>
+<li><b>Étiquettes</b> : le texte d'un champ écrit sur la carte, avec un halo blanc.</li>
+<li>Pour un <b>raster</b> (MNT) : un dégradé entre deux altitudes, continu ou par paliers.</li>
+</ul>
+<p><b>Appliquer</b> montre le résultat sans fermer ; <b>Annuler</b> remet le style d'origine.
+Le style est enregistré dans le projet et repris par la légende de la mise en page.
+<b>Enregistrer le style…</b> l'écrit dans un fichier .qml ; <b>Charger un style…</b> l'applique
+à une autre couche du même type (points, lignes ou polygones), même dans un autre projet.</p>
+
+<h2><a name="analyse"></a>7. Analyses</h2>
+<p>Onglet <b>Analyse</b> : tampon, intersection, découpe, union, fusion, reprojection,
+statistiques, résumé par commune. Les résultats sont des <b>couches temporaires</b> :
+pour les garder, clic droit → <b>Exporter…</b> (GeoPackage conseillé).
+Si les couches n'ont pas le même système de coordonnées, CGIS les accorde lui-même.</p>
+<p><b>Relief</b>, à partir d'un modèle numérique de terrain (MNT, par exemple un GeoTIFF SRTM) :</p>
+<ul>
+<li><b>Courbes de niveau</b> : intervalle au choix ; une courbe sur cinq est maîtresse
+(plus épaisse et cotée). Résultat : un GeoPackage avec le champ <code>altitude</code>.</li>
+<li><b>Pentes</b> (en % ou en degrés, du vert au rouge) et <b>Ombrage</b> (relief éclairé du
+nord-ouest, en transparence sur les autres couches). Résultat : un GeoTIFF.</li>
+<li><b>Profil</b> : tracez une ligne sur la carte (clic droit pour terminer). Une fenêtre montre
+les altitudes, le dénivelé et la pente moyenne ; en survolant la courbe, un rond rouge suit le
+point sur la carte. Le profil s'exporte en image (PNG) ou en tableau (CSV).
+Le MNT utilisé est la couche choisie dans le panneau Contenu, sinon le premier MNT de la liste.</li>
+</ul>
+
+<p>Onglet <b>Imagerie</b>, pour les rasters (images satellites, MNT, cartes d'occupation du sol) :</p>
+<ul>
+<li><b>Statistiques zonales</b> : pour chaque polygone (communes, parcelles…), moyenne, minimum,
+maximum, somme, écart-type, nombre de cellules et valeur majoritaire. Résultat : une copie
+temporaire des zones avec ces champs (préfixe au choix, ex. <code>alt_moyenne</code>).</li>
+<li><b>Calculatrice raster</b> : une expression sur les bandes, écrites
+<code>"nom de la couche@numéro"</code>, ex. <code>"mnt@1" &gt; 100 ET "mnt@1" &lt; 200</code>
+(1 si vrai, 0 sinon). Les rasters d'une autre grille sont rééchantillonnés sur le premier.</li>
+<li><b>NDVI</b> : (PIR − Rouge) / (PIR + Rouge), bandes préremplies pour Sentinel-2 (B4, B8) et
+Landsat 8–9 (B4, B5). Couleurs du rouge (sol nu, eau) au vert (végétation dense).</li>
+<li><b>Reclassifier</b> : tranches «&#160;de… à…&#160;» → nouvelle valeur, ou classes égales en
+un clic ; légende lisible.</li>
+<li><b>Découper un raster</b> selon des polygones (ou les seules entités sélectionnées), ou selon
+une commune du Bénin.</li>
+</ul>
+<p>Les rasters produits sont des GeoTIFF : ils restent sur le disque. Un raster de plus de
+40 millions de cellules doit d'abord être découpé sur votre zone.</p>
+<p>Groupe <b>Hydrologie</b> de l'onglet Imagerie, à partir d'un MNT :</p>
+<ul>
+<li><b>Cours d'eau</b> : CGIS comble les cuvettes du MNT, suit la plus forte pente de cellule en
+cellule (8 directions), puis compte la surface drainée. Un cours d'eau commence là où elle
+dépasse le seuil choisi (1 km² par défaut ; plus petit = réseau plus dense). Chaque tronçon
+porte son <b>ordre de Strahler</b> (1 = ruisseau de tête ; deux cours d'ordre 2 qui se
+rejoignent donnent un ordre 3) ; le trait s'épaissit avec l'ordre. En option : la surface
+drainée et le sens de l'écoulement en rasters.</li>
+<li><b>Bassins versants</b> : cliquez l'<b>exutoire</b> sur la carte (là où l'eau sort du
+bassin), ou prenez une couche de points (un bassin par point, nommé d'après un champ), ou
+demandez tous les grands bassins du MNT. Chaque exutoire est accroché au cours d'eau voisin
+(150 m par défaut). Si un exutoire est en amont d'un autre, il découpe un sous-bassin :
+<code>surface_km2</code> est la surface propre, <code>amont_km2</code> toute la surface
+drainée.</li>
+<li><b>Exposition</b> : direction vers laquelle regarde chaque versant (nord, est, sud…), en
+8 couleurs.</li>
+</ul>
+<p>Ces calculs se limitent à 6 millions de cellules (ex. 2 400 × 2 400 : une commune en SRTM
+30 m) : découpez d'abord un MNT plus grand. Un MNT en degrés est reprojeté en UTM 31N.</p>
+
+<p><b>Analyse → Accès</b> : trajets par la route, à partir d'une couche de routes (lignes reliées
+entre elles, par exemple OpenStreetMap). Le coût est la <b>distance</b> ou le <b>temps de
+trajet</b> : la vitesse vient d'un champ en km/h, ou du type de route OpenStreetMap
+(<code>primary</code>, <code>track</code>…), sinon de la vitesse par défaut (30 km/h).</p>
+<ul>
+<li><b>Itinéraire</b> : cliquez le départ puis l'arrivée sur la carte ; CGIS trace le plus court
+chemin et donne sa longueur et sa durée.</li>
+<li><b>Zones desservies</b> : autour de chaque service (école, centre de santé, marché), les
+secteurs à moins de 1, 2 et 5 km (ou 10, 20, 30 minutes) par la route, avec leur surface. Les
+seuils se tapent séparés par «&#160;;&#160;».</li>
+<li><b>Service le plus proche</b> : pour chaque localité, le service le plus proche par la route
+(champs <code>service</code>, <code>distance_m</code>, <code>duree_min</code>,
+<code>acces_m</code>) ; les lieux isolés au-delà d'un seuil sont signalés
+(<code>isole</code>) et un tableau résume chaque service.</li>
+</ul>
+<p>Le trajet entre un point et la route la plus proche compte en ligne droite (à pied, 5 km/h).
+Les sens uniques et les interdictions de tourner sont ignorés ; deux routes ne se rejoignent que
+si elles partagent un sommet (un pont ne croise donc pas la route du dessous). Les résultats sont
+des couches temporaires : exportez-les pour les garder.</p>
+
+<h2><a name="mise_en_page"></a>8. Mise en page</h2>
+<p><b>Mise en page → Nouvelle mise en page</b> : titre, légende, barre d'échelle, flèche du nord
+et cartouche, <b>carroyage</b> (lignes et coordonnées : mètres en UTM, degrés en EPSG:4326),
+puis export en <b>PDF</b> ou <b>PNG</b>. «&#160;Enregistrer dans le projet&#160;» permet de
+la rouvrir plus tard.</p>
+<p><b>Atlas</b> : cochez «&#160;Atlas : une page par entité&#160;» et choisissez une couche
+(les communes, les parcelles…). La même page est répétée pour chaque entité : la carte la
+centre à une échelle arrondie et le sous-titre donne son nom (champ «&#160;Nom des pages&#160;»,
+qui fixe aussi l'ordre). L'export PDF donne un seul fichier de plusieurs pages ; l'export PNG,
+une image par page (<i>nom_001.png</i>, <i>nom_002.png</i>…). Limitez-vous aux entités
+sélectionnées pour un document plus court.</p>
+
+<h2><a name="foncier"></a>9. Foncier</h2>
+<ul>
+<li><b>Nouvelle parcelle</b> : saisissez les bornes dans l'ordre du contour, en UTM 31N (mètres),
+ou collez trois colonnes (nom, X, Y) depuis un tableur. CGIS calcule la surface (ha a ca),
+le périmètre et la commune.</li>
+<li><b>Fiche parcellaire</b> : plan, tableau des bornes et des côtés (gisements en grades), en PDF.</li>
+<li><b>Registre</b> : toutes les parcelles dans un tableau Excel (.xlsx) ou CSV : numéro,
+propriétaire, commune, surface (m² et ha a ca), périmètre, nombre de bornes.</li>
+<li><b>Toutes les fiches</b> : les fiches de toutes les parcelles (ou des parcelles
+sélectionnées) dans un seul PDF, une page par parcelle.</li>
+<li><b>Chevauchements</b> : trouve les parcelles qui se superposent.</li>
+</ul>
+<p>La fiche est un document de travail : elle ne remplace pas un plan visé par un géomètre expert.</p>
+
+<h2><a name="inondation"></a>10. Risque d'inondation</h2>
+<p><b>Analyse → Zones inondables</b> : choisissez un modèle numérique de terrain (MNT, par exemple
+SRTM ou Copernicus) et une couche de cours d'eau. CGIS classe chaque lieu selon sa hauteur
+au-dessus de l'eau la plus proche (très élevé, élevé, modéré, faible). L'onglet
+<b>Éléments exposés</b> donne la classe de risque de chaque école, parcelle ou route.
+Méthode «&#160;Suivre l'écoulement&#160;» : la hauteur est mesurée au-dessus du cours d'eau
+où l'eau arrive vraiment en descendant la pente (méthode HAND), et non de l'eau la plus proche
+à vol d'oiseau ; plus juste quand deux vallées sont voisines, mais plus lente.
+Cette carte est <b>indicative</b> : elle ne remplace pas une étude hydraulique.</p>
+
+<h2><a name="kpanlingan"></a>11. Kpanlingan, l'assistant</h2>
+<p><b>Ctrl+K</b> ouvre Kpanlingan. Décrivez votre analyse en français ; il propose un plan
+d'étapes, que vous relisez puis exécutez. Il faut Internet et une clé API
+(Kpanlingan → Réglages). Seule la description du projet est envoyée (noms des couches et des
+champs) : jamais les géométries ni les valeurs.</p>
+<p>Exemples : «&#160;tampon de 500 m autour des écoles de Sèmè-Podji&#160;»,
+«&#160;colore les communes par population en 5 classes et affiche leur nom&#160;»,
+«&#160;mise en page en PDF intitulée Parcelles de Godomey&#160;», «&#160;altitude moyenne de chaque commune d'après le MNT&#160;», «&#160;découpe l'image sur Abomey-Calavi&#160;», «&#160;trace les cours d'eau du MNT&#160;»,
+«&#160;bassin versant de chaque point de la couche exutoires&#160;»,
+«&#160;centre de santé le plus proche de chaque localité, en minutes&#160;»,
+«&#160;ajoute les routes et les écoles d'OpenStreetMap sur Dassa-Zoumè&#160;».</p>
+
+<h3>Parler à Kpanlingan (sans Internet)</h3>
+<p>Appuyez sur <b>F2</b> (ou <b>Kpanlingan → Appuyer pour parler</b>), dites votre ordre puis
+faites une pause : l'écoute s'arrête seule (F2 à nouveau pour l'arrêter plus tôt). Le micro
+n'est jamais ouvert en permanence. La voix est transcrite <b>sur ce PC</b>, puis Kpanlingan
+répond par écrit dans son panneau et à voix haute.</p>
+<p>Ordres compris sans Internet : «&#160;Ouvre la couche des communes&#160;»,
+«&#160;Zoome sur Cotonou&#160;», «&#160;Fais un tampon de 500 mètres autour des écoles&#160;»,
+«&#160;Exporte la carte en PDF&#160;», «&#160;Exporte la couche des parcelles en GeoJSON&#160;»,
+«&#160;Vérifie la couche des parcelles&#160;», «&#160;Répare les parcelles&#160;»,
+«&#160;Supprime la couche des routes&#160;», «&#160;Aide&#160;». Une autre phrase est confiée à
+Kpanlingan en ligne s'il est configuré. Avant toute action qui modifie ou supprime des
+données, Kpanlingan demande «&#160;Tu confirmes ?&#160;» : répondez «&#160;oui&#160;» ou
+«&#160;non&#160;» (F2 puis la réponse).</p>
+<p><b>Accueil et préférences.</b> À l'ouverture, Kpanlingan souhaite la bienvenue selon
+l'heure («&#160;Bonjour&#160;» de 5 h à 12 h, «&#160;Bon après-midi&#160;» jusqu'à 18 h,
+«&#160;Bonsoir&#160;» ensuite), par écrit et à voix haute. Votre prénom est demandé au premier
+lancement. <b>Kpanlingan → Préférences</b> : prénom, voix activée ou non, accueil (écrit,
+parlé ou désactivé), choix de la voix, volume, vitesse et moteur de reconnaissance.</p>
+<p><b>Installation, une seule fois</b> (avec Internet), dans le Python de QGIS (sous Windows,
+l'«&#160;OSGeo4W Shell&#160;») :<br>
+<code>python -m pip install vosk sounddevice piper-tts pyttsx3</code><br>
+<code>python scripts/download_models.py</code> (modèle de reconnaissance Vosk et voix
+française Siwis). En option, plus précis mais plus lourd :
+<code>python -m pip install faster-whisper</code> puis
+<code>python scripts/download_models.py --whisper</code>. Sans micro ni modèle, CGIS
+fonctionne normalement et l'explique d'un message.</p>
+
+<h2><a name="projets"></a>12. Projets</h2>
+<p>Un projet (<b>.qgz</b>) garde les couches, les styles, la vue et les mises en page, mais
+<b>pas les données</b> elles-mêmes : il les retrouve par des chemins relatifs. Gardez le projet
+et ses données dans le même dossier pour pouvoir le déplacer ou le copier.</p>
+<p><b>Mise en page → Paquet du projet</b> le fait pour vous : il copie le projet et toutes ses
+données (avec les fichiers compagnons d'un shapefile) dans un nouveau dossier, et enregistre
+les couches temporaires dans <i>donnees/couches_temporaires.gpkg</i>. Le paquet s'ouvre sur un
+autre PC sans Internet ; une archive ZIP peut être créée pour l'envoyer. Seuls les fonds de
+carte en ligne restent en ligne.</p>
+
+<h2><a name="raccourcis"></a>Raccourcis clavier</h2>
+<table border="0" cellspacing="2" cellpadding="3">
+<tr><td><b>Ctrl+N</b></td><td>Nouveau projet</td></tr>
+<tr><td><b>Ctrl+O</b></td><td>Ouvrir un projet</td></tr>
+<tr><td><b>Ctrl+S</b></td><td>Enregistrer le projet (dans la table : enregistrer la couche)</td></tr>
+<tr><td><b>Ctrl+Maj+S</b></td><td>Enregistrer le projet sous</td></tr>
+<tr><td><b>Ctrl+Maj+A</b></td><td>Ajouter des données</td></tr>
+<tr><td><b>Ctrl+Maj+I</b></td><td>Identifier</td></tr>
+<tr><td><b>Ctrl+G</b></td><td>Aller à une commune</td></tr>
+<tr><td><b>Ctrl+Maj+G</b></td><td>Aller à des coordonnées</td></tr>
+<tr><td><b>F6</b></td><td>Table attributaire</td></tr>
+<tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Défaire / refaire (sur la carte ou dans la table)</td></tr>
+<tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>
+<tr><td><b>Ctrl+Entrée</b></td><td>Envoyer la demande à Kpanlingan</td></tr>
+<tr><td><b>F2</b></td><td>Parler à Kpanlingan (appuyer pour parler)</td></tr>
+<tr><td><b>F1</b></td><td>Ce guide</td></tr>
+</table>
+
+<h2><a name="probleme"></a>En cas de problème</h2>
+<ul>
+<li><b>Aide → Diagnostic</b> vérifie l'installation et propose une correction pour chaque problème.</li>
+<li>Si une erreur imprévue survient, CGIS ne se ferme pas : un message s'affiche, avec un
+bouton «&#160;Copier le rapport&#160;». L'erreur est aussi écrite dans le journal <code>cafoui.log</code>.</li>
+<li>Pour demander de l'aide, joignez le diagnostic et le rapport d'erreur.</li>
+</ul>
+</body></html>

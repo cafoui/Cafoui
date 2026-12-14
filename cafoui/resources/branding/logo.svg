@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Symbole de CGIS (Cafoui Système d'Information Géographique), redessiné en
+       vectoriel d'après « CGIS logo.png » : un C vert et trois couches aux
+       couleurs du Bénin. -->
+  <path d="M813.2 210.8A426 426 0 1 0 813.2 813.2" fill="none" stroke="#008751"
+        stroke-width="102" stroke-linecap="round"/>
+  <path d="M512 310L707 392L512 475L317 392Z" fill="#008751"/>
+  <path d="M317 512L431 464L512 498L593 464L707 512L512 594Z" fill="#FCD116"/>
+  <path d="M317 631L431 583L512 617L593 583L707 631L512 713Z" fill="#E8112D"/>
+</svg>

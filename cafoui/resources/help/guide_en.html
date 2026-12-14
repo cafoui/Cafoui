@@ -1,0 +1,286 @@
+<!-- CGIS getting started guide (English). Original text, GPL v3. -->
+<html><head><meta charset="utf-8"><title>Getting started</title></head><body>
+<h1>Welcome to CGIS</h1>
+<p>CGIS is a desktop GIS that works <b>without Internet</b> (only online basemaps and the
+Kpanlingan assistant need it). The default coordinate system is
+<b>EPSG:32631 — WGS 84 / UTM zone 31N</b>, in metres.</p>
+<p><a href="#donnees">Data</a> · <a href="#carte">Map</a> · <a href="#selection">Selection</a> ·
+<a href="#table">Table</a> · <a href="#dessin">Drawing</a> · <a href="#symbologie">Symbology</a> · <a href="#analyse">Analysis</a> · <a href="#mise_en_page">Layout</a> ·
+<a href="#foncier">Land</a> · <a href="#inondation">Flooding</a> ·
+<a href="#kpanlingan">Kpanlingan</a> · <a href="#projets">Projects</a> ·
+<a href="#raccourcis">Shortcuts</a> · <a href="#probleme">Troubleshooting</a></p>
+
+<h2><a name="donnees"></a>1. Adding data</h2>
+<ul>
+<li><b>Insert → Add data</b> (Ctrl+Shift+A): shapefile, GeoPackage, GeoJSON, GeoTIFF, CSV.
+You can also <b>drag and drop</b> files onto the map.</li>
+<li><b>Field data</b>: files from a GPS unit or a phone (GPX) and from Google Earth (KML, KMZ)
+open the same way. For a GPX file, CGIS offers the waypoints and tracks;
+the track points (often very many) are left unchecked.</li>
+<li><b>Insert → XY points (CSV)</b>: a table with X and Y columns becomes a point layer.</li>
+<li><b>Insert → Communes / Departments</b>: the boundaries of Benin are built into CGIS.</li>
+<li><b>Insert → Basemap</b>: OpenStreetMap, XYZ tiles or a WMS service (Internet needed).</li>
+</ul>
+<p><b>Insert → OpenStreetMap</b>: layers taken from an OpenStreetMap extract downloaded once
+(for example <code>benin-latest.osm.pbf</code> from download.geofabrik.de), <b>without Internet</b>
+afterwards. Choose the themes (roads, buildings, schools, health, markets, places, waterways, water
+bodies) and the area (a commune, the map extent or polygons). CGIS writes a GeoPackage in UTM 31N,
+one layer per theme. Roads carry their type (<code>highway</code>) and a <code>vitesse</code>
+(speed) in km/h, ready for Analysis → Access. An object touching the area is kept whole. Credit
+“© OpenStreetMap contributors” on your maps (ODbL licence).</p>
+<p>The <b>Contents</b> panel lists the layers: tick to show, drag to reorder, double-click for the symbology, right-click for
+the table, zoom, export or removal.</p>
+<p><b>Export…</b> also offers <b>GPX</b> (points and tracks, for a field GPS) and <b>KML</b>
+(Google Earth, phone). Both are written in WGS 84 degrees, with the “nom” (name) field as the point
+names; GPX does not accept polygons.</p>
+
+<h2><a name="carte"></a>2. Moving around the map</h2>
+<ul>
+<li><b>Map</b> tab: Pan, Zoom in, Zoom out, Full extent, Previous, Next. The mouse wheel zooms too.</li>
+<li><b>Go to a commune</b> (Ctrl+G): type a name, even without accents (“Seme”, “Djougou”).</li>
+<li><b>Go to coordinates</b> (Ctrl+Shift+G): type a point in UTM 31N (metres), in decimal degrees
+(“6.3654”) or in degrees, minutes, seconds (“6°21'55" N”). The dialog shows it at once in all three
+notations: changing the notation converts it, and “Copy” keeps it for a report. “Go” centres the
+map on the point and marks it with a red cross. If the point falls outside Benin, CGIS asks
+whether X and Y are swapped.</li>
+<li>The status bar shows the cursor coordinates, the scale (editable) and the coordinate system
+(click it to change).</li>
+</ul>
+
+<h2><a name="selection"></a>3. Querying and selecting</h2>
+<ul>
+<li><b>Identify</b> (Ctrl+Shift+I): click a feature to see its attributes.</li>
+<li><b>Select</b>: click or rectangle on the current layer (Shift: add, Ctrl: remove).</li>
+<li><b>By expression</b>: for example <code>"population" &gt; 10000</code>.</li>
+<li><b>By location</b>: selects the features of a layer from another layer: <i>touch or cross</i>,
+<i>are entirely within</i>, <i>are less than</i> a distance in metres (e.g. the boreholes less than
+500&#160;m from a river) or <i>do not touch</i>. “Only the selected features of the reference”
+restricts the reference to its selection.</li>
+<li><b>Measure → Distance / Area</b>: click each point, right-click to finish (Backspace removes
+the last point, Esc clears). The result appears at the top left of the map; no layer is created.
+The measurement is given <b>on the ground</b> (WGS 84 ellipsoid) and <b>on the UTM 31N plane</b>,
+like parcel sheets: near Cotonou, the plane gives about 7&#160;m² less per hectare.</li>
+</ul>
+
+<h2><a name="table"></a>4. Attribute table</h2>
+<p><b>F6</b> opens the table of the current layer: sort by clicking a header, filter, select.
+To change values, start the <b>editing session</b> (Editing → Edit), change the cells, then
+<b>Save</b> (Ctrl+S while the cursor is in the table). The <b>field calculator</b> fills a field
+from an expression (e.g. <code>$area / 10000</code> for the area in hectares).</p>
+<p><b>Join a table</b> (Editing) attaches a CSV, Excel or ODS table to a layer through a common
+field, for example the census by commune. The comparison ignores accents and case
+(“SEME-PODJI” = “Sèmè-Podji”) and “012” = “12”. The report lists the features without a row and
+the unused rows. The result is a temporary layer: export it to keep it.</p>
+
+<h3>Checking a layer</h3>
+<p><b>Editing → Check the layer</b> looks for <b>invalid geometries</b> (an outline crossing
+itself, a ring not closed…, with the exact place), <b>empty</b> ones and <b>duplicates</b>; for
+polygons, <b>overlaps</b> and small <b>gaps between neighbours</b> (up to the chosen threshold:
+large holes, like a lake, are assumed to be intended). Double-click an issue to see it on the map.
+“Issues layer” places them on the map; “Repair (copy)” creates a corrected copy without touching
+the original. Overlaps and gaps are fixed by hand (editing session).</p>
+
+<h2><a name="dessin"></a>5. Drawing and editing geometries</h2>
+<ul>
+<li><b>Editing → New layer</b>: an empty layer of points, lines or polygons, saved in a
+GeoPackage (.gpkg), with the fields you choose.</li>
+<li><b>Draw</b>: one click per vertex, <b>right-click</b> to finish (a single click for a
+point), Backspace to remove the last vertex, Esc to cancel.
+A form then asks for the attributes (decimal comma accepted, dates such as 13/12/2026).</li>
+<li><b>Vertices</b>: press on a vertex and drag it.
+<b>Move feature</b>: press on a feature and drag it.
+<b>Delete</b>: deletes the selected features.</li>
+<li><b>Snapping</b> (status bar): clicks stick to nearby vertices and edges,
+for shared boundaries without gaps or overlaps.</li>
+<li>Everything goes through the editing session: <b>Undo</b> / <b>Redo</b>
+(Ctrl+Z / Ctrl+Y on the map), then <b>Save</b> or <b>Discard</b>.</li>
+</ul>
+
+<h2><a name="symbologie"></a>6. Symbology and labels</h2>
+<p><b>Double-click</b> a layer in the Contents panel (or <b>Map → Symbology</b>):</p>
+<ul>
+<li><b>Single symbol</b>: colour, outline, point size, opacity.</li>
+<li><b>Categories</b>: one colour per value of a field (e.g. soil type). Double-click a
+category to change its colour; its label, used in the legend, can be edited too.</li>
+<li><b>Classes</b>: a colour ramp on a numeric field, split by natural breaks (Jenks),
+quantiles or equal intervals.</li>
+<li><b>Labels</b>: the text of a field written on the map, with a white halo.</li>
+<li>For a <b>raster</b> (DEM): a colour ramp between two elevations, continuous or in steps.</li>
+</ul>
+<p><b>Apply</b> shows the result without closing; <b>Cancel</b> restores the original style.
+The style is saved in the project and used by the layout legend.
+<b>Save the style…</b> writes it to a .qml file; <b>Load a style…</b> applies it to another
+layer of the same type (points, lines or polygons), even in another project.</p>
+
+<h2><a name="analyse"></a>7. Analysis</h2>
+<p><b>Analysis</b> tab: buffer, intersection, clip, union, dissolve, reprojection, statistics,
+summary by commune. Results are <b>temporary layers</b>: to keep them, right-click →
+<b>Export…</b> (GeoPackage recommended). If the layers do not share a coordinate system,
+CGIS reconciles them itself.</p>
+<p><b>Terrain</b>, from a digital elevation model (DEM, for example an SRTM GeoTIFF):</p>
+<ul>
+<li><b>Contour lines</b>: interval of your choice; one contour in five is an index contour
+(thicker and labelled). Result: a GeoPackage with an <code>altitude</code> field.</li>
+<li><b>Slope</b> (in % or degrees, green to red) and <b>Hillshade</b> (relief lit from the
+north-west, semi-transparent over the other layers). Result: a GeoTIFF.</li>
+<li><b>Profile</b>: draw a line on the map (right-click to finish). A window shows the
+elevations, the elevation gain and the average slope; hovering over the curve moves a red
+dot along the line on the map. The profile can be exported as an image (PNG) or a table (CSV).
+The DEM used is the layer selected in the Contents panel, otherwise the first DEM in the list.</li>
+</ul>
+
+<p><b>Imagery</b> tab, for rasters (satellite images, DEMs, land-cover maps):</p>
+<ul>
+<li><b>Zonal statistics</b>: for each polygon (communes, parcels…), mean, minimum, maximum, sum,
+standard deviation, number of cells and majority value. Result: a temporary copy of the zones
+with these fields (optional prefix, e.g. <code>alt_moyenne</code>).</li>
+<li><b>Raster calculator</b>: an expression on bands, written <code>"layer name@number"</code>,
+e.g. <code>"dem@1" &gt; 100 AND "dem@1" &lt; 200</code> (1 if true, 0 otherwise). Rasters on
+another grid are resampled onto the first one.</li>
+<li><b>NDVI</b>: (NIR − Red) / (NIR + Red), with bands prefilled for Sentinel-2 (B4, B8) and
+Landsat 8–9 (B4, B5). Colours from red (bare soil, water) to green (dense vegetation).</li>
+<li><b>Reclassify</b>: “from… to…” ranges → new value, or equal classes in one click; readable
+legend.</li>
+<li><b>Clip a raster</b> by polygons (or only the selected features), or by a commune of Benin.</li>
+</ul>
+<p>Output rasters are GeoTIFF files: they stay on disk. A raster with more than 40 million
+cells must first be clipped to your area.</p>
+<p><b>Hydrology</b> group of the Imagery tab, from a DEM:</p>
+<ul>
+<li><b>Streams</b>: CGIS fills the sinks of the DEM, follows the steepest slope from cell to
+cell (8 directions), then counts the drained area. A stream starts where it exceeds the chosen
+threshold (1 km² by default; smaller = denser network). Each segment carries its
+<b>Strahler order</b> (1 = headwater stream; two order-2 streams that join make an order 3);
+the line gets thicker with the order. Optional: drained area and flow direction as rasters.</li>
+<li><b>Watersheds</b>: click the <b>outlet</b> on the map (where the water leaves the
+watershed), or use a point layer (one watershed per point, named from a field), or ask for all
+the large watersheds of the DEM. Each outlet is snapped to the nearby stream (150 m by
+default). An outlet upstream of another one cuts out a sub-watershed: <code>surface_km2</code>
+is its own area, <code>amont_km2</code> the whole drained area.</li>
+<li><b>Aspect</b>: the direction each slope faces (north, east, south…), in 8 colours.</li>
+</ul>
+<p>These calculations are limited to 6 million cells (e.g. 2,400 × 2,400: a commune in 30 m
+SRTM): clip a larger DEM first. A DEM in degrees is reprojected to UTM 31N.</p>
+
+<p><b>Analysis → Access</b>: road travel, from a road layer (connected lines, for example
+OpenStreetMap). The cost is the <b>distance</b> or the <b>travel time</b>: the speed comes from a
+field in km/h, or from the OpenStreetMap road type (<code>primary</code>, <code>track</code>…),
+otherwise from the default speed (30 km/h).</p>
+<ul>
+<li><b>Route</b>: click the start then the end on the map; CGIS draws the shortest path and
+gives its length and duration.</li>
+<li><b>Service areas</b>: around each service (school, health centre, market), the areas within
+1, 2 and 5 km (or 10, 20, 30 minutes) by road, with their surface. Type the thresholds separated
+by “;”.</li>
+<li><b>Nearest service</b>: for each village, the nearest service by road (fields
+<code>service</code>, <code>distance_m</code>, <code>duree_min</code>, <code>acces_m</code>);
+places isolated beyond a threshold are flagged (<code>isole</code>) and a table sums up each
+service.</li>
+</ul>
+<p>The trip between a point and the nearest road counts in a straight line (on foot, 5 km/h).
+One-way streets and turn restrictions are ignored; two roads only join where they share a vertex
+(so a bridge does not cross the road below). Results are temporary layers: export them to keep
+them.</p>
+
+<h2><a name="mise_en_page"></a>8. Layout</h2>
+<p><b>Layout → New layout</b>: title, legend, scale bar, north arrow, title block and <b>grid</b>
+(lines and coordinates: metres in UTM, degrees in EPSG:4326), then export
+to <b>PDF</b> or <b>PNG</b>. “Save in the project” lets you reopen it later.</p>
+<p><b>Atlas</b>: tick “Atlas: one page per feature” and choose a layer (communes, parcels…).
+The same page is repeated for each feature: the map centres on it at a rounded scale and the
+subtitle gives its name (the “Page names” field, which also sets the order). PDF export gives a
+single multi-page file; PNG export, one image per page (<i>name_001.png</i>,
+<i>name_002.png</i>…). Restrict it to the selected features for a shorter document.</p>
+
+<h2><a name="foncier"></a>9. Land</h2>
+<ul>
+<li><b>New parcel</b>: enter the markers in the order of the outline, in UTM 31N (metres), or
+paste three columns (name, X, Y) from a spreadsheet. CGIS computes the area (ha a ca), the
+perimeter and the commune.</li>
+<li><b>Parcel sheet</b>: plan, table of markers and sides (bearings in gon), as PDF.</li>
+<li><b>Register</b>: all parcels in an Excel (.xlsx) or CSV table: number, owner, commune,
+area (m² and ha a ca), perimeter, number of markers.</li>
+<li><b>All sheets</b>: the sheets of all parcels (or of the selected parcels) in a single PDF,
+one page per parcel.</li>
+<li><b>Overlaps</b>: finds parcels that overlap.</li>
+</ul>
+<p>The sheet is a working document: it does not replace a plan certified by a licensed surveyor.</p>
+
+<h2><a name="inondation"></a>10. Flood risk</h2>
+<p><b>Analysis → Flood zones</b>: choose a digital elevation model (DEM, e.g. SRTM or
+Copernicus) and a layer of rivers. CGIS classes each place by its height above the nearest
+water (very high, high, moderate, low). The <b>Exposed elements</b> tab gives the risk class of
+each school, parcel or road. “Follow the flow” method: the height is measured above the stream
+that the water actually reaches going downhill (HAND method), not above the nearest water as
+the crow flies; more accurate when two valleys are close, but slower.
+This map is <b>indicative</b>: it does not replace a hydraulic study.</p>
+
+<h2><a name="kpanlingan"></a>11. Kpanlingan, the assistant</h2>
+<p><b>Ctrl+K</b> opens Kpanlingan. Describe your analysis; it proposes a plan of steps, which you
+review and then run. It needs Internet and an API key (Kpanlingan → Settings). Only the project
+description is sent (layer and field names): never geometries or values.</p>
+<p>Examples (in French): “tampon de 500 m autour des écoles de Sèmè-Podji”,
+“colore les communes par population en 5 classes et affiche leur nom”,
+“mise en page en PDF intitulée Parcelles de Godomey”, “altitude moyenne de chaque commune d’après le MNT”, “découpe l’image sur Abomey-Calavi”, “trace les cours d’eau du MNT”,
+“bassin versant de chaque point de la couche exutoires”,
+“centre de santé le plus proche de chaque localité, en minutes”,
+“ajoute les routes et les écoles d’OpenStreetMap sur Dassa-Zoumè”.</p>
+
+<h3>Talking to Kpanlingan (offline)</h3>
+<p>Press <b>F2</b> (or <b>Kpanlingan → Push to talk</b>), say your command, then pause:
+listening stops by itself (press F2 again to stop sooner). The microphone is never left open.
+Speech is transcribed <b>on this PC</b>; Kpanlingan answers in its panel and out loud.</p>
+<p>Commands understood offline (in French): “Ouvre la couche des communes”, “Zoome sur
+Cotonou”, “Fais un tampon de 500 mètres autour des écoles”, “Exporte la carte en PDF”,
+“Exporte la couche des parcelles en GeoJSON”, “Vérifie la couche des parcelles”, “Répare les
+parcelles”, “Supprime la couche des routes”, “Aide”. Any other sentence goes to the online
+Kpanlingan if it is configured. Before any action that changes or deletes data, Kpanlingan
+asks “Tu confirmes ?”: answer “oui” or “non” (F2, then the answer).</p>
+<p><b>Welcome and preferences.</b> When CGIS opens, Kpanlingan greets you according to the
+time of day (“Bonjour” from 5 am to noon, “Bon après-midi” until 6 pm, “Bonsoir” after),
+in writing and out loud. Your first name is asked at the first launch.
+<b>Kpanlingan → Preferences</b>: first name, voice on or off, welcome (written, spoken or off),
+voice choice, volume, speed and recognition engine.</p>
+<p><b>One-time setup</b> (with Internet), in QGIS's Python (on Windows, the “OSGeo4W
+Shell”):<br>
+<code>python -m pip install vosk sounddevice piper-tts pyttsx3</code><br>
+<code>python scripts/download_models.py</code> (Vosk recognition model and the French Siwis
+voice). Optional, more accurate but heavier: <code>python -m pip install faster-whisper</code>
+then <code>python scripts/download_models.py --whisper</code>. Without a microphone or model,
+CGIS works normally and says so in a message.</p>
+
+<h2><a name="projets"></a>12. Projects</h2>
+<p>A project (<b>.qgz</b>) keeps layers, styles, the view and layouts, but <b>not the data</b>
+itself: it finds them through relative paths. Keep the project and its data in the same folder
+so you can move or copy it.</p>
+<p><b>Layout → Project package</b> does it for you: it copies the project and all its data
+(with the companion files of a shapefile) into a new folder, and saves temporary layers in
+<i>donnees/couches_temporaires.gpkg</i>. The package opens on another PC without Internet; a
+ZIP archive can be created to send it. Only online basemaps stay online.</p>
+
+<h2><a name="raccourcis"></a>Keyboard shortcuts</h2>
+<table border="0" cellspacing="2" cellpadding="3">
+<tr><td><b>Ctrl+N</b></td><td>New project</td></tr>
+<tr><td><b>Ctrl+O</b></td><td>Open a project</td></tr>
+<tr><td><b>Ctrl+S</b></td><td>Save the project (in the table: save the layer)</td></tr>
+<tr><td><b>Ctrl+Shift+S</b></td><td>Save the project as</td></tr>
+<tr><td><b>Ctrl+Shift+A</b></td><td>Add data</td></tr>
+<tr><td><b>Ctrl+Shift+I</b></td><td>Identify</td></tr>
+<tr><td><b>Ctrl+G</b></td><td>Go to a commune</td></tr>
+<tr><td><b>Ctrl+Shift+G</b></td><td>Go to coordinates</td></tr>
+<tr><td><b>F6</b></td><td>Attribute table</td></tr>
+<tr><td><b>Ctrl+Z / Ctrl+Y</b></td><td>Undo / redo (on the map or in the table)</td></tr>
+<tr><td><b>Ctrl+K</b></td><td>Kpanlingan</td></tr>
+<tr><td><b>Ctrl+Enter</b></td><td>Send the request to Kpanlingan</td></tr>
+<tr><td><b>F2</b></td><td>Talk to Kpanlingan (push to talk)</td></tr>
+<tr><td><b>F1</b></td><td>This guide</td></tr>
+</table>
+
+<h2><a name="probleme"></a>Troubleshooting</h2>
+<ul>
+<li><b>Help → Diagnostic</b> checks the installation and suggests a fix for each problem.</li>
+<li>If an unexpected error occurs, CGIS does not close: a message appears, with a
+“Copy the report” button. The error is also written to the <code>cafoui.log</code> log.</li>
+<li>When asking for help, attach the diagnostic and the error report.</li>
+</ul>
+</body></html>

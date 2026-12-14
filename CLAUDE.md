@@ -1,7 +1,9 @@
-# Cafoui — Le SIG intelligent, made in Bénin
+# CGIS — Cafoui Système d'Information Géographique
+
+Le SIG intelligent, made in Bénin. (Nom affiché : CGIS ; le paquet Python reste `cafoui`.)
 
 ## Vision
-Cafoui est un logiciel SIG de bureau, autonome, en français, conçu au Bénin.
+CGIS (Cafoui Système d'Information Géographique) est un logiciel SIG de bureau, autonome, en français, conçu au Bénin.
 Objectif : offrir l'ergonomie d'un SIG professionnel (type ArcGIS Pro) et y ajouter
 un assistant IA, **Kpanlingan**, qui exécute des analyses à partir de demandes en langage naturel.
 Auteur : Noël Précieux C. AMOUSSOU (Cafoui), géomaticien.
@@ -57,6 +59,17 @@ cafoui/
 5. **Mise en page** : titre, légende, échelle, flèche du nord ; export en PDF et PNG.
 6. **Kpanlingan** : assistant IA qui traduit une demande en français en suite d'opérations Cafoui, et montre chaque étape avant de l'exécuter.
 7. **Modules métiers** : risque d'inondation, foncier, limites communales.
+8. **Nom et logo (tâche A)** : le logiciel s'appelle « CGIS — Cafoui Système d'Information Géographique », slogan « Le SIG intelligent, made in Bénin ».
+   Nom affiché partout (titre de fenêtre, À propos, README, CLAUDE.md), nom du paquet Python inchangé (`cafoui`).
+   Logos de `branding/` (logo.svg : icône ; CGIS logo.png : symbole 1024 px ; CGIS logo complet.png : démarrage et À propos) copiés dans les ressources.
+   Écran de démarrage (QSplashScreen) : logo complet, version, barre de chargement.
+9. **Assistant vocal (tâche B)** : Kpanlingan parle et reçoit des ordres à la voix, en français, sans Internet.
+   Reconnaissance : Vosk (vosk-model-small-fr), faster-whisper en option. Synthèse : Piper (fr_FR-siwis-medium), pyttsx3 en secours. Micro : sounddevice.
+   Bouton « Appuyer pour parler » dans le ruban et raccourci F2 ; pas d'écoute permanente. La voix devient du texte, envoyé au même moteur que l'assistant écrit ;
+   réponse à voix haute et par écrit. Confirmation (« Tu confirmes ? ») avant toute action qui modifie ou supprime des données.
+   Modèles hors de Git : `scripts/download_models.py` les télécharge (.gitignore). Sans micro ni modèles : message clair, aucun plantage.
+10. **Accueil au démarrage (tâche C)** : après l'écran de démarrage, bienvenue à voix haute et par écrit selon l'heure (Bonjour 5 h–12 h, Bon après-midi 12 h–18 h, Bonsoir après 18 h),
+   avec le prénom demandé au premier lancement (QSettings). Préférences : voix, accueil vocal, volume, vitesse, choix de la voix.
 
 ## Commandes
 - Lancer : `python -m cafoui`

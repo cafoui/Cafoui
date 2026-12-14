@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cafoui"
+version = "0.1.0"
+description = "CGIS — Cafoui Système d'Information Géographique. Le SIG intelligent, made in Bénin"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Noël Précieux C. AMOUSSOU" }]
+requires-python = ">=3.9"
+# PyQGIS n'est pas sur PyPI : il est fourni par l'installation de QGIS
+# (OSGeo4W sous Windows, paquets python3-qgis sous Linux).
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# Kpanlingan (assistant IA, module 6) : seule fonction qui utilise Internet.
+assistant = ["anthropic>=2"]
+# Voix de Kpanlingan (tâche B), entièrement hors ligne. Modèles : scripts/download_models.py
+voix = ["vosk>=0.3.45", "sounddevice>=0.4", "piper-tts>=1.2", "pyttsx3>=2.90", "numpy"]
+# Reconnaissance plus précise, facultative (plus lourde).
+whisper = ["faster-whisper>=1.0"]
+
+[project.scripts]
+cafoui = "cafoui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["cafoui*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"cafoui.resources" = ["icons/*.svg", "styles/*", "data/*", "i18n/*.ts", "help/*.html",
+                      "branding/*", "osm/*.ini"]
+
+# Analyse statique : `ruff check cafoui tests tools`
+# F = erreurs Python (noms non définis, imports inutiles), E9 = erreurs de syntaxe,
+# B = pièges courants (bugbear).
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["F", "E9", "B"]
