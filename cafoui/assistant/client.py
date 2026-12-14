@@ -78,14 +78,24 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
 - clip_raster : découper le raster layer selon les polygones overlay, ou selon
   une commune du Bénin (commune). CGIS demandera où enregistrer le GeoTIFF.
 - flood_zones : zones inondables indicatives ; layer = modèle numérique de
-  terrain (raster), overlay = cours d'eau (lignes) ou plans d'eau (polygones).
+  terrain (raster), overlay = cours d'eau (lignes) ou plans d'eau (polygones) ;
+  method "distance" (eau la plus proche, par défaut) ou "flow" (en suivant
+  l'écoulement, plus juste entre deux vallées proches, plus lent).
   CGIS demandera où enregistrer le résultat (GeoTIFF).
 - contours : courbes de niveau de layer (modèle numérique de terrain, raster)
   tous les distance mètres (ex. 5) ; une courbe sur cinq est cotée.
 - slope : carte des pentes de layer (MNT) ; method "percent" (par défaut) ou
   "degrees".
 - hillshade : relief ombré de layer (MNT), à poser sur les autres couches.
-  Pour ces trois opérations, CGIS demandera où enregistrer le résultat.
+- aspect : exposition des versants de layer (MNT) : nord, est, sud, ouest…
+  Pour ces quatre opérations, CGIS demandera où enregistrer le résultat.
+- streams : réseau des cours d'eau calculé depuis layer (MNT), avec l'ordre de
+  Strahler ; distance = surface drainée minimale en km² (1 par défaut ; plus
+  petit = réseau plus dense).
+- watershed : bassins versants d'après layer (MNT) ; overlay = couche de points
+  des exutoires (un bassin par point, accroché au cours d'eau voisin) ; sans
+  overlay, tous les bassins de plus de distance km² (1 par défaut).
+  Pour streams et watershed, CGIS demandera où enregistrer le GeoPackage.
 - exposure : classe de risque d'inondation de chaque élément de layer (écoles,
   parcelles, routes…) ; overlay = couche de zones inondables (ou "@N").
 - style : apparence de layer, style_mode :

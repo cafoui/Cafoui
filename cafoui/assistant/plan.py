@@ -73,7 +73,7 @@ OPERATIONS = {
                   produces_layer=True, accepts_raster=True),
         Operation("clip_raster", ("layer", "overlay", "commune", "only_selected"), ("layer",),
                   produces_layer=True, accepts_raster=True),
-        Operation("flood_zones", ("layer", "overlay"), ("layer", "overlay"),
+        Operation("flood_zones", ("layer", "overlay", "method"), ("layer", "overlay"),
                   produces_layer=True, accepts_raster=True),
         Operation("exposure", ("layer", "overlay"), ("layer", "overlay"),
                   produces_layer=True, accepts_raster=True),
@@ -82,6 +82,11 @@ OPERATIONS = {
         Operation("slope", ("layer", "method"), ("layer",), produces_layer=True,
                   accepts_raster=True),
         Operation("hillshade", ("layer",), ("layer",), produces_layer=True, accepts_raster=True),
+        Operation("aspect", ("layer",), ("layer",), produces_layer=True, accepts_raster=True),
+        Operation("streams", ("layer", "distance"), ("layer",), produces_layer=True,
+                  accepts_raster=True),
+        Operation("watershed", ("layer", "overlay", "distance", "only_selected"), ("layer",),
+                  produces_layer=True, accepts_raster=True),
         Operation("style", ("layer", "style_mode", "field", "method", "classes", "ramp", "color"),
                   ("layer", "style_mode"), accepts_raster=True),
         Operation("labels", ("layer", "field"), ("layer",)),
@@ -131,6 +136,9 @@ _STEP_PROPERTIES = {
     "color": _nullable("string"),
     "grid": {"type": "boolean"},
 }
+
+# Méthodes de l'opération « flood_zones » (voir core/flood.py).
+FLOOD_METHODS = ("distance", "flow")
 
 # Représentations possibles pour l'opération « style ».
 STYLE_MODES = ("single", "categories", "classes", "raster")
@@ -319,10 +327,16 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
                                                                   Qgis.GeometryType.Polygon)):
             raise ValueError(tr("« {0} » doit contenir des cours d'eau (lignes) ou des plans "
                                 "d'eau (polygones).").format(water.name()))
+        method = args.setdefault("method", "distance")
+        if method not in FLOOD_METHODS:
+            raise ValueError(tr("Méthode d'inondation inconnue : {0} (possibles : {1}).")
+                             .format(method, ", ".join(FLOOD_METHODS)))
     if operation == "select_location":
         _validate_location(step)
-    if operation in ("contours", "slope", "hillshade"):
+    if operation in ("contours", "slope", "hillshade", "aspect", "streams", "watershed"):
         _validate_relief(step, layer)
+    if operation in ("streams", "watershed"):
+        _validate_hydrology(plan, step, project)
     if operation in ("zonal_statistics", "clip_raster"):
         _validate_raster(plan, step, layer, project)
     if operation == "exposure":
@@ -496,6 +510,26 @@ def _validate_raster(plan: Plan, step: Step, layer, project) -> None:
         raise ValueError(tr("« {0} » n'est pas un raster.").format(source.name()))
 
 
+def _validate_hydrology(plan: Plan, step: Step, project) -> None:
+    """Cours d'eau et bassins : seuil de surface positif (km²), exutoires en points."""
+    args = step.arguments
+    if "distance" in args:
+        try:
+            threshold = float(args["distance"])
+        except (TypeError, ValueError):
+            raise ValueError(tr("Seuil de surface invalide : {0}.").format(args["distance"])) \
+                from None
+        if threshold <= 0:
+            raise ValueError(tr("Le seuil de surface drainée doit être positif (en km²)."))
+        args["distance"] = threshold
+    if step.operation == "watershed" and "overlay" in args:
+        outlets = _check_reference(plan, step, args["overlay"], project)
+        if outlets is not None and (outlets.type() != QgsMapLayer.LayerType.VectorLayer
+                                    or outlets.geometryType() != Qgis.GeometryType.Point):
+            raise ValueError(tr("« {0} » doit contenir des points (les exutoires).")
+                             .format(outlets.name()))
+
+
 def _validate_relief(step: Step, layer) -> None:
     """Courbes, pentes, ombrage : un MNT, un intervalle positif, une unité connue."""
     from cafoui.core.relief import SLOPE_UNITS, is_dem_candidate
@@ -517,6 +551,17 @@ def _validate_relief(step: Step, layer) -> None:
         if unit not in SLOPE_UNITS:
             raise ValueError(tr("Unité de pente inconnue : {0} (possibles : {1}).")
                              .format(unit, ", ".join(SLOPE_UNITS)))
+
+
+def _km2(value) -> str:
+    """Seuil de surface pour les phrases (1 km² par défaut)."""
+    from cafoui.core.hydrology import DEFAULT_THRESHOLD_KM2
+
+    try:
+        return format_number(float(value if value is not None else DEFAULT_THRESHOLD_KM2), 3) \
+            .rstrip("0").rstrip(",")
+    except (TypeError, ValueError):
+        return str(value)
 
 
 def describe_step(step: Step) -> str:
@@ -592,6 +637,8 @@ def describe_step(step: Step) -> str:
     elif op == "flood_zones":
         text = tr("Zones inondables d'après le MNT {0} et les eaux de {1}").format(
             layer, overlay)
+        if a.get("method") == "flow":
+            text += tr(" (en suivant l'écoulement)")
     elif op == "exposure":
         text = tr("Exposition de {0} aux inondations ({1})").format(layer, overlay)
     elif op == "contours":
@@ -605,6 +652,18 @@ def describe_step(step: Step) -> str:
                 else tr("Carte des pentes en % d'après le MNT {0}")).format(layer)
     elif op == "hillshade":
         text = tr("Relief ombré d'après le MNT {0}").format(layer)
+    elif op == "aspect":
+        text = tr("Exposition des versants d'après le MNT {0}").format(layer)
+    elif op == "streams":
+        text = tr("Cours d'eau d'après le MNT {0} (à partir de {1} km² drainés)").format(
+            layer, _km2(a.get("distance")))
+    elif op == "watershed":
+        if a.get("overlay"):
+            text = tr("Bassins versants des exutoires de {0}, d'après le MNT {1}").format(
+                overlay, layer)
+        else:
+            text = tr("Grands bassins versants du MNT {0} (plus de {1} km²)").format(
+                layer, _km2(a.get("distance")))
     elif op == "overlaps":
         text = tr("Chercher les chevauchements entre les polygones de {0}").format(layer)
     elif op == "check_layer":

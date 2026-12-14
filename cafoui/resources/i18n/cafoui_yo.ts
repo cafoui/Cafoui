@@ -983,7 +983,32 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>exposition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>« {0} » ajoutée à la carte ({1}).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>cours_eau</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>bassins_versants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Bassin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Surface (km²)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1103,6 +1128,11 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Méthode d'inondation inconnue : {0} (possibles : {1}).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » n'est pas une couche de zones inondables de CGIS.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1204,6 +1234,21 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » n'est pas un raster.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Seuil de surface invalide : {0}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Le seuil de surface drainée doit être positif (en km²).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » doit contenir des points (les exutoires).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1353,6 +1398,11 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source> (en suivant l'écoulement)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Exposition de {0} aux inondations ({1})</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1374,6 +1424,26 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Relief ombré d'après le MNT {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Exposition des versants d'après le MNT {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Cours d'eau d'après le MNT {0} (à partir de {1} km² drainés)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Bassins versants des exutoires de {0}, d'après le MNT {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Grands bassins versants du MNT {0} (plus de {1} km²)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5098,6 +5168,26 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/flood_dialog.py"/>
+        <source>Eau la plus proche (rapide)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/flood_dialog.py"/>
+        <source>Suivre l'écoulement (sens de la pente)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/flood_dialog.py"/>
+        <source>« Suivre l'écoulement » : la hauteur est mesurée au-dessus du cours d'eau où l'eau de pluie arrive vraiment (méthode HAND). Plus juste quand deux vallées sont proches, mais plus lent et limité aux MNT de taille moyenne.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/flood_dialog.py"/>
+        <source>Méthode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/flood_dialog.py"/>
         <source>…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5245,6 +5335,184 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/help_dialogs.py"/>
         <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HydrologyDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Hydrologie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>À partir d'un modèle numérique de terrain (MNT) : CGIS comble les cuvettes, suit la plus forte pente de cellule en cellule, puis compte la surface drainée en chaque lieu.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Un cours d'eau commence là où la surface drainée dépasse ce seuil. Plus il est petit, plus le réseau est dense.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>MNT :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Surface drainée minimale :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Cours d'eau</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Bassins versants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Fichier résultat :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Calculer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Lignes du réseau, avec l'ordre de Strahler (1 = ruisseau de tête ; deux cours d'ordre n qui se rejoignent font un cours d'ordre n + 1) et la surface drainée.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Ajouter aussi la surface drainée (raster)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Ajouter aussi le sens de l'écoulement (raster)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Exutoires cliqués sur la carte</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Exutoires d'une couche de points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Tous les grands bassins du MNT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Un bassin pour chaque cours d'eau qui sort du MNT en drainant plus que la surface minimale.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Cliquer sur la carte</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Cliquez à l'endroit où l'eau sort du bassin (sur le cours d'eau ou tout près).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Effacer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Points sélectionnés seulement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Couche :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Nom du bassin :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Chaque exutoire est déplacé, dans ce rayon, sur la cellule qui draine le plus : le cours d'eau.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Accrochage au cours d'eau :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>(numéro)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Fichier résultat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Aucun point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>{0} point(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Ajoutez d'abord une couche de points (les exutoires) à la carte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Cliquez d'abord au moins un exutoire sur la carte (bouton « Cliquer sur la carte »).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Bassin {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Ajoutez d'abord un MNT (raster des altitudes) à la carte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Calcul en cours…</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6373,6 +6641,36 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Exposition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Exposition des versants d'un MNT : nord, est, sud, ouest…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Cours d'eau</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Tracer le réseau des cours d'eau d'un MNT (ordre de Strahler, surface drainée)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Bassins versants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Délimiter le bassin versant d'un exutoire (point cliqué ou couche de points), ou tous les grands bassins d'un MNT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Statistiques zonales</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6534,6 +6832,11 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Découpe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Hydrologie</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6967,6 +7270,11 @@ Continuer quand même ?</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajoutez d'abord un MNT (raster des altitudes) à la carte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Cliquez sur la carte à l'endroit où l'eau sort du bassin (exutoire).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7933,6 +8241,11 @@ Commune : {4}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Exposition des versants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
         <source>Calcul :</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8019,6 +8332,11 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/relief_dialog.py"/>
         <source>Exagération du relief :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/relief_dialog.py"/>
+        <source>Direction vers laquelle regarde chaque versant (nord, est, sud…), en 8 couleurs. Les zones plates restent vides.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8464,6 +8782,14 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/voice_controller.py"/>
         <source>Kpanlingan n'a pas pu préparer de plan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>_ComputeThread</name>
+    <message>
+        <location filename="../../../cafoui/ui/hydrology_dialog.py"/>
+        <source>Mémoire insuffisante : découpez le MNT sur une zone plus petite.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

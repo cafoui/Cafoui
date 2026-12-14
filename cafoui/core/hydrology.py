@@ -101,6 +101,28 @@ class FlowGrid:
         return divmod(int(index), self.columns)
 
 
+def _compact(values, code: str):
+    """Copie d'un tableau numpy en ``array.array`` (``"d"`` : réels, ``"q"`` : entiers).
+
+    Les boucles Python lisent et écrivent cellule par cellule : une liste Python
+    prendrait 4 à 5 fois plus de mémoire (un objet par nombre) que ce tableau
+    compact, pour une vitesse comparable."""
+    from array import array
+
+    import numpy
+
+    dtype = numpy.float64 if code == "d" else numpy.int64
+    out = array(code)
+    out.frombytes(numpy.ascontiguousarray(values, dtype=dtype).tobytes())
+    return out
+
+
+def _to_numpy(values, code: str):
+    import numpy
+
+    return numpy.frombuffer(values, dtype=numpy.float64 if code == "d" else numpy.int64).copy()
+
+
 def _padded(array, value):
     import numpy
 
@@ -129,7 +151,8 @@ def fill_depressions(dem: "numpy.ndarray", valid: "numpy.ndarray", progress=None
         shifted = numpy.roll(numpy.roll(padded_valid, -dr, axis=0), -dc, axis=1)
         edge |= ~shifted
     edge &= padded_valid
-    flat_z = z.ravel().tolist()
+    flat_z = _compact(z.ravel(), "d")
+    del z
     closed = bytearray((~padded_valid).ravel().astype(numpy.uint8).tobytes())
     seeds = numpy.flatnonzero(edge.ravel()).tolist()
     offsets = [dr * width + dc for dr, dc in DIRECTIONS]
@@ -163,7 +186,7 @@ def fill_depressions(dem: "numpy.ndarray", valid: "numpy.ndarray", progress=None
                 pit.append(neighbour)
             else:
                 heappush(heap, (flat_z[neighbour], neighbour))
-    filled = numpy.array(flat_z, dtype=numpy.float64).reshape(rows + 2, width)[1:-1, 1:-1]
+    filled = _to_numpy(flat_z, "d").reshape(rows + 2, width)[1:-1, 1:-1]
     return numpy.where(valid, filled, numpy.nan)
 
 
@@ -180,17 +203,17 @@ def flow_directions(filled: "numpy.ndarray", valid: "numpy.ndarray", cell_size: 
         neighbour = padded[1 + dr:1 + dr + rows, 1 + dc:1 + dc + columns]
         distance = cell_size * (math.sqrt(2.0) if dr and dc else 1.0)
         with numpy.errstate(invalid="ignore"):
-            drop = (filled - neighbour) / distance
+            drop = filled - neighbour
+            drop /= distance
         better = valid & (drop > best)
         best = numpy.where(better, drop, best)
         code = numpy.where(better, k + 1, code)
     code = numpy.where(valid, code, NODATA_DIRECTION).astype(numpy.uint8)
-    row_index, column_index = numpy.indices((rows, columns))
     down = numpy.full(rows * columns, -1, dtype=numpy.int64)
+    flat_code = code.ravel()
     for k, (dr, dc) in enumerate(DIRECTIONS):
-        where = code == k + 1
-        down[where.ravel()] = ((row_index[where] + dr) * columns
-                               + column_index[where] + dc)
+        cells = numpy.flatnonzero(flat_code == k + 1)
+        down[cells] = cells + (dr * columns + dc)
     return code, down
 
 
@@ -226,15 +249,15 @@ def accumulate(grid: FlowGrid, weights=None) -> "numpy.ndarray":
 
     size = grid.rows * grid.columns
     if weights is None:
-        accumulation = numpy.where(grid.valid.ravel(), 1.0, 0.0).tolist()
+        accumulation = _compact(numpy.where(grid.valid.ravel(), 1.0, 0.0), "d")
     else:
-        accumulation = numpy.where(grid.valid.ravel(), weights.ravel(), 0.0).tolist()
-    down = grid.down.tolist()
-    for cell in grid.order.tolist():
+        accumulation = _compact(numpy.where(grid.valid.ravel(), weights.ravel(), 0.0), "d")
+    down = _compact(grid.down, "q")
+    for cell in _compact(grid.order, "q"):
         target = down[cell]
         if target >= 0:
             accumulation[target] += accumulation[cell]
-    return numpy.array(accumulation, dtype=numpy.float64)[:size]
+    return _to_numpy(accumulation, "d")[:size]
 
 
 def threshold_cells(grid: FlowGrid, threshold_km2: float) -> float:
@@ -265,9 +288,9 @@ def stream_links(grid: FlowGrid, threshold: float) -> list:
     indegree = numpy.bincount(down[sources], minlength=down.size)
     # Un tronçon commence à une source (aucun affluent) ou à un confluent (2 ou plus).
     starts = stream & (indegree != 1)
-    stream_list = stream.tolist()
-    start_list = starts.tolist()
-    down_list = down.tolist()
+    stream_list = bytearray(stream.astype(numpy.uint8).tobytes())
+    start_list = bytearray(starts.astype(numpy.uint8).tobytes())
+    down_list = _compact(down, "q")
     filled = grid.filled.ravel()
     start_cells = numpy.flatnonzero(starts)
     start_cells = start_cells[numpy.argsort(-filled[start_cells], kind="stable")].tolist()
@@ -320,17 +343,17 @@ def label_basins(grid: FlowGrid, outlets: list) -> "numpy.ndarray":
     découpe un sous-bassin."""
     import numpy
 
-    labels = [0] * (grid.rows * grid.columns)
+    labels = _compact(numpy.zeros(grid.rows * grid.columns), "q")
     for number, outlet in enumerate(outlets, start=1):
         if outlet >= 0:
             labels[outlet] = number
-    down = grid.down.tolist()
-    for cell in reversed(grid.order.tolist()):     # de l'aval vers l'amont
+    down = _compact(grid.down, "q")
+    for cell in _compact(grid.order[::-1], "q"):   # de l'aval vers l'amont
         if not labels[cell]:
             target = down[cell]
             if target >= 0:
                 labels[cell] = labels[target]
-    return numpy.array(labels, dtype=numpy.int32).reshape(grid.rows, grid.columns)
+    return _to_numpy(labels, "q").astype(numpy.int32).reshape(grid.rows, grid.columns)
 
 
 def edge_outlets(grid: FlowGrid, threshold: float) -> list:
@@ -350,16 +373,16 @@ def height_above_drainage(grid: FlowGrid, dem: "numpy.ndarray", drains: "numpy.n
     import numpy
 
     size = grid.rows * grid.columns
-    drain_flat = (drains & grid.valid).ravel().tolist()
-    dem_flat = dem.astype(numpy.float64).ravel().tolist()
-    down = grid.down.tolist()
+    drain_flat = bytearray((drains & grid.valid).ravel().astype(numpy.uint8).tobytes())
+    dem_flat = _compact(dem.ravel(), "d")
+    down = _compact(grid.down, "q")
     columns = grid.columns
     diagonal = grid.cell_size * math.sqrt(2.0)
     straight = grid.cell_size
     nan = math.nan
-    level = [nan] * size
-    distance = [nan] * size
-    for cell in reversed(grid.order.tolist()):      # l'aval est déjà connu
+    level = _compact(numpy.full(size, nan), "d")
+    distance = _compact(numpy.full(size, nan), "d")
+    for cell in _compact(grid.order[::-1], "q"):    # l'aval est déjà connu
         if drain_flat[cell]:
             level[cell] = dem_flat[cell]
             distance[cell] = 0.0
@@ -369,8 +392,8 @@ def height_above_drainage(grid: FlowGrid, dem: "numpy.ndarray", drains: "numpy.n
             level[cell] = level[target]
             step = straight if (target - cell) in (1, -1, columns, -columns) else diagonal
             distance[cell] = distance[target] + step
-    level = numpy.array(level).reshape(grid.rows, grid.columns)
-    distance = numpy.array(distance).reshape(grid.rows, grid.columns)
+    level = _to_numpy(level, "d").reshape(grid.rows, grid.columns)
+    distance = _to_numpy(distance, "d").reshape(grid.rows, grid.columns)
     height = numpy.maximum(dem.astype(numpy.float64) - level, 0.0)
     return height, distance
 

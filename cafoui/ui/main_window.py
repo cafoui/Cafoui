@@ -28,6 +28,7 @@ from qgis.gui import (
     QgsLayerTreeMapCanvasBridge,
     QgsMapCanvas,
     QgsMapCanvasSnappingUtils,
+    QgsMapToolEmitPoint,
     QgsMapToolPan,
     QgsMapToolZoom,
     QgsMessageBar,
@@ -138,6 +139,7 @@ from cafoui.ui.digitizing import (
 from cafoui.ui.editing import EditingController, busy
 from cafoui.ui.flood_dialog import FloodDialog
 from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
+from cafoui.ui.hydrology_dialog import HydrologyDialog
 from cafoui.ui.help_dialogs import AboutDialog, DiagnosticDialog, HelpDialog, open_log_folder
 from cafoui.ui.icons import icon
 from cafoui.ui.identify import IdentifyPanel, IdentifyTool
@@ -773,6 +775,24 @@ class MainWindow(QMainWindow):
             self.tr("Relief ombré d'un MNT, pour mieux lire le terrain"),
             lambda: self.open_relief_dialog("hillshade"),
         )
+        self.action_aspect = self._make_action(
+            self.tr("Exposition"), "aspect",
+            self.tr("Exposition des versants d'un MNT : nord, est, sud, ouest…"),
+            lambda: self.open_relief_dialog("aspect"),
+        )
+        # Hydrologie (module 21)
+        self.action_streams = self._make_action(
+            self.tr("Cours d'eau"), "streams",
+            self.tr("Tracer le réseau des cours d'eau d'un MNT (ordre de Strahler, surface "
+                    "drainée)"),
+            lambda: self.open_hydrology_dialog("streams"),
+        )
+        self.action_watershed = self._make_action(
+            self.tr("Bassins versants"), "watershed",
+            self.tr("Délimiter le bassin versant d'un exutoire (point cliqué ou couche de "
+                    "points), ou tous les grands bassins d'un MNT"),
+            lambda: self.open_hydrology_dialog("basins"),
+        )
         # Rasters et imagerie (module 20)
         raster_tools = [
             ("zonal", self.tr("Statistiques zonales"), "zonal_stats",
@@ -862,6 +882,10 @@ class MainWindow(QMainWindow):
             group.add_action(self.raster_actions[key])
         group = tab.add_group(self.tr("Découpe"))
         group.add_action(self.raster_actions["clip"])
+        group = tab.add_group(self.tr("Hydrologie"))
+        group.add_action(self.action_streams)
+        group.add_action(self.action_watershed)
+        group.add_action(self.action_aspect)
 
         # Onglet Édition
         tab = self.ribbon.add_tab("edit", self.tr("Édition"))
@@ -1310,6 +1334,7 @@ class MainWindow(QMainWindow):
             self.assistant_panel.shutdown()
             self.voice.shutdown()
             self.close_flood_dialog()
+            self.close_hydrology_dialog()
             self.close_profile_dialog()
             # Outil neutre avant la destruction : l'outil de dessin QGIS, désactivé
             # par le canevas mourant, relirait sinon une couche déjà détruite.
@@ -1927,6 +1952,84 @@ class MainWindow(QMainWindow):
             marker.setColor(QColor("#c0392b"))
             self.profile_marker = marker
         marker.setCenter(point)
+
+    # ------------------------------------------------------------------
+    # Hydrologie (module 21)
+    # ------------------------------------------------------------------
+    def open_hydrology_dialog(self, task: str = "streams") -> HydrologyDialog:
+        """Cours d'eau ou bassins versants ; un seul dialogue, gardé tant qu'un calcul
+        tourne."""
+        dialog = getattr(self, "hydrology_dialog", None)
+        if dialog is None:
+            dialog = HydrologyDialog(self.project, self)
+            dialog.layers_ready.connect(self._on_hydrology_layers)
+            dialog.pick_requested.connect(self._pick_outlets)
+            dialog.outlets_changed.connect(self._show_outlets)
+            dialog.finished.connect(lambda _result: self._show_outlets([]))
+            self.hydrology_dialog = dialog
+        dialog.refresh_layers()
+        dialog.set_task(task)
+        dialog.show()
+        dialog.raise_()
+        return dialog
+
+    def close_hydrology_dialog(self) -> None:
+        dialog = getattr(self, "hydrology_dialog", None)
+        if dialog is not None:
+            dialog.wait()
+            dialog.close()
+            self._show_outlets([])
+            dialog.deleteLater()
+            self.hydrology_dialog = None
+
+    def _on_hydrology_layers(self, layers: list, message: str) -> None:
+        """Résultats enregistrés dans des fichiers : pas des couches temporaires."""
+        for layer in layers:
+            add_layer(self.project, layer)
+        self.show_message(message, Qgis.MessageLevel.Success, duration=12)
+
+    def _pick_outlets(self, active: bool) -> None:
+        """Active (ou quitte) l'outil qui pose des exutoires d'un clic sur la carte."""
+        tool = getattr(self, "tool_outlet", None)
+        if active:
+            if tool is None:
+                tool = QgsMapToolEmitPoint(self.canvas)
+                tool.canvasClicked.connect(self._on_outlet_clicked)
+                tool.deactivated.connect(self._on_outlet_tool_left)
+                self.tool_outlet = tool
+            self.canvas.setMapTool(tool)
+            self.show_message(self.tr("Cliquez sur la carte à l'endroit où l'eau sort du "
+                                      "bassin (exutoire)."), Qgis.MessageLevel.Info)
+        elif tool is not None and self.canvas.mapTool() is tool:
+            self.canvas.setMapTool(self.tool_pan)
+
+    def _on_outlet_tool_left(self) -> None:
+        """Un autre outil a été choisi : le bouton du dialogue se relâche (sans renvoyer
+        d'ordre à la carte)."""
+        dialog = getattr(self, "hydrology_dialog", None)
+        if dialog is not None:
+            dialog.pick_button.blockSignals(True)
+            dialog.pick_button.setChecked(False)
+            dialog.pick_button.blockSignals(False)
+
+    def _on_outlet_clicked(self, point, _button=None) -> None:
+        dialog = getattr(self, "hydrology_dialog", None)
+        if dialog is not None:
+            dialog.add_outlet(point, self.canvas.mapSettings().destinationCrs())
+
+    def _show_outlets(self, points: list) -> None:
+        """Triangles bleus sur les exutoires cliqués."""
+        for marker in getattr(self, "outlet_markers", []):
+            self.canvas.scene().removeItem(marker)
+        self.outlet_markers = []
+        for point in points:
+            marker = QgsVertexMarker(self.canvas)
+            marker.setIconType(QgsVertexMarker.IconType.ICON_TRIANGLE)
+            marker.setIconSize(14)
+            marker.setPenWidth(3)
+            marker.setColor(QColor("#1f6fb2"))
+            marker.setCenter(point)
+            self.outlet_markers.append(marker)
 
     # ------------------------------------------------------------------
     # Inondation

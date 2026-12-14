@@ -6,6 +6,7 @@ from qgis.core import Qgis, QgsRasterLayer, QgsSettings, QgsVectorLayer
 from qgis.PyQt.QtCore import Qt, QThread, pyqtSignal
 from qgis.PyQt.QtWidgets import (
     QApplication,
+    QComboBox,
     QDialog,
     QDoubleSpinBox,
     QFileDialog,
@@ -129,6 +130,14 @@ class FloodDialog(QDialog):
         self.distance_spin.setSuffix(" m")
         self.distance_spin.setValue(DEFAULT_MAX_DISTANCE)
         form.addRow(self.tr("Distance maximale à l'eau"), self.distance_spin)
+        self.method_combo = QComboBox(page)
+        self.method_combo.addItem(self.tr("Eau la plus proche (rapide)"), "distance")
+        self.method_combo.addItem(self.tr("Suivre l'écoulement (sens de la pente)"), "flow")
+        self.method_combo.setToolTip(self.tr(
+            "« Suivre l'écoulement » : la hauteur est mesurée au-dessus du cours d'eau où "
+            "l'eau de pluie arrive vraiment (méthode HAND). Plus juste quand deux vallées "
+            "sont proches, mais plus lent et limité aux MNT de taille moyenne."))
+        form.addRow(self.tr("Méthode"), self.method_combo)
         path_row = QHBoxLayout()
         self.output_edit = QLineEdit(page)
         browse = QPushButton(self.tr("…"), page)
@@ -194,7 +203,7 @@ class FloodDialog(QDialog):
 
     def settings(self) -> FloodSettings:
         return FloodSettings(tuple(spin.value() for spin in self.threshold_spins),
-                             self.distance_spin.value())
+                             self.distance_spin.value(), self.method_combo.currentData())
 
     def _set_status(self, text: str, color: str = "#303030") -> None:
         self.status_label.setText(text)

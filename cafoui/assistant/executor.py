@@ -26,9 +26,9 @@ from cafoui.core.benin import (
     commune_layer,
     load_boundaries,
 )
-from cafoui.core.flood import FloodError, exposure, flood_zones, load_result
+from cafoui.core.flood import FloodError, FloodSettings, exposure, flood_zones, load_result
 from cafoui.core.location import LocationError, select_by_location
-from cafoui.core.relief import ReliefError, contours, hillshade, slope
+from cafoui.core.relief import ReliefError, aspect, contours, hillshade, slope
 from cafoui.core.geoprocessing import (
     TEMPORARY_RESULT_PROPERTY,
     GeoprocessingError,
@@ -221,7 +221,9 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
         water = resolve_layer(a["overlay"], project, outputs)
         path = _ask(ask_path, "tif", tr("zones_inondables"))
         try:
-            result = flood_zones(layer, water, path, project=project)
+            result = flood_zones(layer, water, path,
+                                 FloodSettings(method=a.get("method") or "distance"),
+                                 project=project)
             flood_layer = load_result(result, tr("Zones inondables — {0}").format(layer.name()))
         except FloodError as error:
             raise StepError(str(error)) from None
@@ -232,8 +234,11 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
                           + (" " + notes if notes else ""), layer=flood_layer,
                           table=result.table(), path=result.path)
 
-    if op in ("contours", "slope", "hillshade"):
+    if op in ("contours", "slope", "hillshade", "aspect"):
         return _relief(step, layer, project, outputs, ask_path)
+
+    if op in ("streams", "watershed"):
+        return _hydrology(step, layer, project, outputs, ask_path)
 
     if op == "exposure":
         zones = resolve_layer(a["overlay"], project, outputs)
@@ -383,7 +388,8 @@ def _relief(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
     """Courbes de niveau (GeoPackage), pentes ou ombrage (GeoTIFF)."""
     a = step.arguments
     op = step.operation
-    names = {"contours": tr("courbes_niveau"), "slope": tr("pentes"), "hillshade": tr("ombrage")}
+    names = {"contours": tr("courbes_niveau"), "slope": tr("pentes"), "hillshade": tr("ombrage"),
+             "aspect": tr("exposition")}
     path = _ask(ask_path, "gpkg" if op == "contours" else "tif",
                 f"{names[op]}_{dem.name()}")
     try:
@@ -391,6 +397,8 @@ def _relief(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
             layer = contours(dem, path, float(a["distance"]))
         elif op == "slope":
             layer = slope(dem, path, a.get("method", "percent"))
+        elif op == "aspect":
+            layer = aspect(dem, path)
         else:
             layer = hillshade(dem, path)
     except ReliefError as error:
@@ -400,6 +408,40 @@ def _relief(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
     return StepResult(tr("« {0} » ajoutée à la carte ({1}).").format(
         layer.name(), layer.source().split("|")[0]), layer=layer,
         path=layer.source().split("|")[0])
+
+
+def _hydrology(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
+    """Module 21 : cours d'eau ou bassins versants (GeoPackage)."""
+    from cafoui.core import hydrology
+    from cafoui.core.layers import name_field
+
+    a = step.arguments
+    threshold = float(a.get("distance") or hydrology.DEFAULT_THRESHOLD_KM2)
+    try:
+        if step.operation == "streams":
+            path = _ask(ask_path, "gpkg", f"{tr('cours_eau')}_{dem.name()}")
+            layers, result = hydrology.run(dem, path, "streams", threshold_km2=threshold)
+        else:
+            outlets = []
+            if a.get("overlay"):
+                points = resolve_layer(a["overlay"], project, outputs)
+                outlets = hydrology.outlets_from_layer(points, dem, name_field(points),
+                                                       bool(a.get("only_selected")), project)
+            path = _ask(ask_path, "gpkg", f"{tr('bassins_versants')}_{dem.name()}")
+            layers, result = hydrology.run(dem, path, "basins", threshold_km2=threshold,
+                                           outlets=outlets)
+    except hydrology.HydrologyError as error:
+        raise StepError(str(error)) from None
+    for layer in layers:
+        add_layer(project, layer)
+    layer = layers[-1]
+    outputs[step.number] = layer
+    table = None
+    if result.task == "basins":
+        table = ([tr("Bassin"), tr("Surface (km²)")],
+                 [[name, round(area, 3)] for name, area in result.areas_km2])
+    return StepResult(tr("« {0} » ajoutée à la carte. {1}").format(layer.name(), result.message()),
+                      layer=layer, table=table, path=result.path, zoom_layer=layer)
 
 
 def _raster_step(step: Step, layer, project, outputs: dict, ask_path) -> StepResult:

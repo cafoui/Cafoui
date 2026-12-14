@@ -719,3 +719,54 @@ def test_raster_operations(project, tmp_path):
                            lambda kind, name: str(tmp_path / f"{name}.{kind}"))
     assert clipped.layer.name() == "alti (découpé)"
     assert os.path.isfile(clipped.path) and clipped.path.endswith("alti_decoupe.tif")
+
+
+def test_hydrology_operations(project, tmp_path):
+    """Module 21 : cours d'eau, bassins versants, exposition, inondation par écoulement."""
+    from qgis.core import QgsRasterLayer
+
+    from cafoui.core.hydrology import HYDRO_PROPERTY
+    from tests.test_flood import vector, write_dem
+    from tests.test_hydrology import points_layer
+
+    dem = QgsRasterLayer(write_dem(str(tmp_path / "mnt.tif")), "mnt")
+    project.addMapLayer(dem)
+    exits = points_layer(["POINT(431005 709000)"], ["Pont"])
+    project.addMapLayer(exits)
+    river = vector("LineString", ["LINESTRING(431005 710000, 431005 708000)"], "riviere")
+    project.addMapLayer(river)
+    plan = plan_of(project, step("streams", layer="mnt", distance=0.5),
+                   step("watershed", layer="mnt", overlay="exutoires"),
+                   step("watershed", layer="mnt"),
+                   step("aspect", layer="mnt"),
+                   step("flood_zones", layer="mnt", overlay="riviere", method="flow"),
+                   step("streams", layer="mnt", distance=-1),
+                   step("watershed", layer="mnt", overlay="riviere"),
+                   step("flood_zones", layer="mnt", overlay="riviere", method="pluie"),
+                   step("aspect", layer="riviere"))
+    errors = [s.error for s in plan.steps]
+    assert errors[:5] == ["", "", "", "", ""]
+    assert "positif" in errors[5] and "points" in errors[6] and "inconnue" in errors[7]
+    assert "modèle numérique" in errors[8]
+    assert describe_step(plan.steps[0]) == \
+        "Cours d'eau d'après le MNT « mnt » (à partir de 0,5 km² drainés)"
+    assert describe_step(plan.steps[1]) == \
+        "Bassins versants des exutoires de « exutoires », d'après le MNT « mnt »"
+    assert describe_step(plan.steps[2]) == \
+        "Grands bassins versants du MNT « mnt » (plus de 1 km²)"
+    assert describe_step(plan.steps[4]).endswith("(en suivant l'écoulement)")
+
+    def ask(kind, name):
+        return str(tmp_path / f"{name}.{kind}")
+
+    outputs = {}
+    result = execute_step(plan.steps[0], project, outputs, ask)
+    assert result.layer.customProperty(HYDRO_PROPERTY) == "streams"
+    assert "tronçons" in result.message and result.path.endswith("cours_eau_mnt.gpkg")
+    result = execute_step(plan.steps[1], project, outputs, ask)
+    headers, rows = result.table
+    assert headers == ["Bassin", "Surface (km²)"] and rows[0][0] == "Pont"
+    result = execute_step(plan.steps[3], project, outputs, ask)
+    assert result.layer.name() == "Exposition des versants"
+    result = execute_step(plan.steps[4], project, outputs, ask)
+    assert "Zones inondables enregistrées" in result.message

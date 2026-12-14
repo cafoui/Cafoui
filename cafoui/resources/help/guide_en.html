@@ -138,6 +138,22 @@ legend.</li>
 </ul>
 <p>Output rasters are GeoTIFF files: they stay on disk. A raster with more than 40 million
 cells must first be clipped to your area.</p>
+<p><b>Hydrology</b> group of the Imagery tab, from a DEM:</p>
+<ul>
+<li><b>Streams</b>: CGIS fills the sinks of the DEM, follows the steepest slope from cell to
+cell (8 directions), then counts the drained area. A stream starts where it exceeds the chosen
+threshold (1 km² by default; smaller = denser network). Each segment carries its
+<b>Strahler order</b> (1 = headwater stream; two order-2 streams that join make an order 3);
+the line gets thicker with the order. Optional: drained area and flow direction as rasters.</li>
+<li><b>Watersheds</b>: click the <b>outlet</b> on the map (where the water leaves the
+watershed), or use a point layer (one watershed per point, named from a field), or ask for all
+the large watersheds of the DEM. Each outlet is snapped to the nearby stream (150 m by
+default). An outlet upstream of another one cuts out a sub-watershed: <code>surface_km2</code>
+is its own area, <code>amont_km2</code> the whole drained area.</li>
+<li><b>Aspect</b>: the direction each slope faces (north, east, south…), in 8 colours.</li>
+</ul>
+<p>These calculations are limited to 6 million cells (e.g. 2,400 × 2,400: a commune in 30 m
+SRTM): clip a larger DEM first. A DEM in degrees is reprojected to UTM 31N.</p>
 
 <h2><a name="mise_en_page"></a>8. Layout</h2>
 <p><b>Layout → New layout</b>: title, legend, scale bar, north arrow, title block and <b>grid</b>
@@ -167,7 +183,10 @@ one page per parcel.</li>
 <p><b>Analysis → Flood zones</b>: choose a digital elevation model (DEM, e.g. SRTM or
 Copernicus) and a layer of rivers. CGIS classes each place by its height above the nearest
 water (very high, high, moderate, low). The <b>Exposed elements</b> tab gives the risk class of
-each school, parcel or road. This map is <b>indicative</b>: it does not replace a hydraulic study.</p>
+each school, parcel or road. “Follow the flow” method: the height is measured above the stream
+that the water actually reaches going downhill (HAND method), not above the nearest water as
+the crow flies; more accurate when two valleys are close, but slower.
+This map is <b>indicative</b>: it does not replace a hydraulic study.</p>
 
 <h2><a name="kpanlingan"></a>11. Kpanlingan, the assistant</h2>
 <p><b>Ctrl+K</b> opens Kpanlingan. Describe your analysis; it proposes a plan of steps, which you
@@ -175,7 +194,8 @@ review and then run. It needs Internet and an API key (Kpanlingan → Settings).
 description is sent (layer and field names): never geometries or values.</p>
 <p>Examples (in French): “tampon de 500 m autour des écoles de Sèmè-Podji”,
 “colore les communes par population en 5 classes et affiche leur nom”,
-“mise en page en PDF intitulée Parcelles de Godomey”, “altitude moyenne de chaque commune d’après le MNT”, “découpe l’image sur Abomey-Calavi”.</p>
+“mise en page en PDF intitulée Parcelles de Godomey”, “altitude moyenne de chaque commune d’après le MNT”, “découpe l’image sur Abomey-Calavi”, “trace les cours d’eau du MNT”,
+“bassin versant de chaque point de la couche exutoires”.</p>
 
 <h3>Talking to Kpanlingan (offline)</h3>
 <p>Press <b>F2</b> (or <b>Kpanlingan → Push to talk</b>), say your command, then pause:

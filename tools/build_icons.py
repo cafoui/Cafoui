@@ -268,6 +268,25 @@ ICONS = {
     "export_png": (rect(2.5, 4, 19, 16, LB, 1.5) + path("M2.5 18l6-7 4.5 5 3-3 5.5 5", G) +
                    circle(16.5, 8.5, 2, O)),
     # Métiers
+    # Hydrologie (module 21) : réseau ramifié, bassin et son exutoire, rose d'exposition
+    "streams": (path("M4 3c1.5 3 3 4.5 5.5 6.5M20 3c-1 3.5-3.5 5.5-6 7M9.5 9.5c1.5 1.4 2.6 2.4 "
+                     "4 .5M13.5 10c-1.5 3-1.5 6.5-1 11", extra=f'stroke="{B}" stroke-width="2"') +
+                path("M3 13c2 .5 4 1.5 5.5 3.5", extra=f'stroke="{B}" stroke-width="1.3"')),
+    "watershed": (path("M12 21.5c-4-1-9.5-5-9.5-10 0-5 4-9 9.5-9s9.5 4 9.5 9c0 5-5.5 9-9.5 10z",
+                       LG, 'stroke="#7a4b1e"') +
+                  path("M7 6c2 2.5 3.5 4 5 6M17.5 6.5c-2 2-3.5 3.5-5.5 5.5M12 12v9",
+                       extra=f'stroke="{B}" stroke-width="1.8"') +
+                  circle(12, 20.5, 1.8, R)),
+    "aspect": (circle(12, 12, 9.5, W) +
+               path("M12 12V2.5A9.5 9.5 0 0 1 18.7 5.3z", "#3b6fb6", 'stroke="none"') +
+               path("M12 12l6.7-6.7A9.5 9.5 0 0 1 21.5 12z", "#4fb3bf", 'stroke="none"') +
+               path("M12 12h9.5a9.5 9.5 0 0 1-2.8 6.7z", "#8cc152", 'stroke="none"') +
+               path("M12 12l6.7 6.7A9.5 9.5 0 0 1 12 21.5z", "#f6d55c", 'stroke="none"') +
+               path("M12 12v9.5a9.5 9.5 0 0 1-6.7-2.8z", "#ed8a3f", 'stroke="none"') +
+               path("M12 12l-6.7 6.7A9.5 9.5 0 0 1 2.5 12z", "#d9534f", 'stroke="none"') +
+               path("M12 12H2.5a9.5 9.5 0 0 1 2.8-6.7z", "#b05aa8", 'stroke="none"') +
+               path("M12 12L5.3 5.3A9.5 9.5 0 0 1 12 2.5z", "#6a5acd", 'stroke="none"') +
+               circle(12, 12, 9.5) + path("M12 7l2 5h-4z", W)),
     "flood": (path("M5 13V8.5l6-5 6 5V13", W) + rect(9.5, 9, 3, 4, B) +
               path("M2 15.5c2-1.6 3.5 1.6 5 0s3.5 1.6 5 0 3.5 1.6 5 0 3.5 1.6 5 0",
                    extra=f'stroke="{B}" stroke-width="2"') +

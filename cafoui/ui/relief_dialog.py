@@ -1,6 +1,6 @@
-"""Dialogue « Relief » : courbes de niveau, pentes ou ombrage à partir d'un MNT.
+"""Dialogue « Relief » : courbes de niveau, pentes, ombrage ou exposition à partir d'un MNT.
 
-Un seul dialogue, trois calculs : la liste « Calcul » change les réglages
+Un seul dialogue, quatre calculs : la liste « Calcul » change les réglages
 affichés. Le résultat est écrit dans un fichier (GeoPackage ou GeoTIFF),
 puis ajouté à la carte. Le calcul est rapide (GDAL) : pas de fil séparé.
 """
@@ -25,14 +25,14 @@ from qgis.PyQt.QtWidgets import (
     QWidget,
 )
 
-from cafoui.core.relief import ReliefError, contours, dem_candidates, hillshade, slope
+from cafoui.core.relief import ReliefError, aspect, contours, dem_candidates, hillshade, slope
 from cafoui.ui.editing import busy
 from cafoui.ui.widgets import LayerComboBox
 
 LAST_DIRECTORY_KEY = "cafoui/lastDataDirectory"
 # Calcul → (nom de fichier proposé, extension)
 OUTPUTS = {"contours": ("courbes_niveau", ".gpkg"), "slope": ("pentes", ".tif"),
-           "hillshade": ("ombrage", ".tif")}
+           "hillshade": ("ombrage", ".tif"), "aspect": ("exposition", ".tif")}
 
 
 class ReliefDialog(QDialog):
@@ -53,6 +53,7 @@ class ReliefDialog(QDialog):
         self.kind_combo.addItem(self.tr("Courbes de niveau"), "contours")
         self.kind_combo.addItem(self.tr("Pentes"), "slope")
         self.kind_combo.addItem(self.tr("Ombrage"), "hillshade")
+        self.kind_combo.addItem(self.tr("Exposition des versants"), "aspect")
         self.dem_combo = LayerComboBox(project, self)
         form = QFormLayout()
         form.addRow(self.tr("Calcul :"), self.kind_combo)
@@ -62,6 +63,7 @@ class ReliefDialog(QDialog):
         self.pages.addWidget(self._contours_page())
         self.pages.addWidget(self._slope_page())
         self.pages.addWidget(self._hillshade_page())
+        self.pages.addWidget(self._aspect_page())
 
         self.output_edit = QLineEdit(self)
         browse = QPushButton(self.tr("…"), self)
@@ -133,6 +135,17 @@ class ReliefDialog(QDialog):
         form.addRow(self.tr("Exagération du relief :"), self.z_spin)
         return page
 
+    def _aspect_page(self) -> QWidget:
+        page = QWidget(self)
+        form = QFormLayout(page)
+        form.setContentsMargins(0, 0, 0, 0)
+        hint = QLabel(self.tr("Direction vers laquelle regarde chaque versant (nord, est, "
+                              "sud…), en 8 couleurs. Les zones plates restent vides."), page)
+        hint.setWordWrap(True)
+        hint.setStyleSheet("color: #606060;")
+        form.addRow(hint)
+        return page
+
     # ------------------------------------------------------------------
     def kind(self) -> str:
         return self.kind_combo.currentData()
@@ -175,6 +188,8 @@ class ReliefDialog(QDialog):
             return contours(dem, path, self.interval_spin.value(), self.base_spin.value())
         if kind == "slope":
             return slope(dem, path, self.unit_combo.currentData())
+        if kind == "aspect":
+            return aspect(dem, path)
         return hillshade(dem, path, self.azimuth_spin.value(), self.altitude_spin.value(),
                          self.z_spin.value())
 

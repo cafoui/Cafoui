@@ -202,6 +202,11 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 20b : calculatrice raster, NDVI (Sentinel-2, Landsat), reclassification
   - [x] 20c : découpe d'un raster par polygones ou par commune du Bénin
   - [x] 20d : Kpanlingan (zonal_statistics, clip_raster)
+- [x] Module 21 : hydrologie (onglet Imagerie, groupe Hydrologie)
+  - [x] 21a : comblement des cuvettes, sens D8, accumulation ; cours d'eau (ordre de Strahler) ; bassins versants ; exposition des versants
+  - [x] 21b : dialogue « Hydrologie » (exutoires cliqués sur la carte ou couche de points, calcul en arrière-plan)
+  - [x] 21c : Kpanlingan (streams, watershed, aspect ; flood_zones avec method "flow")
+  - [x] 21d : zones inondables « en suivant l'écoulement » (méthode HAND)
 - [x] Tâche A : nom CGIS, logo et écran de démarrage
 - [x] Tâche B : Kpanlingan à la voix, hors ligne (F2, Vosk / faster-whisper, Piper / pyttsx3)
 - [x] Tâche C : accueil selon l'heure, prénom, Préférences de la voix
@@ -216,10 +221,30 @@ d'eau ou plan d'eau, jusqu'à 5 km par défaut), puis la classe : moins de 1 m
 (*Height Above Nearest Drainage*). L'onglet « Éléments exposés » donne la classe
 de risque de chaque école, parcelle ou route.
 
-Cette carte est **indicative** : elle ignore les débits, les digues, les
-ouvrages et le sens réel de l'écoulement. Elle aide à repérer les secteurs à
+Avec la méthode « Suivre l'écoulement » (module 21), la hauteur est mesurée
+au-dessus du cours d'eau où l'eau arrive réellement en suivant la pente (sens
+D8, cuvettes comblées) : c'est la méthode HAND proprement dite.
+
+Cette carte est **indicative** : elle ignore les débits, les digues et les
+ouvrages ; la méthode par défaut ignore aussi le sens réel de l'écoulement. Elle aide à repérer les secteurs à
 étudier ; elle ne remplace ni un plan de prévention des risques ni une étude
 hydraulique. Pour un MNT libre du Bénin : SRTM 30 m ou Copernicus GLO-30.
+
+### Hydrologie : méthode et limites
+
+Imagerie → Cours d'eau / Bassins versants. Les cuvettes du MNT sont comblées
+(algorithme « Priority-Flood + ε » de R. Barnes, C. Lehman et D. Mulla, 2014,
+publié librement), puis chaque cellule envoie son eau vers la voisine la plus
+basse parmi ses 8 voisines (méthode D8, codes dans le même ordre que TauDEM).
+La surface drainée donne le réseau (seuil réglable, ordre de Strahler) et les
+bassins versants. Tout est écrit avec numpy, sans dépendance de plus ; les
+boucles sont en Python, d'où une limite de 6 millions de cellules (une commune
+en SRTM 30 m tient largement).
+
+Limites : la méthode D8 trace des écoulements en escalier sur les plaines très
+plates (delta de l'Ouémé, littoral) ; un MNT de surface comme SRTM inclut les
+bâtiments et la végétation, et les ponts y font barrage. Vérifiez le réseau
+calculé avec les cours d'eau connus.
 
 Les icônes (`cafoui/resources/icons/`) sont des dessins originaux de CGIS,
 sous GPL v3, générés par `tools/build_icons.py` : pour changer une couleur ou

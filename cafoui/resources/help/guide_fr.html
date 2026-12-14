@@ -145,6 +145,25 @@ une commune du Bénin.</li>
 </ul>
 <p>Les rasters produits sont des GeoTIFF : ils restent sur le disque. Un raster de plus de
 40 millions de cellules doit d'abord être découpé sur votre zone.</p>
+<p>Groupe <b>Hydrologie</b> de l'onglet Imagerie, à partir d'un MNT :</p>
+<ul>
+<li><b>Cours d'eau</b> : CGIS comble les cuvettes du MNT, suit la plus forte pente de cellule en
+cellule (8 directions), puis compte la surface drainée. Un cours d'eau commence là où elle
+dépasse le seuil choisi (1 km² par défaut ; plus petit = réseau plus dense). Chaque tronçon
+porte son <b>ordre de Strahler</b> (1 = ruisseau de tête ; deux cours d'ordre 2 qui se
+rejoignent donnent un ordre 3) ; le trait s'épaissit avec l'ordre. En option : la surface
+drainée et le sens de l'écoulement en rasters.</li>
+<li><b>Bassins versants</b> : cliquez l'<b>exutoire</b> sur la carte (là où l'eau sort du
+bassin), ou prenez une couche de points (un bassin par point, nommé d'après un champ), ou
+demandez tous les grands bassins du MNT. Chaque exutoire est accroché au cours d'eau voisin
+(150 m par défaut). Si un exutoire est en amont d'un autre, il découpe un sous-bassin :
+<code>surface_km2</code> est la surface propre, <code>amont_km2</code> toute la surface
+drainée.</li>
+<li><b>Exposition</b> : direction vers laquelle regarde chaque versant (nord, est, sud…), en
+8 couleurs.</li>
+</ul>
+<p>Ces calculs se limitent à 6 millions de cellules (ex. 2 400 × 2 400 : une commune en SRTM
+30 m) : découpez d'abord un MNT plus grand. Un MNT en degrés est reprojeté en UTM 31N.</p>
 
 <h2><a name="mise_en_page"></a>8. Mise en page</h2>
 <p><b>Mise en page → Nouvelle mise en page</b> : titre, légende, barre d'échelle, flèche du nord
@@ -177,6 +196,9 @@ sélectionnées) dans un seul PDF, une page par parcelle.</li>
 SRTM ou Copernicus) et une couche de cours d'eau. CGIS classe chaque lieu selon sa hauteur
 au-dessus de l'eau la plus proche (très élevé, élevé, modéré, faible). L'onglet
 <b>Éléments exposés</b> donne la classe de risque de chaque école, parcelle ou route.
+Méthode «&#160;Suivre l'écoulement&#160;» : la hauteur est mesurée au-dessus du cours d'eau
+où l'eau arrive vraiment en descendant la pente (méthode HAND), et non de l'eau la plus proche
+à vol d'oiseau ; plus juste quand deux vallées sont voisines, mais plus lente.
 Cette carte est <b>indicative</b> : elle ne remplace pas une étude hydraulique.</p>
 
 <h2><a name="kpanlingan"></a>11. Kpanlingan, l'assistant</h2>
@@ -186,7 +208,8 @@ d'étapes, que vous relisez puis exécutez. Il faut Internet et une clé API
 champs) : jamais les géométries ni les valeurs.</p>
 <p>Exemples : «&#160;tampon de 500 m autour des écoles de Sèmè-Podji&#160;»,
 «&#160;colore les communes par population en 5 classes et affiche leur nom&#160;»,
-«&#160;mise en page en PDF intitulée Parcelles de Godomey&#160;», «&#160;altitude moyenne de chaque commune d'après le MNT&#160;», «&#160;découpe l'image sur Abomey-Calavi&#160;».</p>
+«&#160;mise en page en PDF intitulée Parcelles de Godomey&#160;», «&#160;altitude moyenne de chaque commune d'après le MNT&#160;», «&#160;découpe l'image sur Abomey-Calavi&#160;», «&#160;trace les cours d'eau du MNT&#160;»,
+«&#160;bassin versant de chaque point de la couche exutoires&#160;».</p>
 
 <h3>Parler à Kpanlingan (sans Internet)</h3>
 <p>Appuyez sur <b>F2</b> (ou <b>Kpanlingan → Appuyer pour parler</b>), dites votre ordre puis
