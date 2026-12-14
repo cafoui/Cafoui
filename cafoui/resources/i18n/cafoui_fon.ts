@@ -3044,6 +3044,221 @@ Détail : {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Mode de coût inconnu : {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Les vitesses doivent être positives.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>La tolérance ne peut pas être négative.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>m</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} km</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} m</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Choisissez une couche de routes (lignes).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>« {0} » ne contient aucune route.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Le champ « {0} » n'existe pas dans « {1} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>« {0} » ne contient aucune route utilisable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Le réseau routier est vide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Choisissez une couche de points (ou d'objets localisés).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>« {0} » ne contient aucun point utilisable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>n° {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Trajet de {0} km, environ {1} min.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Dont {0} m hors des routes (en ligne droite).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Impossible d'accrocher le départ ou l'arrivée au réseau.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Aucun chemin : le départ et l'arrivée sont sur des routes qui ne se rejoignent pas.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Itinéraire</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} service(s) pris en compte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} service(s) à plus de {1} km d'une route.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Indiquez au moins un seuil positif.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>La largeur de la bande desservie doit être positive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Routes desservies — {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Zones desservies — {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>à moins de {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Aucune route n'est atteinte : les services sont-ils proches du réseau routier ?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>moins de {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} à {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} lieu(x) : en moyenne à {1} du service le plus proche, au plus à {2}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} au-delà de {1}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} sans route qui mène à un service.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Lieux desservis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Coût moyen ({0})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Le seuil doit être positif.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>{0} — service le plus proche</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>oui</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>non</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Desservi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Isolé</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/new_layer.py"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
@@ -3525,17 +3740,7 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/core/raster.py"/>
-        <source>moins de {0}</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/raster.py"/>
         <source>{0} et plus</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/raster.py"/>
-        <source>{0} à {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
