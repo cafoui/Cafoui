@@ -34,7 +34,7 @@ testpaths = ["tests"]
 
 [tool.setuptools.package-data]
 "cafoui.resources" = ["icons/*.svg", "styles/*", "data/*", "i18n/*.ts", "help/*.html",
-                      "branding/*"]
+                      "branding/*", "osm/*.ini"]
 
 # Analyse statique : `ruff check cafoui tests tools`
 # F = erreurs Python (noms non définis, imports inutiles), E9 = erreurs de syntaxe,

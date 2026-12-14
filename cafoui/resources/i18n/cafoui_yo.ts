@@ -3597,6 +3597,121 @@ Détail : {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>© les contributeurs d'OpenStreetMap (ODbL)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Routes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Bâtiments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Écoles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Santé</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Marchés</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Localités</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Cours d'eau</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Plans d'eau</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>« {0} » ne contient aucune géométrie pour délimiter la zone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Aucun objet des thèmes choisis dans la zone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>{0} : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>{0} objet(s) extraits — {1}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Fichier introuvable : « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>« {0} » n'est pas un extrait OpenStreetMap (.osm.pbf ou .osm).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Lecture impossible de « {0} » : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Lecture impossible de « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Impossible de remplacer « {0} » : {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Impossible de créer « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Choisissez au moins un thème.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>La zone d'extraction est vide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>Extraction annulée.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/osm.py"/>
+        <source>{0} (OSM)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../../cafoui/core/package.py"/>
         <source>Paquet créé : {0} ({1} fichier(s) de données, {2}).</source>
         <translation type="unfinished"></translation>
@@ -3844,11 +3959,6 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/raster.py"/>
         <source>Bande {0}</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/raster.py"/>
-        <source>{0} : {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
