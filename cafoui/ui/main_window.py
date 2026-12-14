@@ -138,6 +138,7 @@ from cafoui.ui.digitizing import (
 )
 from cafoui.ui.editing import EditingController, busy
 from cafoui.ui.accessibility_dialog import AccessibilityDialog
+from cafoui.ui.osm_dialog import OsmDialog
 from cafoui.ui.flood_dialog import FloodDialog
 from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
 from cafoui.ui.hydrology_dialog import HydrologyDialog
@@ -705,6 +706,12 @@ class MainWindow(QMainWindow):
             self.tr("Créer une couche de points à partir d'un fichier CSV"),
             self.choose_csv_file,
         )
+        self.action_osm = self._make_action(
+            self.tr("OpenStreetMap"), "osm",
+            self.tr("Extraire routes, écoles, centres de santé, marchés, localités… d'un "
+                    "fichier OpenStreetMap téléchargé (.osm.pbf), sans Internet"),
+            lambda: self.open_osm_dialog(),
+        )
         self.action_add_basemap = self._make_action(
             self.tr("Fond de carte"), "basemap",
             self.tr("Ajouter OpenStreetMap, un service de tuiles XYZ ou un service WMS "
@@ -859,6 +866,7 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Données"))
         group.add_action(self.action_add_data)
         group.add_action(self.action_add_csv)
+        group.add_action(self.action_osm)
         group = tab.add_group(self.tr("Limites du Bénin"))
         group.add_action(self.action_add_communes)
         group.add_action(self.action_add_departments)
@@ -1345,6 +1353,7 @@ class MainWindow(QMainWindow):
             self.close_flood_dialog()
             self.close_hydrology_dialog()
             self.close_accessibility_dialog()
+            self.close_osm_dialog()
             self.close_profile_dialog()
             # Outil neutre avant la destruction : l'outil de dessin QGIS, désactivé
             # par le canevas mourant, relirait sinon une couche déjà détruite.
@@ -2037,6 +2046,53 @@ class MainWindow(QMainWindow):
             marker.setColor(QColor(color))
             marker.setCenter(point)
             self.route_markers.append(marker)
+
+    # ------------------------------------------------------------------
+    # OpenStreetMap hors ligne (module 23)
+    # ------------------------------------------------------------------
+    def open_osm_dialog(self) -> OsmDialog:
+        dialog = getattr(self, "osm_dialog", None)
+        if dialog is None:
+            dialog = OsmDialog(self.project, self._map_extent, self)
+            dialog.layers_ready.connect(self._on_osm_layers)
+            self.osm_dialog = dialog
+        dialog.refresh_layers()
+        dialog.show()
+        dialog.raise_()
+        return dialog
+
+    def close_osm_dialog(self) -> None:
+        dialog = getattr(self, "osm_dialog", None)
+        if dialog is not None:
+            dialog.cancel()
+            dialog.wait()
+            dialog.close()
+            dialog.deleteLater()
+            self.osm_dialog = None
+
+    def _map_extent(self) -> tuple:
+        settings = self.canvas.mapSettings()
+        return settings.visibleExtent(), settings.destinationCrs()
+
+    def _on_osm_layers(self, layers: list, message: str) -> None:
+        """Couches enregistrées dans un GeoPackage ; la carte se cale sur elles."""
+        from qgis.core import QgsCoordinateTransform, QgsRectangle
+
+        extent = QgsRectangle()
+        target = self.canvas.mapSettings().destinationCrs()
+        for layer in layers:
+            add_layer(self.project, layer)
+            layer_extent = QgsCoordinateTransform(layer.crs(), target, self.project) \
+                .transformBoundingBox(layer.extent())
+            if extent.isNull():
+                extent = QgsRectangle(layer_extent)
+            else:
+                extent.combineExtentWith(layer_extent)
+        if not extent.isNull():
+            extent.scale(1.05)
+            self.canvas.setExtent(extent)
+            self.canvas.refresh()
+        self.show_message(message, Qgis.MessageLevel.Success, duration=12)
 
     # ------------------------------------------------------------------
     # Hydrologie (module 21)

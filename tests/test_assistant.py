@@ -56,7 +56,7 @@ def step(operation, **values):
     """Étape au format JSON de l'IA (tous les champs présents, comme l'impose le schéma)."""
     data = {name: None for name in RESPONSE_SCHEMA["properties"]["steps"]["items"]["properties"]}
     data.update({"operation": operation, "explanation": "", "merge": False, "fields": [],
-                 "only_selected": False, "grid": False, "thresholds": []})
+                 "only_selected": False, "grid": False, "thresholds": [], "themes": []})
     data.update(values)
     return data
 
@@ -824,3 +824,46 @@ def test_access_operations(project):
     assert headers[2] == "Distance moyenne (km)"
     result = execute_step(plan.steps[3], project, outputs, None)
     assert result.table[0][2] == "Durée moyenne (min)"
+
+
+def test_osm_operation(project, tmp_path, monkeypatch):
+    """Module 23 : couches tirées du dernier extrait OpenStreetMap choisi."""
+    from cafoui.core import osm
+    from tests.test_osm import write_osm
+
+    source = write_osm(tmp_path / "benin.osm")
+    monkeypatch.setattr(osm, "last_source", lambda: "")
+    plan = plan_of(project,
+                   step("osm_extract", themes=["routes", "ecoles", "routes"], commune="cotonou"),
+                   step("osm_extract", overlay="communes", only_selected=False),
+                   step("osm_extract"),
+                   step("osm_extract", themes=["pistes"]),
+                   step("osm_extract", commune="Cotonou", overlay="communes"),
+                   step("osm_extract", overlay="villes"),
+                   step("osm_extract", commune="Atlantide"),
+                   step("nearest_service", layer="villes", overlay="@1", roads="@1"))
+    errors = [s.error for s in plan.steps]
+    assert errors[:3] == ["", "", ""]
+    assert "inconnu" in errors[3] and "pas les deux" in errors[4]
+    assert "polygones" in errors[5] and errors[6]
+    assert errors[7] == ""                       # @N : une couche produite par l'étape 1
+    assert plan.steps[0].arguments == {"themes": ["routes", "ecoles"], "commune": "Cotonou"}
+    assert describe_step(plan.steps[0]) == \
+        "Extraire d'OpenStreetMap (routes, écoles) sur la commune de Cotonou"
+    assert describe_step(plan.steps[1]).endswith("dans les polygones de « communes »")
+    assert describe_step(plan.steps[2]).startswith("Extraire d'OpenStreetMap (routes, écoles")
+
+    def ask(kind, name):
+        return str(tmp_path / f"{name}.{kind}")
+
+    outputs = {}
+    with pytest.raises(StepError, match="Insérer"):
+        execute_step(plan.steps[0], project, outputs, ask)
+    monkeypatch.setattr(osm, "last_source", lambda: source)
+    result = execute_step(plan.steps[0], project, outputs, ask)
+    assert result.layer.customProperty(osm.OSM_PROPERTY) == "routes"
+    assert outputs[1] is result.layer and result.path.endswith("osm_cotonou.gpkg")
+    assert result.table[1] == [["Routes", 2], ["Écoles", 2]]
+    result = execute_step(plan.steps[1], project, outputs, ask)
+    assert result.path.endswith("osm_communes.gpkg")
+    assert result.layer.customProperty(osm.OSM_PROPERTY) == "routes"

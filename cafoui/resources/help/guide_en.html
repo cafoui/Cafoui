@@ -21,6 +21,13 @@ the track points (often very many) are left unchecked.</li>
 <li><b>Insert → Communes / Departments</b>: the boundaries of Benin are built into CGIS.</li>
 <li><b>Insert → Basemap</b>: OpenStreetMap, XYZ tiles or a WMS service (Internet needed).</li>
 </ul>
+<p><b>Insert → OpenStreetMap</b>: layers taken from an OpenStreetMap extract downloaded once
+(for example <code>benin-latest.osm.pbf</code> from download.geofabrik.de), <b>without Internet</b>
+afterwards. Choose the themes (roads, buildings, schools, health, markets, places, waterways, water
+bodies) and the area (a commune, the map extent or polygons). CGIS writes a GeoPackage in UTM 31N,
+one layer per theme. Roads carry their type (<code>highway</code>) and a <code>vitesse</code>
+(speed) in km/h, ready for Analysis → Access. An object touching the area is kept whole. Credit
+“© OpenStreetMap contributors” on your maps (ODbL licence).</p>
 <p>The <b>Contents</b> panel lists the layers: tick to show, drag to reorder, double-click for the symbology, right-click for
 the table, zoom, export or removal.</p>
 <p><b>Export…</b> also offers <b>GPX</b> (points and tracks, for a field GPS) and <b>KML</b>
@@ -216,7 +223,8 @@ description is sent (layer and field names): never geometries or values.</p>
 “colore les communes par population en 5 classes et affiche leur nom”,
 “mise en page en PDF intitulée Parcelles de Godomey”, “altitude moyenne de chaque commune d’après le MNT”, “découpe l’image sur Abomey-Calavi”, “trace les cours d’eau du MNT”,
 “bassin versant de chaque point de la couche exutoires”,
-“centre de santé le plus proche de chaque localité, en minutes”.</p>
+“centre de santé le plus proche de chaque localité, en minutes”,
+“ajoute les routes et les écoles d’OpenStreetMap sur Dassa-Zoumè”.</p>
 
 <h3>Talking to Kpanlingan (offline)</h3>
 <p>Press <b>F2</b> (or <b>Kpanlingan → Push to talk</b>), say your command, then pause:

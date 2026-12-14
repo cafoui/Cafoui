@@ -249,6 +249,9 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
     if op in ("service_areas", "nearest_service"):
         return _access(step, layer, project, outputs)
 
+    if op == "osm_extract":
+        return _osm(step, project, outputs, ask_path)
+
     if op == "exposure":
         zones = resolve_layer(a["overlay"], project, outputs)
         try:
@@ -451,6 +454,44 @@ def _hydrology(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
                  [[name, round(area, 3)] for name, area in result.areas_km2])
     return StepResult(tr("« {0} » ajoutée à la carte. {1}").format(layer.name(), result.message()),
                       layer=layer, table=table, path=result.path, zoom_layer=layer)
+
+
+def _osm(step: Step, project, outputs: dict, ask_path) -> StepResult:
+    """Module 23 : couches tirées du dernier extrait OpenStreetMap choisi. ``@N``
+    désigne la couche du premier thème demandé."""
+    from cafoui.core import osm
+    from cafoui.core.benin import normalize
+
+    a = step.arguments
+    source = osm.last_source()
+    if not source or not os.path.isfile(source):
+        raise StepError(tr("Choisissez d'abord l'extrait OpenStreetMap (.osm.pbf) : "
+                           "Insérer → OpenStreetMap."))
+    themes = a.get("themes") or list(osm.DEFAULT_THEMES)
+    try:
+        if a.get("commune"):
+            zone = osm.zone_from_commune(a["commune"])
+            name = "osm_" + normalize(a["commune"]).replace(" ", "_")
+        elif a.get("overlay"):
+            zone_layer = resolve_layer(a["overlay"], project, outputs)
+            zone = osm.zone_from_layer(zone_layer, bool(a.get("only_selected")), project)
+            name = "osm_" + normalize(zone_layer.name()).replace(" ", "_")
+        else:
+            zone, name = None, "osm"
+        path = _ask(ask_path, "gpkg", name)
+        layers, result = osm.run(source, path, themes, zone)
+    except osm.OsmError as error:
+        raise StepError(str(error)) from None
+    by_theme = {layer.customProperty(osm.OSM_PROPERTY): layer for layer in layers}
+    for layer in layers:
+        add_layer(project, layer)
+    first = next((by_theme[key] for key in themes if key in by_theme), None)
+    if first is not None:
+        outputs[step.number] = first
+    table = ([tr("Thème"), tr("Objets")],
+             [[osm.theme_title(key), count] for key, count in result.counts.items()])
+    return StepResult(result.message(), layer=first, table=table, path=result.path,
+                      zoom_layer=first)
 
 
 def _access(step: Step, layer, project, outputs: dict) -> StepResult:

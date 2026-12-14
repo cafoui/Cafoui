@@ -21,6 +21,9 @@ from cafoui.core.benin import BoundariesError, resolve_commune
 from cafoui.core.flood import is_flood_layer
 from cafoui.core.formatting import format_number
 from cafoui.core.i18n import tr
+from cafoui.core.osm import DEFAULT_THEMES as OSM_DEFAULT_THEMES
+from cafoui.core.osm import THEMES as OSM_THEMES
+from cafoui.core.osm import theme_title
 from cafoui.core.symbology import CLASS_METHODS, COLOR_RAMPS, MAX_CLASSES, MIN_CLASSES
 
 
@@ -92,6 +95,8 @@ OPERATIONS = {
         Operation("nearest_service", ("layer", "overlay", "roads", "method", "distance", "field",
                                       "only_selected"), ("layer", "overlay", "roads"),
                   produces_layer=True),
+        Operation("osm_extract", ("themes", "commune", "overlay", "only_selected"), (),
+                  produces_layer=True),
         Operation("style", ("layer", "style_mode", "field", "method", "classes", "ramp", "color"),
                   ("layer", "style_mode"), accepts_raster=True),
         Operation("labels", ("layer", "field"), ("layer",)),
@@ -142,6 +147,7 @@ _STEP_PROPERTIES = {
     "grid": {"type": "boolean"},
     "roads": _nullable("string"),
     "thresholds": {"type": "array", "items": {"type": "number"}},
+    "themes": {"type": "array", "items": {"type": "string", "enum": list(OSM_THEMES)}},
 }
 
 # Méthodes de l'opération « flood_zones » (voir core/flood.py).
@@ -242,6 +248,8 @@ def parse_plan(text: str) -> Plan:
         for name in spec.arguments:
             value = _clean(raw.get(name))
             if name == "fields":
+                value = [str(v).strip() for v in (value or []) if str(v).strip()]
+            if name == "themes":
                 value = [str(v).strip() for v in (value or []) if str(v).strip()]
             if name == "thresholds":
                 value = list(value) if isinstance(value, (list, tuple)) else []
@@ -354,6 +362,8 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
         _validate_raster(plan, step, layer, project)
     if operation in ("service_areas", "nearest_service"):
         _validate_access(plan, step, vector, project)
+    if operation == "osm_extract":
+        _validate_osm(plan, step, project)
     if operation == "exposure":
         if layer is not None and layer.type() != QgsMapLayer.LayerType.VectorLayer:
             raise ValueError(tr("« {0} » n'est pas une couche vecteur.").format(layer.name()))
@@ -545,6 +555,28 @@ def _validate_hydrology(plan: Plan, step: Step, project) -> None:
                              .format(outlets.name()))
 
 
+def _validate_osm(plan: Plan, step: Step, project) -> None:
+    """Extrait OpenStreetMap : thèmes connus ; zone = commune ou polygones, pas les deux."""
+    args = step.arguments
+    themes = args.get("themes") or list(OSM_DEFAULT_THEMES)
+    unknown = [key for key in themes if key not in OSM_THEMES]
+    if unknown:
+        raise ValueError(tr("Thème OpenStreetMap inconnu : {0} (possibles : {1}).")
+                         .format(", ".join(unknown), ", ".join(OSM_THEMES)))
+    args["themes"] = list(dict.fromkeys(themes))
+    if "commune" in args and "overlay" in args:
+        raise ValueError(tr("Indiquez commune ou overlay pour la zone, pas les deux."))
+    if "commune" in args:
+        try:
+            args["commune"] = resolve_commune(args["commune"]).name
+        except BoundariesError as error:
+            raise ValueError(str(error)) from None
+    if "overlay" in args:
+        zone = _check_reference(plan, step, args["overlay"], project)
+        if zone is not None and zone.geometryType() != Qgis.GeometryType.Polygon:
+            raise ValueError(tr("« {0} » ne contient pas de polygones.").format(zone.name()))
+
+
 def _not_lines(layer, role: str) -> None:
     if layer is not None and layer.geometryType() == Qgis.GeometryType.Line:
         raise ValueError(tr("« {0} » contient des lignes : il faut des points ou des polygones "
@@ -730,6 +762,17 @@ def describe_step(step: Step) -> str:
         else:
             text = tr("Grands bassins versants du MNT {0} (plus de {1} km²)").format(
                 layer, _km2(a.get("distance")))
+    elif op == "osm_extract":
+        themes = ", ".join(theme_title(key).lower() for key in
+                           a.get("themes") or OSM_DEFAULT_THEMES if key in OSM_THEMES)
+        if a.get("commune"):
+            text = tr("Extraire d'OpenStreetMap ({0}) sur la commune de {1}").format(
+                themes, a["commune"])
+        elif a.get("overlay"):
+            text = tr("Extraire d'OpenStreetMap ({0}) dans les polygones de {1}").format(
+                themes, overlay)
+        else:
+            text = tr("Extraire d'OpenStreetMap ({0}), tout l'extrait").format(themes)
     elif op == "service_areas":
         method = a.get("method") or "distance"
         values = a.get("thresholds") or DEFAULT_ACCESS_THRESHOLDS.get(method, ())

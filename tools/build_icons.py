@@ -232,6 +232,13 @@ ICONS = {
                                     for y in (11, 14, 17) for x in (8, 11)) + pin(16.5, 22)),
     "basemap": (circle(12, 12, 9.5, LB) + path("M2.5 12h19M12 2.5c-5 5-5 14 0 19M12 2.5c5 5 5 14 0 19") +
                 path("M5 7.5c2 1 4 0 5 2s-1 4 1 5", extra=f'stroke="{G}"')),
+    # Extrait OpenStreetMap (module 23) : un carré de carte avec route, rivière et point,
+    # et une flèche d'extraction ; dessin original (pas le logo d'OpenStreetMap).
+    "osm": (rect(2.5, 2.5, 14, 14, "#f3efe4", 1.5) +
+            path("M2.5 12c3-1 5-4 8-4s4 2 6 1", extra=f'stroke="{B}" stroke-width="1.6"') +
+            path("M6 2.5l3.5 14", extra='stroke="#c0392b" stroke-width="1.6"') +
+            circle(12.5, 6, 1.4, G) +
+            path("M18.5 12.5v8M15.5 17.5l3 3 3-3", extra=f'stroke="{G}" stroke-width="2"')),
     "boundaries": region() + path("M10 3l1.5 8.5-8 1.5M11.5 11.5l6.5 2.5M11.5 11.5l2 9",
                                   extra='stroke-dasharray="2 1.6"'),
     # Géotraitements

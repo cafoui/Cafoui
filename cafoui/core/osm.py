@@ -44,6 +44,7 @@ WORK_CRS = "EPSG:32631"
 OSM_CRS = "EPSG:4326"
 CONFIG_PATH = resource_path("osm", "osmconf.ini")
 OSM_PROPERTY = "cafoui/osm"
+SOURCE_SETTING = "cafoui/osmSource"          # dernier extrait choisi (réglages QGIS)
 SOURCE_CREDIT = tr_noop("© les contributeurs d'OpenStreetMap (ODbL)")
 EXTENSIONS = (".pbf", ".osm")
 
@@ -91,6 +92,19 @@ def theme_title(key: str) -> str:
 
 def is_osm_file(path: str) -> bool:
     return bool(path) and path.lower().endswith(EXTENSIONS)
+
+
+def last_source() -> str:
+    """Dernier extrait utilisé (dialogue ou Kpanlingan), « » si aucun."""
+    from qgis.core import QgsSettings
+
+    return QgsSettings().value(SOURCE_SETTING, "") or ""
+
+
+def remember_source(path: str) -> None:
+    from qgis.core import QgsSettings
+
+    QgsSettings().setValue(SOURCE_SETTING, path)
 
 
 # ----------------------------------------------------------------------

@@ -108,6 +108,14 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   des services (facultatif). Produit une couche et un tableau par service.
   Le plus court chemin entre deux points se fait dans Analyse → Accès, en
   cliquant sur la carte : propose-le à l'utilisateur.
+- osm_extract : couches tirées de l'extrait OpenStreetMap hors ligne choisi par
+  l'utilisateur (Insérer → OpenStreetMap) ; themes parmi "routes", "batiments",
+  "ecoles", "sante", "marches", "localites", "cours_eau", "plans_eau" ; zone :
+  commune (nom d'une commune du Bénin) ou overlay (polygones), sinon tout
+  l'extrait. "@N" désigne la couche du premier thème : pour enchaîner (ex.
+  routes puis nearest_service), fais une étape par thème. Champs produits :
+  nom, type ; pour les routes highway, vitesse (km/h), revetement, ref.
+  CGIS demandera où enregistrer le GeoPackage.
 - exposure : classe de risque d'inondation de chaque élément de layer (écoles,
   parcelles, routes…) ; overlay = couche de zones inondables (ou "@N").
 - style : apparence de layer, style_mode :

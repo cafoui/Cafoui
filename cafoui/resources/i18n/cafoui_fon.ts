@@ -1211,6 +1211,21 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Choisissez d'abord l'extrait OpenStreetMap (.osm.pbf) : Insérer → OpenStreetMap.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Thème</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Objets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Moyenne</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1447,6 +1462,16 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » doit contenir des points (les exutoires).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Thème OpenStreetMap inconnu : {0} (possibles : {1}).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Indiquez commune ou overlay pour la zone, pas les deux.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1697,6 +1722,21 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Grands bassins versants du MNT {0} (plus de {1} km²)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Extraire d'OpenStreetMap ({0}) sur la commune de {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Extraire d'OpenStreetMap ({0}) dans les polygones de {1}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Extraire d'OpenStreetMap ({0}), tout l'extrait</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7109,6 +7149,16 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>OpenStreetMap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Extraire routes, écoles, centres de santé, marchés, localités… d'un fichier OpenStreetMap téléchargé (.osm.pbf), sans Internet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Fond de carte</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8109,6 +8159,149 @@ Continuer quand même ?</source>
     <message>
         <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
         <source>Le fichier doit être un GeoPackage (.gpkg).</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OsmDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>OpenStreetMap hors ligne</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extraire des couches d'un fichier OpenStreetMap déjà téléchargé (.osm.pbf, par exemple l'extrait du Bénin de Geofabrik), sans Internet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>benin-latest.osm.pbf</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Thèmes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Très nombreux : choisissez plutôt une commune qu'un département entier.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Zone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Tout le fichier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Une commune :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Emprise de la carte</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Polygones de la couche :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Entités sélectionnées seulement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extrait OSM :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Enregistrer dans :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extraire</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Annuler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Données © les contributeurs d'OpenStreetMap, licence ODbL : citez-les sur vos cartes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extrait OpenStreetMap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>OpenStreetMap (*.osm.pbf *.pbf *.osm)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Fichier résultat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>L'emprise de la carte n'est pas disponible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Choisissez une couche de polygones.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Choisissez d'abord l'extrait OpenStreetMap (.osm.pbf).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Indiquez le fichier résultat (.gpkg).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Choisissez au moins un thème.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Lecture de l'extrait…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Annulation…</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9416,6 +9609,14 @@ Commune : {4}</source>
     <message>
         <location filename="../../../cafoui/ui/digitizing.py"/>
         <source>La session de modification de « {0} » est fermée.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>_ExtractThread</name>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Mémoire insuffisante : choisissez une zone plus petite ou moins de thèmes.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

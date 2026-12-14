@@ -211,6 +211,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 22a : réseau routier (distance ou temps, vitesses OSM), plus court chemin, zones desservies, service le plus proche
   - [x] 22b : dialogue « Accessibilité » (départ et arrivée cliqués sur la carte, tableau par service)
   - [x] 22c : Kpanlingan (service_areas, nearest_service)
+- [x] Module 23 : OpenStreetMap hors ligne (onglet Insérer, bouton « OpenStreetMap »)
+  - [x] 23a : lecture d'un extrait .osm.pbf en un seul passage, thèmes, zone (commune, emprise, polygones), GeoPackage UTM 31N
+  - [x] 23b : dialogue « OpenStreetMap hors ligne » (lecture en arrière-plan, annulation)
+  - [x] 23c : Kpanlingan (osm_extract)
 - [x] Tâche A : nom CGIS, logo et écran de démarrage
 - [x] Tâche B : Kpanlingan à la voix, hors ligne (F2, Vosk / faster-whisper, Piper / pyttsx3)
 - [x] Tâche C : accueil selon l'heure, prénom, Préférences de la voix
@@ -266,6 +270,22 @@ connaissez l'état réel des pistes, surtout en saison des pluies. Les sens
 uniques, les interdictions de tourner, les bacs et les ponts coupés sont
 ignorés ; deux routes ne se rejoignent que si elles partagent un sommet.
 Les calculs se font en UTM 31N, quelle que soit la projection de la couche.
+
+### OpenStreetMap hors ligne : méthode et limites
+
+Insérer → OpenStreetMap. Téléchargez une fois l'extrait du Bénin
+(`benin-latest.osm.pbf`, sur download.geofabrik.de) : ensuite
+tout se fait sans Internet. Le fichier est lu par le pilote « OSM » de GDAL en un
+seul passage, avec une configuration propre à CGIS
+(`cafoui/resources/osm/osmconf.ini`) qui ne garde que les étiquettes utiles.
+Mesure sur un fichier synthétique de 150 000 objets : 5,6 s et 300 Mo de
+mémoire ; une commune se lit bien plus vite que tout le pays.
+
+Limites : les relations multilignes (grandes rivières découpées en morceaux)
+ne sont pas reconstruites, seuls leurs morceaux de ligne le sont ; un objet qui
+touche la zone est gardé entier ; la qualité dépend de la cartographie OSM,
+très inégale entre Cotonou et les communes rurales. Données © les
+contributeurs d'OpenStreetMap, licence ODbL : citez-les sur vos cartes.
 
 Les icônes (`cafoui/resources/icons/`) sont des dessins originaux de CGIS,
 sous GPL v3, générés par `tools/build_icons.py` : pour changer une couleur ou

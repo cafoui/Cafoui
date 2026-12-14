@@ -22,6 +22,13 @@ les points des traces (souvent très nombreux) restent décochés.</li>
 <li><b>Insérer → Communes / Départements</b> : les limites du Bénin sont intégrées à CGIS.</li>
 <li><b>Insérer → Fond de carte</b> : OpenStreetMap, tuiles XYZ ou service WMS (Internet nécessaire).</li>
 </ul>
+<p><b>Insérer → OpenStreetMap</b> : des couches tirées d'un extrait OpenStreetMap téléchargé une fois
+(par exemple <code>benin-latest.osm.pbf</code> sur download.geofabrik.de), <b>sans Internet</b> ensuite.
+Choisissez les thèmes (routes, bâtiments, écoles, santé, marchés, localités, cours d'eau, plans
+d'eau) et la zone (une commune, l'emprise de la carte ou des polygones). CGIS écrit un GeoPackage en
+UTM 31N, une couche par thème. Les routes portent leur type (<code>highway</code>) et une
+<code>vitesse</code> en km/h, prêtes pour Analyse → Accès. Un objet qui touche la zone est gardé
+entier. Citez «&#160;© les contributeurs d'OpenStreetMap&#160;» sur vos cartes (licence ODbL).</p>
 <p>Le panneau <b>Contenu</b> liste les couches : cochez pour afficher, glissez pour changer
 l'ordre, double-clic pour la symbologie, clic droit pour la table, le zoom, l'export ou la suppression.</p>
 <p><b>Exporter…</b> propose aussi le <b>GPX</b> (points et traces, pour un GPS de terrain) et le
@@ -230,7 +237,8 @@ champs) : jamais les géométries ni les valeurs.</p>
 «&#160;colore les communes par population en 5 classes et affiche leur nom&#160;»,
 «&#160;mise en page en PDF intitulée Parcelles de Godomey&#160;», «&#160;altitude moyenne de chaque commune d'après le MNT&#160;», «&#160;découpe l'image sur Abomey-Calavi&#160;», «&#160;trace les cours d'eau du MNT&#160;»,
 «&#160;bassin versant de chaque point de la couche exutoires&#160;»,
-«&#160;centre de santé le plus proche de chaque localité, en minutes&#160;».</p>
+«&#160;centre de santé le plus proche de chaque localité, en minutes&#160;»,
+«&#160;ajoute les routes et les écoles d'OpenStreetMap sur Dassa-Zoumè&#160;».</p>
 
 <h3>Parler à Kpanlingan (sans Internet)</h3>
 <p>Appuyez sur <b>F2</b> (ou <b>Kpanlingan → Appuyer pour parler</b>), dites votre ordre puis

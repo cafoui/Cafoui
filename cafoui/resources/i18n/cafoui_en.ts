@@ -1243,6 +1243,21 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Choisissez d'abord l'extrait OpenStreetMap (.osm.pbf) : Insérer → OpenStreetMap.</source>
+        <translation>First choose the OpenStreetMap extract (.osm.pbf): Insert → OpenStreetMap.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Thème</source>
+        <translation>Theme</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
+        <source>Objets</source>
+        <translation>Objects</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/executor.py"/>
         <source>Moyenne</source>
         <translation>Mean</translation>
     </message>
@@ -1480,6 +1495,16 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>« {0} » doit contenir des points (les exutoires).</source>
         <translation>“{0}” must contain points (the outlets).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Thème OpenStreetMap inconnu : {0} (possibles : {1}).</source>
+        <translation>Unknown OpenStreetMap theme: {0} (possible: {1}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Indiquez commune ou overlay pour la zone, pas les deux.</source>
+        <translation>Give commune or overlay for the area, not both.</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -1730,6 +1755,21 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Grands bassins versants du MNT {0} (plus de {1} km²)</source>
         <translation>Large watersheds of the DEM {0} (over {1} km²)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Extraire d'OpenStreetMap ({0}) sur la commune de {1}</source>
+        <translation>Extract from OpenStreetMap ({0}) over the commune of {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Extraire d'OpenStreetMap ({0}) dans les polygones de {1}</source>
+        <translation>Extract from OpenStreetMap ({0}) within the polygons of {1}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Extraire d'OpenStreetMap ({0}), tout l'extrait</source>
+        <translation>Extract from OpenStreetMap ({0}), whole extract</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -7218,6 +7258,16 @@ Detail: {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Extraire routes, écoles, centres de santé, marchés, localités… d'un fichier OpenStreetMap téléchargé (.osm.pbf), sans Internet</source>
+        <translation>Extract roads, schools, health centres, markets, places… from a downloaded OpenStreetMap file (.osm.pbf), without Internet</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Fond de carte</source>
         <translation>Basemap</translation>
     </message>
@@ -8263,6 +8313,149 @@ Continue anyway?</translation>
         <location filename="../../../cafoui/ui/new_layer_dialog.py"/>
         <source>Le fichier doit être un GeoPackage (.gpkg).</source>
         <translation>The file must be a GeoPackage (.gpkg).</translation>
+    </message>
+</context>
+<context>
+    <name>OsmDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>OpenStreetMap hors ligne</source>
+        <translation>Offline OpenStreetMap</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extraire des couches d'un fichier OpenStreetMap déjà téléchargé (.osm.pbf, par exemple l'extrait du Bénin de Geofabrik), sans Internet.</source>
+        <translation>Extract layers from an already downloaded OpenStreetMap file (.osm.pbf, for example the Geofabrik extract of Benin), without Internet.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>benin-latest.osm.pbf</source>
+        <translation>benin-latest.osm.pbf</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>…</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Thèmes</source>
+        <translation>Themes</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Très nombreux : choisissez plutôt une commune qu'un département entier.</source>
+        <translation>Very many: choose a commune rather than a whole department.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Zone</source>
+        <translation>Area</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Tout le fichier</source>
+        <translation>Whole file</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Une commune :</source>
+        <translation>A commune:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Emprise de la carte</source>
+        <translation>Map extent</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Polygones de la couche :</source>
+        <translation>Polygons of layer:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Entités sélectionnées seulement</source>
+        <translation>Selected features only</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extrait OSM :</source>
+        <translation>OSM extract:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Enregistrer dans :</source>
+        <translation>Save to:</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extraire</source>
+        <translation>Extract</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Fermer</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Données © les contributeurs d'OpenStreetMap, licence ODbL : citez-les sur vos cartes.</source>
+        <translation>Data © OpenStreetMap contributors, ODbL licence: credit them on your maps.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Extrait OpenStreetMap</source>
+        <translation>OpenStreetMap extract</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>OpenStreetMap (*.osm.pbf *.pbf *.osm)</source>
+        <translation>OpenStreetMap (*.osm.pbf *.pbf *.osm)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Fichier résultat</source>
+        <translation>Output file</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>L'emprise de la carte n'est pas disponible.</source>
+        <translation>The map extent is not available.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Choisissez une couche de polygones.</source>
+        <translation>Choose a polygon layer.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Choisissez d'abord l'extrait OpenStreetMap (.osm.pbf).</source>
+        <translation>First choose the OpenStreetMap extract (.osm.pbf).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Indiquez le fichier résultat (.gpkg).</source>
+        <translation>Enter the output file (.gpkg).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Choisissez au moins un thème.</source>
+        <translation>Choose at least one theme.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Lecture de l'extrait…</source>
+        <translation>Reading the extract…</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Annulation…</source>
+        <translation>Cancelling…</translation>
     </message>
 </context>
 <context>
@@ -9572,6 +9765,14 @@ Commune: {4}</translation>
         <location filename="../../../cafoui/ui/digitizing.py"/>
         <source>La session de modification de « {0} » est fermée.</source>
         <translation>The editing session of “{0}” is closed.</translation>
+    </message>
+</context>
+<context>
+    <name>_ExtractThread</name>
+    <message>
+        <location filename="../../../cafoui/ui/osm_dialog.py"/>
+        <source>Mémoire insuffisante : choisissez une zone plus petite ou moins de thèmes.</source>
+        <translation>Not enough memory: choose a smaller area or fewer themes.</translation>
     </message>
 </context>
 </TS>
