@@ -1451,6 +1451,61 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » contient des lignes : il faut des points ou des polygones pour {1}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » doit contenir des routes (lignes).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Coût inconnu : {0} (possibles : {1}).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>les services</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Seuils invalides : {0}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Les seuils doivent être positifs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>les lieux</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Seuil invalide : {0}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Le seuil des lieux isolés doit être positif.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} km</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Intervalle invalide : {0}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1642,6 +1697,26 @@ Sans clé enregistrée ici, Kpanlingan utilise une connexion faite avec « ant a
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Grands bassins versants du MNT {0} (plus de {1} km²)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Zones desservies à moins de {0} par les routes de {1}, autour de {2}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Service de {0} le plus proche de chaque lieu de {1}, en temps de trajet par les routes de {2}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Service de {0} le plus proche de chaque lieu de {1}, par les routes de {2}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source> ; lieux isolés au-delà de {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3264,16 +3339,6 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/core/network.py"/>
         <source>m</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/network.py"/>
-        <source>{0} min</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/network.py"/>
-        <source>{0} km</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

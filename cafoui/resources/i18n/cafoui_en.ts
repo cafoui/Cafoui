@@ -1483,6 +1483,61 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » contient des lignes : il faut des points ou des polygones pour {1}.</source>
+        <translation>“{0}” contains lines: {1} need points or polygons.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>« {0} » doit contenir des routes (lignes).</source>
+        <translation>“{0}” must contain roads (lines).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Coût inconnu : {0} (possibles : {1}).</source>
+        <translation>Unknown cost: {0} (possible: {1}).</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>les services</source>
+        <translation>the services</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Seuils invalides : {0}.</source>
+        <translation>Invalid thresholds: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Les seuils doivent être positifs.</source>
+        <translation>Thresholds must be positive.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>les lieux</source>
+        <translation>the places</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Seuil invalide : {0}.</source>
+        <translation>Invalid threshold: {0}.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Le seuil des lieux isolés doit être positif.</source>
+        <translation>The threshold for isolated places must be positive.</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} min</source>
+        <translation>{0} min</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>{0} km</source>
+        <translation>{0} km</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Intervalle invalide : {0}.</source>
         <translation>Invalid interval: {0}.</translation>
     </message>
@@ -1675,6 +1730,26 @@ Without a key saved here, Kpanlingan uses a sign-in made with “ant auth login�
         <location filename="../../../cafoui/assistant/plan.py"/>
         <source>Grands bassins versants du MNT {0} (plus de {1} km²)</source>
         <translation>Large watersheds of the DEM {0} (over {1} km²)</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Zones desservies à moins de {0} par les routes de {1}, autour de {2}</source>
+        <translation>Areas within {0} by the roads of {1}, around {2}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Service de {0} le plus proche de chaque lieu de {1}, en temps de trajet par les routes de {2}</source>
+        <translation>Nearest service of {0} for each place of {1}, in travel time by the roads of {2}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source>Service de {0} le plus proche de chaque lieu de {1}, par les routes de {2}</source>
+        <translation>Nearest service of {0} for each place of {1}, by the roads of {2}</translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/assistant/plan.py"/>
+        <source> ; lieux isolés au-delà de {0}</source>
+        <translation>; isolated places beyond {0}</translation>
     </message>
     <message>
         <location filename="../../../cafoui/assistant/plan.py"/>
@@ -3299,16 +3374,6 @@ Detail: {0}</translation>
         <location filename="../../../cafoui/core/network.py"/>
         <source>m</source>
         <translation>m</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/network.py"/>
-        <source>{0} min</source>
-        <translation>{0} min</translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/network.py"/>
-        <source>{0} km</source>
-        <translation>{0} km</translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/network.py"/>

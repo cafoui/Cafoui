@@ -37,6 +37,7 @@ from qgis.PyQt.QtWidgets import (
 from cafoui.core.formatting import format_number, format_value
 from cafoui.core.i18n import tr
 from cafoui.core.network import (
+    guess_speed_field,
     DEFAULT_BAND,
     DEFAULT_SPEED,
     NetworkError,
@@ -249,13 +250,10 @@ class AccessibilityDialog(QDialog):
         self.speed_combo.clear()
         self.speed_combo.addItem(self.tr("(aucun : vitesse par défaut)"), "")
         layer = self.roads_combo.layer()
-        guess = ""
         if layer is not None:
             for field in layer.fields():
                 self.speed_combo.addItem(field.name(), field.name())
-                if not guess and field.name().lower() in ("maxspeed", "vitesse", "speed",
-                                                          "highway", "fclass", "type"):
-                    guess = field.name()
+        guess = guess_speed_field(layer)
         index = self.speed_combo.findData(current if current else guess)
         self.speed_combo.setCurrentIndex(max(0, index))
 

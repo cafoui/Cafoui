@@ -13,7 +13,13 @@ from dataclasses import dataclass
 
 from qgis.PyQt import sip
 
-from cafoui.assistant.plan import GEOPROCESSING_OPERATIONS, Step, find_layer, step_reference
+from cafoui.assistant.plan import (
+    DEFAULT_ACCESS_THRESHOLDS,
+    GEOPROCESSING_OPERATIONS,
+    Step,
+    find_layer,
+    step_reference,
+)
 from cafoui.core.attributes import (
     FieldEditError,
     add_field,
@@ -240,6 +246,9 @@ def _execute(step: Step, project, outputs: dict, ask_path) -> StepResult:
     if op in ("streams", "watershed"):
         return _hydrology(step, layer, project, outputs, ask_path)
 
+    if op in ("service_areas", "nearest_service"):
+        return _access(step, layer, project, outputs)
+
     if op == "exposure":
         zones = resolve_layer(a["overlay"], project, outputs)
         try:
@@ -442,6 +451,41 @@ def _hydrology(step: Step, dem, project, outputs: dict, ask_path) -> StepResult:
                  [[name, round(area, 3)] for name, area in result.areas_km2])
     return StepResult(tr("« {0} » ajoutée à la carte. {1}").format(layer.name(), result.message()),
                       layer=layer, table=table, path=result.path, zoom_layer=layer)
+
+
+def _access(step: Step, layer, project, outputs: dict) -> StepResult:
+    """Module 22 : zones desservies ou service le plus proche, par la route (couches
+    temporaires)."""
+    from cafoui.core import network
+    from cafoui.core.layers import name_field
+
+    a = step.arguments
+    roads = resolve_layer(a["roads"], project, outputs)
+    method = a.get("method") or "distance"
+    scale = 1000 if method == "distance" else 1          # km → m ; minutes telles quelles
+    settings = network.NetworkSettings(method, network.guess_speed_field(roads))
+    only_selected = bool(a.get("only_selected"))
+    try:
+        if step.operation == "service_areas":
+            thresholds = [value * scale for value in a.get("thresholds") or
+                          DEFAULT_ACCESS_THRESHOLDS[method]]
+            lines, zones, report = network.service_areas(roads, layer, thresholds, settings,
+                                                         only_selected, project=project)
+            add_layer(project, zones)
+            add_layer(project, lines)
+            outputs[step.number] = zones
+            return StepResult(report.message(), layer=zones, zoom_layer=zones)
+        services = resolve_layer(a["overlay"], project, outputs)
+        threshold = a.get("distance")
+        result, report = network.nearest_service(
+            roads, layer, services, settings,
+            threshold * scale if threshold is not None else None,
+            a.get("field") or name_field(services), only_selected, project)
+    except network.NetworkError as error:
+        raise StepError(str(error)) from None
+    add_layer(project, result)
+    outputs[step.number] = result
+    return StepResult(report.message(), layer=result, table=report.table())
 
 
 def _raster_step(step: Step, layer, project, outputs: dict, ask_path) -> StepResult:

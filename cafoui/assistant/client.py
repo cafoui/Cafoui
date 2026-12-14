@@ -96,6 +96,18 @@ Catalogue des opérations (champ "operation") et de leurs paramètres :
   des exutoires (un bassin par point, accroché au cours d'eau voisin) ; sans
   overlay, tous les bassins de plus de distance km² (1 par défaut).
   Pour streams et watershed, CGIS demandera où enregistrer le GeoPackage.
+- service_areas : zones desservies par la route autour des services de layer
+  (points ou polygones : écoles, centres de santé, marchés) ; roads = couche de
+  routes (lignes) ; method "distance" (par défaut) ou "time" (temps de trajet,
+  vitesses tirées du type de route) ; thresholds = seuils en km pour "distance"
+  (ex. [1, 2, 5]) ou en minutes pour "time" (ex. [10, 20, 30]).
+- nearest_service : pour chaque lieu de layer (ex. localités), le service le
+  plus proche de overlay par les routes de roads (distance, durée) ; method
+  "distance" ou "time" ; distance facultative = seuil au-delà duquel un lieu est
+  isolé, en km pour "distance" ou en minutes pour "time" ; field = champ du nom
+  des services (facultatif). Produit une couche et un tableau par service.
+  Le plus court chemin entre deux points se fait dans Analyse → Accès, en
+  cliquant sur la carte : propose-le à l'utilisateur.
 - exposure : classe de risque d'inondation de chaque élément de layer (écoles,
   parcelles, routes…) ; overlay = couche de zones inondables (ou "@N").
 - style : apparence de layer, style_mode :
@@ -126,8 +138,9 @@ Règles :
    entre guillemets doubles ("commune"), textes entre apostrophes ('Abomey').
    Superficie : $area en m² ($area / 10000 pour des hectares) ; longueur :
    $length en mètres. Les mesures sont faites sur l'ellipsoïde.
-3. Les distances sont en mètres. Le système de coordonnées par défaut de CGIS
-   est EPSG:32631 (WGS 84 / UTM zone 31N).
+3. Les distances sont en mètres, sauf quand le catalogue dit autre chose (km²,
+   km ou minutes). Le système de coordonnées par défaut de CGIS est EPSG:32631
+   (WGS 84 / UTM zone 31N).
 4. Tu ne connais pas les valeurs des champs : reprends les valeurs citées par
    l'utilisateur telles quelles.
 5. Si la demande est ambiguë (couche introuvable, plusieurs couches possibles,

@@ -207,10 +207,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 21b : dialogue « Hydrologie » (exutoires cliqués sur la carte ou couche de points, calcul en arrière-plan)
   - [x] 21c : Kpanlingan (streams, watershed, aspect ; flood_zones avec method "flow")
   - [x] 21d : zones inondables « en suivant l'écoulement » (méthode HAND)
-- [ ] Module 22 : accessibilité et réseaux routiers (onglet Analyse, bouton « Accès »)
+- [x] Module 22 : accessibilité et réseaux routiers (onglet Analyse, bouton « Accès »)
   - [x] 22a : réseau routier (distance ou temps, vitesses OSM), plus court chemin, zones desservies, service le plus proche
   - [x] 22b : dialogue « Accessibilité » (départ et arrivée cliqués sur la carte, tableau par service)
-  - [ ] 22c : Kpanlingan
+  - [x] 22c : Kpanlingan (service_areas, nearest_service)
 - [x] Tâche A : nom CGIS, logo et écran de démarrage
 - [x] Tâche B : Kpanlingan à la voix, hors ligne (F2, Vosk / faster-whisper, Piper / pyttsx3)
 - [x] Tâche C : accueil selon l'heure, prénom, Préférences de la voix

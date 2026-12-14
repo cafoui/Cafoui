@@ -27,6 +27,7 @@ from cafoui.core.network import (
     is_network_layer,
     nearest_service,
     service_areas,
+    guess_speed_field,
     shortest_path,
     speed_of,
 )
@@ -94,6 +95,15 @@ def test_speed_of():
     assert speed_of("chemin inconnu", settings) == 25
     assert speed_of(None, settings) == 25
     assert speed_of(-3, settings) == 25
+
+
+def test_guess_speed_field(qgis_app):
+    assert guess_speed_field(roads_layer()) == "highway"
+    layer = QgsVectorLayer("LineString?crs=EPSG:32631&field=nom:string&field=Vitesse:double&"
+                           "field=fclass:string", "r", "memory")
+    assert guess_speed_field(layer) == "Vitesse"      # la vitesse passe avant le type
+    assert guess_speed_field(points_layer([km(0, 0)])) == ""
+    assert guess_speed_field(None) == ""
 
 
 def test_settings():

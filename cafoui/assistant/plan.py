@@ -87,6 +87,11 @@ OPERATIONS = {
                   accepts_raster=True),
         Operation("watershed", ("layer", "overlay", "distance", "only_selected"), ("layer",),
                   produces_layer=True, accepts_raster=True),
+        Operation("service_areas", ("layer", "roads", "thresholds", "method", "only_selected"),
+                  ("layer", "roads"), produces_layer=True),
+        Operation("nearest_service", ("layer", "overlay", "roads", "method", "distance", "field",
+                                      "only_selected"), ("layer", "overlay", "roads"),
+                  produces_layer=True),
         Operation("style", ("layer", "style_mode", "field", "method", "classes", "ramp", "color"),
                   ("layer", "style_mode"), accepts_raster=True),
         Operation("labels", ("layer", "field"), ("layer",)),
@@ -135,10 +140,16 @@ _STEP_PROPERTIES = {
     "ramp": _nullable("string"),
     "color": _nullable("string"),
     "grid": {"type": "boolean"},
+    "roads": _nullable("string"),
+    "thresholds": {"type": "array", "items": {"type": "number"}},
 }
 
 # Méthodes de l'opération « flood_zones » (voir core/flood.py).
 FLOOD_METHODS = ("distance", "flow")
+
+# Coût des trajets (service_areas, nearest_service) et seuils par défaut, en km ou en minutes.
+ACCESS_METHODS = ("distance", "time")
+DEFAULT_ACCESS_THRESHOLDS = {"distance": (1.0, 2.0, 5.0), "time": (10.0, 20.0, 30.0)}
 
 # Représentations possibles pour l'opération « style ».
 STYLE_MODES = ("single", "categories", "classes", "raster")
@@ -232,6 +243,8 @@ def parse_plan(text: str) -> Plan:
             value = _clean(raw.get(name))
             if name == "fields":
                 value = [str(v).strip() for v in (value or []) if str(v).strip()]
+            if name == "thresholds":
+                value = list(value) if isinstance(value, (list, tuple)) else []
             # Attention : en Python, 0 == False ; une distance 0 doit rester visible.
             if value is not None and value is not False and value != []:
                 arguments[name] = value
@@ -339,6 +352,8 @@ def _validate_step(plan: Plan, step: Step, project) -> None:
         _validate_hydrology(plan, step, project)
     if operation in ("zonal_statistics", "clip_raster"):
         _validate_raster(plan, step, layer, project)
+    if operation in ("service_areas", "nearest_service"):
+        _validate_access(plan, step, vector, project)
     if operation == "exposure":
         if layer is not None and layer.type() != QgsMapLayer.LayerType.VectorLayer:
             raise ValueError(tr("« {0} » n'est pas une couche vecteur.").format(layer.name()))
@@ -530,6 +545,57 @@ def _validate_hydrology(plan: Plan, step: Step, project) -> None:
                              .format(outlets.name()))
 
 
+def _not_lines(layer, role: str) -> None:
+    if layer is not None and layer.geometryType() == Qgis.GeometryType.Line:
+        raise ValueError(tr("« {0} » contient des lignes : il faut des points ou des polygones "
+                            "pour {1}.").format(layer.name(), role))
+
+
+def _validate_access(plan: Plan, step: Step, layer, project) -> None:
+    """Accessibilité (module 22) : routes en lignes, lieux et services en points ou
+    polygones, seuils positifs en km (distance) ou en minutes (time)."""
+    args = step.arguments
+    roads = _check_reference(plan, step, args["roads"], project)
+    if roads is not None and (roads.type() != QgsMapLayer.LayerType.VectorLayer
+                              or roads.geometryType() != Qgis.GeometryType.Line):
+        raise ValueError(tr("« {0} » doit contenir des routes (lignes).").format(roads.name()))
+    method = args.setdefault("method", "distance")
+    if method not in ACCESS_METHODS:
+        raise ValueError(tr("Coût inconnu : {0} (possibles : {1}).")
+                         .format(method, ", ".join(ACCESS_METHODS)))
+    if step.operation == "service_areas":
+        _not_lines(layer, tr("les services"))
+        try:
+            values = sorted({float(value) for value in
+                             args.get("thresholds") or DEFAULT_ACCESS_THRESHOLDS[method]})
+        except (TypeError, ValueError):
+            raise ValueError(tr("Seuils invalides : {0}.").format(args.get("thresholds"))) \
+                from None
+        if values[0] <= 0:
+            raise ValueError(tr("Les seuils doivent être positifs."))
+        args["thresholds"] = values
+        return
+    _not_lines(layer, tr("les lieux"))
+    services = _check_reference(plan, step, args["overlay"], project)
+    _not_lines(services, tr("les services"))
+    if "field" in args:
+        _check_field(services, args["field"])
+    if "distance" in args:
+        try:
+            threshold = float(args["distance"])
+        except (TypeError, ValueError):
+            raise ValueError(tr("Seuil invalide : {0}.").format(args["distance"])) from None
+        if threshold <= 0:
+            raise ValueError(tr("Le seuil des lieux isolés doit être positif."))
+        args["distance"] = threshold
+
+
+def _access_values(values, method: str) -> str:
+    """« 1, 2, 5 km » ou « 10, 20, 30 min »."""
+    numbers = ", ".join(format_number(float(value), 1).removesuffix(",0") for value in values)
+    return (tr("{0} min") if method == "time" else tr("{0} km")).format(numbers)
+
+
 def _validate_relief(step: Step, layer) -> None:
     """Courbes, pentes, ombrage : un MNT, un intervalle positif, une unité connue."""
     from cafoui.core.relief import SLOPE_UNITS, is_dem_candidate
@@ -664,6 +730,27 @@ def describe_step(step: Step) -> str:
         else:
             text = tr("Grands bassins versants du MNT {0} (plus de {1} km²)").format(
                 layer, _km2(a.get("distance")))
+    elif op == "service_areas":
+        method = a.get("method") or "distance"
+        values = a.get("thresholds") or DEFAULT_ACCESS_THRESHOLDS.get(method, ())
+        try:
+            limits = _access_values(values, method)
+        except (TypeError, ValueError):
+            limits = str(values)
+        text = tr("Zones desservies à moins de {0} par les routes de {1}, autour de {2}").format(
+            limits, layer_label(a.get("roads", "")), layer)
+    elif op == "nearest_service":
+        method = a.get("method") or "distance"
+        text = (tr("Service de {0} le plus proche de chaque lieu de {1}, en temps de trajet par "
+                   "les routes de {2}") if method == "time" else
+                tr("Service de {0} le plus proche de chaque lieu de {1}, par les routes de {2}")) \
+            .format(overlay, layer, layer_label(a.get("roads", "")))
+        if a.get("distance") is not None:
+            try:
+                text += tr(" ; lieux isolés au-delà de {0}").format(
+                    _access_values([a["distance"]], method))
+            except (TypeError, ValueError):
+                pass
     elif op == "overlaps":
         text = tr("Chercher les chevauchements entre les polygones de {0}").format(layer)
     elif op == "check_layer":

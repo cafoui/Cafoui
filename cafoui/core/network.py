@@ -135,6 +135,18 @@ def check_roads(roads) -> None:
         raise NetworkError(tr("« {0} » ne contient aucune route.").format(roads.name()))
 
 
+# Noms de champs reconnus pour la vitesse (km/h) ou le type de route (OpenStreetMap).
+SPEED_FIELD_NAMES = ("maxspeed", "vitesse", "speed", "highway", "fclass", "type")
+
+
+def guess_speed_field(layer) -> str:
+    """Champ de vitesse ou de type de route de ``layer`` (« » si aucun ne ressemble)."""
+    if layer is None:
+        return ""
+    names = {field.name().lower(): field.name() for field in layer.fields()}
+    return next((names[name] for name in SPEED_FIELD_NAMES if name in names), "")
+
+
 def speed_of(value, settings: NetworkSettings) -> float:
     """Vitesse (km/h) d'une route d'après la valeur de son champ de vitesse ou de type."""
     if value is None or str(value) in ("", "NULL"):

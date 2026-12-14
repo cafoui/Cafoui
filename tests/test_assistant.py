@@ -56,7 +56,7 @@ def step(operation, **values):
     """Étape au format JSON de l'IA (tous les champs présents, comme l'impose le schéma)."""
     data = {name: None for name in RESPONSE_SCHEMA["properties"]["steps"]["items"]["properties"]}
     data.update({"operation": operation, "explanation": "", "merge": False, "fields": [],
-                 "only_selected": False, "grid": False})
+                 "only_selected": False, "grid": False, "thresholds": []})
     data.update(values)
     return data
 
@@ -770,3 +770,57 @@ def test_hydrology_operations(project, tmp_path):
     assert result.layer.name() == "Exposition des versants"
     result = execute_step(plan.steps[4], project, outputs, ask)
     assert "Zones inondables enregistrées" in result.message
+
+
+def test_access_operations(project):
+    """Module 22 : zones desservies et service le plus proche par la route."""
+    from cafoui.core.network import NETWORK_PROPERTY
+    from tests.test_network import km, points_layer, roads_layer
+
+    add_layer(project, roads_layer())
+    add_layer(project, points_layer([km(0, 0), km(5, 5)], ["Nord", "Sud"], "centres"))
+    add_layer(project, points_layer([km(1, 0), km(4, 5), km(5, 0)], ["A", "B", "C"], "localites"))
+    plan = plan_of(project,
+                   step("service_areas", layer="centres", roads="routes", thresholds=[2, 1, 2]),
+                   step("service_areas", layer="centres", roads="routes", method="time"),
+                   step("nearest_service", layer="localites", overlay="centres", roads="routes",
+                        distance=3, field="nom"),
+                   step("nearest_service", layer="localites", overlay="centres", roads="routes",
+                        method="time", distance=12),
+                   step("service_areas", layer="centres", roads="localites"),
+                   step("service_areas", layer="routes", roads="routes"),
+                   step("service_areas", layer="centres", roads="routes", thresholds=[-1]),
+                   step("nearest_service", layer="localites", overlay="centres", roads="routes",
+                        method="velo"),
+                   step("nearest_service", layer="localites", overlay="centres", roads="routes",
+                        field="inconnu"),
+                   step("nearest_service", layer="localites", overlay="centres"))
+    errors = [s.error for s in plan.steps]
+    assert errors[:4] == ["", "", "", ""]
+    assert "lignes" in errors[4] and "routes (lignes)" in errors[4]
+    assert "points ou des polygones" in errors[5]
+    assert "positifs" in errors[6] and "inconnu" in errors[7]
+    assert "Champ inconnu" in errors[8] and "roads" in errors[9]
+    assert plan.steps[0].arguments["thresholds"] == [1.0, 2.0]   # triés, sans doublon
+    assert describe_step(plan.steps[0]) == \
+        "Zones desservies à moins de 1, 2 km par les routes de « routes », autour de « centres »"
+    assert describe_step(plan.steps[1]).startswith("Zones desservies à moins de 10, 20, 30 min")
+    assert describe_step(plan.steps[2]) == (
+        "Service de « centres » le plus proche de chaque lieu de « localites », par les routes "
+        "de « routes » ; lieux isolés au-delà de 3 km")
+    assert "en temps de trajet" in describe_step(plan.steps[3])
+
+    outputs = {}
+    result = execute_step(plan.steps[0], project, outputs, None)
+    assert result.layer.customProperty(NETWORK_PROPERTY) == "service_zones"
+    assert "Surface desservie" in result.message
+    assert len([layer for layer in project.mapLayers().values()
+                if layer.customProperty(NETWORK_PROPERTY, "")]) == 2
+    result = execute_step(plan.steps[2], project, outputs, None)
+    rows = {f["nom"]: f for f in result.layer.getFeatures()}
+    assert rows["A"]["service"] == "Nord" and rows["B"]["service"] == "Sud"
+    assert rows["C"]["isole"] == "oui"                       # 5 km du plus proche
+    headers, table = result.table
+    assert headers[2] == "Distance moyenne (km)"
+    result = execute_step(plan.steps[3], project, outputs, None)
+    assert result.table[0][2] == "Durée moyenne (min)"
