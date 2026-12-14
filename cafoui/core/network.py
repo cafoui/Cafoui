@@ -417,8 +417,9 @@ class ServiceReport:
     def message(self) -> str:
         text = tr("{0} service(s) pris en compte.").format(self.services)
         if self.areas:
-            text += " " + "; ".join(tr("{0} : {1} km²").format(label, format_number(area, 2))
-                                    for label, area in self.areas)
+            text += " " + tr("Surface desservie {0}.").format(" ; ".join(
+                tr("{0} : {1} km²").format(label, format_number(area, 2))
+                for label, area in self.areas))
         if self.off_network:
             text += " " + tr("{0} service(s) à plus de {1} km d'une route.").format(
                 self.off_network, format_number(FAR_FROM_ROAD / 1000, 0))
@@ -617,9 +618,14 @@ class NearestReport:
         return text
 
     def table(self) -> tuple:
-        headers = [tr("Service"), tr("Lieux desservis"),
-                   tr("Coût moyen ({0})").format(self.unit)]
-        rows = [[name, count, round(total / count, 1) if count else None]
+        """(en-têtes, lignes) : un service par ligne, du plus fréquenté au moins fréquenté ;
+        distance moyenne en km, ou durée moyenne en minutes."""
+        if self.mode == "time":
+            mean_header, scale, digits = tr("Durée moyenne (min)"), 1, 1
+        else:
+            mean_header, scale, digits = tr("Distance moyenne (km)"), 1000, 2
+        headers = [tr("Service"), tr("Lieux desservis"), mean_header]
+        rows = [[name, count, round(total / count / scale, digits) if count else None]
                 for name, (count, total) in sorted(self.by_service.items(),
                                                    key=lambda item: -item[1][0])]
         return headers, rows

@@ -266,7 +266,7 @@ def test_nearest_service(qgis_app):
     assert "2 au-delà de 2,5 km" in report.message()
     assert "en moyenne à 2,53 km" in report.message()
     headers, table = report.table()
-    assert headers == ["Service", "Lieux desservis", "Coût moyen (m)"]
+    assert headers == ["Service", "Lieux desservis", "Distance moyenne (km)"]
     assert {row[0]: row[1] for row in table} == {"Hôpital A": 2, "Hôpital B": 1}
     assert result.renderer().type() == "categorizedSymbol"
     assert is_network_layer(result)

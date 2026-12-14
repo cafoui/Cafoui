@@ -95,6 +95,204 @@
     </message>
 </context>
 <context>
+    <name>AccessibilityDialog</name>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Accessibilité</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Trajets par la route, à partir d'une couche de routes (lignes reliées entre elles, ex. OpenStreetMap).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Distance (km)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Temps de trajet (minutes)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Champ de la vitesse en km/h, ou du type de route OpenStreetMap (primary, track…), converti en vitesse. Sans champ : la vitesse par défaut partout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source> km/h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Routes :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Coût :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Vitesse selon le champ :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Vitesse par défaut :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Itinéraire</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Zones desservies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Service le plus proche</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Calculer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Fermer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Départ :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Arrivée :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Cliquer sur la carte</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>non choisi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Le trajet entre un point et la route la plus proche est compté en ligne droite (à pied, 5 km/h, pour le temps).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Entités sélectionnées seulement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Les zones sont des bandes de cette largeur de part et d'autre des routes atteintes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Services :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Largeur de bande :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Lieux sélectionnés seulement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Signaler les lieux isolés, au-delà de :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Lieux (ex. localités) :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Services (ex. centres de santé) :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Nom des services :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>(aucun : vitesse par défaut)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>(numéro)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Seuils (km) :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Seuils (minutes) :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source> km</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source> min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Ajoutez d'abord une couche de routes (lignes) à la carte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Cliquez d'abord le départ et l'arrivée sur la carte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Ajoutez d'abord la couche des services (points).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Choisissez la couche des lieux et celle des services.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AddFieldDialog</name>
     <message>
         <location filename="../../../cafoui/ui/field_dialogs.py"/>
@@ -3155,6 +3353,11 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/core/network.py"/>
+        <source>Surface desservie {0}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
         <source>{0} service(s) à plus de {1} km d'une route.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3215,17 +3418,22 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/core/network.py"/>
+        <source>Durée moyenne (min)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
+        <source>Distance moyenne (km)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/core/network.py"/>
         <source>Service</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../../cafoui/core/network.py"/>
         <source>Lieux desservis</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../cafoui/core/network.py"/>
-        <source>Coût moyen ({0})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4492,6 +4700,16 @@ Détail : {0}</source>
     <message>
         <location filename="../../../cafoui/layout/parcel_sheet.py"/>
         <source>Fiches parcellaires</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Seuil invalide : « {0} ».</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/accessibility_dialog.py"/>
+        <source>Indiquez au moins un seuil (ex. 1; 2; 5).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6856,6 +7074,16 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Accès</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Trajets par la route : itinéraire, zones desservies autour des services, service le plus proche de chaque localité</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Cours d'eau</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7011,7 +7239,7 @@ Détail : {0}</source>
     </message>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
-        <source>Inondation</source>
+        <source>Territoire</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7475,6 +7703,16 @@ Continuer quand même ?</source>
     <message>
         <location filename="../../../cafoui/ui/main_window.py"/>
         <source>Ajoutez d'abord un MNT (raster des altitudes) à la carte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Cliquez le départ sur la carte.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../../cafoui/ui/main_window.py"/>
+        <source>Cliquez l'arrivée sur la carte.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

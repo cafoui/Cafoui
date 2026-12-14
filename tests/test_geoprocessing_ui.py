@@ -64,7 +64,7 @@ def test_ribbon_opens_tool_with_current_layer(window, parcels):
     labels = [a.text() for g in window.ribbon.tab("analysis").groups() for a in g.actions_list()]
     assert labels == ["Tampon", "Intersection", "Découpe", "Union", "Fusion", "Reprojection",
                       "Statistiques", "Résumer par commune", "Courbes de niveau", "Pentes",
-                      "Ombrage", "Profil", "Zones inondables", "Boîte à outils"]
+                      "Ombrage", "Profil", "Zones inondables", "Accès", "Boîte à outils"]
     window.tool_actions["buffer"].trigger()
     panel = window.geoprocessing_panel
     assert panel.isVisible()

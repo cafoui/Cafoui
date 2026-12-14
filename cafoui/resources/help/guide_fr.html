@@ -165,6 +165,26 @@ drainée.</li>
 <p>Ces calculs se limitent à 6 millions de cellules (ex. 2 400 × 2 400 : une commune en SRTM
 30 m) : découpez d'abord un MNT plus grand. Un MNT en degrés est reprojeté en UTM 31N.</p>
 
+<p><b>Analyse → Accès</b> : trajets par la route, à partir d'une couche de routes (lignes reliées
+entre elles, par exemple OpenStreetMap). Le coût est la <b>distance</b> ou le <b>temps de
+trajet</b> : la vitesse vient d'un champ en km/h, ou du type de route OpenStreetMap
+(<code>primary</code>, <code>track</code>…), sinon de la vitesse par défaut (30 km/h).</p>
+<ul>
+<li><b>Itinéraire</b> : cliquez le départ puis l'arrivée sur la carte ; CGIS trace le plus court
+chemin et donne sa longueur et sa durée.</li>
+<li><b>Zones desservies</b> : autour de chaque service (école, centre de santé, marché), les
+secteurs à moins de 1, 2 et 5 km (ou 10, 20, 30 minutes) par la route, avec leur surface. Les
+seuils se tapent séparés par «&#160;;&#160;».</li>
+<li><b>Service le plus proche</b> : pour chaque localité, le service le plus proche par la route
+(champs <code>service</code>, <code>distance_m</code>, <code>duree_min</code>,
+<code>acces_m</code>) ; les lieux isolés au-delà d'un seuil sont signalés
+(<code>isole</code>) et un tableau résume chaque service.</li>
+</ul>
+<p>Le trajet entre un point et la route la plus proche compte en ligne droite (à pied, 5 km/h).
+Les sens uniques et les interdictions de tourner sont ignorés ; deux routes ne se rejoignent que
+si elles partagent un sommet (un pont ne croise donc pas la route du dessous). Les résultats sont
+des couches temporaires : exportez-les pour les garder.</p>
+
 <h2><a name="mise_en_page"></a>8. Mise en page</h2>
 <p><b>Mise en page → Nouvelle mise en page</b> : titre, légende, barre d'échelle, flèche du nord
 et cartouche, <b>carroyage</b> (lignes et coordonnées : mètres en UTM, degrés en EPSG:4326),

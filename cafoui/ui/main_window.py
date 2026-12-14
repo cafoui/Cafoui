@@ -137,6 +137,7 @@ from cafoui.ui.digitizing import (
     make_draw_tools,
 )
 from cafoui.ui.editing import EditingController, busy
+from cafoui.ui.accessibility_dialog import AccessibilityDialog
 from cafoui.ui.flood_dialog import FloodDialog
 from cafoui.ui.geoprocessing_panel import GeoprocessingPanel
 from cafoui.ui.hydrology_dialog import HydrologyDialog
@@ -780,6 +781,13 @@ class MainWindow(QMainWindow):
             self.tr("Exposition des versants d'un MNT : nord, est, sud, ouest…"),
             lambda: self.open_relief_dialog("aspect"),
         )
+        # Accessibilité (module 22)
+        self.action_accessibility = self._make_action(
+            self.tr("Accès"), "service_area",
+            self.tr("Trajets par la route : itinéraire, zones desservies autour des services, "
+                    "service le plus proche de chaque localité"),
+            lambda: self.open_accessibility_dialog(),
+        )
         # Hydrologie (module 21)
         self.action_streams = self._make_action(
             self.tr("Cours d'eau"), "streams",
@@ -868,8 +876,9 @@ class MainWindow(QMainWindow):
         group = tab.add_group(self.tr("Relief"))
         group.add_small_actions([self.action_contours, self.action_slope, self.action_hillshade])
         group.add_action(self.action_profile)
-        group = tab.add_group(self.tr("Inondation"))
+        group = tab.add_group(self.tr("Territoire"))
         group.add_action(self.action_flood)
+        group.add_action(self.action_accessibility)
         group = tab.add_group(self.tr("Outils"))
         group.add_action(self.action_toolbox)
 
@@ -1335,6 +1344,7 @@ class MainWindow(QMainWindow):
             self.voice.shutdown()
             self.close_flood_dialog()
             self.close_hydrology_dialog()
+            self.close_accessibility_dialog()
             self.close_profile_dialog()
             # Outil neutre avant la destruction : l'outil de dessin QGIS, désactivé
             # par le canevas mourant, relirait sinon une couche déjà détruite.
@@ -1952,6 +1962,81 @@ class MainWindow(QMainWindow):
             marker.setColor(QColor("#c0392b"))
             self.profile_marker = marker
         marker.setCenter(point)
+
+    # ------------------------------------------------------------------
+    # Accessibilité (module 22)
+    # ------------------------------------------------------------------
+    def open_accessibility_dialog(self, task: str = None) -> AccessibilityDialog:
+        dialog = getattr(self, "accessibility_dialog", None)
+        if dialog is None:
+            dialog = AccessibilityDialog(self.project, self)
+            dialog.layers_ready.connect(self._on_accessibility_layers)
+            dialog.pick_requested.connect(self._pick_route_point)
+            dialog.points_changed.connect(self._show_route_points)
+            dialog.finished.connect(lambda _result: self._show_route_points(None, None))
+            self.accessibility_dialog = dialog
+        dialog.refresh_layers()
+        if task:
+            dialog.set_task(task)
+        dialog.show()
+        dialog.raise_()
+        return dialog
+
+    def close_accessibility_dialog(self) -> None:
+        dialog = getattr(self, "accessibility_dialog", None)
+        if dialog is not None:
+            dialog.close()
+            self._show_route_points(None, None)
+            dialog.deleteLater()
+            self.accessibility_dialog = None
+
+    def _on_accessibility_layers(self, layers: list, message: str) -> None:
+        """Résultats en mémoire (couches temporaires, à exporter pour les garder)."""
+        for layer in layers:
+            add_layer(self.project, layer)
+        self.show_message(message, Qgis.MessageLevel.Success, duration=12)
+
+    def _pick_route_point(self, role: str) -> None:
+        tool = getattr(self, "tool_route_point", None)
+        if role:
+            if tool is None:
+                tool = QgsMapToolEmitPoint(self.canvas)
+                tool.canvasClicked.connect(self._on_route_point_clicked)
+                tool.deactivated.connect(self._on_route_tool_left)
+                self.tool_route_point = tool
+            self.canvas.setMapTool(tool)
+            self.show_message(self.tr("Cliquez le départ sur la carte.") if role == "start"
+                              else self.tr("Cliquez l'arrivée sur la carte."),
+                              Qgis.MessageLevel.Info)
+        elif tool is not None and self.canvas.mapTool() is tool:
+            self.canvas.setMapTool(self.tool_pan)
+
+    def _on_route_point_clicked(self, point, _button=None) -> None:
+        dialog = getattr(self, "accessibility_dialog", None)
+        if dialog is not None:
+            dialog.set_point(point, self.canvas.mapSettings().destinationCrs())
+
+    def _on_route_tool_left(self) -> None:
+        dialog = getattr(self, "accessibility_dialog", None)
+        if dialog is not None and self.canvas.mapTool() is getattr(self, "tool_route_point",
+                                                                   None):
+            dialog.release_pick_buttons()
+
+    def _show_route_points(self, start, end) -> None:
+        """Rond vert au départ, rond rouge à l'arrivée."""
+        for marker in getattr(self, "route_markers", []):
+            self.canvas.scene().removeItem(marker)
+        self.route_markers = []
+        for point, color in ((start, "#2e7d4f"), (end, "#c0392b")):
+            if point is None:
+                continue
+            marker = QgsVertexMarker(self.canvas)
+            marker.setIconType(QgsVertexMarker.IconType.ICON_CIRCLE)
+            marker.setIconSize(13)
+            marker.setPenWidth(4)
+            marker.setColor(QColor(color))
+            marker.setCenter(point)
+            self.route_markers.append(marker)
 
     # ------------------------------------------------------------------
     # Hydrologie (module 21)

@@ -287,6 +287,18 @@ ICONS = {
                path("M12 12H2.5a9.5 9.5 0 0 1 2.8-6.7z", "#b05aa8", 'stroke="none"') +
                path("M12 12L5.3 5.3A9.5 9.5 0 0 1 12 2.5z", "#6a5acd", 'stroke="none"') +
                circle(12, 12, 9.5) + path("M12 7l2 5h-4z", W)),
+    # Accessibilité (module 22) : itinéraire, zones desservies, service le plus proche
+    "route": (path("M5 19c0-4 3-5 7-6s7-3 7-7", extra='stroke="#7a7a7a" stroke-width="3"') +
+              path("M5 19c0-4 3-5 7-6s7-3 7-7", extra=f'stroke="{R}" stroke-width="1.4" '
+                   'stroke-dasharray="2 1.5"') +
+              circle(5, 19, 2.3, G) + circle(19, 6, 2.3, R)),
+    "service_area": (circle(12, 12, 9.5, "#fde0a8") + circle(12, 12, 6.3, "#a6d96a") +
+                     circle(12, 12, 3.2, G) + path("M12 10v4M10 12h4", extra=f'stroke="{W}"')),
+    "nearest": (rect(13, 4, 8.5, 8.5, W, 1) +
+                path("M17.25 5.8v4.9M14.8 8.25h4.9", extra=f'stroke="{R}" stroke-width="1.8"') +
+                path("M3 20.5v-4.5l3.5-3 3.5 3v4.5z", LG) +
+                path("M8 12.5c1-3.5 3-5 5-5.5", extra=f'stroke="{B}" stroke-width="1.6"') +
+                path("M11.2 5.6l2 1.4-1.3 2", extra=f'stroke="{B}" stroke-width="1.6"')),
     "flood": (path("M5 13V8.5l6-5 6 5V13", W) + rect(9.5, 9, 3, 4, B) +
               path("M2 15.5c2-1.6 3.5 1.6 5 0s3.5 1.6 5 0 3.5 1.6 5 0 3.5 1.6 5 0",
                    extra=f'stroke="{B}" stroke-width="2"') +

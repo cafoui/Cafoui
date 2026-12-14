@@ -207,6 +207,10 @@ Mémoire : environ 200 Mo au démarrage, moins de 700 Mo avec 200 000 entités.
   - [x] 21b : dialogue « Hydrologie » (exutoires cliqués sur la carte ou couche de points, calcul en arrière-plan)
   - [x] 21c : Kpanlingan (streams, watershed, aspect ; flood_zones avec method "flow")
   - [x] 21d : zones inondables « en suivant l'écoulement » (méthode HAND)
+- [ ] Module 22 : accessibilité et réseaux routiers (onglet Analyse, bouton « Accès »)
+  - [x] 22a : réseau routier (distance ou temps, vitesses OSM), plus court chemin, zones desservies, service le plus proche
+  - [x] 22b : dialogue « Accessibilité » (départ et arrivée cliqués sur la carte, tableau par service)
+  - [ ] 22c : Kpanlingan
 - [x] Tâche A : nom CGIS, logo et écran de démarrage
 - [x] Tâche B : Kpanlingan à la voix, hors ligne (F2, Vosk / faster-whisper, Piper / pyttsx3)
 - [x] Tâche C : accueil selon l'heure, prénom, Préférences de la voix
@@ -245,6 +249,23 @@ Limites : la méthode D8 trace des écoulements en escalier sur les plaines trè
 plates (delta de l'Ouémé, littoral) ; un MNT de surface comme SRTM inclut les
 bâtiments et la végétation, et les ponts y font barrage. Vérifiez le réseau
 calculé avec les cours d'eau connus.
+
+### Accessibilité : méthode et limites
+
+Analyse → Accès. La couche de routes devient un graphe avec le module
+d'analyse de réseau de QGIS (`qgis.analysis`) : un nœud à chaque sommet partagé,
+une arête par segment, de coût « longueur » ou « durée » (longueur ÷ vitesse).
+Les plus courts chemins sont calculés par l'algorithme de Dijkstra, écrit en
+Python avec `heapq`, depuis tous les services à la fois : un seul parcours suffit
+pour trouver le service le plus proche de chaque localité. Les zones desservies
+sont des bandes autour des morceaux de route atteints sous chaque seuil.
+
+Les vitesses tirées du type de route OpenStreetMap sont **indicatives**
+(ex. `primary` 70 km/h, `track` 20 km/h) : mettez un champ de vitesse si vous
+connaissez l'état réel des pistes, surtout en saison des pluies. Les sens
+uniques, les interdictions de tourner, les bacs et les ponts coupés sont
+ignorés ; deux routes ne se rejoignent que si elles partagent un sommet.
+Les calculs se font en UTM 31N, quelle que soit la projection de la couche.
 
 Les icônes (`cafoui/resources/icons/`) sont des dessins originaux de CGIS,
 sous GPL v3, générés par `tools/build_icons.py` : pour changer une couleur ou

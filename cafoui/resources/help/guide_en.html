@@ -155,6 +155,26 @@ is its own area, <code>amont_km2</code> the whole drained area.</li>
 <p>These calculations are limited to 6 million cells (e.g. 2,400 × 2,400: a commune in 30 m
 SRTM): clip a larger DEM first. A DEM in degrees is reprojected to UTM 31N.</p>
 
+<p><b>Analysis → Access</b>: road travel, from a road layer (connected lines, for example
+OpenStreetMap). The cost is the <b>distance</b> or the <b>travel time</b>: the speed comes from a
+field in km/h, or from the OpenStreetMap road type (<code>primary</code>, <code>track</code>…),
+otherwise from the default speed (30 km/h).</p>
+<ul>
+<li><b>Route</b>: click the start then the end on the map; CGIS draws the shortest path and
+gives its length and duration.</li>
+<li><b>Service areas</b>: around each service (school, health centre, market), the areas within
+1, 2 and 5 km (or 10, 20, 30 minutes) by road, with their surface. Type the thresholds separated
+by “;”.</li>
+<li><b>Nearest service</b>: for each village, the nearest service by road (fields
+<code>service</code>, <code>distance_m</code>, <code>duree_min</code>, <code>acces_m</code>);
+places isolated beyond a threshold are flagged (<code>isole</code>) and a table sums up each
+service.</li>
+</ul>
+<p>The trip between a point and the nearest road counts in a straight line (on foot, 5 km/h).
+One-way streets and turn restrictions are ignored; two roads only join where they share a vertex
+(so a bridge does not cross the road below). Results are temporary layers: export them to keep
+them.</p>
+
 <h2><a name="mise_en_page"></a>8. Layout</h2>
 <p><b>Layout → New layout</b>: title, legend, scale bar, north arrow, title block and <b>grid</b>
 (lines and coordinates: metres in UTM, degrees in EPSG:4326), then export
